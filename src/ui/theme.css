@@ -1844,5 +1844,35 @@ tr.is-highlighted { background: rgba(200, 170, 110, 0.17) !important; outline: 1
   gap: 0.4rem;
 }
 
+/* Folio VII (v0.19): Custom Storage Slot Schematic Chips */
+.eq-slot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.45rem;
+  background: rgba(16, 26, 38, 0.88);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-size: 0.78rem;
+}
+.eq-slot-chip.tag-attached {
+  border-style: double;
+  border-width: 3px;
+  border-color: var(--teal-bright);
+}
+.eq-slot-chip.tag-hidden {
+  border-style: dashed;
+  border-color: #b492e8;
+}
+.eq-slot-chip.tag-strap {
+  border-style: dotted;
+  border-color: var(--gold-bright);
+}
+.eq-slot-chip.tag-expansion {
+  border-color: var(--cinnabar-bright);
+  color: #f8b3a6;
+}
+
+
 
 

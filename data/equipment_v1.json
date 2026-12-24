@@ -1,52 +1,2716 @@
 {
-  "version": "TRPG 1.0.0 (upgraded from WoS v0.7.3)",
+  "version": "TRPG 1.0.0 · Pol's Armour Builder (31 Armours + Headgear) & Storage Workshop (140+ Item Codex)",
   "locations": [
-    { "id": "torso", "name": "Torso", "mult": 1.0, "reactionRigid": -2 },
-    { "id": "head", "name": "Head / Skull", "mult": 0.3, "reactionRigid": -2 },
-    { "id": "neck", "name": "Neck", "mult": 0.05, "reactionRigid": 0 },
-    { "id": "arms", "name": "Arms", "mult": 0.5, "reactionRigid": 0 },
-    { "id": "hands", "name": "Hands", "mult": 0.1, "reactionRigid": 0 },
-    { "id": "legs", "name": "Legs", "mult": 1.0, "reactionRigid": 0 },
-    { "id": "feet", "name": "Feet", "mult": 0.1, "reactionRigid": 0 }
+    {
+      "id": "torso",
+      "name": "Torso",
+      "mult": 1.0,
+      "reactionRigid": -2
+    },
+    {
+      "id": "groin",
+      "name": "Groin",
+      "mult": 0.05,
+      "reactionRigid": 0
+    },
+    {
+      "id": "head",
+      "name": "Head / Skull",
+      "mult": 0.3,
+      "reactionRigid": -2
+    },
+    {
+      "id": "neck",
+      "name": "Neck",
+      "mult": 0.05,
+      "reactionRigid": 0
+    },
+    {
+      "id": "arms",
+      "name": "Arms (pair)",
+      "mult": 0.5,
+      "reactionRigid": 0
+    },
+    {
+      "id": "hands",
+      "name": "Hands (pair)",
+      "mult": 0.1,
+      "reactionRigid": 0
+    },
+    {
+      "id": "legs",
+      "name": "Legs (pair)",
+      "mult": 1.0,
+      "reactionRigid": 0
+    },
+    {
+      "id": "feet",
+      "name": "Feet (pair)",
+      "mult": 0.1,
+      "reactionRigid": 0
+    }
+  ],
+  "helmetTypes": [
+    {
+      "id": "none",
+      "name": "No Helmet",
+      "mult": 0,
+      "locations": "None",
+      "paddingCost": 0,
+      "paddingWt": 0,
+      "tl": 0,
+      "disadvantages": [],
+      "faceChance": "0",
+      "noFaceMods": true
+    },
+    {
+      "id": "pot",
+      "name": "Pot Helm (TL1)",
+      "mult": 0.2,
+      "locations": "Skull",
+      "paddingCost": 5,
+      "paddingWt": 0.75,
+      "tl": 1,
+      "disadvantages": [],
+      "faceChance": "0",
+      "noFaceMods": false
+    },
+    {
+      "id": "bascinet",
+      "name": "Bascinet (TL1)",
+      "mult": 0.25,
+      "locations": "Skull + Ears",
+      "paddingCost": 6,
+      "paddingWt": 0.75,
+      "tl": 1,
+      "disadvantages": [
+        "Hard of Hearing"
+      ],
+      "faceChance": "1/6",
+      "noFaceMods": false
+    },
+    {
+      "id": "full",
+      "name": "Full Helm (TL1)",
+      "mult": 0.3,
+      "locations": "Skull + Face",
+      "paddingCost": 8,
+      "paddingWt": 1.0,
+      "tl": 1,
+      "disadvantages": [
+        "Hard of Hearing",
+        "No Peripheral Vision"
+      ],
+      "faceChance": "Covered",
+      "noFaceMods": true
+    },
+    {
+      "id": "coif",
+      "name": "Coif (TL2)",
+      "mult": 0.3,
+      "locations": "Skull + Ears + Neck",
+      "paddingCost": 10,
+      "paddingWt": 0.75,
+      "tl": 2,
+      "disadvantages": [
+        "Hard of Hearing (if padded)"
+      ],
+      "faceChance": "1/6",
+      "noFaceMods": false
+    },
+    {
+      "id": "greathelm",
+      "name": "Greathelm (TL3)",
+      "mult": 0.35,
+      "locations": "Skull + Neck (over helm)",
+      "paddingCost": 0,
+      "paddingWt": 0,
+      "tl": 3,
+      "disadvantages": [
+        "Hard of Hearing",
+        "Tunnel Vision"
+      ],
+      "faceChance": "1/6 (outer)",
+      "noFaceMods": false,
+      "note": "Layered over another helm; inner helm still requires padding."
+    }
+  ],
+  "faceMods": [
+    {
+      "id": "nasal",
+      "name": "Nasal",
+      "mult": 0.05,
+      "coverage": "1/6 face",
+      "disad": []
+    },
+    {
+      "id": "brim",
+      "name": "Brim",
+      "mult": 0.15,
+      "coverage": "1/6 face (5/6 from above)",
+      "disad": []
+    },
+    {
+      "id": "cheek",
+      "name": "Cheek Guards (std)",
+      "mult": 0.1,
+      "coverage": "2/6 face",
+      "disad": []
+    },
+    {
+      "id": "cheek_ear",
+      "name": "Cheek Guards w/ Ears",
+      "mult": 0.15,
+      "coverage": "3/6 face",
+      "disad": [
+        "Hard of Hearing"
+      ]
+    },
+    {
+      "id": "spectacles",
+      "name": "Spectacles",
+      "mult": 0.05,
+      "coverage": "1/6 face",
+      "disad": [
+        "No Peripheral Vision"
+      ]
+    },
+    {
+      "id": "visor",
+      "name": "Visor (replaces above)",
+      "mult": 0.25,
+      "coverage": "5/6 face",
+      "disad": [
+        "Hard of Hearing",
+        "No Peripheral Vision"
+      ],
+      "exclusive": true
+    }
   ],
   "armorTypes": [
-    { "id": "none", "name": "Unarmored", "tl": 0, "dr": 0, "drSplit": null, "flexible": true, "concealable": true, "costBp": 0, "weightKg": 0 },
-    { "id": "padded", "name": "Padded Cloth", "tl": 0, "dr": 1, "drSplit": null, "flexible": true, "concealable": true, "costBp": 25, "weightKg": 3.0 },
-    { "id": "layered_cloth", "name": "Light Layered Cloth", "tl": 1, "dr": 2, "drSplit": null, "flexible": true, "concealable": true, "costBp": 75, "weightKg": 6.0 },
-    { "id": "med_leather", "name": "Medium Leather", "tl": 1, "dr": 2, "drSplit": "2/1*", "flexible": true, "concealable": true, "costBp": 50, "weightKg": 6.0 },
-    { "id": "hard_leather", "name": "Hardened Leather (Med)", "tl": 2, "dr": 2, "drSplit": null, "flexible": false, "concealable": false, "costBp": 62.5, "weightKg": 7.5 },
-    { "id": "light_mail", "name": "Light Mail", "tl": 2, "dr": 3, "drSplit": "3/1*", "flexible": true, "concealable": true, "costBp": 250, "weightKg": 6.0 },
-    { "id": "fine_mail", "name": "Fine Mail", "tl": 3, "dr": 4, "drSplit": "4/2*", "flexible": true, "concealable": true, "costBp": 450, "weightKg": 7.5 },
-    { "id": "mail_plates", "name": "Mail & Plates", "tl": 3, "dr": 5, "drSplit": "5/4", "flexible": false, "concealable": false, "costBp": 500, "weightKg": 10.0 },
-    { "id": "med_plate", "name": "Medium Plate (TL4)", "tl": 4, "dr": 6, "drSplit": null, "flexible": false, "concealable": false, "costBp": 1250, "weightKg": 10.0 },
-    { "id": "heavy_plate", "name": "Heavy Plate (TL4)", "tl": 4, "dr": 9, "drSplit": null, "flexible": false, "concealable": false, "costBp": 2000, "weightKg": 16.0 }
+    {
+      "id": "none",
+      "name": "Unarmored",
+      "tl": 0,
+      "dr": 0,
+      "drOther": 0,
+      "drSplit": null,
+      "flexible": true,
+      "concealable": true,
+      "costBp": 0,
+      "weightKg": 0,
+      "donTimeSec": 0,
+      "note": "No protection."
+    },
+    {
+      "id": "cane",
+      "name": "Cane",
+      "tl": 0,
+      "dr": 1,
+      "drOther": 1,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 17.5,
+      "weightKg": 6.0,
+      "donTimeSec": 28,
+      "note": ""
+    },
+    {
+      "id": "padded",
+      "name": "Cloth, Padded",
+      "tl": 0,
+      "dr": 1,
+      "drOther": 1,
+      "drSplit": "1*",
+      "flexible": true,
+      "concealable": true,
+      "costBp": 25.0,
+      "weightKg": 3.0,
+      "donTimeSec": 15,
+      "note": "Flexible. Concealable under outer garments."
+    },
+    {
+      "id": "horn",
+      "name": "Horn",
+      "tl": 0,
+      "dr": 3,
+      "drOther": 3,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 125.0,
+      "weightKg": 12.5,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "layered_cloth",
+      "name": "Layered Cloth, Light",
+      "tl": 0,
+      "dr": 2,
+      "drOther": 2,
+      "drSplit": "2*",
+      "flexible": true,
+      "concealable": true,
+      "costBp": 75.0,
+      "weightKg": 6.0,
+      "donTimeSec": 20,
+      "note": "Flexible. Concealable."
+    },
+    {
+      "id": "layered_cloth_medium",
+      "name": "Layered Cloth, Medium",
+      "tl": 0,
+      "dr": 3,
+      "drOther": 3,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 175.0,
+      "weightKg": 10.0,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "layered_cloth_heavy",
+      "name": "Layered Cloth, Heavy",
+      "tl": 0,
+      "dr": 4,
+      "drOther": 4,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 300.0,
+      "weightKg": 14.0,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "med_leather",
+      "name": "Leather, Medium",
+      "tl": 0,
+      "dr": 2,
+      "drOther": 1,
+      "drSplit": "2/1*",
+      "flexible": true,
+      "concealable": true,
+      "costBp": 50.0,
+      "weightKg": 6.0,
+      "donTimeSec": 30,
+      "note": "Flexible (DR 2 vs cutting, DR 1 vs other). Concealable."
+    },
+    {
+      "id": "leather_heavy",
+      "name": "Leather, Heavy",
+      "tl": 0,
+      "dr": 3,
+      "drOther": 2,
+      "drSplit": "3/2",
+      "flexible": false,
+      "concealable": false,
+      "costBp": 100.0,
+      "weightKg": 10.0,
+      "donTimeSec": 30,
+      "note": "Split DR: 3 vs cutting, 2 vs other. Not flexible."
+    },
+    {
+      "id": "straw",
+      "name": "Straw",
+      "tl": 0,
+      "dr": 2,
+      "drOther": 2,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 25.0,
+      "weightKg": 10.0,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "wood",
+      "name": "Wood",
+      "tl": 0,
+      "dr": 3,
+      "drOther": 3,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 50.0,
+      "weightKg": 15.0,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "layered_leather_light",
+      "name": "Layered Leather, Light",
+      "tl": 1,
+      "dr": 2,
+      "drOther": 2,
+      "drSplit": "2*",
+      "flexible": true,
+      "concealable": true,
+      "costBp": 60.0,
+      "weightKg": 7.5,
+      "donTimeSec": 20,
+      "note": "Flexible. Concealable."
+    },
+    {
+      "id": "layered_leather_medium",
+      "name": "Layered Leather, Medium",
+      "tl": 1,
+      "dr": 3,
+      "drOther": 3,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 110.0,
+      "weightKg": 13.0,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "layered_leather_heavy",
+      "name": "Layered Leather, Heavy",
+      "tl": 1,
+      "dr": 4,
+      "drOther": 4,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 262.5,
+      "weightKg": 17.5,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "scale_light",
+      "name": "Scale, Light",
+      "tl": 1,
+      "dr": 3,
+      "drOther": 2,
+      "drSplit": "3/2",
+      "flexible": false,
+      "concealable": false,
+      "costBp": 160.0,
+      "weightKg": 8.0,
+      "donTimeSec": 30,
+      "note": "Split DR: 3 vs cutting, 2 vs other."
+    },
+    {
+      "id": "scale_medium",
+      "name": "Scale, Medium",
+      "tl": 1,
+      "dr": 4,
+      "drOther": 3,
+      "drSplit": "4/3",
+      "flexible": false,
+      "concealable": false,
+      "costBp": 275.0,
+      "weightKg": 14.0,
+      "donTimeSec": 30,
+      "note": "Split DR: 4 vs cutting, 3 vs other."
+    },
+    {
+      "id": "scale_heavy",
+      "name": "Scale, Heavy",
+      "tl": 1,
+      "dr": 5,
+      "drOther": 5,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 550.0,
+      "weightKg": 20.0,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "hard_leather",
+      "name": "Hardened Leather, Medium",
+      "tl": 2,
+      "dr": 2,
+      "drOther": 2,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 62.5,
+      "weightKg": 7.5,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "hardened_leather_heavy",
+      "name": "Hardened Leather, Heavy",
+      "tl": 2,
+      "dr": 3,
+      "drOther": 3,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 125.0,
+      "weightKg": 12.5,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "jack_of_plates",
+      "name": "Jack of Plates",
+      "tl": 2,
+      "dr": 3,
+      "drOther": 2,
+      "drSplit": "3/2",
+      "flexible": false,
+      "concealable": false,
+      "costBp": 150.0,
+      "weightKg": 9.0,
+      "donTimeSec": 30,
+      "note": "Split DR: 3 vs cutting, 2 vs other. Plates sewn into fabric."
+    },
+    {
+      "id": "light_mail",
+      "name": "Mail, Light",
+      "tl": 2,
+      "dr": 3,
+      "drOther": 1,
+      "drSplit": "3/1*",
+      "flexible": true,
+      "concealable": true,
+      "costBp": 250.0,
+      "weightKg": 6.0,
+      "donTimeSec": 15,
+      "note": "Flexible. Split DR: 3 vs cutting, 1 vs other. Concealable under clothing."
+    },
+    {
+      "id": "fine_mail",
+      "name": "Mail, Fine",
+      "tl": 2,
+      "dr": 4,
+      "drOther": 2,
+      "drSplit": "4/2*",
+      "flexible": true,
+      "concealable": true,
+      "costBp": 450.0,
+      "weightKg": 7.5,
+      "donTimeSec": 15,
+      "note": "Flexible. Split DR: 4 vs cutting, 2 vs other. Concealable."
+    },
+    {
+      "id": "mail_heavy",
+      "name": "Mail, Heavy",
+      "tl": 2,
+      "dr": 5,
+      "drOther": 3,
+      "drSplit": "5/3*",
+      "flexible": true,
+      "concealable": true,
+      "costBp": 600.0,
+      "weightKg": 9.0,
+      "donTimeSec": 15,
+      "note": "Flexible. Split DR: 5 vs cutting, 3 vs other. Concealable."
+    },
+    {
+      "id": "segmented_plate_light",
+      "name": "Segmented Plate, Light",
+      "tl": 2,
+      "dr": 3,
+      "drOther": 3,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 300.0,
+      "weightKg": 8.0,
+      "donTimeSec": 45,
+      "note": ""
+    },
+    {
+      "id": "segmented_plate_medium",
+      "name": "Segmented Plate, Medium",
+      "tl": 2,
+      "dr": 4,
+      "drOther": 4,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 450.0,
+      "weightKg": 12.0,
+      "donTimeSec": 45,
+      "note": ""
+    },
+    {
+      "id": "segmented_plate_heavy",
+      "name": "Segmented Plate, Heavy",
+      "tl": 2,
+      "dr": 5,
+      "drOther": 5,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 600.0,
+      "weightKg": 16.0,
+      "donTimeSec": 45,
+      "note": ""
+    },
+    {
+      "id": "mail_plates",
+      "name": "Mail and Plates",
+      "tl": 3,
+      "dr": 5,
+      "drOther": 4,
+      "drSplit": "5/4",
+      "flexible": false,
+      "concealable": false,
+      "costBp": 500.0,
+      "weightKg": 10.0,
+      "donTimeSec": 20,
+      "note": "Split DR: 5 vs cutting, 4 vs other. Combines mail flexibility with plate protection."
+    },
+    {
+      "id": "brigandine_light",
+      "name": "Brigandine, Light",
+      "tl": 4,
+      "dr": 3,
+      "drOther": 3,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 450.0,
+      "weightKg": 5.0,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "brigandine_medium",
+      "name": "Brigandine, Medium",
+      "tl": 4,
+      "dr": 5,
+      "drOther": 5,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 900.0,
+      "weightKg": 10.0,
+      "donTimeSec": 30,
+      "note": ""
+    },
+    {
+      "id": "plate_light",
+      "name": "Plate, Light",
+      "tl": 4,
+      "dr": 3,
+      "drOther": 3,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 500.0,
+      "weightKg": 4.0,
+      "donTimeSec": 45,
+      "note": "Articulated plate. Encumbering but outstanding protection."
+    },
+    {
+      "id": "med_plate",
+      "name": "Plate, Medium",
+      "tl": 4,
+      "dr": 6,
+      "drOther": 6,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 1250.0,
+      "weightKg": 10.0,
+      "donTimeSec": 45,
+      "note": "Full articulated plate. Reaction penalty in civilian contexts."
+    },
+    {
+      "id": "heavy_plate",
+      "name": "Plate, Heavy",
+      "tl": 4,
+      "dr": 9,
+      "drOther": 9,
+      "drSplit": null,
+      "flexible": false,
+      "concealable": false,
+      "costBp": 2000.0,
+      "weightKg": 16.0,
+      "donTimeSec": 45,
+      "note": "Maximum protection available. Heavy encumbrance. Significant reaction penalty."
+    }
   ],
   "burdenUnits": [
-    { "size": "Tiny", "slots": 1, "examples": "Coin purse, herb packet, vial, flint, ring" },
-    { "size": "Small", "slots": 4, "examples": "Dagger, waterskin, rations (1 day), bandage roll, candle" },
-    { "size": "Medium", "slots": 16, "examples": "Lantern, kettle, thick tome, coil of rope, cloak" },
-    { "size": "Large", "slots": 64, "examples": "Bedroll, tent half, armor piece, amphora, quiver" },
-    { "size": "Huge", "slots": 256, "examples": "Trade bale, chest, sack of grain" }
+    {
+      "size": "Tiny",
+      "slots": 1,
+      "examples": "Coin purse, herb packet, vial, flint, ring"
+    },
+    {
+      "size": "Small",
+      "slots": 4,
+      "examples": "Dagger, waterskin, rations (1 day), bandage roll, candle"
+    },
+    {
+      "size": "Medium",
+      "slots": 16,
+      "examples": "Lantern, kettle, thick tome, coil of rope, cloak"
+    },
+    {
+      "size": "Large",
+      "slots": 64,
+      "examples": "Bedroll, tent half, armor piece, amphora, quiver"
+    },
+    {
+      "size": "Huge",
+      "slots": 256,
+      "examples": "Trade bale, chest, sack of grain"
+    }
+  ],
+  "storageSlots": {
+    "S": {
+      "name": "Small",
+      "hp": 1,
+      "dr": 1,
+      "wt": 0.1,
+      "cost": 1,
+      "tiny": 4
+    },
+    "M": {
+      "name": "Medium",
+      "hp": 2,
+      "dr": 2,
+      "wt": 0.25,
+      "cost": 2,
+      "tiny": 16
+    },
+    "L": {
+      "name": "Large",
+      "hp": 4,
+      "dr": 3,
+      "wt": 0.5,
+      "cost": 4,
+      "tiny": 64
+    },
+    "H": {
+      "name": "Huge",
+      "hp": 6,
+      "dr": 4,
+      "wt": 1.0,
+      "cost": 8,
+      "tiny": 256
+    }
+  },
+  "storageMaterials": [
+    {
+      "id": "cloth",
+      "name": "Cloth",
+      "c": 0.5,
+      "w": 0.8,
+      "h": 0.5,
+      "d": 0,
+      "desc": "Cheap and light; tears like it."
+    },
+    {
+      "id": "leather",
+      "name": "Leather (base)",
+      "c": 1.0,
+      "w": 1.0,
+      "h": 1.0,
+      "d": 0,
+      "desc": "The honest default."
+    },
+    {
+      "id": "rleather",
+      "name": "Reinforced Leather",
+      "c": 1.5,
+      "w": 1.1,
+      "h": 1.25,
+      "d": 1,
+      "desc": "Stitched double; takes a knock."
+    },
+    {
+      "id": "canvas",
+      "name": "Canvas & Frame",
+      "c": 2.0,
+      "w": 1.3,
+      "h": 1.5,
+      "d": 2,
+      "desc": "Framed for the long march."
+    }
+  ],
+  "storageComplexity": [
+    {
+      "id": "simple",
+      "name": "Simple",
+      "cm": 1.0,
+      "wm": 1.0,
+      "wa": 0,
+      "desc": "One main compartment."
+    },
+    {
+      "id": "multi",
+      "name": "Multi-slot",
+      "cm": 1.2,
+      "wm": 1.2,
+      "wa": 0,
+      "desc": "2–5 separated sections; faster to find things (+20% cost & wt)."
+    },
+    {
+      "id": "attached",
+      "name": "Attached slots",
+      "cm": 1.1,
+      "wm": 1.0,
+      "wa": 0,
+      "desc": "Fixed slots on strap/belt; cannot subdivide (+10% cost)."
+    },
+    {
+      "id": "hidden",
+      "name": "Hidden compartment",
+      "cm": 1.25,
+      "wm": 1.0,
+      "wa": 0.1,
+      "desc": "Others Search at −3 (+25% cost, +0.1 kg)."
+    }
+  ],
+  "readyManeuvers": [
+    {
+      "source": "Sheath, scabbard, baldric loop, belt frog",
+      "ready": "1"
+    },
+    {
+      "source": "Open pouch or pocket within reach",
+      "ready": "1"
+    },
+    {
+      "source": "Quiver or open-top container (per item)",
+      "ready": "1"
+    },
+    {
+      "source": "Closed or buckled pouch within reach",
+      "ready": "2"
+    },
+    {
+      "source": "Item lashed outside a worn bag",
+      "ready": "2"
+    },
+    {
+      "source": "Worn bag, one compartment",
+      "ready": "4"
+    },
+    {
+      "source": "Worn bag, two or more sections",
+      "ready": "3"
+    },
+    {
+      "source": "Bag set down: one compartment / organized",
+      "ready": "3 / 2"
+    }
   ],
   "premadeBags": [
-    { "id": "pouch", "name": "Belt Pouch", "capacity": 4, "costBp": 1, "weightKg": 0.1, "readyTurns": 1, "note": "1 Small slot" },
-    { "id": "leg_pouch", "name": "Leg Pouch", "capacity": 4, "costBp": 2, "weightKg": 0.15, "readyTurns": 1, "note": "1 Small attached" },
-    { "id": "satchel", "name": "Satchel", "capacity": 16, "costBp": 2, "weightKg": 0.4, "readyTurns": 2, "note": "1 Medium slot" },
-    { "id": "chest_rig", "name": "Chest Rig", "capacity": 16, "costBp": 7, "weightKg": 0.6, "readyTurns": 1, "note": "4 Small attached" },
-    { "id": "writing_set", "name": "Writing Set", "capacity": 24, "costBp": 7, "weightKg": 0.8, "readyTurns": 2, "note": "1 Medium + 2 Small" },
-    { "id": "scholar_satchel", "name": "Scholar's Satchel", "capacity": 68, "costBp": 10, "weightKg": 1.0, "readyTurns": 2, "note": "1 Large + 1 Small hidden (-3 Search)" },
-    { "id": "artisan_pack", "name": "Artisan's Pack", "capacity": 92, "costBp": 17, "weightKg": 1.5, "readyTurns": 3, "note": "1 Large + 1 Medium + 3 Small" },
-    { "id": "soldier_burden", "name": "Soldier's Burden", "capacity": 136, "costBp": 24, "weightKg": 2.0, "readyTurns": 3, "note": "2 Large + 2 Small" },
-    { "id": "hiking_bag", "name": "Hiking Bag", "capacity": 224, "costBp": 29, "weightKg": 2.5, "readyTurns": 4, "note": "2 Large + 2 Medium + 1 Large strap" },
-    { "id": "mule_bags", "name": "Mule Saddlebags", "capacity": 512, "costBp": 39, "weightKg": 4.0, "readyTurns": 4, "note": "2 Huge slots (on mount)" }
+    {
+      "id": "pouch",
+      "name": "Belt Pouch",
+      "capacity": 4,
+      "costBp": 1,
+      "weightKg": 0.1,
+      "readyTurns": 1,
+      "note": "1 Small slot",
+      "slots": [
+        [
+          "S",
+          "main"
+        ]
+      ],
+      "mat": "leather",
+      "comp": "simple"
+    },
+    {
+      "id": "leg_pouch",
+      "name": "Leg Pouch",
+      "capacity": 4,
+      "costBp": 2,
+      "weightKg": 0.15,
+      "readyTurns": 1,
+      "note": "1 Small attached (limb)",
+      "slots": [
+        [
+          "S",
+          "attached"
+        ]
+      ],
+      "mat": "rleather",
+      "comp": "attached",
+      "limb": true
+    },
+    {
+      "id": "satchel",
+      "name": "Satchel",
+      "capacity": 16,
+      "costBp": 2,
+      "weightKg": 0.4,
+      "readyTurns": 2,
+      "note": "1 Medium slot",
+      "slots": [
+        [
+          "M",
+          "main"
+        ]
+      ],
+      "mat": "leather",
+      "comp": "simple"
+    },
+    {
+      "id": "chest_rig",
+      "name": "Chest Rig",
+      "capacity": 16,
+      "costBp": 7,
+      "weightKg": 0.6,
+      "readyTurns": 1,
+      "note": "4 Small attached",
+      "slots": [
+        [
+          "S",
+          "attached"
+        ],
+        [
+          "S",
+          "attached"
+        ],
+        [
+          "S",
+          "attached"
+        ],
+        [
+          "S",
+          "attached"
+        ]
+      ],
+      "mat": "rleather",
+      "comp": "attached"
+    },
+    {
+      "id": "writing_set",
+      "name": "Writing Set",
+      "capacity": 24,
+      "costBp": 7,
+      "weightKg": 0.8,
+      "readyTurns": 2,
+      "note": "1 Medium + 2 Small",
+      "slots": [
+        [
+          "M",
+          "main"
+        ],
+        [
+          "S",
+          "attached"
+        ],
+        [
+          "S",
+          "attached"
+        ]
+      ],
+      "mat": "rleather",
+      "comp": "attached"
+    },
+    {
+      "id": "scholar_satchel",
+      "name": "Scholar's Satchel",
+      "capacity": 68,
+      "costBp": 10,
+      "weightKg": 1.0,
+      "readyTurns": 2,
+      "note": "1 Large + 1 Small hidden (−3 Search)",
+      "slots": [
+        [
+          "L",
+          "main"
+        ],
+        [
+          "S",
+          "hidden"
+        ]
+      ],
+      "mat": "rleather",
+      "comp": "hidden"
+    },
+    {
+      "id": "artisan_pack",
+      "name": "Artisan's Pack",
+      "capacity": 92,
+      "costBp": 17,
+      "weightKg": 1.5,
+      "readyTurns": 3,
+      "note": "1 Large + 1 Medium + 3 Small",
+      "slots": [
+        [
+          "L",
+          "main"
+        ],
+        [
+          "M",
+          "main"
+        ],
+        [
+          "S",
+          "attached"
+        ],
+        [
+          "S",
+          "attached"
+        ],
+        [
+          "S",
+          "attached"
+        ]
+      ],
+      "mat": "rleather",
+      "comp": "multi"
+    },
+    {
+      "id": "soldier_burden",
+      "name": "Soldier's Burden",
+      "capacity": 136,
+      "costBp": 24,
+      "weightKg": 2.0,
+      "readyTurns": 3,
+      "note": "2 Large + 2 Small",
+      "slots": [
+        [
+          "L",
+          "main"
+        ],
+        [
+          "L",
+          "main"
+        ],
+        [
+          "S",
+          "attached"
+        ],
+        [
+          "S",
+          "attached"
+        ]
+      ],
+      "mat": "canvas",
+      "comp": "multi"
+    },
+    {
+      "id": "hiking_bag",
+      "name": "Hiking Bag",
+      "capacity": 224,
+      "costBp": 29,
+      "weightKg": 2.5,
+      "readyTurns": 4,
+      "note": "2 Large + 2 Medium + 1 Large strap",
+      "slots": [
+        [
+          "L",
+          "main"
+        ],
+        [
+          "L",
+          "main"
+        ],
+        [
+          "M",
+          "main"
+        ],
+        [
+          "M",
+          "main"
+        ],
+        [
+          "L",
+          "strap"
+        ]
+      ],
+      "mat": "rleather",
+      "comp": "multi"
+    },
+    {
+      "id": "mule_bags",
+      "name": "Mule Saddlebags",
+      "capacity": 512,
+      "costBp": 39,
+      "weightKg": 4.0,
+      "readyTurns": 4,
+      "note": "2 Huge slots (on mount)",
+      "slots": [
+        [
+          "H",
+          "main"
+        ],
+        [
+          "H",
+          "main"
+        ]
+      ],
+      "mat": "canvas",
+      "comp": "multi"
+    }
+  ],
+  "weaponQualities": [
+    {
+      "id": "cheap",
+      "name": "Cheap",
+      "costMult": 0.4,
+      "dmgMod": 0,
+      "breakMod": "+2 break",
+      "note": "Poorly forged; breaks far more easily in parries."
+    },
+    {
+      "id": "good",
+      "name": "Good (Standard)",
+      "costMult": 1.0,
+      "dmgMod": 0,
+      "breakMod": "Normal",
+      "note": "Honest TL3 smithwork."
+    },
+    {
+      "id": "fine",
+      "name": "Fine",
+      "costMult": 4.0,
+      "dmgMod": 1,
+      "breakMod": "−1 break",
+      "note": "+1 cut/imp damage; ×3–10 cost (×4 default)."
+    },
+    {
+      "id": "very_fine",
+      "name": "Very Fine (Swords)",
+      "costMult": 20.0,
+      "dmgMod": 2,
+      "breakMod": "−2 break",
+      "note": "+2 cut/imp damage; heirloom steel (×20 cost)."
+    }
   ],
   "weaponUpgrades": [
-    { "id": "strap", "name": "Wrist Strap ♦", "benefit": "Cannot throw weapon on disarm; +1 Fast-Draw", "drawback": "1 Ready turn to slip off if grappled or disarmed weapon tangles wrist" },
-    { "id": "grip", "name": "Quality Leather Grip ♦", "benefit": "+1 to retain weapon vs Disarm", "drawback": "+10% cost; degrades in prolonged wet/blood without maintenance" },
-    { "id": "handguard", "name": "Handguard ♦", "benefit": "2 DR to the weapon hand", "drawback": "+0.25 kg weight; harder to conceal (-2 Holdout)" },
-    { "id": "sharp_pommel", "name": "Sharp Pommel ♦", "benefit": "Close-combat strike (Thr-1 pi)", "drawback": "Risk of snagging clothing/sheath (-1 Fast-Draw unless trained)" },
-    { "id": "round_pommel", "name": "Rounded Pommel ♦", "benefit": "Close-combat strike (Thr cr)", "drawback": "+0.2 kg balance shift" },
-    { "id": "extra_range", "name": "Extended Shaft (Polearms/Spears) ♦", "benefit": "+1 Reach", "drawback": "+Weight, +1 Min ST, awkward in corridors/indoors" },
-    { "id": "tl4_core", "name": "TL4 Optimized Core ♦", "benefit": "Lighter (-1 Min ST)", "drawback": "TL4 Pristine/rare craft (×4 cost, LC3)" }
+    {
+      "id": "strap",
+      "name": "Wrist Strap ♦",
+      "benefit": "Cannot throw weapon on disarm; +1 Fast-Draw",
+      "drawback": "1 Ready turn to slip off if grappled or disarmed weapon tangles wrist"
+    },
+    {
+      "id": "grip",
+      "name": "Quality Leather Grip ♦",
+      "benefit": "+1 to retain weapon vs Disarm",
+      "drawback": "+10% cost; degrades in prolonged wet/blood without maintenance"
+    },
+    {
+      "id": "handguard",
+      "name": "Handguard ♦",
+      "benefit": "2 DR to the weapon hand",
+      "drawback": "+0.25 kg weight; harder to conceal (-2 Holdout)"
+    },
+    {
+      "id": "sharp_pommel",
+      "name": "Sharp Pommel ♦",
+      "benefit": "Close-combat strike (Thr-1 pi)",
+      "drawback": "Risk of snagging clothing/sheath (-1 Fast-Draw unless trained)"
+    },
+    {
+      "id": "round_pommel",
+      "name": "Rounded Pommel ♦",
+      "benefit": "Close-combat strike (Thr cr)",
+      "drawback": "+0.2 kg balance shift"
+    },
+    {
+      "id": "extra_range",
+      "name": "Extended Shaft (Polearms/Spears) ♦",
+      "benefit": "+1 Reach",
+      "drawback": "+Weight, +1 Min ST, awkward in corridors/indoors"
+    },
+    {
+      "id": "tl4_core",
+      "name": "TL4 Optimized Core ♦",
+      "benefit": "Lighter (-1 Min ST)",
+      "drawback": "TL4 Pristine/rare craft (×4 cost, LC3)"
+    }
+  ],
+  "codexItems": [
+    {
+      "name": "Large Knife",
+      "cat": "Melee Weapon",
+      "sub": "Knife",
+      "tl": 0,
+      "costBp": 30,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Short Baton",
+      "cat": "Melee Weapon",
+      "sub": "Knife",
+      "tl": 0,
+      "costBp": 8,
+      "weightKg": 0.25,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Small Knife",
+      "cat": "Melee Weapon",
+      "sub": "Knife",
+      "tl": 0,
+      "costBp": 20,
+      "weightKg": 0.25,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Wooden Stake",
+      "cat": "Melee Weapon",
+      "sub": "Knife",
+      "tl": 0,
+      "costBp": 2,
+      "weightKg": 0.25,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Dagger",
+      "cat": "Melee Weapon",
+      "sub": "Knife",
+      "tl": 1,
+      "costBp": 15,
+      "weightKg": 0.1,
+      "size": "S",
+      "lc": 3,
+      "notes": ""
+    },
+    {
+      "name": "Long Knife",
+      "cat": "Melee Weapon",
+      "sub": "Knife",
+      "tl": 1,
+      "costBp": 85,
+      "weightKg": 0.75,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Balisong",
+      "cat": "Melee Weapon",
+      "sub": "Knife",
+      "tl": 3,
+      "costBp": 35,
+      "weightKg": 0.25,
+      "size": "S",
+      "lc": 3,
+      "notes": "+1 Holdout"
+    },
+    {
+      "name": "Short Sword",
+      "cat": "Melee Weapon",
+      "sub": "Sword",
+      "tl": 1,
+      "costBp": 175,
+      "weightKg": 0.75,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Broadsword",
+      "cat": "Melee Weapon",
+      "sub": "Sword",
+      "tl": 2,
+      "costBp": 300,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Thrusting Broadsword",
+      "cat": "Melee Weapon",
+      "sub": "Sword",
+      "tl": 3,
+      "costBp": 550,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Falchion",
+      "cat": "Melee Weapon",
+      "sub": "Sword",
+      "tl": 3,
+      "costBp": 375,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Saber",
+      "cat": "Melee Weapon",
+      "sub": "Sword",
+      "tl": 3,
+      "costBp": 600,
+      "weightKg": 0.75,
+      "size": "M",
+      "lc": 3,
+      "notes": "Fencing ◆"
+    },
+    {
+      "name": "Bastard Sword",
+      "cat": "Melee Weapon",
+      "sub": "Sword",
+      "tl": 2,
+      "costBp": 550,
+      "weightKg": 2.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "1H or 2H ◆"
+    },
+    {
+      "name": "Two-Handed Sword",
+      "cat": "Melee Weapon",
+      "sub": "Sword",
+      "tl": 2,
+      "costBp": 700,
+      "weightKg": 3.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Katana",
+      "cat": "Melee Weapon",
+      "sub": "Sword",
+      "tl": 3,
+      "costBp": 650,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 3,
+      "notes": "◆"
+    },
+    {
+      "name": "Hatchet",
+      "cat": "Melee Weapon",
+      "sub": "Axe",
+      "tl": 0,
+      "costBp": 40,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Small Axe",
+      "cat": "Melee Weapon",
+      "sub": "Axe",
+      "tl": 1,
+      "costBp": 50,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Axe",
+      "cat": "Melee Weapon",
+      "sub": "Axe",
+      "tl": 1,
+      "costBp": 50,
+      "weightKg": 2.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Large Axe",
+      "cat": "Melee Weapon",
+      "sub": "Axe",
+      "tl": 2,
+      "costBp": 80,
+      "weightKg": 4.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Great Axe",
+      "cat": "Melee Weapon",
+      "sub": "Axe",
+      "tl": 2,
+      "costBp": 100,
+      "weightKg": 4.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Club",
+      "cat": "Melee Weapon",
+      "sub": "Club",
+      "tl": 0,
+      "costBp": 5,
+      "weightKg": 1.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Small Mace",
+      "cat": "Melee Weapon",
+      "sub": "Club",
+      "tl": 1,
+      "costBp": 30,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Large Mace",
+      "cat": "Melee Weapon",
+      "sub": "Club",
+      "tl": 1,
+      "costBp": 50,
+      "weightKg": 3.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Maul",
+      "cat": "Melee Weapon",
+      "sub": "Club",
+      "tl": 2,
+      "costBp": 80,
+      "weightKg": 6.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Staff",
+      "cat": "Melee Weapon",
+      "sub": "Staff",
+      "tl": 0,
+      "costBp": 10,
+      "weightKg": 1.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Quarterstaff",
+      "cat": "Melee Weapon",
+      "sub": "Staff",
+      "tl": 0,
+      "costBp": 15,
+      "weightKg": 2.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Spear",
+      "cat": "Melee Weapon",
+      "sub": "Spear",
+      "tl": 0,
+      "costBp": 25,
+      "weightKg": 1.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Long Spear",
+      "cat": "Melee Weapon",
+      "sub": "Spear",
+      "tl": 1,
+      "costBp": 50,
+      "weightKg": 3.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Pike",
+      "cat": "Melee Weapon",
+      "sub": "Spear",
+      "tl": 2,
+      "costBp": 80,
+      "weightKg": 5.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Trident",
+      "cat": "Melee Weapon",
+      "sub": "Spear",
+      "tl": 1,
+      "costBp": 90,
+      "weightKg": 2.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Flail",
+      "cat": "Melee Weapon",
+      "sub": "Flail",
+      "tl": 2,
+      "costBp": 45,
+      "weightKg": 2.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Two-Handed Flail",
+      "cat": "Melee Weapon",
+      "sub": "Flail",
+      "tl": 2,
+      "costBp": 100,
+      "weightKg": 3.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Halberd",
+      "cat": "Melee Weapon",
+      "sub": "Polearm",
+      "tl": 2,
+      "costBp": 150,
+      "weightKg": 6.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Glaive",
+      "cat": "Melee Weapon",
+      "sub": "Polearm",
+      "tl": 2,
+      "costBp": 100,
+      "weightKg": 4.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H ◆"
+    },
+    {
+      "name": "Brass Knuckles",
+      "cat": "Melee Weapon",
+      "sub": "Brawling",
+      "tl": 1,
+      "costBp": 3,
+      "weightKg": 0.25,
+      "size": "T",
+      "lc": 3,
+      "notes": ""
+    },
+    {
+      "name": "Blackjack / Sap",
+      "cat": "Melee Weapon",
+      "sub": "Brawling",
+      "tl": 1,
+      "costBp": 12,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 3,
+      "notes": ""
+    },
+    {
+      "name": "Garrote",
+      "cat": "Melee Weapon",
+      "sub": "Garrote",
+      "tl": 0,
+      "costBp": 3,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 3,
+      "notes": "neg. wt"
+    },
+    {
+      "name": "Blowpipe",
+      "cat": "Ranged Weapon",
+      "sub": "Blowpipe",
+      "tl": 0,
+      "costBp": 20,
+      "weightKg": 0.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "◆"
+    },
+    {
+      "name": "Short Bow",
+      "cat": "Ranged Weapon",
+      "sub": "Bow",
+      "tl": 0,
+      "costBp": 35,
+      "weightKg": 0.75,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Regular Bow",
+      "cat": "Ranged Weapon",
+      "sub": "Bow",
+      "tl": 0,
+      "costBp": 70,
+      "weightKg": 1.0,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Longbow",
+      "cat": "Ranged Weapon",
+      "sub": "Bow",
+      "tl": 0,
+      "costBp": 145,
+      "weightKg": 1.5,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Reflex Bow",
+      "cat": "Ranged Weapon",
+      "sub": "Bow",
+      "tl": 1,
+      "costBp": 650,
+      "weightKg": 1.0,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Straight Composite Bow",
+      "cat": "Ranged Weapon",
+      "sub": "Bow",
+      "tl": 1,
+      "costBp": 430,
+      "weightKg": 1.0,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Crossbow",
+      "cat": "Ranged Weapon",
+      "sub": "Crossbow",
+      "tl": 3,
+      "costBp": 150,
+      "weightKg": 3.0,
+      "size": "L",
+      "lc": 2,
+      "notes": ""
+    },
+    {
+      "name": "Light Crossbow",
+      "cat": "Ranged Weapon",
+      "sub": "Crossbow",
+      "tl": 3,
+      "costBp": 75,
+      "weightKg": 2.0,
+      "size": "M",
+      "lc": 2,
+      "notes": "◆"
+    },
+    {
+      "name": "Heavy Crossbow",
+      "cat": "Ranged Weapon",
+      "sub": "Crossbow",
+      "tl": 3,
+      "costBp": 250,
+      "weightKg": 7.0,
+      "size": "L",
+      "lc": 2,
+      "notes": ""
+    },
+    {
+      "name": "The Toothpick",
+      "cat": "Artifact Weapon",
+      "sub": "Pristine",
+      "tl": 4,
+      "costBp": 2500,
+      "weightKg": 12.0,
+      "size": "H",
+      "lc": 1,
+      "notes": "Pristine siege crossbow; tripod +52 sp. Artifact."
+    },
+    {
+      "name": "Arrows (20)",
+      "cat": "Ranged Weapon",
+      "sub": "Ammunition",
+      "tl": 0,
+      "costBp": 10,
+      "weightKg": 0.1,
+      "size": "M",
+      "lc": 4,
+      "notes": "Bundle of 20"
+    },
+    {
+      "name": "Bolts (10)",
+      "cat": "Ranged Weapon",
+      "sub": "Ammunition",
+      "tl": 3,
+      "costBp": 10,
+      "weightKg": 0.1,
+      "size": "S",
+      "lc": 4,
+      "notes": "Bundle of 10"
+    },
+    {
+      "name": "Sling",
+      "cat": "Ranged Weapon",
+      "sub": "Sling",
+      "tl": 0,
+      "costBp": 5,
+      "weightKg": 0.25,
+      "size": "T",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Staff Sling",
+      "cat": "Ranged Weapon",
+      "sub": "Sling",
+      "tl": 0,
+      "costBp": 20,
+      "weightKg": 2.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "2H"
+    },
+    {
+      "name": "Light Shield",
+      "cat": "Shield",
+      "sub": "Shield",
+      "tl": 0,
+      "costBp": 50,
+      "weightKg": 1.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "DB+1 ◆"
+    },
+    {
+      "name": "Small Shield",
+      "cat": "Shield",
+      "sub": "Shield",
+      "tl": 0,
+      "costBp": 75,
+      "weightKg": 4.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "DB+1 ◆"
+    },
+    {
+      "name": "Medium Shield",
+      "cat": "Shield",
+      "sub": "Shield",
+      "tl": 1,
+      "costBp": 100,
+      "weightKg": 7.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "DB+2 ◆"
+    },
+    {
+      "name": "Large Shield",
+      "cat": "Shield",
+      "sub": "Shield",
+      "tl": 1,
+      "costBp": 150,
+      "weightKg": 12.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "DB+3 ◆"
+    },
+    {
+      "name": "Light Cloak",
+      "cat": "Shield",
+      "sub": "Cloak",
+      "tl": 1,
+      "costBp": 40,
+      "weightKg": 1.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "DB+1, entangle ◆"
+    },
+    {
+      "name": "Heavy Cloak",
+      "cat": "Shield",
+      "sub": "Cloak",
+      "tl": 1,
+      "costBp": 100,
+      "weightKg": 2.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "DB+2, entangle ◆"
+    },
+    {
+      "name": "Leather Armor (torso)",
+      "cat": "Armor",
+      "sub": "Leather",
+      "tl": 1,
+      "costBp": 100,
+      "weightKg": 5.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "DR 2 ◆"
+    },
+    {
+      "name": "Leather Armor (full)",
+      "cat": "Armor",
+      "sub": "Leather",
+      "tl": 1,
+      "costBp": 380,
+      "weightKg": 16.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "DR 2 full suit ◆"
+    },
+    {
+      "name": "Gambeson",
+      "cat": "Armor",
+      "sub": "Padded",
+      "tl": 1,
+      "costBp": 75,
+      "weightKg": 7.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "DR 2 flexible ◆"
+    },
+    {
+      "name": "Chain Hauberk",
+      "cat": "Armor",
+      "sub": "Mail",
+      "tl": 2,
+      "costBp": 400,
+      "weightKg": 16.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "DR 4/2 ◆"
+    },
+    {
+      "name": "Mail Coif",
+      "cat": "Armor",
+      "sub": "Mail",
+      "tl": 2,
+      "costBp": 100,
+      "weightKg": 3.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "DR 4/2 ◆"
+    },
+    {
+      "name": "Plate Cuirass",
+      "cat": "Armor",
+      "sub": "Plate",
+      "tl": 3,
+      "costBp": 1300,
+      "weightKg": 18.0,
+      "size": "L",
+      "lc": 2,
+      "notes": "DR 6 ◆"
+    },
+    {
+      "name": "Full Plate",
+      "cat": "Armor",
+      "sub": "Plate",
+      "tl": 4,
+      "costBp": 4200,
+      "weightKg": 45.0,
+      "size": "L",
+      "lc": 2,
+      "notes": "DR 6 full suit ◆"
+    },
+    {
+      "name": "Helmet, open",
+      "cat": "Armor",
+      "sub": "Helmet",
+      "tl": 1,
+      "costBp": 75,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "DR 4 skull ◆"
+    },
+    {
+      "name": "Helmet, closed",
+      "cat": "Armor",
+      "sub": "Helmet",
+      "tl": 2,
+      "costBp": 240,
+      "weightKg": 3.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "DR 4/2 ◆"
+    },
+    {
+      "name": "Blanket",
+      "cat": "Camping & Survival",
+      "sub": "Shelter",
+      "tl": 1,
+      "costBp": 10,
+      "weightKg": 2.0,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Winter Blanket",
+      "cat": "Camping & Survival",
+      "sub": "Shelter",
+      "tl": 1,
+      "costBp": 20,
+      "weightKg": 4.0,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Heavy Blanket",
+      "cat": "Camping & Survival",
+      "sub": "Shelter",
+      "tl": 1,
+      "costBp": 50,
+      "weightKg": 8.0,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Tent, 1-man",
+      "cat": "Camping & Survival",
+      "sub": "Shelter",
+      "tl": 0,
+      "costBp": 30,
+      "weightKg": 2.0,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Tent, 2-man",
+      "cat": "Camping & Survival",
+      "sub": "Shelter",
+      "tl": 0,
+      "costBp": 40,
+      "weightKg": 3.0,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Tent, 4-man",
+      "cat": "Camping & Survival",
+      "sub": "Shelter",
+      "tl": 0,
+      "costBp": 60,
+      "weightKg": 5.0,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Torch",
+      "cat": "Camping & Survival",
+      "sub": "Light",
+      "tl": 0,
+      "costBp": 1,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": "1 hr"
+    },
+    {
+      "name": "Candle, tallow",
+      "cat": "Camping & Survival",
+      "sub": "Light",
+      "tl": 1,
+      "costBp": 1,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": "6 hrs"
+    },
+    {
+      "name": "Candle, beeswax",
+      "cat": "Camping & Survival",
+      "sub": "Light",
+      "tl": 1,
+      "costBp": 4,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": "12 hrs"
+    },
+    {
+      "name": "Lantern",
+      "cat": "Camping & Survival",
+      "sub": "Light",
+      "tl": 2,
+      "costBp": 15,
+      "weightKg": 1.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "24 hrs / pint oil"
+    },
+    {
+      "name": "Oil (per pint)",
+      "cat": "Camping & Survival",
+      "sub": "Light",
+      "tl": 2,
+      "costBp": 2,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Small Pot",
+      "cat": "Camping & Survival",
+      "sub": "Cooking",
+      "tl": 1,
+      "costBp": 5,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": "1-2 people"
+    },
+    {
+      "name": "Big Pot",
+      "cat": "Camping & Survival",
+      "sub": "Cooking",
+      "tl": 1,
+      "costBp": 10,
+      "weightKg": 3.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "Up to 6"
+    },
+    {
+      "name": "Personal Wineskin",
+      "cat": "Camping & Survival",
+      "sub": "Container",
+      "tl": 0,
+      "costBp": 5,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": "1 day water"
+    },
+    {
+      "name": "Wineskin",
+      "cat": "Camping & Survival",
+      "sub": "Container",
+      "tl": 0,
+      "costBp": 10,
+      "weightKg": 0.25,
+      "size": "S",
+      "lc": 4,
+      "notes": "4 liters"
+    },
+    {
+      "name": "Bottle, ceramic",
+      "cat": "Camping & Survival",
+      "sub": "Container",
+      "tl": 1,
+      "costBp": 1,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": "Half day water"
+    },
+    {
+      "name": "Cord (per 10 shields)",
+      "cat": "Camping & Survival",
+      "sub": "Rope",
+      "tl": 0,
+      "costBp": 2,
+      "weightKg": 0.25,
+      "size": "S",
+      "lc": 4,
+      "notes": "50 kg load"
+    },
+    {
+      "name": "Rope (per 10 shields)",
+      "cat": "Camping & Survival",
+      "sub": "Rope",
+      "tl": 0,
+      "costBp": 5,
+      "weightKg": 0.75,
+      "size": "S",
+      "lc": 4,
+      "notes": "150 kg load"
+    },
+    {
+      "name": "Thick Rope (10 shields)",
+      "cat": "Camping & Survival",
+      "sub": "Rope",
+      "tl": 1,
+      "costBp": 25,
+      "weightKg": 2.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "500 kg load"
+    },
+    {
+      "name": "Climbing Gear",
+      "cat": "Camping & Survival",
+      "sub": "Rope",
+      "tl": 2,
+      "costBp": 20,
+      "weightKg": 2.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "Hammer, spikes, hooks"
+    },
+    {
+      "name": "Iron Spike (piton)",
+      "cat": "Camping & Survival",
+      "sub": "Rope",
+      "tl": 2,
+      "costBp": 5,
+      "weightKg": 0.25,
+      "size": "T",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Fishhooks & Line",
+      "cat": "Camping & Survival",
+      "sub": "Hunting",
+      "tl": 0,
+      "costBp": 20,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": "Needs pole"
+    },
+    {
+      "name": "Snare",
+      "cat": "Camping & Survival",
+      "sub": "Hunting",
+      "tl": 0,
+      "costBp": 10,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Pole, 2 shields",
+      "cat": "Camping & Survival",
+      "sub": "Misc",
+      "tl": 0,
+      "costBp": 10,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Pole, 3 shields",
+      "cat": "Camping & Survival",
+      "sub": "Misc",
+      "tl": 0,
+      "costBp": 15,
+      "weightKg": 2.5,
+      "size": "L",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Whetstone",
+      "cat": "Tools",
+      "sub": "Maintenance",
+      "tl": 1,
+      "costBp": 2,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Needle set",
+      "cat": "Tools",
+      "sub": "Maintenance",
+      "tl": 1,
+      "costBp": 2,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Awl",
+      "cat": "Tools",
+      "sub": "Craft",
+      "tl": 1,
+      "costBp": 1,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Chisel",
+      "cat": "Tools",
+      "sub": "Craft",
+      "tl": 1,
+      "costBp": 5,
+      "weightKg": 0.25,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Hammer, small",
+      "cat": "Tools",
+      "sub": "Craft",
+      "tl": 1,
+      "costBp": 8,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Hammer, heavy",
+      "cat": "Tools",
+      "sub": "Craft",
+      "tl": 1,
+      "costBp": 15,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Saw, small",
+      "cat": "Tools",
+      "sub": "Craft",
+      "tl": 1,
+      "costBp": 12,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "File, metalworking",
+      "cat": "Tools",
+      "sub": "Craft",
+      "tl": 2,
+      "costBp": 10,
+      "weightKg": 0.25,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Tongs, iron",
+      "cat": "Tools",
+      "sub": "Craft",
+      "tl": 1,
+      "costBp": 14,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Sickle",
+      "cat": "Tools",
+      "sub": "Farm",
+      "tl": 1,
+      "costBp": 12,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Shovel",
+      "cat": "Tools",
+      "sub": "Farm",
+      "tl": 1,
+      "costBp": 10,
+      "weightKg": 2.0,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Hoe",
+      "cat": "Tools",
+      "sub": "Farm",
+      "tl": 1,
+      "costBp": 18,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Pickaxe",
+      "cat": "Tools",
+      "sub": "Farm",
+      "tl": 1,
+      "costBp": 35,
+      "weightKg": 2.5,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Crowbar, 1 shield",
+      "cat": "Tools",
+      "sub": "Misc",
+      "tl": 2,
+      "costBp": 10,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "Combat: small mace -1"
+    },
+    {
+      "name": "Crowbar, iron",
+      "cat": "Tools",
+      "sub": "Misc",
+      "tl": 2,
+      "costBp": 22,
+      "weightKg": 2.0,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Mallet, wood",
+      "cat": "Tools",
+      "sub": "Craft",
+      "tl": 0,
+      "costBp": 2,
+      "weightKg": 0.75,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Balance & Weights",
+      "cat": "Tools",
+      "sub": "Trade",
+      "tl": 1,
+      "costBp": 50,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Alchemical Equipment",
+      "cat": "Tools",
+      "sub": "Alchemy",
+      "tl": 0,
+      "costBp": -1,
+      "weightKg": 10.0,
+      "size": "L",
+      "lc": 3,
+      "notes": "TL×100 bp. TL−3 to alchemy rolls"
+    },
+    {
+      "name": "Telescope",
+      "cat": "Tools",
+      "sub": "Science",
+      "tl": 4,
+      "costBp": 500,
+      "weightKg": 3.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "Science (Of Stars)"
+    },
+    {
+      "name": "Quill",
+      "cat": "Communication",
+      "sub": "Writing",
+      "tl": 2,
+      "costBp": 10,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Pen",
+      "cat": "Communication",
+      "sub": "Writing",
+      "tl": 4,
+      "costBp": 50,
+      "weightKg": 0.0,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Inks (small pot)",
+      "cat": "Communication",
+      "sub": "Writing",
+      "tl": 1,
+      "costBp": 10,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Notebook",
+      "cat": "Communication",
+      "sub": "Writing",
+      "tl": 2,
+      "costBp": 10,
+      "weightKg": 0.0,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Wax Tablet",
+      "cat": "Communication",
+      "sub": "Writing",
+      "tl": 1,
+      "costBp": 5,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": "Erasable"
+    },
+    {
+      "name": "Letter",
+      "cat": "Communication",
+      "sub": "Writing",
+      "tl": 1,
+      "costBp": 5,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": "+2 bp/week travel"
+    },
+    {
+      "name": "Drum",
+      "cat": "Communication",
+      "sub": "Signal",
+      "tl": 0,
+      "costBp": 15,
+      "weightKg": 1.0,
+      "size": "M",
+      "lc": 4,
+      "notes": "Audible several Beers"
+    },
+    {
+      "name": "Pipe, wood",
+      "cat": "Communication",
+      "sub": "Smoking",
+      "tl": 0,
+      "costBp": 2,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Pipe, clay",
+      "cat": "Communication",
+      "sub": "Smoking",
+      "tl": 0,
+      "costBp": 1,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": "Disposable"
+    },
+    {
+      "name": "Herbs (20 pipes)",
+      "cat": "Communication",
+      "sub": "Smoking",
+      "tl": 0,
+      "costBp": 12,
+      "weightKg": 0.1,
+      "size": "T",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Bandages",
+      "cat": "Medicine",
+      "sub": "First Aid",
+      "tl": 0,
+      "costBp": 5,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": "~6 wounds"
+    },
+    {
+      "name": "First Aid, basic gear",
+      "cat": "Medicine",
+      "sub": "First Aid",
+      "tl": 0,
+      "costBp": 10,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": "No FA penalty"
+    },
+    {
+      "name": "First Aid Kit",
+      "cat": "Medicine",
+      "sub": "First Aid",
+      "tl": 0,
+      "costBp": 50,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "+1 First Aid"
+    },
+    {
+      "name": "Surgeon's Kit",
+      "cat": "Medicine",
+      "sub": "Surgery",
+      "tl": 1,
+      "costBp": 100,
+      "weightKg": 5.0,
+      "size": "L",
+      "lc": 3,
+      "notes": "+2 FA; −5 Surgery"
+    },
+    {
+      "name": "Splints, arm",
+      "cat": "Medicine",
+      "sub": "Surgery",
+      "tl": 0,
+      "costBp": 5,
+      "weightKg": 0.5,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Splints, leg",
+      "cat": "Medicine",
+      "sub": "Surgery",
+      "tl": 0,
+      "costBp": 10,
+      "weightKg": 1.0,
+      "size": "S",
+      "lc": 4,
+      "notes": ""
+    },
+    {
+      "name": "Cast, arm",
+      "cat": "Medicine",
+      "sub": "Surgery",
+      "tl": 1,
+      "costBp": 15,
+      "weightKg": 2.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "+1 cripple heal"
+    },
+    {
+      "name": "Cast, leg",
+      "cat": "Medicine",
+      "sub": "Surgery",
+      "tl": 1,
+      "costBp": 50,
+      "weightKg": 5.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "+1 cripple heal"
+    },
+    {
+      "name": "Hot Clothes",
+      "cat": "Clothing",
+      "sub": "Survival",
+      "tl": 0,
+      "costBp": 12,
+      "weightKg": 0.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "Cancels heat penalty (worn)"
+    },
+    {
+      "name": "Warm Clothes",
+      "cat": "Clothing",
+      "sub": "Survival",
+      "tl": 0,
+      "costBp": 15,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "Cancels warm penalty (worn)"
+    },
+    {
+      "name": "Cold Clothes",
+      "cat": "Clothing",
+      "sub": "Survival",
+      "tl": 1,
+      "costBp": 45,
+      "weightKg": 4.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "Cancels cold penalty"
+    },
+    {
+      "name": "Ice Clothes",
+      "cat": "Clothing",
+      "sub": "Survival",
+      "tl": 1,
+      "costBp": 90,
+      "weightKg": 7.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "+2 DR, counts as armor"
+    },
+    {
+      "name": "Frost Clothes",
+      "cat": "Clothing",
+      "sub": "Survival",
+      "tl": 1,
+      "costBp": 180,
+      "weightKg": 11.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "+3 DR, counts as armor"
+    },
+    {
+      "name": "Bit and Bridle",
+      "cat": "Equestrian",
+      "sub": "Riding",
+      "tl": 1,
+      "costBp": 20,
+      "weightKg": 1.5,
+      "size": "M",
+      "lc": 4,
+      "notes": "+2/+3 control horse"
+    },
+    {
+      "name": "Horseshoes (set)",
+      "cat": "Equestrian",
+      "sub": "Riding",
+      "tl": 3,
+      "costBp": 25,
+      "weightKg": 2.0,
+      "size": "S",
+      "lc": 4,
+      "notes": "+2 HT long rides"
+    },
+    {
+      "name": "Saddle and Tack",
+      "cat": "Equestrian",
+      "sub": "Riding",
+      "tl": 2,
+      "costBp": 50,
+      "weightKg": 7.5,
+      "size": "L",
+      "lc": 4,
+      "notes": "Basic Riding gear"
+    },
+    {
+      "name": "Spurs",
+      "cat": "Equestrian",
+      "sub": "Riding",
+      "tl": 2,
+      "costBp": 10,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 4,
+      "notes": "+1 control mount"
+    },
+    {
+      "name": "Stirrups (w/ saddle)",
+      "cat": "Equestrian",
+      "sub": "Riding",
+      "tl": 3,
+      "costBp": 50,
+      "weightKg": 10.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "+1 control; req. Lance"
+    },
+    {
+      "name": "War Saddle (w/ stirrups)",
+      "cat": "Equestrian",
+      "sub": "Riding",
+      "tl": 3,
+      "costBp": 200,
+      "weightKg": 17.0,
+      "size": "L",
+      "lc": 4,
+      "notes": "+1 Riding; 50% conscious"
+    },
+    {
+      "name": "Astrolabe of the Dream Saunderer",
+      "cat": "Artifact",
+      "sub": "Of Dreams",
+      "tl": 4,
+      "costBp": -2,
+      "weightKg": 0.5,
+      "size": "M",
+      "lc": 0,
+      "notes": "+2 Dreaming to specific location. 4 Rewards."
+    },
+    {
+      "name": "The Cartographer's Quill",
+      "cat": "Artifact",
+      "sub": "Of Dreams",
+      "tl": 4,
+      "costBp": -2,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 0,
+      "notes": "Maps dream locations. 4 Rewards."
+    },
+    {
+      "name": "The Cane of Rodhlann Cyr",
+      "cat": "Artifact",
+      "sub": "Of Dreams",
+      "tl": 4,
+      "costBp": -2,
+      "weightKg": 0.5,
+      "size": "M",
+      "lc": 0,
+      "notes": "Always points North. 3 Rewards."
+    },
+    {
+      "name": "The Pipe of the Ivory Terrace",
+      "cat": "Artifact",
+      "sub": "Of Dreams",
+      "tl": 4,
+      "costBp": -2,
+      "weightKg": 0.0,
+      "size": "T",
+      "lc": 0,
+      "notes": "+2 Dreaming rolls. 3 Rewards."
+    },
+    {
+      "name": "The Earthen Pot",
+      "cat": "Artifact",
+      "sub": "Art",
+      "tl": 4,
+      "costBp": -2,
+      "weightKg": 3.0,
+      "size": "M",
+      "lc": 0,
+      "notes": "+3 Artisan (Cooking). 1 Reward."
+    }
   ]
 }

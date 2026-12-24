@@ -2,7 +2,7 @@
 
 > **Purpose:** Living checklist of canon ratifications, source verifications, creative decisions, and art/data assets that require **Joel & Pol's** input before we build **Wave 2** and **Wave 3** upgrades for each Folio.
 > **Rule:** Zero invention — every Studio update waits on this ledger wherever canon is silent, conflicting, or requires authorial approval.
-> **Last Updated:** `v0.18` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**, **Folio VI (Naval Combat V2)**.
+> **Last Updated:** `v0.19` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**, **Folio VI (Naval Combat V2)**, **Folio VII (Armour, Bags & Mods)**.
 
 ---
 
@@ -16,7 +16,7 @@
 | **Folio IV** | Survivors, Creator & Dead Folk | Audited (`v0.13`) | Shipped (`v0.13`) | 0 (check later) |
 | **Folio V** | The Gift & TT Desk | Audited | Shipped (`v0.17`) | 4 items |
 | **Folio VI** | Naval Combat V2 Table | Audited | Shipped (`v0.18`) | 3 items |
-| **Folio VII** | Armour, Bags & Mods | Pending audit | — | — |
+| **Folio VII** | Armour, Bags & Mods | Audited | Shipped (`v0.19`) | 4 items |
 | **Folio VIII** | Combat & Wounds Desk | Pending audit | — | — |
 | **Folio IX** | Sacred Decks & Fate | Pending audit | — | — |
 
@@ -108,6 +108,18 @@
 
 ---
 
-## Folio VII – Folio IX *(Upcoming Audits)*
+## Folio VII — Armour, Bags & Mods
+
+*Wave 1 shipped in `v0.19` (restored Pol's full 31 TL0–TL4 armours, 8-zone SVG DR Anatomy incl. Groin ×0.05, 5 Helmet Types + Padding + 6 Face Mods, exact split-DR layering, Donning Time & Active Disadvantages; Pol's full 4-Step Custom Storage Crafter with Materials, Complexity, Reinforce/Expand, live rule warnings, Ready maneuvers table; full 144-item Equipment Codex with 1-click Pack; Weapon Quality & 7 Playtest Mods ♦; auto-saved in `localStorage`). The items below unlock **Wave 2** canon ratification.*
+
+### Wave 2 — Playtest Mods, Codex `◆` Values & Herbs/Alchemy
+- [ ] **[Pol + Joel] Ratify 7 Playtest Weapon Upgrades (`♦` from `TRPG Requests.md`):** Confirm exact bronze costs, weight deltas, and final balance wording for *Wrist Strap, Quality Leather Grip, Handguard, Sharp Pommel, Rounded Pommel, Extended Shaft*, and *TL4 Optimized Core*.
+- [ ] **[Pol] Reconcile `WoS v0.7.3` vs `TRPG 1.0.0` Armour TLs:** Confirm minor TL shifts between `hildarar-armour-builder (1).html` (`WoS v0.7.3`) and `TRPG 1.0.0` (e.g., *Fine Mail* listed as TL2 in builder vs TL3 in TRPG 1.0.0).
+- [ ] **[Pol] Ratify `◆` Inferred Burden Sizes in Equipment Codex:** Review the ~35 melee weapons/shields/armors marked `◆` in Pol's `hildarar-bag-builder_deff.html` Equipment Codex.
+- [ ] **[Pol + Joel] Regional Herbs & Alchemy Quartermaster (Optional Wave 2 Tab):** Decide whether to add a 5th tab in Folio VII covering all 6 regional Herb tables, Preservation shelf life (`Cloth +1m / Paper +3m / Jar +6m`), and the Alchemy (`IQ/VH`, 4 hrs/herb) formulation calculator.
+
+---
+
+## Folio VIII – Folio IX *(Upcoming Audits)*
 
 - *(Sections will be appended automatically as each remaining Folio is audited.)*

@@ -34,9 +34,13 @@ def test_data_spine():
     assert len(gift["frightModifiers"]) == 8
 
     eq = load("equipment_v1.json")
-    assert len(eq["armorTypes"]) == 10
+    assert len(eq["armorTypes"]) == 32
+    assert len(eq["locations"]) == 8
+    assert len(eq["helmetTypes"]) == 6
+    assert len(eq["faceMods"]) == 6
     assert len(eq["premadeBags"]) == 10
     assert len(eq["weaponUpgrades"]) == 7
+    assert len(eq["codexItems"]) >= 140
 
     combat = load("combat_v1.json")
     assert len(combat["maneuvers"]) == 13
