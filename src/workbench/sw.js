@@ -1,4 +1,4 @@
-const CACHE = 'hildarar-studio-v1.1';
+const CACHE = 'hildarar-studio-v1.2';
 const ASSETS = [
   './',
   './index.html',
@@ -19,6 +19,9 @@ const ASSETS = [
   './src/tools/sacred-decks.js',
   './src/tools/name-forge.js',
   './src/tools/chronicle-timeline.js',
+  './src/tools/world-atlas.js',
+  './assets/hildarar_map.jpg',
+  './data/atlas_v1.json',
   './data/meta.json',
   './data/ships_v2.json',
   './data/gift_rules.json',

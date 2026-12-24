@@ -4,6 +4,7 @@ Emits BOTH:
   1. dist/site/                  -> Unified offline-first GitHub Pages PWA (All 8 Tools)
   2. dist/site/standalone/*.html -> 8 Self-contained single-file HTML tools (zero CORS on file://)
 """
+import base64
 import json
 import re
 import shutil
@@ -83,6 +84,8 @@ def main():
     # 1. Copy Unified PWA assets into dist/site/
     shutil.copytree(ROOT / "src", DIST_SITE / "src")
     shutil.copytree(ROOT / "data", DIST_SITE / "data")
+    if (ROOT / "assets").exists():
+        shutil.copytree(ROOT / "assets", DIST_SITE / "assets")
     for fname in ("index.html", "manifest.webmanifest", "sw.js"):
         shutil.copy2(ROOT / "src" / "workbench" / fname, DIST_SITE / fname)
     (DIST_SITE / ".nojekyll").write_text("", encoding="utf-8")
@@ -101,6 +104,9 @@ def main():
     sacred_decks = load("sacred_decks.json")
     tongues_v08 = load("tongues_v08.json")
     chronicle_timeline = load("chronicle_timeline.json")
+    atlas_v1 = load("atlas_v1.json")
+    map_b64 = base64.b64encode((ROOT / "assets" / "hildarar_map.jpg").read_bytes()).decode("ascii")
+    map_data_url = f"data:image/jpeg;base64,{map_b64}"
 
     core_common = [
         ROOT / "src" / "core" / "dice.js",
@@ -182,7 +188,16 @@ def main():
         embedded_data={"meta": meta, "chronicleTimeline": chronicle_timeline},
     )
 
-    print("Build complete! (Unified PWA + 8 Standalone Offline HTMLs)")
+    build_standalone(
+        slug="world-atlas",
+        title="Hildarar — Interactive World & Dream Atlas",
+        subtitle="Authentic Map · Beers/Vinos/Whiskeys Route Planner & Dreamlands",
+        js_files=core_common + [ROOT / "src" / "tools" / "world-atlas.js"],
+        mount_fn="mountWorldAtlas",
+        embedded_data={"meta": meta, "atlasV1": atlas_v1, "mapImageDataUrl": map_data_url},
+    )
+
+    print("Build complete! (Unified PWA + 9 Standalone Offline HTMLs)")
 
 
 if __name__ == "__main__":

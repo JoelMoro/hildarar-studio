@@ -45,7 +45,13 @@ def test_data_spine():
     assert len(chron["calendar"]) == 4
     assert sum(1 for e in chron["events"] if e["type"] == "Session") == 9
 
-    print("[PASS] All 9 canonical JSON datasets validated.")
+    atlas = load("atlas_v1.json")
+    assert len(atlas["places"]) >= 25
+    assert len(atlas["dreamPlaces"]) == 18
+    assert len(atlas["routes"]) >= 8
+    assert (ROOT / "assets" / "hildarar_map.jpg").exists()
+
+    print("[PASS] All 10 canonical JSON datasets & base map validated.")
 
 
 def test_build_outputs():
@@ -58,6 +64,8 @@ def test_build_outputs():
         "manifest.webmanifest",
         "sw.js",
         ".nojekyll",
+        "assets/hildarar_map.jpg",
+        "standalone/world-atlas.html",
         "standalone/survivor-ledger.html",
         "standalone/gift-tt-desk.html",
         "standalone/naval-combat-v2.html",

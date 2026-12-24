@@ -9,6 +9,7 @@ import { mountCombatManeuvers } from '../tools/combat-maneuvers.js';
 import { mountSacredDecks } from '../tools/sacred-decks.js';
 import { mountNameForge } from '../tools/name-forge.js';
 import { mountChronicleTimeline } from '../tools/chronicle-timeline.js';
+import { mountWorldAtlas } from '../tools/world-atlas.js';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -17,6 +18,7 @@ async function loadJson(path) {
 }
 
 const STANDALONE_CARDS = [
+  { slug: 'world-atlas', title: 'Interactive World & Dream Atlas', tag: 'NEW FLAGSHIP', desc: 'Authentic hand-drawn Hildarar continent map + Body of Dreams chart, pan/zoom, Era slider, Beers/Vinos/Whiskeys route planner & custom pins.' },
   { slug: 'survivor-ledger', title: 'Survivor Ledger & Dead Folk', tag: 'NEW', desc: 'Live HP/FP, The Basket, 1 gp = 5 sp = 25 bp purse, 1-click 3d6 skill rolls, native .xlsx importer & Hall of the Dead Folk.' },
   { slug: 'gift-tt-desk', title: 'The Gift & TT Live Desk', tag: 'NEW / UPGRADED', desc: '5-question Body of the Gods FP formula, Draw Limit, Anchors, 3d6/Quick Contest, Inverted Reaction, Asymmetric Aiding & Fright Check.' },
   { slug: 'naval-combat-v2', title: 'Naval Combat V2 Table', tag: 'NEW', desc: 'Interactive 75-shield hex map, all 6 canonical ships, Wind Shift, Sky Rating 0–4, 8-step round tracker, Spur/Ram & Volley resolvers.' },
@@ -55,7 +57,7 @@ function renderOfflineDownloads(root, meta) {
 }
 
 async function boot() {
-  const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline] = await Promise.all([
+  const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1] = await Promise.all([
     loadJson('./data/meta.json'),
     loadJson('./data/ships_v2.json'),
     loadJson('./data/gift_rules.json'),
@@ -65,10 +67,11 @@ async function boot() {
     loadJson('./data/sacred_decks.json'),
     loadJson('./data/tongues_v08.json'),
     loadJson('./data/chronicle_timeline.json'),
+    loadJson('./data/atlas_v1.json'),
   ]);
 
   const host = createHildararHost({
-    meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline,
+    meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1,
   });
 
   const root = document.getElementById('app-root');
@@ -76,6 +79,7 @@ async function boot() {
   let unmount = () => {};
 
   const routes = {
+    atlas: (r, h) => mountWorldAtlas(r, h),
     survivor: (r, h) => mountSurvivorLedger(r, h),
     gift: (r, h) => mountGiftTTDesk(r, h),
     naval: (r, h) => mountNavalCombat(r, h),
@@ -89,7 +93,7 @@ async function boot() {
 
   function switchTab(tab) {
     unmount();
-    const target = routes[tab] ? tab : 'survivor';
+    const target = routes[tab] ? tab : 'atlas';
     nav.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
     unmount = routes[target](root, host);
     window.location.hash = target;
@@ -99,7 +103,7 @@ async function boot() {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  const initial = window.location.hash.replace('#', '') || 'survivor';
+  const initial = window.location.hash.replace('#', '') || 'atlas';
   switchTab(initial);
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
