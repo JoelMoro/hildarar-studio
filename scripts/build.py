@@ -25,8 +25,10 @@ def strip_esm(source: str) -> str:
     return cleaned.strip()
 
 
-def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path], mount_fn: str, embedded_data: dict):
+def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path], mount_fn: str, embedded_data: dict, extra_css: str = "", extra_head_js: str = ""):
     css = (ROOT / "src" / "ui" / "theme.css").read_text(encoding="utf-8")
+    if extra_css:
+        css = extra_css + "\n" + css
     js_chunks = []
     for jf in js_files:
         raw = jf.read_text(encoding="utf-8")
@@ -34,28 +36,30 @@ def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path],
 
     bundle_js = "\n\n".join(js_chunks)
     data_json = json.dumps(embedded_data, ensure_ascii=False)
+    head_script = f"<script>\n{extra_head_js}\n</script>" if extra_head_js else ""
 
     html = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} — Hildarar Standalone</title>
+  <title>{title} — Hildarar Standalone (v0.4 Pre-Release)</title>
   <style>
 {css}
   </style>
+  {head_script}
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <h1>{title}</h1>
-      <span class="subtitle">{subtitle} · Standalone Offline Edition</span>
+      <span class="subtitle">{subtitle} · Pre-Release v0.4 Standalone</span>
     </div>
-    <span class="badge">TRPG 1.0.0 · Offline HTML</span>
+    <span class="badge">Pre-Release v0.4 · Offline HTML</span>
   </header>
   <main class="container" id="app-root"></main>
   <footer class="footer">
-    <span><strong>{title}</strong> — Compiled from Hildarar Studio Hybrid Spine.</span>
+    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.4 Pre-Release).</span>
     <span>Works 100% offline from any folder or Drive download.</span>
   </footer>
   <script>
@@ -86,6 +90,8 @@ def main():
     shutil.copytree(ROOT / "data", DIST_SITE / "data")
     if (ROOT / "assets").exists():
         shutil.copytree(ROOT / "assets", DIST_SITE / "assets")
+    if (ROOT / "vendor").exists():
+        shutil.copytree(ROOT / "vendor", DIST_SITE / "vendor")
     for fname in ("index.html", "manifest.webmanifest", "sw.js"):
         shutil.copy2(ROOT / "src" / "workbench" / fname, DIST_SITE / fname)
     (DIST_SITE / ".nojekyll").write_text("", encoding="utf-8")
@@ -188,13 +194,17 @@ def main():
         embedded_data={"meta": meta, "chronicleTimeline": chronicle_timeline},
     )
 
+    leaflet_css = (ROOT / "vendor" / "leaflet" / "leaflet.css").read_text(encoding="utf-8")
+    leaflet_js = (ROOT / "vendor" / "leaflet" / "leaflet.js").read_text(encoding="utf-8")
     build_standalone(
         slug="world-atlas",
         title="Hildarar — Interactive World & Dream Atlas",
-        subtitle="Authentic Map · Beers/Vinos/Whiskeys Route Planner & Dreamlands",
+        subtitle="Leaflet CRS.Simple · Calibrated Map · Cartographer Mode",
         js_files=core_common + [ROOT / "src" / "tools" / "world-atlas.js"],
         mount_fn="mountWorldAtlas",
         embedded_data={"meta": meta, "atlasV1": atlas_v1, "mapImageDataUrl": map_data_url},
+        extra_css=leaflet_css,
+        extra_head_js=leaflet_js,
     )
 
     print("Build complete! (Unified PWA + 9 Standalone Offline HTMLs)")

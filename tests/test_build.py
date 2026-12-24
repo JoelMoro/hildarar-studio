@@ -65,6 +65,8 @@ def test_build_outputs():
         "sw.js",
         ".nojekyll",
         "assets/hildarar_map.jpg",
+        "vendor/leaflet/leaflet.js",
+        "vendor/leaflet/leaflet.css",
         "standalone/world-atlas.html",
         "standalone/survivor-ledger.html",
         "standalone/gift-tt-desk.html",

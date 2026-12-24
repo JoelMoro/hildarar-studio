@@ -1,8 +1,10 @@
-const CACHE = 'hildarar-studio-v1.3';
+const CACHE = 'hildarar-studio-v0.4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './vendor/leaflet/leaflet.css',
+  './vendor/leaflet/leaflet.js',
   './src/ui/theme.css',
   './src/ui/host.js',
   './src/workbench/app.js',
@@ -21,7 +23,6 @@ const ASSETS = [
   './src/tools/chronicle-timeline.js',
   './src/tools/world-atlas.js',
   './assets/hildarar_map.jpg',
-  './data/atlas_v1.json',
   './data/meta.json',
   './data/ships_v2.json',
   './data/gift_rules.json',
@@ -31,6 +32,7 @@ const ASSETS = [
   './data/sacred_decks.json',
   './data/tongues_v08.json',
   './data/chronicle_timeline.json',
+  './data/atlas_v1.json',
 ];
 
 self.addEventListener('install', (e) => {
