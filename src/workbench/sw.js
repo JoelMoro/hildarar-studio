@@ -1,4 +1,4 @@
-const CACHE = 'hildarar-studio-v0.6.1';
+const CACHE = 'hildarar-studio-v0.7';
 const ASSETS = [
   './',
   './index.html',

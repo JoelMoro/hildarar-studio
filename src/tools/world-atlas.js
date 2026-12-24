@@ -132,7 +132,6 @@ export function mountWorldAtlas(root, host) {
               <button class="sm ${state.toolMode === 'pin' ? 'accent' : ''}" data-mode="pin">+ Pin</button>
               <button class="sm ${state.showLayersMenu ? 'primary' : ''}" id="btn-toggle-layers">Layers ▾</button>
               <label class="row" style="font-size:0.76rem; margin-left:0.2rem;"><input type="checkbox" id="at-carto" ${state.cartographerMode ? 'checked' : ''} /> Cartographer</label>
-              <label class="row" style="font-size:0.76rem;"><input type="checkbox" id="at-tt-mode" ${state.ttMode ? 'checked' : ''} /> TT</label>
             </div>
           ` : ''}
 
@@ -533,27 +532,58 @@ export function mountWorldAtlas(root, host) {
 
     const dossierSlot = root.querySelector('#at-dossier-slot');
     if (dossierSlot && selected) {
+      const statusBadgeClass = selected.canonStatus === 'Rich Literary Canon' ? 'ok' : selected.canonStatus === 'Map & Primer Only' ? '' : 'warn';
       dossierSlot.innerHTML = `
-        <div class="card ${isWaking ? 'card-itrax' : 'card-drorn'} stack">
-          <div class="card-header">
-            <div>
-              <h2>${esc(selected.name)}</h2>
-              <div class="muted">${esc(selected.region || selected.zone)} ${selected.kind ? `· ${esc(selected.kind.toUpperCase())}` : ''} <span class="mono">(${selected.x}, ${selected.y})</span></div>
+        <div class="stack" style="gap:0.75rem;">
+          <div style="border-bottom:1px solid var(--hairline-strong); padding-bottom:0.65rem;">
+            <div class="row space-between">
+              <span class="eyebrow">${esc(selected.region || selected.zone)} ${selected.kind ? `· ${esc(selected.kind)}` : ''}</span>
+              <span class="badge ${statusBadgeClass}">${esc(selected.canonStatus || 'Canon')}</span>
             </div>
-            ${isWaking ? `<button class="sm accent" id="btn-add-to-route">+ Add to Route</button>` : ''}
+            <h2 style="margin:0.2rem 0 0.35rem; font-size:1.65rem;">${esc(selected.name)}</h2>
+            <div class="row space-between">
+              <span class="mono muted" style="font-size:0.75rem;">Coords (${selected.x}, ${selected.y}) ${selected.ruined ? `· Ruined ${selected.ruined} ATG` : ''}</span>
+              ${isWaking ? `<button class="sm accent" id="btn-add-to-route">+ Add to Route</button>` : ''}
+            </div>
           </div>
-          <p style="margin:0; font-size:0.9rem;">${esc(selected.summary)}</p>
-          ${selected.goods ? `<div style="font-size:0.84rem;"><strong>Trade Goods:</strong> <span class="muted">${esc(selected.goods)}</span></div>` : ''}
+
           ${selected.landing ? `<div class="alert"><strong>Onirism Landing:</strong> ${esc(selected.landing)}</div>` : ''}
+
+          ${selected.explicit?.length ? `
+            <div>
+              <div class="eyebrow" style="color:var(--cinnabar); margin-bottom:0.35rem;">Explicit in the Tales</div>
+              <ul style="margin:0; padding-left:1.1rem; font-family:var(--font-body); font-size:0.98rem; line-height:1.5; display:flex; flex-direction:column; gap:0.35rem;">
+                ${selected.explicit.map((line) => `<li>${esc(line)}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          ${selected.implicit?.length ? `
+            <div class="inline-panel" style="border-left:2px solid var(--ochre);">
+              <div class="eyebrow" style="margin-bottom:0.3rem;">Implicit in the Literature</div>
+              <ul style="margin:0; padding-left:1.1rem; font-family:var(--font-body); font-style:italic; font-size:0.95rem; color:var(--ink-soft); line-height:1.48; display:flex; flex-direction:column; gap:0.28rem;">
+                ${selected.implicit.map((line) => `<li>${esc(line)}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          ${selected.figures?.length ? `
+            <div>
+              <div class="eyebrow" style="margin-bottom:0.28rem;">Attested Figures</div>
+              <div class="row" style="gap:0.3rem;">
+                ${selected.figures.map((f) => `<span class="badge">${esc(f)}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
           ${selected.tales?.length ? `
             <div>
-              <strong style="font-size:0.78rem; text-transform:uppercase; color:var(--ink-muted);">Canonical Tales &amp; Sessions</strong>
-              <ul style="margin:0.3rem 0 0 1.1rem; padding:0; font-size:0.84rem;">
+              <div class="eyebrow" style="margin-bottom:0.28rem;">Sources &amp; Tales</div>
+              <ul style="margin:0; padding-left:1.1rem; font-size:0.82rem; color:var(--ink-muted); line-height:1.45;">
                 ${selected.tales.map((t) => `<li>${esc(t)}</li>`).join('')}
               </ul>
             </div>
           ` : ''}
-          ${state.ttMode && selected.ttSecret ? `<div class="alert danger"><strong>TT Secret:</strong> ${esc(selected.ttSecret)}</div>` : ''}
         </div>
       `;
       dossierSlot.querySelector('#btn-add-to-route')?.addEventListener('click', () => {
@@ -567,7 +597,7 @@ export function mountWorldAtlas(root, host) {
     const gazEl = root.querySelector('#at-gazetteer-list');
     if (gazEl) {
       const filtered = state.search
-        ? activeList.filter((p) => `${p.name} ${p.region || p.zone} ${p.goods || ''} ${p.summary}`.toLowerCase().includes(state.search.toLowerCase()))
+        ? activeList.filter((p) => `${p.name} ${p.region || p.zone} ${(p.explicit || []).join(' ')} ${(p.implicit || []).join(' ')} ${(p.figures || []).join(' ')}`.toLowerCase().includes(state.search.toLowerCase()))
         : activeList;
       gazEl.innerHTML = filtered.map((p) => `
         <div class="row space-between" style="padding:0.38rem 0.5rem; border:1px solid ${selected?.id === p.id ? 'var(--itrax)' : 'var(--border)'}; background:${selected?.id === p.id ? 'var(--bg-inset)' : 'transparent'}; border-radius:4px; cursor:pointer; font-size:0.84rem;" data-gaz-id="${p.id}">
