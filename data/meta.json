@@ -1,0 +1,16 @@
+{
+  "name": "Hildarar Studio",
+  "version": "1.0.0",
+  "ruleset": "TRPG 1.0.0",
+  "navalRules": "Naval Combat V2 (Audit Revision)",
+  "giftRules": "Gift Chapter v3.1",
+  "tongues": "v0.8",
+  "schemaVersion": 1,
+  "currency": {
+    "gpToSp": 5,
+    "spToBp": 5,
+    "gpToBp": 25,
+    "tl3StartBp": 125,
+    "tl3AnnualBp": 850
+  }
+}

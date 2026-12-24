@@ -1,0 +1,52 @@
+{
+  "version": "TRPG 1.0.0 (upgraded from WoS v0.7.3)",
+  "locations": [
+    { "id": "torso", "name": "Torso", "mult": 1.0, "reactionRigid": -2 },
+    { "id": "head", "name": "Head / Skull", "mult": 0.3, "reactionRigid": -2 },
+    { "id": "neck", "name": "Neck", "mult": 0.05, "reactionRigid": 0 },
+    { "id": "arms", "name": "Arms", "mult": 0.5, "reactionRigid": 0 },
+    { "id": "hands", "name": "Hands", "mult": 0.1, "reactionRigid": 0 },
+    { "id": "legs", "name": "Legs", "mult": 1.0, "reactionRigid": 0 },
+    { "id": "feet", "name": "Feet", "mult": 0.1, "reactionRigid": 0 }
+  ],
+  "armorTypes": [
+    { "id": "none", "name": "Unarmored", "tl": 0, "dr": 0, "drSplit": null, "flexible": true, "concealable": true, "costBp": 0, "weightKg": 0 },
+    { "id": "padded", "name": "Padded Cloth", "tl": 0, "dr": 1, "drSplit": null, "flexible": true, "concealable": true, "costBp": 25, "weightKg": 3.0 },
+    { "id": "layered_cloth", "name": "Light Layered Cloth", "tl": 1, "dr": 2, "drSplit": null, "flexible": true, "concealable": true, "costBp": 75, "weightKg": 6.0 },
+    { "id": "med_leather", "name": "Medium Leather", "tl": 1, "dr": 2, "drSplit": "2/1*", "flexible": true, "concealable": true, "costBp": 50, "weightKg": 6.0 },
+    { "id": "hard_leather", "name": "Hardened Leather (Med)", "tl": 2, "dr": 2, "drSplit": null, "flexible": false, "concealable": false, "costBp": 62.5, "weightKg": 7.5 },
+    { "id": "light_mail", "name": "Light Mail", "tl": 2, "dr": 3, "drSplit": "3/1*", "flexible": true, "concealable": true, "costBp": 250, "weightKg": 6.0 },
+    { "id": "fine_mail", "name": "Fine Mail", "tl": 3, "dr": 4, "drSplit": "4/2*", "flexible": true, "concealable": true, "costBp": 450, "weightKg": 7.5 },
+    { "id": "mail_plates", "name": "Mail & Plates", "tl": 3, "dr": 5, "drSplit": "5/4", "flexible": false, "concealable": false, "costBp": 500, "weightKg": 10.0 },
+    { "id": "med_plate", "name": "Medium Plate (TL4)", "tl": 4, "dr": 6, "drSplit": null, "flexible": false, "concealable": false, "costBp": 1250, "weightKg": 10.0 },
+    { "id": "heavy_plate", "name": "Heavy Plate (TL4)", "tl": 4, "dr": 9, "drSplit": null, "flexible": false, "concealable": false, "costBp": 2000, "weightKg": 16.0 }
+  ],
+  "burdenUnits": [
+    { "size": "Tiny", "slots": 1, "examples": "Coin purse, herb packet, vial, flint, ring" },
+    { "size": "Small", "slots": 4, "examples": "Dagger, waterskin, rations (1 day), bandage roll, candle" },
+    { "size": "Medium", "slots": 16, "examples": "Lantern, kettle, thick tome, coil of rope, cloak" },
+    { "size": "Large", "slots": 64, "examples": "Bedroll, tent half, armor piece, amphora, quiver" },
+    { "size": "Huge", "slots": 256, "examples": "Trade bale, chest, sack of grain" }
+  ],
+  "premadeBags": [
+    { "id": "pouch", "name": "Belt Pouch", "capacity": 4, "costBp": 1, "weightKg": 0.1, "readyTurns": 1, "note": "1 Small slot" },
+    { "id": "leg_pouch", "name": "Leg Pouch", "capacity": 4, "costBp": 2, "weightKg": 0.15, "readyTurns": 1, "note": "1 Small attached" },
+    { "id": "satchel", "name": "Satchel", "capacity": 16, "costBp": 2, "weightKg": 0.4, "readyTurns": 2, "note": "1 Medium slot" },
+    { "id": "chest_rig", "name": "Chest Rig", "capacity": 16, "costBp": 7, "weightKg": 0.6, "readyTurns": 1, "note": "4 Small attached" },
+    { "id": "writing_set", "name": "Writing Set", "capacity": 24, "costBp": 7, "weightKg": 0.8, "readyTurns": 2, "note": "1 Medium + 2 Small" },
+    { "id": "scholar_satchel", "name": "Scholar's Satchel", "capacity": 68, "costBp": 10, "weightKg": 1.0, "readyTurns": 2, "note": "1 Large + 1 Small hidden (-3 Search)" },
+    { "id": "artisan_pack", "name": "Artisan's Pack", "capacity": 92, "costBp": 17, "weightKg": 1.5, "readyTurns": 3, "note": "1 Large + 1 Medium + 3 Small" },
+    { "id": "soldier_burden", "name": "Soldier's Burden", "capacity": 136, "costBp": 24, "weightKg": 2.0, "readyTurns": 3, "note": "2 Large + 2 Small" },
+    { "id": "hiking_bag", "name": "Hiking Bag", "capacity": 224, "costBp": 29, "weightKg": 2.5, "readyTurns": 4, "note": "2 Large + 2 Medium + 1 Large strap" },
+    { "id": "mule_bags", "name": "Mule Saddlebags", "capacity": 512, "costBp": 39, "weightKg": 4.0, "readyTurns": 4, "note": "2 Huge slots (on mount)" }
+  ],
+  "weaponUpgrades": [
+    { "id": "strap", "name": "Wrist Strap ♦", "benefit": "Cannot throw weapon on disarm; +1 Fast-Draw", "drawback": "1 Ready turn to slip off if grappled or disarmed weapon tangles wrist" },
+    { "id": "grip", "name": "Quality Leather Grip ♦", "benefit": "+1 to retain weapon vs Disarm", "drawback": "+10% cost; degrades in prolonged wet/blood without maintenance" },
+    { "id": "handguard", "name": "Handguard ♦", "benefit": "2 DR to the weapon hand", "drawback": "+0.25 kg weight; harder to conceal (-2 Holdout)" },
+    { "id": "sharp_pommel", "name": "Sharp Pommel ♦", "benefit": "Close-combat strike (Thr-1 pi)", "drawback": "Risk of snagging clothing/sheath (-1 Fast-Draw unless trained)" },
+    { "id": "round_pommel", "name": "Rounded Pommel ♦", "benefit": "Close-combat strike (Thr cr)", "drawback": "+0.2 kg balance shift" },
+    { "id": "extra_range", "name": "Extended Shaft (Polearms/Spears) ♦", "benefit": "+1 Reach", "drawback": "+Weight, +1 Min ST, awkward in corridors/indoors" },
+    { "id": "tl4_core", "name": "TL4 Optimized Core ♦", "benefit": "Lighter (-1 Min ST)", "drawback": "TL4 Pristine/rare craft (×4 cost, LC3)" }
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hildarar Studio — Tale Teller &amp; Survivor Workbench</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/ui/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Hildarar Studio</h1>
+      <span class="subtitle">TRPG 1.0.0 · Naval V2 · Tongues v0.8 · Offline-First Workbench</span>
+    </div>
+    <nav class="nav-tabs" id="main-nav">
+      <button class="nav-tab active" data-tab="survivor">Survivors &amp; Dead Folk</button>
+      <button class="nav-tab" data-tab="gift">The Gift &amp; TT Desk</button>
+      <button class="nav-tab" data-tab="naval">Naval Combat V2</button>
+      <button class="nav-tab" data-tab="equipment">Armour &amp; Bags</button>
+      <button class="nav-tab" data-tab="combat">Combat &amp; Wounds</button>
+      <button class="nav-tab" data-tab="decks">Sacred Decks</button>
+      <button class="nav-tab" data-tab="names">Name Forge</button>
+      <button class="nav-tab" data-tab="chronicle">Chronicle</button>
+      <button class="nav-tab" data-tab="offline">Offline HTMLs</button>
+    </nav>
+  </header>
+
+  <main class="container" id="app-root">
+    <div class="card"><p class="muted">Loading Hildarar Studio...</p></div>
+  </main>
+
+  <footer class="footer">
+    <span><strong>Hildarar Studio</strong> — Unified <em>TRPG 1.0.0</em>, <em>Gift v3.1</em>, <em>Naval V2</em> &amp; <em>Tools of the Trade</em>.</span>
+    <span>100% Local-First · Zero Backend · Export <code>.hildarar.json</code> anytime.</span>
+  </footer>
+
+  <script type="module" src="./src/workbench/app.js"></script>
+</body>
+</html>

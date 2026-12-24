@@ -1,0 +1,14 @@
+[
+  {
+    "id": "dead-sample-1",
+    "name": "Example — Upload Fallen Survivors Here",
+    "epitaph": "Export any fallen Survivor from the Survivor Ledger (.hildarar.json) and add it to data/dead_folk.json on GitHub to enshrine them in the Hall of the Dead Folk.",
+    "era": "3422 ATG",
+    "origin": "Palus",
+    "race": "Mule",
+    "causeOfDeath": "Remembered by the Tale Teller & Survivors.",
+    "survivedYears": 27,
+    "notableScars": ["Upload real fallen PCs via GitHub Web UI or local import"],
+    "namedEvents": ["The Quiet Ledger — waiting for its first true casualty"]
+  }
+]

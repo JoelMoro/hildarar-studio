@@ -1,0 +1,38 @@
+{
+  "version": "Chronicle of Tales (0–3821 ATG) & Chronicle of Sessions (3379–3422 ATG)",
+  "presentYear": 3468,
+  "calendar": [
+    { "season": "Winter", "god": "Rakmond", "color": "#5E8EC8", "months": ["The Last", "The First", "The Unknown", "The Reborn"] },
+    { "season": "Spring", "god": "Runsdar", "color": "#3E8A50", "months": ["The Reborn", "The Sacrifice", "The Dancer", "The Vigil"] },
+    { "season": "Summer", "god": "Itrax", "color": "#C8442E", "months": ["The Vigil", "The Branded", "The Burned", "The Pilgrim"] },
+    { "season": "Autumn", "god": "Hakkak", "color": "#B08458", "months": ["The Pilgrim", "The Climber", "The Silent", "The Last"] }
+  ],
+  "events": [
+    { "year": 0, "era": "Dawn", "type": "History", "body": "Gods", "place": "All Hildarar", "title": "The Gift Granted (0 ATG)", "summary": "The Elder Gods grant The Gift to mortals. First Hand of Rakmond crafts Mountain Tongue." },
+    { "year": 500, "era": "Pristine", "type": "History", "body": "Normal", "place": "Pristine Empire", "title": "Mountain Tongue Dominant", "summary": "Mountain Tongue standardizes liturgy & chancery; enslaved Mules reshape it into Low Tongue." },
+    { "year": 1900, "era": "Pristine", "type": "History", "body": "Normal", "place": "Far Mountains", "title": "Split of Coarse Tongue", "summary": "Kin of Ondor harden their speech in highland isolation." },
+    { "year": 2415, "era": "The Fall", "type": "Tale", "body": "Normal", "place": "Hugh Moldhur / Peaks", "title": "An Account of the Peaks", "summary": "Pristine civil war erupts across Iria, Pharos, Kuranos, and the Hvahald tunnels." },
+    { "year": 2443, "era": "The Fall", "type": "Tale", "body": "Dead", "place": "Hugh Moldhur", "title": "Death of Hugh Moldhur", "summary": "Fall of the great Pristine capital; Darhur tunnels burned and melted." },
+    { "year": 2500, "era": "The Fall", "type": "History", "body": "Normal", "place": "North", "title": "The Fall (0 ATF) & Silver Tongue", "summary": "Pristine Kingdom collapses; Pristine flee north; Statues escape slavery and forge the Silver Tongue." },
+    { "year": 3000, "era": "Expansion", "type": "History", "body": "Normal", "place": "Great River (SW)", "title": "SouthWest Colonial Expansions", "summary": "Walled feudal cities rise along the Great River (Sinazo, Palus, Floris, Crucis, Mara)." },
+    { "year": 3352, "era": "Campaign Era", "type": "Tale", "body": "Dead", "place": "Isjavanar", "title": "The Jester & Isjavanar Plague", "summary": "King Jaral faces the eastern plague in Isjavanar." },
+    { "year": 3379, "era": "Campaign Era", "type": "Session", "body": "Dreams", "place": "Brann (Green Mountains)", "title": "Session I — Erasure of Brann", "summary": "Walking Souls: Jacobo, Falco." },
+    { "year": 3403, "era": "Campaign Era", "type": "Session", "body": "Dead", "place": "Vintar", "title": "Session II — Vintar Expedition", "summary": "Walking Souls: Wulfmur, Rofus, Edric Ash of Itrax." },
+    { "year": 3405, "era": "Campaign Era", "type": "Session", "body": "Dreams", "place": "Green Mountains / Crucis", "title": "Session III — Rescue of Amestris", "summary": "Walking Souls: Alonso Sigivaldo (Viridian Dreamer), Marcus the Amnesiac." },
+    { "year": 3406, "era": "Campaign Era", "type": "Session", "body": "Dreams", "place": "Verdigris Fields", "title": "Session IV — Verdigris Fields", "summary": "Walking Souls: Amestris the Grey Dreamer, Marcus, Hannia of Antor, Aisha." },
+    { "year": 3408, "era": "Campaign Era", "type": "Session", "body": "Dreams", "place": "Floris / Emerald Fields", "title": "Session V — The Yellow Merchant", "summary": "Walking Souls: Alonso Sigivaldo, Balaji Morvalch." },
+    { "year": 3413, "era": "Campaign Era", "type": "Tale", "body": "Normal", "place": "Panum", "title": "Gritted Teeth (Battle of Panum)", "summary": "Brutal feudal clash in the SouthWest." },
+    { "year": 3418, "era": "Campaign Era", "type": "Session", "body": "Dead", "place": "Windward Spine", "title": "Session VI — Flight from the Unnamed Door", "summary": "Walking Souls: Jaral, Hannah, Velt." },
+    { "year": 3419, "era": "Campaign Era", "type": "Session", "body": "Gods", "place": "Sinazo", "title": "Session VII — Children of Sinazo & Cult of Saran", "summary": "Walking Souls: Tavio, Rask, Cordelia." },
+    { "year": 3421, "era": "Campaign Era", "type": "Session", "body": "Normal", "place": "Antor / Floris", "title": "Session VIII — Voyage of Southern Kingdoms", "summary": "Walking Souls: Thralldull, Ingrid Oracle of the Lance, Anseu." },
+    { "year": 3422, "era": "Campaign Era", "type": "Session", "body": "Normal", "place": "Crucis / Palus", "title": "Session IX — First Sailing of the Roaming Tavern", "summary": "Walking Souls: Barrabás the Wild Keeper, Garronte, Doreila, Ember." },
+    { "year": 3423, "era": "Campaign Era", "type": "Tale", "body": "Dead", "place": "Caún / Five Dark Steps", "title": "The Dark Hand", "summary": "Breach horror unfolds around Caún and the Five Dark Steps." },
+    { "year": 3425, "era": "Campaign Era", "type": "Tale", "body": "Normal", "place": "Gentle Cliff", "title": "Siege of Gentle Cliff", "summary": "Desperate frontier siege." },
+    { "year": 3468, "era": "Late Era", "type": "History", "body": "Normal", "place": "All Hildarar", "title": "TRPG 1.0.0 Manuscript Present", "summary": "Colloquially 'the four hundred and sixty-eight'." },
+    { "year": 3489, "era": "Late Era", "type": "Tale", "body": "Normal", "place": "Glacatro", "title": "The Supper", "summary": "Gas-lamp political coup in northern Pristine Glacatro." },
+    { "year": 3545, "era": "Late Era", "type": "Tale", "body": "Dreams", "place": "Oakport", "title": "Pillar of Begotten Times", "summary": "Gaspar & Enechlon." },
+    { "year": 3628, "era": "Late Era", "type": "Tale", "body": "Gods", "place": "Castillo de Ratré", "title": "Castillo de Ratré", "summary": "Arcane university chronicle." },
+    { "year": 3798, "era": "Late Era", "type": "Tale", "body": "Dead", "place": "Naaqus", "title": "La Campanera", "summary": "Bell-towers of the Blue Desert." },
+    { "year": 3821, "era": "Late Era", "type": "Tale", "body": "Normal", "place": "Eastern Wall", "title": "Sparkling Mist & The Green Guards", "summary": "Latest recorded canon along the Eastern Wall." }
+  ]
+}

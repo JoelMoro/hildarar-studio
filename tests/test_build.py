@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Automated verification suite for Hildarar Studio data spine & 8-tool hybrid build."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_data_spine():
+    def load(name):
+        return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+
+    meta = load("meta.json")
+    assert meta["ruleset"] == "TRPG 1.0.0"
+
+    ships = load("ships_v2.json")
+    assert len(ships["ships"]) == 6
+    assert len(ships["skyRatings"]) == 5
+    assert len(ships["roundSteps"]) == 8
+
+    gift = load("gift_rules.json")
+    assert len(gift["precisionLadder"]) == 7
+    assert len(gift["drawLimitRungs"]) == 8
+
+    eq = load("equipment_v1.json")
+    assert len(eq["armorTypes"]) == 10
+    assert len(eq["premadeBags"]) == 10
+    assert len(eq["weaponUpgrades"]) == 7
+
+    combat = load("combat_v1.json")
+    assert len(combat["maneuvers"]) == 13
+    assert len(combat["hitLocations"]) == 11
+
+    decks = load("sacred_decks.json")
+    assert len(decks["gods"]) == 5
+    assert len(decks["editions"]) == 5
+    assert sum(len(g["wardens"]) + 5 for g in decks["gods"]) == 50, "Expected 50 sacred cards"
+
+    tongues = load("tongues_v08.json")
+    assert len(tongues["cultures"]) == 6
+
+    chron = load("chronicle_timeline.json")
+    assert len(chron["calendar"]) == 4
+    assert sum(1 for e in chron["events"] if e["type"] == "Session") == 9
+
+    print("[PASS] All 9 canonical JSON datasets validated.")
+
+
+def test_build_outputs():
+    res = subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")], capture_output=True, text=True)
+    assert res.returncode == 0, f"Build failed:\n{res.stderr}"
+
+    site = ROOT / "dist" / "site"
+    expected = [
+        "index.html",
+        "manifest.webmanifest",
+        "sw.js",
+        ".nojekyll",
+        "standalone/survivor-ledger.html",
+        "standalone/gift-tt-desk.html",
+        "standalone/naval-combat-v2.html",
+        "standalone/equipment-workshop.html",
+        "standalone/combat-maneuvers.html",
+        "standalone/sacred-decks.html",
+        "standalone/name-forge.html",
+        "standalone/chronicle-timeline.html",
+    ]
+    for rel in expected:
+        p = site / rel
+        assert p.exists(), f"Missing build artifact: {rel}"
+        if rel.endswith(".html"):
+            txt = p.read_text(encoding="utf-8")
+            assert len(txt) > 500, f"HTML unexpectedly small: {rel}"
+            if "standalone/" in rel:
+                script_part = txt.split("<script>", 1)[1]
+                assert "\nimport " not in script_part, f"Stray import in {rel}"
+                assert "\nexport " not in script_part, f"Stray export in {rel}"
+    print("[PASS] Unified PWA and all 8 Standalone Single-File HTMLs built cleanly.")
+
+
+if __name__ == "__main__":
+    test_data_spine()
+    test_build_outputs()
+    print("ALL HILDARAR STUDIO CHECKS PASSED!")

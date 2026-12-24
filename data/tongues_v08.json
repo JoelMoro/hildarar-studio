@@ -1,0 +1,73 @@
+{
+  "version": "Tongues Guideline v0.8 & Name Forge 1126",
+  "comparison": [
+    { "old": "Moldhur", "mountain": "Moldūra", "lowWest": "Moldura", "lowEast": "Moldūr", "coarse": "Moldu'r" },
+    { "old": "Darhur", "mountain": "Darūra", "lowWest": "Darura", "lowEast": "Darūr", "coarse": "Daru'r" },
+    { "old": "Runsdar", "mountain": "Runsdāris", "lowWest": "Runsdaris", "lowEast": "Runsdār", "coarse": "Runsda'rs" },
+    { "old": "Hakkak", "mountain": "Haccācus", "lowWest": "Hacago", "lowEast": "Hakkāk", "coarse": "Hakka'ks" },
+    { "old": "Rakmond", "mountain": "Racimondus", "lowWest": "Ragmondo / Razmondo", "lowEast": "Rakimond", "coarse": "Rakmonts" },
+    { "old": "—", "mountain": "Serānus", "lowWest": "Serano", "lowEast": "Serān", "coarse": "Sera'ns" }
+  ],
+  "cultures": {
+    "low_west": {
+      "label": "Low West (Palus, Sinazo, Floris, Crucis, Mara, Torea)",
+      "note": "Worn Romance; voiced intervocalic stops (c/t/p → g/d/b). Soft West (Castilian feel) vs Hard West (Italic/Catalan).",
+      "male": ["Serano", "Torvelio", "Ravindo", "Fintaro", "Melgano", "Ostravo", "Selgar", "Dorvel", "Cantorio", "Vermondo", "Nestavio", "Salvero", "Marzelo", "Quintel", "Travano", "Vintoro", "Crandelo", "Morvido", "Falguro", "Dresanor", "Vartolo", "Silgoro", "Fabrino", "Clavando", "Tremaro", "Norvaso", "Bravinor", "Gestoro", "Iren", "Bert", "Pilmar", "Asfor"],
+      "female": ["Marena", "Sivela", "Cardena", "Velia", "Ansela", "Rivena", "Solmina", "Torvela", "Falzina", "Crandela", "Vintara", "Brelsina", "Dresana", "Quirvela", "Norvela", "Stelmina", "Fabrela", "Silgora", "Morvela", "Travena"],
+      "surnames": ["Corvel", "Balthe", "Sarn", "Methre", "Vasthe", "Mirel", "Dathre", "Cormel", "Selk", "Harn", "Drathe", "Colse", "Virn", "Masthe", "Brel", "Sorve", "Calthe", "Vintre"],
+      "occupations": ["Fabro (Smith)", "Tesera (Weaver)", "Stelaro (Steward)", "Rezolo (Warden)", "Cantro (Singer)", "Vezilo (Watcher)", "Pastro (Herder)", "Escrivo (Scribe)", "Ferraro (Ironwright)", "Notio (Boatman)", "Molino (Miller)", "Venadro (Hunter)", "Sagro (Priest)", "Costo (Keeper)", "Maresco (Marshal)"],
+      "epithets": ["the Slow", "the Grey", "the Burned", "the Half-blind", "the One-handed", "the Twice-drowned", "the Oathbreaker", "the Bridge-burner", "the Scarred", "the Bent"],
+      "places": ["Moldura", "Torvena", "Melgara", "Falgoria", "Vindara", "Colsano", "Norvis", "Cold Ford", "Grey Oak", "Broken Spire", "Ashen Watch", "Gentle Bridge"]
+    },
+    "low_east": {
+      "label": "Low East (Isjavanar, Hanan, Harha, Vadrum, Blue Lake)",
+      "note": "Conservative Latin-Persian; apocope strips endings, retains long vowels, ezafe '-e', Al- places, archaic -os near Blue Lake.",
+      "male": ["Serān", "Mirshan", "Kavand", "Zarvān", "Tavrān", "Selmir", "Vandār", "Korshan", "Nirvad", "Rushān", "Farvān", "Dilhan", "Vintōr", "Falkūr", "Dresān", "Kolsēn", "Silkōr", "Tremār", "Norvās", "Stelmār"],
+      "female": ["Miranē", "Zarina", "Tavrīn", "Selmīr", "Vandra", "Nervīn", "Farīna", "Dilshān", "Shabīr", "Sorvān"],
+      "surnames": ["-e Sabir (patient)", "-e Zarin (golden)", "-e Mirad (watcher)", "-e Vashan (storm-born)", "-e Shabor (night-walker)", "-e Zakhmīn (scarred)", "-e Darbān (gate-holder)", "-zād (child of)"],
+      "occupations": ["Fabir (Smith)", "Teshir (Weaver)", "Stelār (Steward)", "Regūl (Warden)", "Kandir (Singer)", "Vigīl (Watcher)", "Eskrīb (Scribe)", "Farār (Ironwright)", "Nautīr (Boatman)", "Kustūr (Keeper)"],
+      "epithets": ["of Isjavanar", "of Harha", "of the Blue Lake", "of Vadrum"],
+      "places": ["Al-Sorvān", "Al-Mirvān", "Al-Zarhūn", "Al-Falkūr", "Dar-e Moldūr", "Pol-e Rūd", "Kūh-e Darbān", "Kuranos", "Pharos", "Kadmos", "Vryos", "Sarnos"]
+    },
+    "mountain": {
+      "label": "Mountain Tongue (Northern Pristine, Chancery, Liturgy)",
+      "note": "Latin skeleton + Persian long vowels. HARD RULE: Never mix Living Ezafe with Frozen Latinate in one name!",
+      "male": ["Serānus", "Kalīnor", "Torvēlius", "Vendāris", "Quintāris", "Ostrāvus", "Melcānor", "Fintārus", "Ravindus", "Cantōrius", "Virmandus", "Fabrīnus", "Stelmārus"],
+      "female": ["Serīna", "Vandella", "Torvēlia", "Melsāra", "Quinella", "Cardīna", "Vestāria", "Solmīna", "Rivēna", "Dorvīna", "Calvēra"],
+      "surnames": ["Custos", "Fabrus", "Stellarius", "Regulus", "Cantor", "Vigilus", "Scribus", "Ferrarius", "Molinus", "Venator", "Sacrus"],
+      "occupations": ["Chancery Archivist", "Pawn of Rakmond", "Steward of the Hold", "Liturgy Cantor"],
+      "epithets": ["of Moldūra", "of Darūra", "of Glacpatrum"],
+      "places": ["Moldūra", "Darūra", "Torvēlia", "Kaldāra", "Serānium", "Vindōria", "Melsāra", "Solmēlla"]
+    },
+    "coarse": {
+      "label": "Coarse Tongue (Kin of Ondor)",
+      "note": "CUSTOM: Ondor NEVER give personal names to outsiders — introduce as 'a man of <Clan>'. Mid-word glottal catch (stød).",
+      "male": ["Rakmonts", "Sera'ns", "Torve'ls", "Kali'nr", "Kwinta'rs", "Ravints", "Falku'rs", "Grimna'ks", "Skorva'ts", "Thurga'ks", "Wulka'ts"],
+      "female": ["Sera'n", "Krag'la", "Halk'ra", "Mor'na", "Skor'va", "Dolk'a"],
+      "surnames": ["of Halk'Durm", "of Krag'Gunds", "of Dolk'Hram", "of Thurn'Gard", "of Brak'Skarn", "of Hrok'Molds", "of Orm'Halds", "of Gram'Snor", "of Wulk'Krags", "of Brand'Dars"],
+      "occupations": ["Shock Mercenary", "Highland Drover", "Bone-Carver", "Clan Scout"],
+      "epithets": ["Iron-Knuckle", "Cold-Jaw", "Red-Oath"],
+      "places": ["Moldu'r", "Daru'r", "Hakka'ks", "Kragda'r", "Thin Grass", "Last Water", "Dry Ford", "No Wood", "Standing Bones", "Bitter Well"]
+    },
+    "silver": {
+      "label": "Silver Tongue (Statues — Zero Stops, No Surnames)",
+      "note": "ANTI-PRISTINE REFUSAL LANGUAGE: ZERO stops (p, t, k, b, d, g forbidden!). Only l, m, n, w, v, r, s, h + open/long vowels.",
+      "male": ["Maulen (still water)", "Immen (held breath)", "Welim (door left open)", "Navem (under-rain)", "Lirum (long breath)", "Movalen (slow stone)", "Nemmol (what the mountain kept)", "Virell (unbroken line)"],
+      "female": ["Lonau (first light)", "Velune (the waiting)", "Morrem (cold ember)", "Naliwe (rain that does not land)", "Limmen (unbound)", "Silwen (moss on north face)", "Maruen (echo without a voice)", "Wanune (what was refused)"],
+      "surnames": ["(No Surnames)"],
+      "occupations": ["Stone-Listener", "Quiet Walker", "Lantern-Keeper"],
+      "epithets": ["(Chosen at majority)"],
+      "places": ["Lomune", "Nuralen", "Hariwe", "Virellon", "Silwena"]
+    },
+    "northern": {
+      "label": "Northern Substrate (Far North — Vallberg, Kaldberg)",
+      "note": "Germanic substrate compounds: NORTH_A + NORTH_B. Locals use '<Given> of <NorthPlace>'.",
+      "male": ["Wulfmur", "Kald", "Grim", "Bjorn", "Tor", "Stein", "Ravn", "Vind", "Halv", "Asch"],
+      "female": ["Ingrid", "Astrid", "Freja", "Sigrun", "Hilda", "Runa", "Svala"],
+      "surnames": ["of Vallberg", "of Kaldberg", "of Aschdal", "of Grimfell", "of Isenholt", "of Svartvik", "of Nordheim", "of Myrmark"],
+      "occupations": ["Ice-Trapper", "Fell-Guide", "Timber-Wright", "Wall Guard"],
+      "epithets": ["the Frostbitten", "the Quiet", "of the Wall"],
+      "places": ["Vallberg", "Kaldberg", "Aschdal", "Grimfell", "Nordheim", "Svartvik", "Isenholt", "Ravnstrand", "Eldborg", "Myrmoor"]
+    }
+  }
+}

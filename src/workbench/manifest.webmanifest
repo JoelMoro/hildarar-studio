@@ -1,0 +1,9 @@
+{
+  "name": "Hildarar Studio — Tale Teller & Survivor Workbench",
+  "short_name": "Hildarar Studio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4efe2",
+  "theme_color": "#1f1b17",
+  "description": "Offline-first TRPG 1.0.0 & Naval Combat V2 toolkit for the world of Hildarar."
+}

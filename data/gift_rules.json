@@ -1,0 +1,51 @@
+{
+  "version": "TRPG 1.0.0 / Gift Chapter v3.1",
+  "knowledges": ["Water", "Wind", "Stone", "Fire"],
+  "precisionLadder": [
+    { "id": "crude", "label": "Crude (open space)", "mod": 2 },
+    { "id": "rough", "label": "Rough (rough shape)", "mod": 1 },
+    { "id": "directed", "label": "Directed (visible target)", "mod": 0 },
+    { "id": "fine", "label": "Fine (small / moving target)", "mod": -1 },
+    { "id": "exact", "label": "Exact (thread gap / carve)", "mod": -2 },
+    { "id": "masterful", "label": "Masterful (multitasking / unseen)", "mod": -3 },
+    { "id": "unreasonable", "label": "Unreasonable", "mod": -4 }
+  ],
+  "drawLimitRungs": [
+    { "minSkill": 0, "maxSkill": 3, "limit": 0.1, "label": "≤3" },
+    { "minSkill": 4, "maxSkill": 6, "limit": 0.5, "label": "4–6" },
+    { "minSkill": 7, "maxSkill": 9, "limit": 1, "label": "7–9" },
+    { "minSkill": 10, "maxSkill": 12, "limit": 3, "label": "10–12" },
+    { "minSkill": 13, "maxSkill": 15, "limit": 8, "label": "13–15" },
+    { "minSkill": 16, "maxSkill": 18, "limit": 20, "label": "16–18" },
+    { "minSkill": 19, "maxSkill": 21, "limit": 50, "label": "19–21" },
+    { "minSkill": 22, "maxSkill": 99, "limit": 100, "label": "22+" }
+  ],
+  "matterTypes": [
+    { "id": "gas", "label": "Gas / Air", "mult": 0.1, "residence": "2d beats" },
+    { "id": "water", "label": "Water / Liquid", "mult": 1, "residence": "8d beats" },
+    { "id": "loose_dirt", "label": "Loose Dirt / Mud / Sand", "mult": 1, "residence": "1d bells" },
+    { "id": "compacted_dirt", "label": "Compacted Dirt", "mult": 2, "residence": "1d bells" },
+    { "id": "stone", "label": "Stone / Rock / Ore", "mult": 3, "residence": "1d bells" }
+  ],
+  "compositions": [
+    { "id": "common", "label": "Common", "mult": 1 },
+    { "id": "particular", "label": "Particular (flammable gas, smoke, poison, pure metal)", "mult": 10 }
+  ],
+  "forces": [
+    { "id": "drift", "label": "Drift (settles; all Returns & Fire gas)", "mult": 1, "effect": "Settles gently" },
+    { "id": "push", "label": "Push (shoves / bruises)", "mult": 4, "effect": "Shoves or bruises; air/water 4d kb/FP" },
+    { "id": "strike", "label": "Strike (lethal impact)", "mult": 16, "effect": "1d damage per full FP" },
+    { "id": "burst", "label": "Burst (shatters rigid matter)", "mult": 64, "effect": "Same dice, upgrades wound type / shatters" }
+  ],
+  "anchors": [
+    { "name": "Spark (Ignition)", "fp": 1, "minEff": 3, "note": "Flat 1 FP ignition working; counts as 2nd working for stacking." },
+    { "name": "Stone Shard (1d cr)", "fp": 1, "minEff": 7, "note": "Compact lethal stone projectile." },
+    { "name": "Small Gas Burst (1d ex)", "fp": 1, "minEff": 10, "note": "1 FP reactive gas + separate 1 FP spark." },
+    { "name": "Choking Smoke Corridor", "fp": 2, "minEff": 10, "note": "Obscures & chokes a hallway." },
+    { "name": "Air Slam (8d kb)", "fp": 2, "minEff": 10, "note": "Massive knockback gust." },
+    { "name": "Piercing Water Jet (1d imp)", "fp": 2, "minEff": 10, "note": "High-pressure focused jet." },
+    { "name": "Loose Earth Wall", "fp": 3, "minEff": 10, "note": "DR 2, HP 5 cover." },
+    { "name": "Stone Wall", "fp": 9, "minEff": 16, "note": "DR 8, HP 20 fortification." },
+    { "name": "Smash Pillar", "fp": 20, "minEff": 16, "note": "Structural demolition." }
+  ]
+}

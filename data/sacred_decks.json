@@ -1,0 +1,86 @@
+{
+  "version": "Canonical Oct 2026 — All 6 Deck Editions (50 Cards)",
+  "editions": [
+    { "id": "standard", "name": "Standard Deck", "minorSuit": "Sun", "desc": "Canonical Oct 2026 Elder Gods sigils & palettes (Runsdar on ivory light card)." },
+    { "id": "gaspar", "name": "Gaspar Sathre (Gilt & Black)", "minorSuit": "Sun", "desc": "Pairs all 30 Warden & God cards with canonical Hildarar Tales & 20 Sun quotes." },
+    { "id": "ink", "name": "Ink on Skin (Body of the Dead)", "minorSuit": "Moon", "desc": "Replaces Suns I–IV with Moons I–IV; necromantic tattoo-ink iconography." },
+    { "id": "dreamer", "name": "The Dreamer Deck", "minorSuit": "Sun", "desc": "Links cards to Body of Dreams cities (Enechlon, Irshan, Mléd, Basar, Hash)." },
+    { "id": "stargazer", "name": "The Stargazer Deck", "minorSuit": "Moon", "desc": "Astral & Dreamland omens paired with celestial alignments." }
+  ],
+  "gods": [
+    {
+      "id": "hakkak", "name": "Hakkak", "season": "Autumn", "domain": "Roads, Seas, Horizon, Void",
+      "motto": "To wander for the endless skies", "sigil": "Cane on the Horizon",
+      "color": "#B08458", "bg": "#241d17", "fg": "#f4efe2",
+      "wardens": [
+        { "num": 5, "name": "The Pilgrim", "dreamPlace": "Emerald Hills", "omen": "Departure, road ahead, leaving shelter behind." },
+        { "num": 6, "name": "The Climber", "dreamPlace": "Peaks of Settleton", "omen": "Hard ascent, ambition, steep cost." },
+        { "num": 7, "name": "The Silent", "dreamPlace": "Crying Maze", "omen": "Withheld truth, quiet endurance, solitude." },
+        { "num": 8, "name": "The Shepherd of Dust", "dreamPlace": "Verdigris Fields", "omen": "Leading the lost, barren harvest, survival." },
+        { "num": 9, "name": "The Watcher at the Edge", "dreamPlace": "Docks of Always Dusk", "omen": "Threshold, vigilance at the border of the known." }
+      ]
+    },
+    {
+      "id": "rakmond", "name": "Rakmond", "season": "Winter", "domain": "Knowledge, Law, History, Order",
+      "motto": "To keep what the world lets die", "sigil": "Black Eye of the Sky",
+      "color": "#5E8EC8", "bg": "#182230", "fg": "#eef4fb",
+      "wardens": [
+        { "num": 5, "name": "The Dreamer", "dreamPlace": "Marble Temple of Setting Sun", "omen": "Vision beyond waking sight, ungrounded hope." },
+        { "num": 6, "name": "The Amazed", "dreamPlace": "Azure Tower", "omen": "Discovery, sudden wonder, fragile awe." },
+        { "num": 7, "name": "The Unknown", "dreamPlace": "Pillar of Enechlon", "omen": "Hidden variables, mystery not yet named." },
+        { "num": 8, "name": "The Alchemist", "dreamPlace": "City of Hash", "omen": "Transformation, calculation, dangerous craft." },
+        { "num": 9, "name": "The Writer of Lore", "dreamPlace": "Basar (Silver Terrace)", "omen": "Memory preserved, judgment of history." }
+      ]
+    },
+    {
+      "id": "itrax", "name": "Itrax", "season": "Summer", "domain": "Sun, Sacrifice, Combat, Order",
+      "motto": "To live through sacrifice", "sigil": "Three-Tongued Flame",
+      "color": "#C8442E", "bg": "#2b1613", "fg": "#fdf3ef",
+      "wardens": [
+        { "num": 5, "name": "The Vigil", "dreamPlace": "Sunset Ridge", "omen": "Watchfulness, tension before steel is drawn." },
+        { "num": 6, "name": "The Branded", "dreamPlace": "Scarred Coast", "omen": "Oath paid in flesh, indelible mark." },
+        { "num": 7, "name": "The Last Standing", "dreamPlace": "Irshan (Last Sea City)", "omen": "Defiance against ruin, lonely victory." },
+        { "num": 8, "name": "The Beast Hunter", "dreamPlace": "Mountains Beyond this World", "omen": "Stalking the unnatural, ruthless pursuit." },
+        { "num": 9, "name": "The Burnt", "dreamPlace": "Kharman-dath", "omen": "Total sacrifice, ash left after fire." }
+      ]
+    },
+    {
+      "id": "runsdar", "name": "Runsdar", "season": "Spring", "domain": "Fertility, Healing, Birth, Death",
+      "motto": "To cast a light unto the mist", "sigil": "Four-Leaf Clover",
+      "color": "#3E8A50", "bg": "#FAF9F0", "fg": "#1e3a24",
+      "wardens": [
+        { "num": 5, "name": "The Reborn", "dreamPlace": "Glowing Lakes", "omen": "Second chance, painful renewal." },
+        { "num": 6, "name": "The Sacrifice", "dreamPlace": "Hissan", "omen": "Giving blood or comfort so others live." },
+        { "num": 7, "name": "The Plough", "dreamPlace": "Mléd", "omen": "Honest toil, slow roots, costumbrismo." },
+        { "num": 8, "name": "The Dancer", "dreamPlace": "Silver Waves", "omen": "Brief joy, fleeting grace amid winter." },
+        { "num": 9, "name": "The Mourner", "dreamPlace": "Il-Sanna", "omen": "Grief honored, burial, release of The Basket." }
+      ]
+    },
+    {
+      "id": "drornrukja", "name": "Drornruk'ja", "season": "The Unnamed Night", "domain": "Tempest, Change, Shadow, What Lies Beneath",
+      "motto": "To preach of the unknown", "sigil": "Eye with Waning Moon",
+      "color": "#8A6CC8", "bg": "#1a1526", "fg": "#f0eafb",
+      "wardens": [
+        { "num": 5, "name": "The First", "dreamPlace": "Rotten Depths", "omen": "The blind dance to the songs of flutes." },
+        { "num": 6, "name": "The Last", "dreamPlace": "Bethmoora", "omen": "Ending of an era, final silence." },
+        { "num": 7, "name": "The Watcher of the Tide", "dreamPlace": "Grey Island", "omen": "Patient rising dread, inevitability." },
+        { "num": 8, "name": "The Shadow", "dreamPlace": "Eldritch Coast", "omen": "Unseen follower, corruption at the heel." },
+        { "num": 9, "name": "The Dead", "dreamPlace": "Sar-Hanion", "omen": "Body of the Dead, Soul Slavers, unpaid debt." }
+      ]
+    }
+  ],
+  "relations": [
+    { "pair": ["rakmond", "itrax"], "meaning": "The perfect man — OR bitter clash between law and sword." },
+    { "pair": ["rakmond", "hakkak"], "meaning": "Peace, contemplation, long roads of study." },
+    { "pair": ["rakmond", "drornrukja"], "meaning": "Forbidden secrets, sealed archives broken open." },
+    { "pair": ["itrax", "runsdar"], "meaning": "The great couple — life defended, feasts after hardship." },
+    { "pair": ["itrax", "drornrukja"], "meaning": "Strife — light against dark, heresy hunted." },
+    { "pair": ["runsdar", "drornrukja"], "meaning": "Sickness, plague, unknown death in the mist." },
+    { "pair": ["hakkak", "drornrukja"], "meaning": "DOOM. Unavoidable catastrophe on the road." }
+  ],
+  "spreads": [
+    { "id": "circle5", "name": "Circle of Five (5 Cards)", "allowSuns": true, "positions": ["What Moves", "What Opposes", "What You Refuse to See", "The Price", "Unchanged Outcome"] },
+    { "id": "shield3", "name": "Shield Path (3 Cards)", "allowSuns": true, "positions": ["Past", "Present", "Future"] },
+    { "id": "twins4", "name": "The Twins (4 Cards — No Suns)", "allowSuns": false, "positions": ["Forced Role", "Desired Role", "Role to Fear", "The Watching God"] }
+  ]
+}

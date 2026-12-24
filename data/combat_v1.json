@@ -1,0 +1,44 @@
+{
+  "version": "TRPG 1.0.0 (upgraded from WoS v0.7.3)",
+  "maneuvers": [
+    { "name": "Do Nothing", "move": "None", "defense": "Any (-4 if stunned)", "category": "Passive", "effect": "Recover from stun at end of turn (HT physical / IQ mental)." },
+    { "name": "Move", "move": "Full", "defense": "Any", "category": "Movement", "effect": "Pure movement; +20% sprint bonus on 2nd+ straight turn." },
+    { "name": "Change Posture", "move": "None", "defense": "Any (posture mod)", "category": "Movement", "effect": "Switch between Standing, Kneeling, Sitting, Crawling, Prone, Face-up." },
+    { "name": "Aim", "move": "Step", "defense": "Any (spoils Aim!)", "category": "Ranged", "effect": "Ranged +Acc (+1 at 2s, +2 at 3s+; cap 2×Acc). Will check if injured." },
+    { "name": "Evaluate", "move": "Step", "defense": "Any (keeps bonus)", "category": "Melee", "effect": "Study melee target for +1/turn (max +3) to next Attack/Feint." },
+    { "name": "Attack", "move": "Step", "defense": "Any", "category": "Offense", "effect": "1 strike, or Rapid Strike (2 melee attacks at -6 each)." },
+    { "name": "Feint", "move": "Step", "defense": "Any", "category": "Melee", "effect": "Quick Contest Melee vs Melee/Unarmed/Cloak/Shield/DX → MoV penalizes foe's next defense." },
+    { "name": "All-Out Attack (AoA)", "move": "½ Move forward", "defense": "NONE!", "category": "Offense", "effect": "Melee: Determined (+4), Double (2 strikes), Feint+Attack, Strong (+2 or +1/die). Ranged: Determined (+1)." },
+    { "name": "Move & Attack", "move": "Full", "defense": "Dodge / Block only", "category": "Offense", "effect": "Melee at -4 (skill cap 9; Slam exempt). Ranged at worse of -2 or Bulk, no Aim." },
+    { "name": "All-Out Defense (AoD)", "move": "Step (½ Move w/ Dodge)", "defense": "Any + Bonus", "category": "Defense", "effect": "Increased (+2 to one active defense) OR Double (2nd different defense vs same attack)." },
+    { "name": "Concentrate", "move": "Step", "defense": "Any (Will-3 to keep)", "category": "Esoteric", "effect": "Mental, Sense, or The Gift workings. Defense/injury forces Will-3." },
+    { "name": "Ready", "move": "Step", "defense": "Any", "category": "Utility", "effect": "Draw weapon, reload crossbow, change grip (*), regain unready (‡), open door." },
+    { "name": "Wait", "move": "Triggered", "defense": "Any", "category": "Tactical", "effect": "Interrupt on declared trigger (Stop Thrust: +1 thr per 2 sd moved toward you; Opportunity Fire)." }
+  ],
+  "hitLocations": [
+    { "roll": "3–4", "id": "skull", "name": "Skull", "pen": -7, "extraDr": 2, "woundOverride": 4, "note": "+2 natural DR, ×4 wounding, Knockdown -10, miss-by-1 hits Torso." },
+    { "roll": "5", "id": "face", "name": "Face", "pen": -5, "extraDr": 0, "woundOverride": null, "note": "Knockdown -5, cor ×1.5, Major Wound blinds 1 eye." },
+    { "roll": "6–7, 13–14", "id": "legs", "name": "Legs", "pen": -2, "extraDr": 0, "woundOverride": "limb", "note": "pi/imp capped at ×1, Major Wound (>½ HP) cripples, excess lost." },
+    { "roll": "8, 12", "id": "arms", "name": "Arms", "pen": -2, "extraDr": 0, "woundOverride": "limb", "note": "-4 shield arm. pi/imp capped at ×1, Major Wound cripples, excess lost." },
+    { "roll": "9–10", "id": "torso", "name": "Torso", "pen": 0, "extraDr": 0, "woundOverride": null, "note": "Default target. Impaling Major Wound causes internal bleeding (-1 HP/min)." },
+    { "roll": "11", "id": "groin", "name": "Groin", "pen": -3, "extraDr": 0, "woundOverride": null, "note": "Double shock from crushing, Knockdown -5, miss-by-1 hits Torso." },
+    { "roll": "15", "id": "hand", "name": "Hand", "pen": -4, "extraDr": 0, "woundOverride": "extremity", "note": "-8 shield hand. Cripples at >1/3 HP, excess lost." },
+    { "roll": "16", "id": "foot", "name": "Foot", "pen": -4, "extraDr": 0, "woundOverride": "extremity", "note": "Cripples at >1/3 HP, excess lost." },
+    { "roll": "17–18", "id": "neck", "name": "Neck", "pen": -5, "extraDr": 0, "woundOverride": "neck", "note": "cr/cor ×1.5, cut ×2, miss-by-1 hits Torso." },
+    { "roll": "Called", "id": "vitals", "name": "Vitals", "pen": -3, "extraDr": 0, "woundOverride": "vitals", "note": "imp/pi ×3, Knockdown -5." },
+    { "roll": "Called", "id": "eye", "name": "Eye", "pen": -9, "extraDr": 0, "woundOverride": 4, "note": "imp/pi only, ×4 wounding, >1/10 HP blinds." }
+  ],
+  "damageTypes": [
+    { "id": "pi-", "label": "Small Piercing (pi-)", "mult": 0.5 },
+    { "id": "cr", "label": "Crushing (cr)", "mult": 1.0 },
+    { "id": "pi", "label": "Piercing (pi)", "mult": 1.0 },
+    { "id": "burn", "label": "Burning (burn)", "mult": 1.0 },
+    { "id": "cut", "label": "Cutting (cut)", "mult": 1.5 },
+    { "id": "pi+", "label": "Large Piercing (pi+)", "mult": 1.5 },
+    { "id": "imp", "label": "Impaling (imp)", "mult": 2.0 },
+    { "id": "pi++", "label": "Huge Piercing (pi++)", "mult": 2.0 }
+  ],
+  "speedRange": [
+    [2, 0], [3, -1], [5, -2], [7, -3], [10, -4], [15, -5], [20, -6], [30, -7], [50, -8], [70, -9], [100, -10], [150, -11], [200, -12], [300, -13], [500, -14]
+  ]
+}
