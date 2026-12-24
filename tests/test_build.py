@@ -43,7 +43,17 @@ def test_data_spine():
 
     chron = load("chronicle_timeline.json")
     assert len(chron["calendar"]) == 4
+    assert len(chron["months12"]) == 12
+    assert len(chron["sessions"]) == 9
+    assert len(chron["personThreads"]) == 3
+    assert len(chron["placeThreads"]) == 3
+    assert len(chron["undatedDetails"]) == 11
     assert sum(1 for e in chron["events"] if e["type"] == "Session") == 9
+    assert len(set(e["id"] for e in chron["events"])) == len(chron["events"]), "Duplicate event ids in chronicle_timeline.json"
+    atlas_ids = {p["id"] for p in load("atlas_v1.json")["places"]} | {p["id"] for p in load("atlas_v1.json")["dreamPlaces"]}
+    for ev in chron["events"]:
+        if ev.get("atlasId"):
+            assert ev["atlasId"] in atlas_ids, f"Invalid atlasId in chronicle_timeline.json: {ev['id']} -> {ev['atlasId']}"
 
     atlas = load("atlas_v1.json")
     assert len(atlas["places"]) >= 25

@@ -1446,3 +1446,249 @@ tr.is-highlighted { background: rgba(200, 170, 110, 0.17) !important; outline: 1
   box-shadow: 0 2px 8px rgba(4, 10, 18, 0.6);
 }
 
+/* ==========================================================================
+   Folio II (v0.15 Wave 1): Chronicle Inspector, Session Tapestry & Calendar Wheel
+   ========================================================================== */
+.ct-subnav {
+  background: linear-gradient(180deg, rgba(22, 34, 48, 0.9) 0%, rgba(16, 25, 36, 0.94) 100%);
+  border: 1px solid var(--slate-border);
+  border-top: 1px solid rgba(200, 170, 110, 0.45);
+  padding: 0.52rem 0.78rem;
+  border-radius: 2px;
+}
+
+.ct-inspector-card {
+  background:
+    radial-gradient(ellipse 90% 60% at 10% 0%, rgba(200, 170, 110, 0.12) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(24, 38, 54, 0.95) 0%, rgba(16, 26, 38, 0.98) 100%);
+  border: 1px solid rgba(200, 170, 110, 0.44);
+  border-radius: 2px;
+  padding: 0.95rem 1.15rem;
+  box-shadow: 0 10px 28px rgba(4, 10, 18, 0.48);
+}
+
+.ct-atlas-chip {
+  margin-left: 0.35rem;
+  padding: 0.08rem 0.42rem !important;
+  min-height: 20px !important;
+  font-size: 0.68rem !important;
+  color: var(--teal-bright) !important;
+  border-color: rgba(79, 209, 227, 0.42) !important;
+  background: rgba(29, 166, 189, 0.1) !important;
+}
+.ct-atlas-chip:hover {
+  background: rgba(29, 166, 189, 0.24) !important;
+  border-color: var(--teal-bright) !important;
+  color: #fff !important;
+}
+
+/* Pol's Restored Session Tapestry with SVG Person & Place Bezier Rails */
+.tap-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.65rem;
+}
+
+.tap-stage {
+  background:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(45, 100, 132, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(16, 25, 36, 0.96) 0%, rgba(12, 20, 30, 0.98) 100%);
+  padding: 1.25rem 1.1rem !important;
+}
+
+.tap-timeline {
+  position: relative;
+  padding: 0.4rem 122px 0.6rem 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.tap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.tap-card {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(24, 37, 52, 0.92) 0%, rgba(17, 27, 39, 0.96) 100%);
+  border: 1px solid rgba(200, 170, 110, 0.34);
+  border-radius: 2px;
+  padding: 0.95rem 1.1rem;
+  box-shadow: 0 8px 22px rgba(4, 10, 18, 0.42);
+  transition: opacity 0.22s ease, transform 0.16s ease, border-color 0.2s ease;
+}
+.tap-card:hover {
+  border-color: rgba(200, 170, 110, 0.65);
+}
+.tap-card.is-dimmed {
+  opacity: 0.28;
+}
+.tap-card.is-local {
+  border-style: dashed;
+}
+
+.tap-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.tap-roman {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.4px solid currentColor;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(14, 22, 33, 0.85);
+}
+
+.tap-year {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+.tap-places {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tap-loc-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem !important;
+  min-height: 26px !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(16, 26, 38, 0.85) !important;
+  border: 1px solid rgba(200, 170, 110, 0.44) !important;
+  color: var(--gold-bright) !important;
+  border-radius: 2px;
+}
+.tap-loc-chip:hover {
+  background: rgba(200, 170, 110, 0.18) !important;
+  border-color: var(--gold-bright) !important;
+  color: #fff !important;
+}
+.tap-loc-chip.is-shared {
+  padding-right: 0.85rem !important;
+  border-color: #d4b36a !important;
+}
+.tap-loc-anchor {
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d4b36a;
+  border: 1px solid #111b27;
+}
+
+.tap-blurb {
+  margin: 0.25rem 0 0.72rem;
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-bone);
+}
+
+.tap-souls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(126, 162, 194, 0.18);
+}
+
+.tap-soul {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.18rem 0.62rem;
+  background: rgba(14, 23, 34, 0.78);
+  border: 1px solid var(--slate-border);
+  border-radius: 2px;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+.tap-soul.has-thread {
+  cursor: pointer;
+  color: var(--text-bone);
+  padding-left: 0.78rem;
+  transition: background 0.15s ease;
+}
+.tap-soul.has-thread:hover {
+  background: rgba(200, 170, 110, 0.14);
+}
+.tap-thread-anchor {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #111b27;
+}
+.tap-soul-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+@media (max-width: 780px) {
+  .tap-timeline {
+    padding: 0.4rem 18px 0.6rem 24px;
+  }
+}
+
+/* Interactive 12-Month God-Season Calendar Wheel */
+.cal-wheel-svg {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 28px rgba(4, 10, 18, 0.55));
+}
+.cal-wedge {
+  cursor: pointer;
+  transition: filter 0.16s ease;
+}
+.cal-wedge:hover {
+  filter: brightness(1.28);
+}
+.cal-wedge.is-active {
+  filter: drop-shadow(0 0 8px rgba(232, 213, 168, 0.45));
+}
+
+

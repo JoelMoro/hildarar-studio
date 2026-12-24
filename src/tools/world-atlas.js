@@ -1399,7 +1399,46 @@ export function mountWorldAtlas(root, host) {
   };
   document.addEventListener('keydown', onKeyDown);
 
+  const navTarget = typeof host.consumeNav === 'function' ? host.consumeNav() : null;
+  if (navTarget) {
+    if (navTarget.realm === 'dreams') {
+      state.realm = 'dreams';
+    } else if (navTarget.placeId || navTarget.sessionNum) {
+      state.realm = 'waking';
+    }
+    if (navTarget.sessionNum) {
+      state.layers.sessions = true;
+      const s = (atlas.canonSessions || []).find((x, idx) => x.num === navTarget.sessionNum || idx + 1 === navTarget.sessionNum);
+      if (s) {
+        state.selectedType = 'session';
+        state.selectedId = s.id;
+      }
+    } else if (navTarget.placeId) {
+      state.selectedType = 'place';
+      state.selectedId = navTarget.placeId;
+    }
+    state.drawerOpen = true;
+  }
+
   renderShell();
+
+  if (navTarget && map) {
+    setTimeout(() => {
+      if (!map) return;
+      if (navTarget.sessionNum) {
+        const s = (atlas.canonSessions || []).find((x, idx) => x.num === navTarget.sessionNum || idx + 1 === navTarget.sessionNum);
+        if (s) map.flyTo(toLatLng(s.x, s.y), 0.95, { duration: 0.75 });
+      } else if (navTarget.placeId) {
+        const isDream = state.realm === 'dreams';
+        const list = isDream ? atlas.dreamPlaces : atlas.places;
+        const p = list.find((x) => x.id === navTarget.placeId);
+        if (p) {
+          const H = isDream ? 800 : atlas.mapHeight;
+          map.flyTo(toLatLng(p.x, p.y, H), isDream ? 0.55 : 1.2, { duration: 0.75 });
+        }
+      }
+    }, 120);
+  }
   return () => {
     document.removeEventListener('keydown', onKeyDown);
     closeContextMenu();

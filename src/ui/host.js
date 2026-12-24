@@ -184,11 +184,37 @@ export function createHildararHost(embeddedData = {}) {
     return loadState(STORAGE_KEYS.rollLog, []);
   }
 
+  let routerFn = null;
+  let pendingNav = null;
+
+  function registerRouter(fn) {
+    routerFn = fn;
+  }
+
+  function navigate(tab, payload = null) {
+    if (routerFn) {
+      pendingNav = payload;
+      routerFn(tab, payload);
+      return true;
+    }
+    toast('Cross-folio jump is available in the unified Hildarar Studio app.', 'info');
+    return false;
+  }
+
+  function consumeNav() {
+    const out = pendingNav;
+    pendingNav = null;
+    return out;
+  }
+
   return {
     data: embeddedData,
     keys: STORAGE_KEYS,
     on: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     toast,
+    registerRouter,
+    navigate,
+    consumeNav,
     loadSurvivors,
     saveSurvivors,
     upsertSurvivor,
