@@ -111,8 +111,10 @@ def main():
     tongues_v08 = load("tongues_v08.json")
     chronicle_timeline = load("chronicle_timeline.json")
     atlas_v1 = load("atlas_v1.json")
-    map_b64 = base64.b64encode((ROOT / "assets" / "hildarar_map.jpg").read_bytes()).decode("ascii")
-    map_data_url = f"data:image/jpeg;base64,{map_b64}"
+    wash_b64 = base64.b64encode((ROOT / "assets" / "hildarar_map_wash.webp").read_bytes()).decode("ascii")
+    ink_b64 = base64.b64encode((ROOT / "assets" / "hildarar_map_ink.webp").read_bytes()).decode("ascii")
+    wash_data_url = f"data:image/webp;base64,{wash_b64}"
+    ink_data_url = f"data:image/webp;base64,{ink_b64}"
 
     core_common = [
         ROOT / "src" / "core" / "dice.js",
@@ -199,10 +201,10 @@ def main():
     build_standalone(
         slug="world-atlas",
         title="Hildarar — Interactive World & Dream Atlas",
-        subtitle="Leaflet CRS.Simple · Calibrated Map · Cartographer Mode",
+        subtitle="Leaflet CRS.Simple · 2x Illuminated Wash & Restored Ink · Cartographer Mode",
         js_files=core_common + [ROOT / "src" / "tools" / "world-atlas.js"],
         mount_fn="mountWorldAtlas",
-        embedded_data={"meta": meta, "atlasV1": atlas_v1, "mapImageDataUrl": map_data_url},
+        embedded_data={"meta": meta, "atlasV1": atlas_v1, "mapWashDataUrl": wash_data_url, "mapInkDataUrl": ink_data_url},
         extra_css=leaflet_css,
         extra_head_js=leaflet_js,
     )

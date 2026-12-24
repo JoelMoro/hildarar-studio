@@ -1,4 +1,4 @@
-const CACHE = 'hildarar-studio-v0.4.1';
+const CACHE = 'hildarar-studio-v0.5';
 const ASSETS = [
   './',
   './index.html',
@@ -22,7 +22,8 @@ const ASSETS = [
   './src/tools/name-forge.js',
   './src/tools/chronicle-timeline.js',
   './src/tools/world-atlas.js',
-  './assets/hildarar_map.jpg',
+  './assets/hildarar_map_wash.webp',
+  './assets/hildarar_map_ink.webp',
   './data/meta.json',
   './data/ships_v2.json',
   './data/gift_rules.json',

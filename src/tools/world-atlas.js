@@ -10,7 +10,8 @@ const COORD_OVERRIDES_KEY = 'hildarar_studio_atlas_overrides_v04';
 
 export function mountWorldAtlas(root, host) {
   const rawAtlas = host.data.atlasV1 || { mapWidth: 1130, mapHeight: 1600, kmPerPixel: 2.7862, eras: [], places: [], regions: [], routes: [], dreamPlaces: [], dreamRoutes: [] };
-  const mapImgSrc = host.data.mapImageDataUrl || './assets/hildarar_map.jpg';
+  const washImgSrc = host.data.mapWashDataUrl || './assets/hildarar_map_wash.webp';
+  const inkImgSrc = host.data.mapInkDataUrl || './assets/hildarar_map_ink.webp';
 
   // Apply any Cartographer Mode coordinate overrides saved locally
   const savedOverrides = host.loadState(COORD_OVERRIDES_KEY, {});
@@ -21,6 +22,7 @@ export function mountWorldAtlas(root, host) {
 
   const state = {
     realm: 'waking', // 'waking' | 'dreams'
+    mapStyle: 'wash', // 'wash' | 'ink'
     layers: {
       settlements: true,
       ruins: true,
@@ -44,6 +46,7 @@ export function mountWorldAtlas(root, host) {
   };
 
   let map = null;
+  let baseOverlay = null;
   let layerGroups = {};
 
   function toLatLng(x, y, h = atlas.mapHeight) {
@@ -135,6 +138,9 @@ export function mountWorldAtlas(root, host) {
                 ].map(([k, lbl]) => `<label class="row" style="font-size:0.78rem;"><input type="checkbox" data-layer="${k}" ${state.layers[k] ? 'checked' : ''} /> ${lbl}</label>`).join('')}
               </div>
               <div class="row">
+                <button class="sm ${state.mapStyle === 'wash' ? 'primary' : ''}" data-style="wash">Illuminated Wash</button>
+                <button class="sm ${state.mapStyle === 'ink' ? 'primary' : ''}" data-style="ink">Restored Ink</button>
+                <span style="opacity:0.35;">|</span>
                 <button class="sm" data-cam="sw">SouthWest</button>
                 <button class="sm" data-cam="range">Great Range</button>
                 <button class="sm" data-cam="east">East</button>
@@ -237,10 +243,11 @@ export function mountWorldAtlas(root, host) {
     });
 
     if (isWaking) {
-      L.imageOverlay(mapImgSrc, bounds, { className: 'hildarar-parchment-overlay' }).addTo(map);
+      baseOverlay = L.imageOverlay(state.mapStyle === 'wash' ? washImgSrc : inkImgSrc, bounds).addTo(map);
       // Focus cleanly on the active SouthWest + Great Range theater initially
       map.setView(toLatLng(360, 1050, H), 0.25);
     } else {
+      baseOverlay = null;
       map.fitBounds(bounds);
     }
 
@@ -631,12 +638,20 @@ export function mountWorldAtlas(root, host) {
 
     root.querySelector('#at-search')?.addEventListener('input', (e) => { state.search = e.target.value; refreshSidebar(); });
 
+    root.querySelectorAll('[data-style]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.mapStyle = b.dataset.style;
+        root.querySelectorAll('[data-style]').forEach((x) => x.classList.toggle('primary', x.dataset.style === state.mapStyle));
+        if (baseOverlay) baseOverlay.setUrl(state.mapStyle === 'wash' ? washImgSrc : inkImgSrc);
+      });
+    });
+
     const cams = {
       sw: [275, 1080, 0.75],
       range: [500, 960, 0.75],
       east: [710, 1020, 0.25],
       north: [560, 500, 0.0],
-      full: [565, 800, -0.75],
+      full: [565, 800, -1.25],
     };
     root.querySelectorAll('[data-cam]').forEach((b) => {
       b.addEventListener('click', () => {
