@@ -5,6 +5,91 @@ function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// Render *italic* canonical book/tale titles safely after HTML-escaping
+function formatCanon(str) {
+  return esc(str)
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+// Hand-drawn woodcut-inspired SVG cartographic glyphs (replaces generic web circles)
+function placeGlyphSvg(kind, isFallenRuin) {
+  if (kind === 'dream') {
+    return `<svg width="18" height="18" viewBox="0 0 20 20"><polygon points="10,1 12.4,7.6 19,10 12.4,12.4 10,19 7.6,12.4 1,10 7.6,7.6" fill="#d4af37" stroke="#18122b" stroke-width="1.2"/></svg>`;
+  }
+  if (kind === 'capital') {
+    // Engraved eight-point cartographic capital star with crimson heart
+    return `<svg width="20" height="20" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="#f5eede" fill-opacity="0.88" stroke="#1c1814" stroke-width="1.3"/>
+      <polygon points="12,3 14,9.2 20.5,12 14,14.8 12,21 10,14.8 3.5,12 10,9.2" fill="#8f2d1e" stroke="#1c1814" stroke-width="0.9"/>
+      <circle cx="12" cy="12" r="2.2" fill="#f5dfad"/>
+    </svg>`;
+  }
+  if (kind === 'ruin') {
+    if (isFallenRuin) {
+      // Ghostly broken diamond spire
+      return `<svg width="16" height="16" viewBox="0 0 20 20">
+        <polygon points="10,2 17,10 10,18 3,10" fill="none" stroke="#7a2a20" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <line x1="7" y1="7" x2="13" y2="13" stroke="#7a2a20" stroke-width="1.1"/>
+        <line x1="13" y1="7" x2="7" y2="13" stroke="#7a2a20" stroke-width="1.1"/>
+      </svg>`;
+    }
+    return `<svg width="18" height="18" viewBox="0 0 22 22">
+      <polygon points="11,2 19,11 11,20 3,11" fill="#8f2d1e" stroke="#1c1814" stroke-width="1.2"/>
+      <circle cx="11" cy="11" r="2.6" fill="#f5dfad"/>
+    </svg>`;
+  }
+  if (kind === 'port') {
+    // Engraved anchor/harbor ring
+    return `<svg width="16" height="16" viewBox="0 0 20 20">
+      <circle cx="10" cy="10" r="6" fill="#f5eede" stroke="#2b4e6e" stroke-width="1.5"/>
+      <circle cx="10" cy="10" r="2.3" fill="#2b4e6e"/>
+    </svg>`;
+  }
+  if (kind === 'landmark') {
+    // Engraved obelisk / monolith diamond
+    return `<svg width="16" height="16" viewBox="0 0 20 20">
+      <polygon points="10,2 15,16 10,13.5 5,16" fill="#5d4a8a" stroke="#1c1814" stroke-width="1.1"/>
+    </svg>`;
+  }
+  // Standard walled city: double-ring antique town seal
+  return `<svg width="15" height="15" viewBox="0 0 18 18">
+    <circle cx="9" cy="9" r="5.5" fill="#f5eede" stroke="#1c1814" stroke-width="1.4"/>
+    <circle cx="9" cy="9" r="2.2" fill="#1c1814"/>
+  </svg>`;
+}
+
+// 3-Tier Semantic Zoom Importance:
+// Tier 1 (Continental): Major Capitals (visible even fully zoomed out)
+// Tier 2 (Regional): Key Cities, Major Ruins & Iconic Landmarks (appear at mid zoom)
+// Tier 3 (Local): Towns, Ports & Frontier Places (appear as you zoom in closer)
+const TIER_2_IDS = new Set([
+  'palus', 'crucis', 'floris', 'fines', 'anavis', 'panum', 'harha', 'vadrum', 'naaqus',
+  'hugh_moldhur', 'hugh_darhur', 'iria', 'pharos', 'kuranos', 'five_dark_steps', 'ratre_castle'
+]);
+const MAJOR_REGIONS = new Set([
+  'Godless Ocean', 'Grotos Ocean', 'Torean Sea', 'The Great Range', 'Blue Desert', 'The Cold Wastes', 'Free Plains'
+]);
+
+function getPlaceTier(p, eraYear) {
+  // Living Pristine capitals in 500 ATG elevate to Tier 1!
+  if (p.kind === 'ruin' && p.ruined && eraYear < p.ruined) return 1;
+  if (p.kind === 'capital') return 1;
+  if (TIER_2_IDS.has(p.id)) return 2;
+  return 3;
+}
+
+const COMPASS_ROSE_SVG = `<svg width="68" height="68" viewBox="0 0 80 80">
+  <circle cx="40" cy="40" r="34" fill="rgba(245,238,222,0.45)" stroke="#1c1814" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <circle cx="40" cy="40" r="26" fill="none" stroke="#1c1814" stroke-width="0.7"/>
+  <polygon points="40,14 45,35 40,40 35,35" fill="#8f2d1e" stroke="#1c1814" stroke-width="0.8"/>
+  <polygon points="40,66 45,45 40,40 35,45" fill="#1c1814"/>
+  <polygon points="66,40 45,35 40,40 45,45" fill="#1c1814"/>
+  <polygon points="14,40 35,35 40,40 35,45" fill="#f5eede" stroke="#1c1814" stroke-width="0.8"/>
+  <circle cx="40" cy="40" r="3" fill="#f5dfad" stroke="#1c1814" stroke-width="0.9"/>
+  <text x="40" y="12" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#1c1814">N</text>
+</svg>`;
+
 const CUSTOM_PINS_KEY = 'hildarar_studio_atlas_pins_v04';
 const COORD_OVERRIDES_KEY = 'hildarar_studio_atlas_overrides_v04';
 
@@ -112,6 +197,7 @@ export function mountWorldAtlas(root, host) {
       <div class="atlas-stage ${state.drawerOpen ? '' : 'drawer-closed'}" id="atlas-stage">
         <!-- FULL-VIEWPORT LEAFLET CANVAS -->
         <div id="hildarar-leaflet-map" class="atlas-map-wrap ${isWaking ? '' : 'dream-realm'}"></div>
+        ${isWaking ? `<div class="atlas-compass-rose" aria-hidden="true">${COMPASS_ROSE_SVG}</div>` : ''}
 
         <!-- FLOATING TOP HUD -->
         <div class="atlas-hud-top">
@@ -205,14 +291,22 @@ export function mountWorldAtlas(root, host) {
     if (!map) return;
     const el = map.getContainer();
     const z = map.getZoom();
-    el.classList.remove('zoom-far', 'zoom-mid', 'zoom-near');
-    if (z < -0.25) el.classList.add('zoom-far');
-    else if (z < 0.45) el.classList.add('zoom-mid');
-    else el.classList.add('zoom-near');
+    el.classList.remove('zoom-continental', 'zoom-regional', 'zoom-local');
+    let tierLabel = 'Local';
+    if (z < 0.0) {
+      el.classList.add('zoom-continental');
+      tierLabel = 'Continental (Capitals)';
+    } else if (z < 0.6) {
+      el.classList.add('zoom-regional');
+      tierLabel = 'Regional';
+    } else {
+      el.classList.add('zoom-local');
+      tierLabel = 'Local (All Places)';
+    }
 
     const readout = root.querySelector('#at-coord-readout');
     if (readout) {
-      readout.textContent = `Zoom ${z.toFixed(2)} ${state.lastClickCoord ? `· (${state.lastClickCoord.x}, ${state.lastClickCoord.y})` : ''}`;
+      readout.textContent = `${tierLabel} · ${z.toFixed(2)}× ${state.lastClickCoord ? `· (${state.lastClickCoord.x}, ${state.lastClickCoord.y})` : ''}`;
     }
   }
 
@@ -293,9 +387,10 @@ export function mountWorldAtlas(root, host) {
         L.polyline(lls, { color: '#8a6cc8', weight: 2, dashArray: '6,6', opacity: 0.65 }).addTo(layerGroups.routes);
       }
       for (const p of atlas.dreamPlaces) {
+        const isSel = state.selectedId === p.id;
         const icon = L.divIcon({
           className: 'hl-marker',
-          html: `<div class="hl-pin-wrap"><div class="hl-dot dream ${state.selectedId === p.id ? 'selected' : ''}"></div><div class="hl-label dream">${esc(p.name)}</div></div>`,
+          html: `<div class="hl-pin-wrap ${isSel ? 'is-selected' : ''}"><div class="hl-glyph">${placeGlyphSvg('dream', false)}</div><div class="hl-ink-label dream">${esc(p.name)}</div></div>`,
           iconSize: [0, 0],
         });
         const m = L.marker(toLatLng(p.x, p.y, 800), { icon }).addTo(layerGroups.settlements);
@@ -306,16 +401,16 @@ export function mountWorldAtlas(root, host) {
 
     const placeMap = Object.fromEntries(atlas.places.map((p) => [p.id, p]));
 
-    // Roads, Passes & Sea Lanes (fade routes whose endpoints aren't founded yet in early eras)
+    // Roads, Passes & Sea Lanes (soft antique engraved hairlines)
     if (state.layers.routes) {
       for (const rt of atlas.routes) {
         const pts = rt.points.map((id) => placeMap[id]).filter(Boolean);
         if (pts.length < 2) continue;
         const activeInEra = pts.some((p) => era.year >= (p.founded || 0) && (!p.ruined || era.year < p.ruined));
         const lls = pts.map((p) => toLatLng(p.x, p.y));
-        const color = rt.kind === 'sea' ? '#3d6ea3' : rt.kind === 'pass' ? '#a67642' : '#7a3f24';
-        const dashArray = rt.kind === 'sea' ? '7,6' : rt.kind === 'pass' ? '4,4' : null;
-        L.polyline(lls, { color, weight: rt.kind === 'road' ? 2.5 : 2, dashArray, opacity: activeInEra ? 0.72 : 0.14 })
+        const color = rt.kind === 'sea' ? '#365a7a' : rt.kind === 'pass' ? '#8c6236' : '#6b3a24';
+        const dashArray = rt.kind === 'sea' ? '5,6' : rt.kind === 'pass' ? '3,4' : 'none';
+        L.polyline(lls, { color, weight: rt.kind === 'road' ? 1.6 : 1.35, dashArray, opacity: activeInEra ? 0.52 : 0.1 })
           .bindTooltip(rt.name, { sticky: true })
           .addTo(layerGroups.routes);
       }
@@ -324,16 +419,17 @@ export function mountWorldAtlas(root, host) {
     // Regions, Seas & Mountains
     if (state.layers.regions) {
       for (const reg of atlas.regions) {
+        const isMajor = MAJOR_REGIONS.has(reg.name);
         const icon = L.divIcon({
           className: 'hl-marker',
-          html: `<div class="hl-pin-wrap"><span class="hl-region-lbl ${reg.kind}">${esc(reg.name)}</span></div>`,
+          html: `<div class="hl-pin-wrap ${isMajor ? '' : 'hl-reg-minor'}"><span class="hl-region-lbl ${reg.kind}">${esc(reg.name)}</span></div>`,
           iconSize: [0, 0],
         });
         L.marker(toLatLng(reg.x, reg.y), { icon, interactive: false }).addTo(layerGroups.regions);
       }
     }
 
-    // Settlements & Ancient Pristine Ruins
+    // Settlements & Ancient Pristine Ruins (3-Tier Semantic Zoom + Woodcut SVG Glyphs)
     for (const p of atlas.places) {
       const isRuin = p.kind === 'ruin';
       if (isRuin && !state.layers.ruins) continue;
@@ -342,17 +438,18 @@ export function mountWorldAtlas(root, host) {
       const existsYet = era.year >= (p.founded || 0);
       const isFallenRuin = Boolean(p.ruined && era.year >= p.ruined);
       const isSel = state.selectedId === p.id;
-      const dotClass = isRuin ? (isFallenRuin ? 'ruin-fallen' : 'capital') : p.kind;
+      const tier = getPlaceTier(p, era.year);
+      const glyphKind = isRuin ? (isFallenRuin ? 'ruin' : 'capital') : p.kind;
       const lblClass = isRuin ? (isFallenRuin ? 'ruin ruin-fallen' : 'capital') : p.kind;
-      const wrapClass = `${isFallenRuin ? 'is-fallen' : ''} ${isSel ? 'is-selected' : ''}`;
-      const wrapOpacity = !existsYet ? 'opacity:0.16;' : isFallenRuin ? '' : 'opacity:1;';
+      const wrapClass = `hl-tier-${tier} ${isFallenRuin ? 'is-fallen' : ''} ${isSel ? 'is-selected' : ''}`;
+      const wrapOpacity = !existsYet ? 'opacity:0.15;' : isFallenRuin ? '' : '';
       const displayName = isFallenRuin ? `† ${p.name}` : p.name;
 
       const icon = L.divIcon({
         className: 'hl-marker',
         html: `<div class="hl-pin-wrap ${wrapClass}" style="${wrapOpacity}">
-          <div class="hl-dot ${dotClass} ${isSel ? 'selected' : ''}"></div>
-          <div class="hl-label ${lblClass}">${esc(displayName)}</div>
+          <div class="hl-glyph">${placeGlyphSvg(glyphKind, isFallenRuin)}</div>
+          <div class="hl-ink-label ${lblClass}">${esc(displayName)}</div>
         </div>`,
         iconSize: [0, 0],
       });
@@ -623,7 +720,7 @@ export function mountWorldAtlas(root, host) {
             <div>
               <div class="eyebrow" style="color:var(--cinnabar); margin-bottom:0.35rem;">Explicit in the Tales</div>
               <ul style="margin:0; padding-left:1.1rem; font-family:var(--font-body); font-size:0.98rem; line-height:1.5; display:flex; flex-direction:column; gap:0.35rem;">
-                ${selected.explicit.map((line) => `<li>${esc(line)}</li>`).join('')}
+                ${selected.explicit.map((line) => `<li>${formatCanon(line)}</li>`).join('')}
               </ul>
             </div>
           ` : ''}
@@ -632,7 +729,7 @@ export function mountWorldAtlas(root, host) {
             <div class="inline-panel" style="border-left:2px solid var(--ochre);">
               <div class="eyebrow" style="margin-bottom:0.3rem;">Implicit in the Literature</div>
               <ul style="margin:0; padding-left:1.1rem; font-family:var(--font-body); font-style:italic; font-size:0.95rem; color:var(--ink-soft); line-height:1.48; display:flex; flex-direction:column; gap:0.28rem;">
-                ${selected.implicit.map((line) => `<li>${esc(line)}</li>`).join('')}
+                ${selected.implicit.map((line) => `<li>${formatCanon(line)}</li>`).join('')}
               </ul>
             </div>
           ` : ''}

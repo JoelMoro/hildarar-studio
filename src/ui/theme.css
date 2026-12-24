@@ -493,34 +493,77 @@ tbody tr:hover { background: rgba(154, 116, 72, 0.06); }
   background: radial-gradient(circle at 50% 45%, #221b38 0%, #0e0b18 100%);
 }
 
-/* Floating Editorial HUD (Top-Left) */
+/* Floating Editorial HUD — Ultra-Slim Engraved Cartographer Ribbon */
 .atlas-hud-top {
   position: absolute;
-  top: 14px;
-  left: 54px;
-  right: 455px;
+  top: 12px;
+  left: 52px;
+  right: 452px;
   z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   pointer-events: none;
   transition: right 0.22s ease;
 }
 .atlas-stage.drawer-closed .atlas-hud-top {
-  right: 120px;
+  right: 126px;
 }
 .atlas-hud-group {
   pointer-events: auto;
-  background: rgba(251, 248, 241, 0.93);
-  backdrop-filter: blur(6px);
-  border: 1px solid var(--hairline-strong);
-  padding: 0.35rem 0.55rem;
+  background: rgba(247, 242, 231, 0.88);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(28, 24, 20, 0.24);
+  padding: 0.24rem 0.42rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  box-shadow: 0 4px 16px rgba(28, 24, 20, 0.12);
+  gap: 0.3rem;
+}
+.atlas-hud-group button.sm {
+  min-height: 24px;
+  padding: 0.12rem 0.48rem;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: transparent;
+  border-color: transparent;
+}
+.atlas-hud-group button.sm:hover {
+  background: rgba(28, 24, 20, 0.08);
+  border-color: rgba(28, 24, 20, 0.2);
+}
+.atlas-hud-group button.sm.primary {
+  background: var(--ink);
+  color: #f6f1e6;
+  border-color: var(--ink);
+}
+.atlas-hud-group button.sm.accent {
+  background: var(--cinnabar);
+  color: #fff;
+  border-color: var(--cinnabar);
+}
+
+/* Engraved Antique Compass Rose & Scale Watermark */
+.atlas-compass-rose {
+  position: absolute;
+  bottom: 76px;
+  left: 16px;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0.72;
+  filter: drop-shadow(0 1px 2px rgba(244, 235, 215, 0.8));
+}
+
+/* Map subtle aged vignette edge */
+.atlas-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: inset 0 0 55px rgba(28, 22, 16, 0.16);
 }
 
 /* Floating Bottom Era & Route Dock */
@@ -591,55 +634,138 @@ tbody tr:hover { background: rgba(154, 116, 72, 0.06); }
   .atlas-hud-bottom { right: 14px; }
 }
 
-/* Leaflet Marker & Region Styling */
+/* Hand-Inked Woodcut Cartography Markers & Typography (Zero Boxy Pills!) */
 .hl-marker { background: transparent; border: none; }
-.hl-pin-wrap { display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%); pointer-events: auto; }
-.hl-dot {
-  width: 10px; height: 10px; border-radius: 50%;
-  background: #1c1814; border: 2px solid #fbf8f1;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-  transition: transform 0.14s ease;
+.hl-pin-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  transition: opacity 0.25s ease, transform 0.16s ease;
 }
-.hl-pin-wrap:hover .hl-dot { transform: scale(1.3); }
-.hl-dot.capital { width: 13px; height: 13px; background: var(--cinnabar); border: 2px solid #f7e3b5; }
-.hl-dot.ruin { width: 11px; height: 11px; border-radius: 1px; transform: rotate(45deg); background: var(--cinnabar); border: 1.5px solid #fbf8f1; }
-.hl-dot.ruin-fallen { width: 10px; height: 10px; border-radius: 1px; transform: rotate(45deg); background: rgba(120, 42, 32, 0.35); border: 1.5px dashed #7a2a20; box-shadow: none; }
-.hl-dot.landmark { width: 10px; height: 10px; background: var(--dusk); border: 1.5px solid #fbf8f1; }
-.hl-dot.dream { width: 11px; height: 11px; background: #d4af37; border: 2px solid #1b1430; box-shadow: 0 0 8px rgba(212, 175, 55, 0.7); }
-.hl-dot.selected { box-shadow: 0 0 0 3px var(--cinnabar), 0 2px 8px rgba(0,0,0,0.5); }
-
-.hl-pin-wrap.is-fallen { opacity: 0.48; transition: opacity 0.16s ease; }
+.hl-pin-wrap:hover { z-index: 900 !important; }
+.hl-pin-wrap:hover .hl-glyph { transform: scale(1.22); }
+.hl-pin-wrap.is-selected .hl-glyph {
+  transform: scale(1.26);
+  filter: drop-shadow(0 0 4px rgba(143, 45, 30, 0.7));
+}
+.hl-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  filter: drop-shadow(0 1px 1.5px rgba(244, 235, 215, 0.95));
+}
+.hl-pin-wrap.is-fallen { opacity: 0.46; }
 .hl-pin-wrap.is-fallen:hover, .hl-pin-wrap.is-fallen.is-selected { opacity: 1; }
 
-.hl-label {
-  margin-top: 2px; padding: 0 5px;
-  background: rgba(251, 248, 241, 0.88);
-  border: 1px solid rgba(28, 24, 20, 0.2);
-  color: #1c1814;
+/* Pure Floating Hand-Inked Lettering (No Boxes, No Borders!) */
+.hl-ink-label {
+  margin-top: 1px;
+  color: #1b1611;
   font-family: var(--font-heading);
-  font-size: 12px; font-weight: 700; white-space: nowrap;
-  transition: opacity 0.18s ease;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  line-height: 1.05;
+  text-shadow:
+    -1.2px -1.2px 0 rgba(245, 238, 222, 0.94),
+     1.2px -1.2px 0 rgba(245, 238, 222, 0.94),
+    -1.2px  1.2px 0 rgba(245, 238, 222, 0.94),
+     1.2px  1.2px 0 rgba(245, 238, 222, 0.94),
+     0      0     6px rgba(245, 238, 222, 0.92);
+  transition: color 0.15s ease;
 }
-.hl-label.ruin { color: #7a2114; letter-spacing: 0.03em; }
-.hl-label.ruin-fallen { color: #6e352c; font-style: italic; background: rgba(246, 242, 233, 0.72); border-style: dashed; }
-.hl-label.dream { background: rgba(20, 15, 36, 0.88); border-color: rgba(212, 175, 55, 0.45); color: #f4efe2; }
+.hl-pin-wrap:hover .hl-ink-label,
+.hl-pin-wrap.is-selected .hl-ink-label {
+  color: var(--cinnabar);
+}
+.hl-ink-label.capital {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #16110c;
+}
+.hl-ink-label.ruin {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: #6f2218;
+}
+.hl-ink-label.ruin-fallen {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  color: #6b352c;
+}
+.hl-ink-label.landmark {
+  font-style: italic;
+  font-size: 12.5px;
+  color: #3f3159;
+}
+.hl-ink-label.dream {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: #f4e9cf;
+  text-shadow: 0 1px 6px rgba(10, 8, 20, 0.95), 0 0 10px rgba(20, 15, 36, 0.9);
+}
 
+/* Engraved Antique Region, Sea & Mountain Calligraphic Labels */
 .hl-region-lbl {
-  font-family: var(--font-heading); font-style: italic; font-weight: 700; font-size: 13px;
-  white-space: nowrap; text-shadow: 0 0 4px #f3ede0, 0 0 6px #f3ede0;
-  pointer-events: none; opacity: 0.85;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.68;
+  text-shadow: 0 0 6px rgba(243, 236, 220, 0.85);
 }
-.hl-region-lbl.water { color: #2b557c; }
-.hl-region-lbl.mountain { color: #4d3e30; }
-.hl-region-lbl.land { color: #634d34; }
+.hl-region-lbl.water { color: #2b4e6e; text-shadow: 0 0 6px rgba(206, 220, 227, 0.9); }
+.hl-region-lbl.mountain { color: #47392b; font-size: 12.5px; letter-spacing: 0.16em; }
+.hl-region-lbl.land { color: #5c4830; font-size: 12.5px; letter-spacing: 0.18em; }
 
-.zoom-far .hl-label.city,
-.zoom-far .hl-label.port,
-.zoom-far .hl-label.landmark,
-.zoom-far .hl-label.ruin { opacity: 0; pointer-events: none; }
-.zoom-far .hl-pin-wrap:hover .hl-label { opacity: 1; }
-.zoom-mid .hl-label.port { opacity: 0; }
-.zoom-mid .hl-pin-wrap:hover .hl-label { opacity: 1; }
+/* 3-Tier Semantic Zoom Hierarchy (Continental -> Regional -> Local) */
+.zoom-continental .hl-tier-2,
+.zoom-continental .hl-tier-3,
+.zoom-continental .hl-reg-minor {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.zoom-regional .hl-tier-3 {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* Selected pin always stays visible regardless of zoom tier */
+.hl-pin-wrap.is-selected {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Restyle Leaflet's +/- zoom buttons to antique engraved parchment */
+.leaflet-bar {
+  border: 1px solid rgba(28, 24, 20, 0.28) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 2px 8px rgba(28, 24, 20, 0.12) !important;
+}
+.leaflet-bar a {
+  background-color: rgba(247, 242, 231, 0.92) !important;
+  color: #1c1814 !important;
+  border-bottom-color: rgba(28, 24, 20, 0.18) !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+}
+.leaflet-bar a:hover {
+  background-color: #e6dcc6 !important;
+}
 
 /* Archival Matted Dossier Plate — 100% Uncropped for Portrait & Landscape Art */
 .dossier-plate-card {
