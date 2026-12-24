@@ -24,7 +24,7 @@ const STANDALONE_CARDS = [
   { slug: 'naval-combat-v2', title: 'Naval Combat V2 Table', tag: 'NEW', desc: 'Interactive 75-shield hex map, all 6 canonical ships, Wind Shift, Sky Rating 0–4, 8-step round tracker, Spur/Ram & Volley resolvers.' },
   { slug: 'equipment-workshop', title: 'Armour, Bag & Weapon Workshop', tag: 'UPGRADED v1.0.0', desc: 'Unifies Armour Builder (v0.7.3 → v1.0.0), Bag/Burden Slot Workshop & Playtest Weapon Upgrades linked to Survivor ST.' },
   { slug: 'combat-maneuvers', title: 'Combat Maneuvers & Wounding', tag: 'UPGRADED v1.0.0', desc: 'TRPG 1.0.0 Combat Maneuvers, live 3d6 Hit Location, DR, Blunt Trauma, Wounding Multipliers, Shock & Bleeding.' },
-  { slug: 'sacred-decks', title: 'Sacred Decks & Fortune-Telling', tag: 'UPGRADED (6 ED)', desc: 'All 50 Elder Gods cards across 6 Deck Editions, Circle of Five / Shield Path / Twins spreads & Gods Rolls (6d6).' },
+  { slug: 'sacred-decks', title: 'Sacred Decks & Fortune-Telling', tag: 'UPGRADED (5 ED)', desc: 'All 50 Elder Gods cards across 5 Deck Editions, Circle of Five / Shield Path / Twins spreads & Gods Rolls (6d6).' },
   { slug: 'name-forge', title: 'Tongues & Name Forge 2.0', tag: 'UPGRADED v0.8', desc: 'All 6 Hildarar Tongues, curated reservoirs, Silver Tongue zero-stop checker & canonical sound-change chain.' },
   { slug: 'chronicle-timeline', title: 'Chronicle of Tales & Sessions', tag: 'UNIFIED', desc: 'Merges Hildarar Timeline (0–3821 ATG), Calendar/ATG-ATF converter & all 9 Canon Table Sessions (3379–3422 ATG).' },
 ];
@@ -33,7 +33,7 @@ function renderOfflineDownloads(root, meta) {
   root.innerHTML = `
     <div class="card card-hakkak stack">
       <div class="card-header">
-        <h2>Standalone Offline HTML Downloads (All 8 Tools)</h2>
+        <h2>Standalone Offline HTML Downloads (All ${STANDALONE_CARDS.length} Tools)</h2>
         <span class="badge">${meta.ruleset} · ${meta.navalRules}</span>
       </div>
       <p>Every tool in Hildarar Studio is compiled into a <strong>zero-dependency single-file <code>.html</code></strong>. Download any file below to double-click offline on any computer, send over WhatsApp, or archive in Google Drive:</p>

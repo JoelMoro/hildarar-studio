@@ -113,7 +113,7 @@ export function mountSacredDecks(root, host) {
           <div class="card-header">
             <div>
               <h2>Sacred Cards of the Elder Gods &amp; Laying of Fate</h2>
-              <div class="muted">50 Canonical Cards across all 6 Deck Editions · ${esc(ed.desc)}</div>
+              <div class="muted">50 Canonical Cards across ${data.editions.length} Deck Editions · ${esc(ed.desc)}</div>
             </div>
             <div class="row">
               <select id="sd-edition">

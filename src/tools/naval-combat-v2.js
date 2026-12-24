@@ -144,7 +144,7 @@ export function mountNavalCombat(root, host) {
           <polygon points="18,0 -12,-10 -8,0 -12,10" fill="${color}" stroke="${isSel ? '#1f1b17' : '#fff'}" stroke-width="${isSel ? 2.8 : 1.2}" />
           <circle cx="0" cy="0" r="3" fill="#fff" />
         </g>
-        <text x="${x}" y="${y - 16}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f1b17" pointer-events="none">${esc(sh.name.slice(0, 14))}</text>
+        <text x="${x}" y="${y - 16}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1f1b17" stroke="#e9f1f3" stroke-width="2.6" paint-order="stroke" pointer-events="none">${esc(sh.name.replace(/\s*\([^)]*\)/, '').trim())}</text>
         ${sh.fireStage > 0 ? `<circle cx="${x + 14}" cy="${y - 11}" r="4.5" fill="#e65100" stroke="#fff" stroke-width="1" />` : ''}
         ${sh.leaks > 0 ? `<circle cx="${x - 14}" cy="${y - 11}" r="4.5" fill="#1e88e5" stroke="#fff" stroke-width="1" />` : ''}
       `;

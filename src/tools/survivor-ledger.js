@@ -160,7 +160,7 @@ export function mountSurvivorLedger(root, host) {
               `).join('')}
               <div class="stat-box"><div class="lbl">Basic Lift</div><div class="val">${bl} kg</div></div>
               <div class="stat-box"><div class="lbl">Speed</div><div class="val">${speed}</div></div>
-              <div class="stat-box"><div class="lbl">Encumbrance</div><div class="val" style="font-size:0.86rem;">${enc.name} (${enc.dodgeMod})</div></div>
+              <div class="stat-box"><div class="lbl">Encumb.</div><div class="val" style="font-size:0.86rem;">${enc.name} (${enc.dodgeMod})</div></div>
             </div>
 
             <div class="grid-2">
@@ -169,13 +169,17 @@ export function mountSurvivorLedger(root, host) {
                   <strong>Vitality (HP &amp; FP)</strong>
                   <label class="row" style="font-size:0.78rem;">Gear kg <input type="number" step="0.5" id="inp-weight" value="${active.gearWeightKg || 0}" style="width:65px; min-height:28px;" /></label>
                 </div>
-                <div class="row">
-                  <span class="badge danger">HP ${a.currentHP} / ${a.HP}</span>
-                  <button class="sm" data-delta-hp="-1">-1</button>
-                  <button class="sm" data-delta-hp="1">+1</button>
-                  <span class="badge ok" style="margin-left:0.4rem;">FP ${a.currentFP} / ${a.FP}</span>
-                  <button class="sm" data-delta-fp="-1">-1</button>
-                  <button class="sm" data-delta-fp="1">+1</button>
+                <div class="row space-between">
+                  <div class="row">
+                    <span class="badge danger">HP ${a.currentHP} / ${a.HP}</span>
+                    <button class="sm" data-delta-hp="-1">-1</button>
+                    <button class="sm" data-delta-hp="1">+1</button>
+                  </div>
+                  <div class="row">
+                    <span class="badge ok">FP ${a.currentFP} / ${a.FP}</span>
+                    <button class="sm" data-delta-fp="-1">-1</button>
+                    <button class="sm" data-delta-fp="1">+1</button>
+                  </div>
                 </div>
               </div>
 

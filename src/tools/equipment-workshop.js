@@ -68,7 +68,7 @@ export function mountEquipmentWorkshop(root, host) {
     const bagItemsWeight = state.bagItems.reduce((acc, it) => acc + (Number(it.weightKg) || 0), 0);
     const totalGearKg = Number((armour.totalWeight + (bag?.weightKg || 0) + bagItemsWeight).toFixed(2));
     const enc = calcEncumbrance(state.st, totalGearKg);
-    const coins = bpToCoins(armour.totalCostBp + (bag?.costBp || 0));
+    const coins = bpToCoins(armour.totalCostBp);
 
     root.innerHTML = `
       <div class="stack">
