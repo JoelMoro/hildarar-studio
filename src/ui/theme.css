@@ -484,6 +484,29 @@ tbody tr:hover { background: rgba(176, 132, 88, 0.07); }
   background: #9c2b1a;
   border: 1.5px solid #fcf9f2;
 }
+.hl-dot.ruin-fallen {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: rgba(120, 42, 32, 0.35);
+  border: 1.5px dashed #7a2a20;
+  box-shadow: none;
+}
+.hl-pin-wrap.is-fallen {
+  opacity: 0.5;
+  transition: opacity 0.16s ease;
+}
+.hl-pin-wrap.is-fallen:hover,
+.hl-pin-wrap.is-fallen.is-selected {
+  opacity: 1;
+}
+.hl-label.ruin-fallen {
+  color: #6e352c;
+  font-style: italic;
+  background: rgba(243, 237, 224, 0.72);
+  border-style: dashed;
+}
 .hl-dot.landmark {
   width: 11px;
   height: 11px;

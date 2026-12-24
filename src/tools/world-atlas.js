@@ -300,14 +300,16 @@ export function mountWorldAtlas(root, host) {
 
     const placeMap = Object.fromEntries(atlas.places.map((p) => [p.id, p]));
 
-    // Roads, Passes & Sea Lanes
+    // Roads, Passes & Sea Lanes (fade routes whose endpoints aren't founded yet in early eras)
     if (state.layers.routes) {
       for (const rt of atlas.routes) {
-        const lls = rt.points.map((id) => placeMap[id]).filter(Boolean).map((p) => toLatLng(p.x, p.y));
-        if (lls.length < 2) continue;
+        const pts = rt.points.map((id) => placeMap[id]).filter(Boolean);
+        if (pts.length < 2) continue;
+        const activeInEra = pts.some((p) => era.year >= (p.founded || 0) && (!p.ruined || era.year < p.ruined));
+        const lls = pts.map((p) => toLatLng(p.x, p.y));
         const color = rt.kind === 'sea' ? '#3d6ea3' : rt.kind === 'pass' ? '#a67642' : '#7a3f24';
         const dashArray = rt.kind === 'sea' ? '7,6' : rt.kind === 'pass' ? '4,4' : null;
-        L.polyline(lls, { color, weight: rt.kind === 'road' ? 2.5 : 2, dashArray, opacity: 0.72 })
+        L.polyline(lls, { color, weight: rt.kind === 'road' ? 2.5 : 2, dashArray, opacity: activeInEra ? 0.72 : 0.14 })
           .bindTooltip(rt.name, { sticky: true })
           .addTo(layerGroups.routes);
       }
@@ -332,12 +334,19 @@ export function mountWorldAtlas(root, host) {
       if (!isRuin && !state.layers.settlements) continue;
 
       const existsYet = era.year >= (p.founded || 0);
+      const isFallenRuin = Boolean(p.ruined && era.year >= p.ruined);
       const isSel = state.selectedId === p.id;
+      const dotClass = isRuin ? (isFallenRuin ? 'ruin-fallen' : 'capital') : p.kind;
+      const lblClass = isRuin ? (isFallenRuin ? 'ruin ruin-fallen' : 'capital') : p.kind;
+      const wrapClass = `${isFallenRuin ? 'is-fallen' : ''} ${isSel ? 'is-selected' : ''}`;
+      const wrapOpacity = !existsYet ? 'opacity:0.16;' : isFallenRuin ? '' : 'opacity:1;';
+      const displayName = isFallenRuin ? `† ${p.name}` : p.name;
+
       const icon = L.divIcon({
         className: 'hl-marker',
-        html: `<div class="hl-pin-wrap" style="opacity:${existsYet ? 1 : 0.3};">
-          <div class="hl-dot ${p.kind} ${isSel ? 'selected' : ''}"></div>
-          <div class="hl-label ${p.kind}">${esc(p.name)}</div>
+        html: `<div class="hl-pin-wrap ${wrapClass}" style="${wrapOpacity}">
+          <div class="hl-dot ${dotClass} ${isSel ? 'selected' : ''}"></div>
+          <div class="hl-label ${lblClass}">${esc(displayName)}</div>
         </div>`,
         iconSize: [0, 0],
       });
