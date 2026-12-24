@@ -1287,3 +1287,162 @@ tr.is-highlighted { background: rgba(200, 170, 110, 0.17) !important; outline: 1
   justify-content: space-between;
   gap: 0.5rem;
 }
+
+/* ==========================================================================
+   Wave 1 Atlas Enhancements: Runeterra Flyouts, Scale Bar, Context Menu, Sessions
+   ========================================================================== */
+.leaflet-tooltip.hl-flyout {
+  background: linear-gradient(180deg, rgba(22, 35, 50, 0.97) 0%, rgba(14, 23, 34, 0.98) 100%);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  color: var(--text-bone);
+  padding: 0.48rem 0.68rem;
+  box-shadow: 0 10px 26px rgba(4, 10, 18, 0.72), 0 0 0 1px rgba(120, 90, 40, 0.45);
+  max-width: 265px;
+  white-space: normal;
+  pointer-events: none;
+}
+.leaflet-tooltip.hl-flyout::before { display: none; }
+.hl-flyout-title {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.14rem;
+}
+.hl-flyout-sub {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--teal-bright);
+  margin-bottom: 0.24rem;
+}
+.hl-flyout-body {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
+
+/* Dynamic Live Beers / Vinos / Whiskeys Scale Bar */
+.atlas-scale-bar {
+  position: absolute;
+  bottom: 76px;
+  left: 14px;
+  z-index: 18;
+  pointer-events: none;
+  background: rgba(16, 26, 39, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(200, 170, 110, 0.46);
+  padding: 0.34rem 0.62rem 0.4rem;
+  box-shadow: 0 4px 14px rgba(4, 10, 18, 0.45);
+  transition: bottom 0.2s ease;
+}
+.atlas-scale-bar.route-open { bottom: 205px; }
+.atlas-scale-caption {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.22rem;
+  white-space: nowrap;
+}
+.atlas-scale-ruler {
+  height: 6px;
+  display: flex;
+  border: 1px solid var(--gold);
+}
+.atlas-scale-ruler span:nth-child(odd) { flex: 1; background: var(--gold); }
+.atlas-scale-ruler span:nth-child(even) { flex: 1; background: #142231; }
+
+/* Right-Click Context Menu on Map */
+.atlas-ctx-menu {
+  position: absolute;
+  z-index: 45;
+  min-width: 215px;
+  background: linear-gradient(180deg, rgba(22, 35, 50, 0.98) 0%, rgba(14, 23, 34, 0.99) 100%);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  padding: 0.3rem;
+  box-shadow: 0 14px 36px rgba(4, 10, 18, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+.atlas-ctx-hdr {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.24rem 0.48rem 0.32rem;
+  border-bottom: 1px solid var(--slate-border);
+  margin-bottom: 0.12rem;
+}
+.atlas-ctx-item {
+  width: 100%;
+  justify-content: flex-start;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-bone);
+  font-size: 0.8rem;
+  padding: 0.32rem 0.52rem;
+  min-height: 29px;
+}
+.atlas-ctx-item:hover {
+  background: rgba(79, 209, 227, 0.14);
+  border-color: rgba(79, 209, 227, 0.4);
+  color: #fff;
+}
+
+/* Canon Session Laurel Markers & Tongue Zone Labels */
+.hl-session-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1c4430 0%, #10241b 100%);
+  border: 1.5px solid #e8d5a8;
+  color: #f3d99d;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(4, 10, 18, 0.75);
+  transition: transform 0.15s;
+}
+.hl-pin-wrap:hover .hl-session-badge,
+.hl-pin-wrap.is-selected .hl-session-badge {
+  transform: scale(1.22);
+  border-color: #9ae6bc;
+  box-shadow: 0 0 12px rgba(77, 184, 126, 0.7);
+}
+.hl-tongue-lbl {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  background: rgba(16, 26, 39, 0.82);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(4, 10, 18, 0.55);
+}
+.hl-custom-lbl {
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 1px;
+  background: rgba(16, 26, 39, 0.9);
+  border: 1px solid rgba(200, 170, 110, 0.55);
+  color: #f0e6d2;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(4, 10, 18, 0.6);
+}
+

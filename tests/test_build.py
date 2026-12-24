@@ -49,6 +49,8 @@ def test_data_spine():
     assert len(atlas["places"]) >= 25
     assert len(atlas["dreamPlaces"]) == 18
     assert len(atlas["routes"]) >= 8
+    assert len(atlas["canonSessions"]) == 9
+    assert len(atlas["tongueZones"]) == 6
     assert (ROOT / "assets" / "hildarar_map.jpg").exists()
 
     creator = load("creator_v1.json")

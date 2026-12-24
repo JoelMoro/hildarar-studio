@@ -1797,5 +1797,314 @@
       "peaks_settleton",
       "mountains_beyond"
     ]
+  ],
+  "canonSessions": [
+    {
+      "id": "sess_1",
+      "roman": "I",
+      "year": 3379,
+      "body": "Dreams",
+      "place": "Brann (Green Mountains)",
+      "x": 325,
+      "y": 955,
+      "title": "Erasure of Brann",
+      "souls": [
+        "Jacobo",
+        "Falco"
+      ],
+      "summary": "First recorded chronicle session in the Green Mountains north of Crucis."
+    },
+    {
+      "id": "sess_2",
+      "roman": "II",
+      "year": 3403,
+      "body": "Dead",
+      "place": "Vintar",
+      "x": 425,
+      "y": 920,
+      "title": "Vintar Expedition",
+      "souls": [
+        "Wulfmur",
+        "Rofus",
+        "Edric Ash of Itrax"
+      ],
+      "summary": "Expedition toward Vintar near the Great Range marches."
+    },
+    {
+      "id": "sess_3",
+      "roman": "III",
+      "year": 3405,
+      "body": "Dreams",
+      "place": "Green Mountains / Crucis",
+      "x": 308,
+      "y": 982,
+      "title": "Rescue of Amestris",
+      "souls": [
+        "Alonso Sigivaldo (Viridian Dreamer)",
+        "Marcus the Amnesiac"
+      ],
+      "summary": "Alonso Sigivaldo and Marcus the Amnesiac rescue Amestris near Crucis."
+    },
+    {
+      "id": "sess_4",
+      "roman": "IV",
+      "year": 3406,
+      "body": "Dreams",
+      "place": "Verdigris Fields",
+      "x": 345,
+      "y": 912,
+      "title": "Verdigris Fields",
+      "souls": [
+        "Amestris the Grey Dreamer",
+        "Marcus",
+        "Hannia of Antor",
+        "Aisha"
+      ],
+      "summary": "Expedition across the Verdigris Fields bordering the Free Plains."
+    },
+    {
+      "id": "sess_5",
+      "roman": "V",
+      "year": 3408,
+      "body": "Dreams",
+      "place": "Floris / Emerald Fields",
+      "x": 415,
+      "y": 1020,
+      "title": "The Yellow Merchant",
+      "souls": [
+        "Alonso Sigivaldo",
+        "Balaji Morvalch"
+      ],
+      "summary": "Alonso Sigivaldo and Balaji Morvalch encounter the Yellow Merchant beyond Floris."
+    },
+    {
+      "id": "sess_6",
+      "roman": "VI",
+      "year": 3418,
+      "body": "Dead",
+      "place": "Windward Spine",
+      "x": 460,
+      "y": 770,
+      "title": "Flight from the Unnamed Door",
+      "souls": [
+        "Jaral",
+        "Hannah",
+        "Velt"
+      ],
+      "summary": "Desperate flight from the Unnamed Door along the Windward Spine."
+    },
+    {
+      "id": "sess_7",
+      "roman": "VII",
+      "year": 3419,
+      "body": "Gods",
+      "place": "Sinazo",
+      "x": 262,
+      "y": 1033,
+      "title": "Children of Sinazo & Cult of Saran",
+      "souls": [
+        "Tavio",
+        "Rask",
+        "Cordelia"
+      ],
+      "summary": "Urban intrigue and divine peril surrounding the Cult of Saran in Sinazo."
+    },
+    {
+      "id": "sess_8",
+      "roman": "VIII",
+      "year": 3421,
+      "body": "Normal",
+      "place": "Antor / Floris",
+      "x": 368,
+      "y": 1005,
+      "title": "Voyage of Southern Kingdoms",
+      "souls": [
+        "Thralldull",
+        "Ingrid Oracle of the Lance",
+        "Anseu"
+      ],
+      "summary": "Journey across the feudal Southern Kingdoms between Antor and Floris."
+    },
+    {
+      "id": "sess_9",
+      "roman": "IX",
+      "year": 3422,
+      "body": "Normal",
+      "place": "Crucis / Palus",
+      "x": 255,
+      "y": 1072,
+      "title": "First Sailing of the Roaming Tavern",
+      "souls": [
+        "Barrabas the Wild Keeper",
+        "Garronte",
+        "Doreila",
+        "Ember"
+      ],
+      "summary": "First sailing of La Taberna Errante down the Great River between Crucis and Palus."
+    }
+  ],
+  "tongueZones": [
+    {
+      "id": "tz_low_west_soft",
+      "tongueKey": "low_west",
+      "name": "Low West (Soft · Great River)",
+      "color": "#c8aa6e",
+      "labelX": 285,
+      "labelY": 1045,
+      "note": "Worn Romance with Castilian cadence across Sinazo, Palus, Crucis, Sequor & Floris.",
+      "poly": [
+        [
+          170,
+          960
+        ],
+        [
+          430,
+          960
+        ],
+        [
+          435,
+          1120
+        ],
+        [
+          165,
+          1125
+        ]
+      ]
+    },
+    {
+      "id": "tz_low_west_hard",
+      "tongueKey": "low_west",
+      "name": "Low West (Hard · Southern Coast)",
+      "color": "#d48b5c",
+      "labelX": 285,
+      "labelY": 1168,
+      "note": "Italic/Catalan clipped endings across Caun, Mara, Anavis, Equeter & Torea.",
+      "poly": [
+        [
+          115,
+          1125
+        ],
+        [
+          435,
+          1120
+        ],
+        [
+          425,
+          1215
+        ],
+        [
+          115,
+          1215
+        ]
+      ]
+    },
+    {
+      "id": "tz_low_east",
+      "tongueKey": "low_east",
+      "name": "Low East (Isjavanar · Blue Desert)",
+      "color": "#2ea3c2",
+      "labelX": 690,
+      "labelY": 975,
+      "note": "Conservative Latin-Persian apocope, ezafe -e, Al- places, and archaic -os near Blue Lake.",
+      "poly": [
+        [
+          565,
+          830
+        ],
+        [
+          860,
+          840
+        ],
+        [
+          860,
+          1135
+        ],
+        [
+          565,
+          1135
+        ]
+      ]
+    },
+    {
+      "id": "tz_mountain",
+      "tongueKey": "mountain",
+      "name": "Mountain Tongue (Northern Pristine)",
+      "color": "#9b7ee0",
+      "labelX": 645,
+      "labelY": 460,
+      "note": "Classical Latin skeleton + Persian long vowels in geothermal Pristine holds (Glacatro, Orbisfeld).",
+      "poly": [
+        [
+          565,
+          375
+        ],
+        [
+          755,
+          380
+        ],
+        [
+          760,
+          550
+        ],
+        [
+          565,
+          550
+        ]
+      ]
+    },
+    {
+      "id": "tz_northern",
+      "tongueKey": "northern",
+      "name": "Northern Substrate & Silver Enclaves",
+      "color": "#43a36d",
+      "labelX": 465,
+      "labelY": 500,
+      "note": "Germanic compounds (-berg, -fell, -dal) around Vallberg, alongside northern Statue Silver Tongue clusters (zero stops!).",
+      "poly": [
+        [
+          330,
+          410
+        ],
+        [
+          565,
+          410
+        ],
+        [
+          565,
+          610
+        ],
+        [
+          330,
+          610
+        ]
+      ]
+    },
+    {
+      "id": "tz_coarse",
+      "tongueKey": "coarse",
+      "name": "Coarse Tongue (Kin of Ondor)",
+      "color": "#c94b36",
+      "labelX": 745,
+      "labelY": 720,
+      "note": "Highland glottal catch (stod), never give personal names to outsiders.",
+      "poly": [
+        [
+          620,
+          610
+        ],
+        [
+          860,
+          610
+        ],
+        [
+          860,
+          830
+        ],
+        [
+          620,
+          830
+        ]
+      ]
+    }
   ]
 }

@@ -1,24 +1,29 @@
-// Tool 9 (Pre-Release v0.4): Leaflet CRS.Simple Interactive World & Dream Atlas
-// Exact srcRect-calibrated coordinates + Zoom-Dependent Labels + Cartographer Drag Mode + Beers/Vinos/Whiskeys Route Planner
+// Tool 9 (Pre-Release v0.14 — Wave 1 Atlas Overhaul):
+// Leaflet CRS.Simple Interactive World & Dream Atlas
+// Zero-Reset State · Runeterra Hover Flyouts · Live Beers/Vinos/Whiskeys Scale Bar
+// Right-Click Context Menu · Full Custom Pin Manager + TT Spoiler Mode
+// Canon Sessions Overlay (I-IX) · Tongues Territory Layer · Forge Local Name
 
 function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// Render *italic* canonical book/tale titles safely after HTML-escaping
 function formatCanon(str) {
   return esc(str)
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
-// Hand-drawn woodcut-inspired SVG cartographic glyphs (replaces generic web circles)
+function stripMd(str) {
+  return String(str ?? '').replace(/[*`]/g, '');
+}
+
+// Hand-drawn woodcut-inspired SVG cartographic glyphs
 function placeGlyphSvg(kind, isFallenRuin) {
   if (kind === 'dream') {
     return `<svg width="18" height="18" viewBox="0 0 20 20"><polygon points="10,1 12.4,7.6 19,10 12.4,12.4 10,19 7.6,12.4 1,10 7.6,7.6" fill="#d4af37" stroke="#18122b" stroke-width="1.2"/></svg>`;
   }
   if (kind === 'capital') {
-    // Engraved eight-point cartographic capital star with crimson heart
     return `<svg width="20" height="20" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="8.5" fill="#f5eede" fill-opacity="0.88" stroke="#1c1814" stroke-width="1.3"/>
       <polygon points="12,3 14,9.2 20.5,12 14,14.8 12,21 10,14.8 3.5,12 10,9.2" fill="#8f2d1e" stroke="#1c1814" stroke-width="0.9"/>
@@ -27,7 +32,6 @@ function placeGlyphSvg(kind, isFallenRuin) {
   }
   if (kind === 'ruin') {
     if (isFallenRuin) {
-      // Ghostly broken diamond spire
       return `<svg width="16" height="16" viewBox="0 0 20 20">
         <polygon points="10,2 17,10 10,18 3,10" fill="none" stroke="#7a2a20" stroke-width="1.4" stroke-dasharray="3,2"/>
         <line x1="7" y1="7" x2="13" y2="13" stroke="#7a2a20" stroke-width="1.1"/>
@@ -40,43 +44,82 @@ function placeGlyphSvg(kind, isFallenRuin) {
     </svg>`;
   }
   if (kind === 'port') {
-    // Engraved anchor/harbor ring
     return `<svg width="16" height="16" viewBox="0 0 20 20">
       <circle cx="10" cy="10" r="6" fill="#f5eede" stroke="#2b4e6e" stroke-width="1.5"/>
       <circle cx="10" cy="10" r="2.3" fill="#2b4e6e"/>
     </svg>`;
   }
   if (kind === 'landmark') {
-    // Engraved obelisk / monolith diamond
     return `<svg width="16" height="16" viewBox="0 0 20 20">
       <polygon points="10,2 15,16 10,13.5 5,16" fill="#5d4a8a" stroke="#1c1814" stroke-width="1.1"/>
     </svg>`;
   }
-  // Standard walled city: double-ring antique town seal
   return `<svg width="15" height="15" viewBox="0 0 18 18">
     <circle cx="9" cy="9" r="5.5" fill="#f5eede" stroke="#1c1814" stroke-width="1.4"/>
     <circle cx="9" cy="9" r="2.2" fill="#1c1814"/>
   </svg>`;
 }
 
-// 3-Tier Semantic Zoom Importance:
-// Tier 1 (Continental): Major Capitals (visible even fully zoomed out)
-// Tier 2 (Regional): Key Cities, Major Ruins & Iconic Landmarks (appear at mid zoom)
-// Tier 3 (Local): Towns, Ports & Frontier Places (appear as you zoom in closer)
+function customPinSvg(category, color) {
+  const c = color || '#43a36d';
+  if (category === 'party') {
+    return `<svg width="24" height="24" viewBox="0 0 24 24">
+      <line x1="6" y1="3" x2="6" y2="21" stroke="#f0e6d2" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="7,4 20,8 7,13" fill="${c}" stroke="#111b27" stroke-width="1.2"/>
+      <circle cx="6" cy="21" r="2.4" fill="#e8d5a8" stroke="#111b27" stroke-width="1"/>
+    </svg>`;
+  }
+  if (category === 'danger') {
+    return `<svg width="22" height="22" viewBox="0 0 24 24">
+      <polygon points="12,2 22,20 2,20" fill="${c}" stroke="#f0e6d2" stroke-width="1.4"/>
+      <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">!</text>
+    </svg>`;
+  }
+  if (category === 'mystery') {
+    return `<svg width="20" height="20" viewBox="0 0 22 22">
+      <polygon points="11,2 20,11 11,20 2,11" fill="${c}" stroke="#f0e6d2" stroke-width="1.4"/>
+      <circle cx="11" cy="11" r="2.8" fill="#f0e6d2"/>
+    </svg>`;
+  }
+  return `<svg width="20" height="20" viewBox="0 0 22 22">
+    <circle cx="11" cy="11" r="7.5" fill="${c}" stroke="#f0e6d2" stroke-width="1.5"/>
+    <circle cx="11" cy="11" r="2.5" fill="#111b27"/>
+  </svg>`;
+}
+
+const PIN_CATEGORIES = [
+  { id: 'party', label: 'Party Position', color: '#43a36d' },
+  { id: 'camp', label: 'Camp / Waypoint', color: '#c8aa6e' },
+  { id: 'danger', label: 'Beast Lair / Danger', color: '#c94b36' },
+  { id: 'mystery', label: 'Hidden Ruin / Mystery', color: '#9b7ee0' },
+  { id: 'note', label: 'Road Note', color: '#1da6bd' },
+];
+
+// 3-Tier Semantic Zoom Importance
 const TIER_2_IDS = new Set([
   'palus', 'crucis', 'floris', 'fines', 'anavis', 'panum', 'harha', 'vadrum', 'naaqus',
-  'hugh_moldhur', 'hugh_darhur', 'iria', 'pharos', 'kuranos', 'five_dark_steps', 'ratre_castle'
+  'hugh_moldhur', 'hugh_darhur', 'iria', 'pharos', 'kuranos', 'five_dark_steps', 'ratre_castle',
 ]);
 const MAJOR_REGIONS = new Set([
-  'Godless Ocean', 'Grotos Ocean', 'Torean Sea', 'The Great Range', 'Blue Desert', 'The Cold Wastes', 'Free Plains'
+  'Godless Ocean', 'Grotos Ocean', 'Torean Sea', 'The Great Range', 'Blue Desert', 'The Cold Wastes', 'Free Plains',
 ]);
 
 function getPlaceTier(p, eraYear) {
-  // Living Pristine capitals in 500 ATG elevate to Tier 1!
   if (p.kind === 'ruin' && p.ruined && eraYear < p.ruined) return 1;
   if (p.kind === 'capital') return 1;
   if (TIER_2_IDS.has(p.id)) return 2;
   return 3;
+}
+
+// Detect canonical Hildarar Tongue key for any Waking World place
+function detectPlaceTongue(p) {
+  const reg = (p.region || '').toLowerCase();
+  const id = (p.id || '').toLowerCase();
+  if (id === 'vallberg' || reg.includes('northwest') || id === 'escur') return 'northern';
+  if (id === 'glacatro' || id === 'orbisfeld' || p.kind === 'ruin') return 'mountain';
+  if (reg.includes('southeast') || reg.includes('blue desert') || reg.includes('middleeast')) return 'low_east';
+  if (reg.includes('northeast') || id === 'high_oak') return 'coarse';
+  return 'low_west';
 }
 
 const COMPASS_ROSE_SVG = `<svg width="68" height="68" viewBox="0 0 80 80">
@@ -94,11 +137,14 @@ const CUSTOM_PINS_KEY = 'hildarar_studio_atlas_pins_v04';
 const COORD_OVERRIDES_KEY = 'hildarar_studio_atlas_overrides_v04';
 
 export function mountWorldAtlas(root, host) {
-  const rawAtlas = host.data.atlasV1 || { mapWidth: 1130, mapHeight: 1600, kmPerPixel: 2.7862, eras: [], places: [], regions: [], routes: [], dreamPlaces: [], dreamRoutes: [] };
+  const rawAtlas = host.data.atlasV1 || {
+    mapWidth: 1130, mapHeight: 1600, kmPerPixel: 2.7862,
+    eras: [], places: [], regions: [], routes: [], dreamPlaces: [], dreamRoutes: [],
+    canonSessions: [], tongueZones: [],
+  };
   const washImgSrc = host.data.mapWashDataUrl || './assets/hildarar_map_wash.webp';
   const inkImgSrc = host.data.mapInkDataUrl || './assets/hildarar_map_ink.webp';
 
-  // Apply any Cartographer Mode coordinate overrides saved locally
   const savedOverrides = host.loadState(COORD_OVERRIDES_KEY, {});
   const atlas = {
     ...rawAtlas,
@@ -106,23 +152,28 @@ export function mountWorldAtlas(root, host) {
   };
 
   const state = {
-    realm: 'waking', // 'waking' | 'dreams'
-    mapStyle: 'wash', // 'wash' | 'ink'
+    realm: 'waking',
+    mapStyle: 'wash',
     layers: {
       settlements: true,
       ruins: true,
       routes: true,
       regions: true,
+      sessions: false,
+      tongues: false,
       customPins: true,
     },
-    ttMode: false,
+    ttMode: true, // true = TT Mode (shows secret pins), false = Player View (hides TT-only pins)
     cartographerMode: false,
     drawerOpen: true,
     showLayersMenu: false,
     toolMode: 'inspect', // 'inspect' | 'measure' | 'pin'
+    kindFilter: 'all', // 'all' | 'capital' | 'city' | 'ruin' | 'landmark'
     eraIndex: 3, // 3422 ATG
+    selectedType: 'place', // 'place' | 'session' | 'pin'
     selectedId: 'palus',
     search: '',
+    forgedLocalNpc: null,
     routeWaypoints: [],
     travelMode: 'foot',
     terrainMult: 1.0,
@@ -135,6 +186,7 @@ export function mountWorldAtlas(root, host) {
   let map = null;
   let baseOverlay = null;
   let layerGroups = {};
+  let ctxMenuEl = null;
 
   function toLatLng(x, y, h = atlas.mapHeight) {
     return L.latLng(h - y, x);
@@ -147,6 +199,27 @@ export function mountWorldAtlas(root, host) {
     const out = {};
     for (const p of atlas.places) out[p.id] = { x: p.x, y: p.y };
     host.saveState(COORD_OVERRIDES_KEY, out);
+  }
+  function savePins() {
+    host.saveState(CUSTOM_PINS_KEY, state.customPins);
+  }
+
+  function ensureDrawerOpen() {
+    if (!state.drawerOpen) {
+      state.drawerOpen = true;
+      root.querySelector('#atlas-stage')?.classList.remove('drawer-closed');
+      root.querySelector('#atlas-drawer')?.classList.remove('collapsed');
+      const btn = root.querySelector('#btn-toggle-drawer');
+      if (btn) btn.textContent = 'Hide Folio →';
+      setTimeout(() => map?.invalidateSize(), 240);
+    }
+  }
+
+  function closeContextMenu() {
+    if (ctxMenuEl) {
+      ctxMenuEl.remove();
+      ctxMenuEl = null;
+    }
   }
 
   function calcRouteMetrics() {
@@ -189,15 +262,95 @@ export function mountWorldAtlas(root, host) {
     };
   }
 
+  // Dynamic Live Beers / Vinos / Whiskeys Scale Bar
+  function updateScaleBar() {
+    const slot = root.querySelector('#at-scale-bar');
+    if (!slot || !map || state.realm !== 'waking') {
+      if (slot) slot.style.display = 'none';
+      return;
+    }
+    slot.style.display = 'block';
+    const z = map.getZoom();
+    const screenPxPerMapPx = Math.pow(2, z);
+    const beersPerScreenPx = (atlas.kmPerPixel || 2.7862) / screenPxPerMapPx;
+    const targetMaxPx = 148;
+    const rawBeers = beersPerScreenPx * targetMaxPx;
+    const niceSteps = [10, 20, 25, 50, 100, 200, 300, 500, 750, 1000, 1500];
+    let chosenBeers = niceSteps[0];
+    for (const s of niceSteps) {
+      if (s <= rawBeers) chosenBeers = s;
+    }
+    const barPx = Math.max(46, Math.round(chosenBeers / beersPerScreenPx));
+    const vinos = Number((chosenBeers / 10).toFixed(1));
+    const whiskeys = Number((chosenBeers / 100).toFixed(2));
+    const unitExtra = chosenBeers >= 100 ? ` · ${whiskeys} Whiskeys` : ` · ${vinos} Vinos`;
+
+    const routeVisible = state.toolMode === 'measure' || state.routeWaypoints.length > 0;
+    slot.classList.toggle('route-open', routeVisible);
+    slot.innerHTML = `
+      <div class="atlas-scale-caption">${chosenBeers} Beers${unitExtra}</div>
+      <div class="atlas-scale-ruler" style="width:${barPx}px;"><span></span><span></span><span></span><span></span></div>
+    `;
+  }
+
+  // Update floating HUD drawers WITHOUT destroying Leaflet! (Fixes Pan/Zoom Reset Bug!)
+  function syncHudSubmenus() {
+    const isWaking = state.realm === 'waking';
+    const layerSlot = root.querySelector('#at-layers-submenu');
+    const cartoSlot = root.querySelector('#at-carto-banner');
+    const layerBtn = root.querySelector('#btn-toggle-layers');
+    const ttBtn = root.querySelector('#btn-toggle-tt');
+
+    if (layerBtn) layerBtn.classList.toggle('primary', state.showLayersMenu);
+    if (ttBtn) {
+      ttBtn.classList.toggle('primary', !state.ttMode);
+      ttBtn.classList.toggle('accent', state.ttMode);
+      ttBtn.textContent = state.ttMode ? 'TT View' : 'Player View';
+    }
+
+    if (layerSlot) {
+      if (isWaking && state.showLayersMenu) {
+        layerSlot.style.display = 'flex';
+        layerSlot.innerHTML = [
+          ['settlements', 'Cities'],
+          ['ruins', 'Pristine Ruins'],
+          ['routes', 'Roads & Sea Lanes'],
+          ['regions', 'Regions & Seas'],
+          ['sessions', 'Canon Sessions (I–IX)'],
+          ['tongues', 'Tongues & Cultures'],
+          ['customPins', 'Custom Pins'],
+        ].map(([k, lbl]) => `<label class="row" style="font-size:0.78rem; cursor:pointer;"><input type="checkbox" data-layer="${k}" ${state.layers[k] ? 'checked' : ''} /> ${lbl}</label>`).join('');
+        layerSlot.querySelectorAll('[data-layer]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.layers[cb.dataset.layer] = cb.checked;
+            rebuildMapLayers();
+          });
+        });
+      } else {
+        layerSlot.style.display = 'none';
+        layerSlot.innerHTML = '';
+      }
+    }
+
+    if (cartoSlot) {
+      if (isWaking && state.cartographerMode) {
+        cartoSlot.style.display = 'flex';
+      } else {
+        cartoSlot.style.display = 'none';
+      }
+    }
+  }
+
   function renderShell() {
+    closeContextMenu();
     const era = atlas.eras[state.eraIndex] || atlas.eras[3];
     const isWaking = state.realm === 'waking';
 
     root.innerHTML = `
       <div class="atlas-stage ${state.drawerOpen ? '' : 'drawer-closed'}" id="atlas-stage">
-        <!-- FULL-VIEWPORT LEAFLET CANVAS -->
         <div id="hildarar-leaflet-map" class="atlas-map-wrap ${isWaking ? '' : 'dream-realm'}"></div>
         ${isWaking ? `<div class="atlas-compass-rose" aria-hidden="true">${COMPASS_ROSE_SVG}</div>` : ''}
+        <div class="atlas-scale-bar" id="at-scale-bar" style="display:none;"></div>
 
         <!-- FLOATING TOP HUD -->
         <div class="atlas-hud-top">
@@ -216,26 +369,15 @@ export function mountWorldAtlas(root, host) {
               <button class="sm ${state.toolMode === 'inspect' ? 'primary' : ''}" data-mode="inspect">Pan</button>
               <button class="sm ${state.toolMode === 'measure' ? 'accent' : ''}" data-mode="measure">Route (<span id="at-wp-count">${state.routeWaypoints.length}</span>)</button>
               <button class="sm ${state.toolMode === 'pin' ? 'accent' : ''}" data-mode="pin">+ Pin</button>
-              <button class="sm ${state.showLayersMenu ? 'primary' : ''}" id="btn-toggle-layers">Layers ▾</button>
-              <label class="row" style="font-size:0.76rem; margin-left:0.2rem;"><input type="checkbox" id="at-carto" ${state.cartographerMode ? 'checked' : ''} /> Cartographer</label>
+              <button class="sm" id="btn-toggle-layers">Layers ▾</button>
+              <button class="sm ${state.ttMode ? 'accent' : 'primary'}" id="btn-toggle-tt" title="Toggle Tale Teller secret pins vs Player View">${state.ttMode ? 'TT View' : 'Player View'}</button>
+              <label class="row" style="font-size:0.76rem; margin-left:0.2rem; cursor:pointer;"><input type="checkbox" id="at-carto" ${state.cartographerMode ? 'checked' : ''} /> Cartographer</label>
             </div>
-          ` : ''}
 
-          ${isWaking && state.showLayersMenu ? `
-            <div class="atlas-hud-group" style="width:100%; max-width:560px;">
-              ${[
-                ['settlements', 'Cities'],
-                ['ruins', 'Pristine Ruins'],
-                ['routes', 'Roads & Sea Lanes'],
-                ['regions', 'Regions & Seas'],
-                ['customPins', 'Custom Pins'],
-              ].map(([k, lbl]) => `<label class="row" style="font-size:0.78rem;"><input type="checkbox" data-layer="${k}" ${state.layers[k] ? 'checked' : ''} /> ${lbl}</label>`).join('')}
-            </div>
-          ` : ''}
+            <div class="atlas-hud-group" id="at-layers-submenu" style="display:none; width:100%; max-width:650px;"></div>
 
-          ${isWaking && state.cartographerMode ? `
-            <div class="atlas-hud-group" style="border-left:3px solid var(--ochre);">
-              <span style="font-size:0.78rem;"><strong>Cartographer:</strong> Drag pins to adjust · Click map for (x,y)</span>
+            <div class="atlas-hud-group" id="at-carto-banner" style="display:none; border-left:3px solid var(--gold);">
+              <span style="font-size:0.78rem;"><strong>Cartographer:</strong> Drag pins to recalibrate · Right-click anywhere for quick actions</span>
               <button class="sm primary" id="btn-export-atlas">Export JSON</button>
               <button class="sm" id="btn-reset-coords">Reset</button>
             </div>
@@ -250,9 +392,9 @@ export function mountWorldAtlas(root, host) {
             <div class="row space-between">
               <div class="row">
                 <span class="eyebrow">Era</span>
-                <input type="range" id="at-era" min="0" max="${atlas.eras.length - 1}" value="${state.eraIndex}" style="width:150px; min-height:auto;" />
+                <input type="range" id="at-era" min="0" max="${atlas.eras.length - 1}" value="${state.eraIndex}" style="width:145px; min-height:auto;" />
                 <span class="mono" id="at-era-year" style="font-size:0.84rem;"><strong>${era.year} ATG</strong></span>
-                <span class="muted" id="at-era-desc" style="font-size:0.78rem; max-width:340px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(era.desc)}</span>
+                <span class="muted" id="at-era-desc" style="font-size:0.78rem; max-width:320px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(era.desc)}</span>
               </div>
               <div class="row">
                 <button class="sm" data-cam="sw">SouthWest</button>
@@ -269,12 +411,28 @@ export function mountWorldAtlas(root, host) {
         <!-- RIGHT SLIDE-OVER FOLIO DRAWER -->
         <aside class="atlas-drawer ${state.drawerOpen ? '' : 'collapsed'}" id="atlas-drawer">
           <div id="at-dossier-slot"></div>
-          <div style="border-top:1px solid var(--hairline); padding-top:0.85rem;" class="stack">
+          <div style="border-top:1px solid var(--slate-border); padding-top:0.85rem;" class="stack">
             <div class="row space-between">
               <span class="eyebrow">Gazetteer</span>
-              <input id="at-search" placeholder="Search places..." value="${esc(state.search)}" style="width:165px; min-height:28px; font-size:0.82rem;" />
+              <input id="at-search" placeholder="Search (/ to focus)..." value="${esc(state.search)}" style="width:170px; min-height:28px; font-size:0.82rem;" />
             </div>
+            ${isWaking ? `
+              <div class="row" style="gap:0.25rem;" id="at-kind-filters">
+                ${[['all', 'All'], ['capital', 'Capitals'], ['city', 'Cities'], ['ruin', 'Ruins'], ['landmark', 'Landmarks']].map(([k, lbl]) => `
+                  <button class="sm ${state.kindFilter === k ? 'primary' : ''}" data-kind-filter="${k}" style="min-height:22px; padding:0.1rem 0.42rem; font-size:0.7rem;">${lbl}</button>
+                `).join('')}
+              </div>
+            ` : ''}
             <div id="at-gazetteer-list" class="stack" style="gap:0.35rem;"></div>
+            ${isWaking ? `
+              <div style="border-top:1px solid var(--slate-border); padding-top:0.65rem;" class="row space-between">
+                <span class="eyebrow">Custom Pins (${state.customPins.length})</span>
+                <div class="row" style="gap:0.25rem;">
+                  <label class="btn sm" style="cursor:pointer; min-height:22px; padding:0.1rem 0.45rem; font-size:0.7rem;">Import<input type="file" id="at-import-pins" accept=".json" style="display:none;" /></label>
+                  ${state.customPins.length ? `<button class="sm" id="at-export-pins-gaz" style="min-height:22px; padding:0.1rem 0.45rem; font-size:0.7rem;">Export</button>` : ''}
+                </div>
+              </div>
+            ` : ''}
           </div>
         </aside>
         <button class="sm atlas-drawer-toggle" id="btn-toggle-drawer">${state.drawerOpen ? 'Hide Folio →' : '← Open Folio'}</button>
@@ -282,6 +440,7 @@ export function mountWorldAtlas(root, host) {
     `;
 
     bindToolbarEvents();
+    syncHudSubmenus();
     initLeafletMap();
     refreshSidebar();
     refreshRoutePanel();
@@ -295,19 +454,82 @@ export function mountWorldAtlas(root, host) {
     let tierLabel = 'Local';
     if (z < 0.0) {
       el.classList.add('zoom-continental');
-      tierLabel = 'Continental (Capitals)';
+      tierLabel = 'Continental';
     } else if (z < 0.6) {
       el.classList.add('zoom-regional');
       tierLabel = 'Regional';
     } else {
       el.classList.add('zoom-local');
-      tierLabel = 'Local (All Places)';
+      tierLabel = 'Local';
     }
 
     const readout = root.querySelector('#at-coord-readout');
     if (readout) {
-      readout.textContent = `${tierLabel} · ${z.toFixed(2)}× ${state.lastClickCoord ? `· (${state.lastClickCoord.x}, ${state.lastClickCoord.y})` : ''}`;
+      readout.textContent = `${tierLabel} · ${z.toFixed(2)}×${state.lastClickCoord ? ` · (${state.lastClickCoord.x}, ${state.lastClickCoord.y})` : ''}`;
     }
+    updateScaleBar();
+  }
+
+  function openContextMenu(containerPt, mapPt) {
+    closeContextMenu();
+    const stage = root.querySelector('#atlas-stage');
+    if (!stage) return;
+    const menu = document.createElement('div');
+    menu.className = 'atlas-ctx-menu';
+    const x = Math.min(stage.clientWidth - 230, Math.max(8, containerPt.x));
+    const y = Math.min(stage.clientHeight - 175, Math.max(8, containerPt.y));
+    menu.style.left = `${x}px`;
+    menu.style.top = `${y}px`;
+    menu.innerHTML = `
+      <div class="atlas-ctx-hdr">Map Point (${mapPt.x}, ${mapPt.y})</div>
+      <button class="atlas-ctx-item" data-ctx="route">🧭 Add Route Waypoint Here</button>
+      <button class="atlas-ctx-item" data-ctx="party">⚑ Move Party Position Here</button>
+      <button class="atlas-ctx-item" data-ctx="pin">📌 Drop Custom Pin Here</button>
+      <button class="atlas-ctx-item" data-ctx="coords">📋 Copy Coordinates</button>
+    `;
+    menu.querySelector('[data-ctx="route"]')?.addEventListener('click', () => {
+      state.routeWaypoints.push({ name: `(${mapPt.x}, ${mapPt.y})`, x: mapPt.x, y: mapPt.y });
+      renderMeasureLayer();
+      refreshRoutePanel();
+      updateScaleBar();
+      host.toast(`Added waypoint (${mapPt.x}, ${mapPt.y}) to route.`, 'ok');
+      closeContextMenu();
+    });
+    menu.querySelector('[data-ctx="party"]')?.addEventListener('click', () => {
+      const existing = state.customPins.find((p) => p.category === 'party');
+      if (existing) {
+        existing.x = mapPt.x;
+        existing.y = mapPt.y;
+      } else {
+        state.customPins.push({
+          id: `pin-party-${Date.now()}`,
+          name: 'Party Position',
+          category: 'party',
+          color: '#43a36d',
+          note: 'Current party location on the road.',
+          secret: false,
+          x: mapPt.x,
+          y: mapPt.y,
+        });
+      }
+      state.layers.customPins = true;
+      savePins();
+      rebuildMapLayers();
+      host.toast(`Moved <strong>Party Position</strong> to (${mapPt.x}, ${mapPt.y}).`, 'ok');
+      closeContextMenu();
+    });
+    menu.querySelector('[data-ctx="pin"]')?.addEventListener('click', () => {
+      state.pendingPin = { x: mapPt.x, y: mapPt.y, realm: 'waking' };
+      renderPendingPinPanel();
+      closeContextMenu();
+    });
+    menu.querySelector('[data-ctx="coords"]')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(`x: ${mapPt.x}, y: ${mapPt.y}`).catch(() => {});
+      host.toast(`Copied <code>x: ${mapPt.x}, y: ${mapPt.y}</code>`, 'ok');
+      closeContextMenu();
+    });
+    stage.appendChild(menu);
+    ctxMenuEl = menu;
   }
 
   function initLeafletMap() {
@@ -337,7 +559,6 @@ export function mountWorldAtlas(root, host) {
 
     if (isWaking) {
       baseOverlay = L.imageOverlay(state.mapStyle === 'wash' ? washImgSrc : inkImgSrc, bounds).addTo(map);
-      // Focus cleanly on the active SouthWest + Great Range theater initially
       map.setView(toLatLng(360, 1050, H), 0.25);
     } else {
       baseOverlay = null;
@@ -345,16 +566,20 @@ export function mountWorldAtlas(root, host) {
     }
 
     layerGroups = {
+      tongues: L.layerGroup().addTo(map),
       routes: L.layerGroup().addTo(map),
       regions: L.layerGroup().addTo(map),
       settlements: L.layerGroup().addTo(map),
       ruins: L.layerGroup().addTo(map),
+      sessions: L.layerGroup().addTo(map),
       customPins: L.layerGroup().addTo(map),
       measure: L.layerGroup().addTo(map),
     };
 
-    map.on('zoomend', updateZoomClasses);
+    map.on('zoomend', () => { closeContextMenu(); updateZoomClasses(); });
+    map.on('movestart', closeContextMenu);
     map.on('click', (e) => {
+      closeContextMenu();
       const pt = fromLatLng(e.latlng, H);
       state.lastClickCoord = pt;
       updateZoomClasses();
@@ -363,6 +588,7 @@ export function mountWorldAtlas(root, host) {
         state.routeWaypoints.push({ name: `(${pt.x}, ${pt.y})`, x: pt.x, y: pt.y });
         renderMeasureLayer();
         refreshRoutePanel();
+        updateScaleBar();
       } else if (state.toolMode === 'pin') {
         state.pendingPin = { x: pt.x, y: pt.y, realm: 'waking' };
         renderPendingPinPanel();
@@ -371,8 +597,21 @@ export function mountWorldAtlas(root, host) {
       }
     });
 
+    if (isWaking) {
+      map.on('contextmenu', (e) => {
+        L.DomEvent.preventDefault(e.originalEvent);
+        const pt = fromLatLng(e.latlng, H);
+        openContextMenu(e.containerPoint, pt);
+      });
+    }
+
     rebuildMapLayers();
     updateZoomClasses();
+  }
+
+  function makeFlyoutHtml(title, sub, body) {
+    const snippet = body ? (body.length > 135 ? `${body.slice(0, 132)}…` : body) : '';
+    return `<div class="hl-flyout-title">${esc(title)}</div>${sub ? `<div class="hl-flyout-sub">${esc(sub)}</div>` : ''}${snippet ? `<div class="hl-flyout-body">${esc(snippet)}</div>` : ''}`;
   }
 
   function rebuildMapLayers() {
@@ -387,21 +626,53 @@ export function mountWorldAtlas(root, host) {
         L.polyline(lls, { color: '#8a6cc8', weight: 2, dashArray: '6,6', opacity: 0.65 }).addTo(layerGroups.routes);
       }
       for (const p of atlas.dreamPlaces) {
-        const isSel = state.selectedId === p.id;
+        const isSel = state.selectedType === 'place' && state.selectedId === p.id;
         const icon = L.divIcon({
           className: 'hl-marker',
           html: `<div class="hl-pin-wrap ${isSel ? 'is-selected' : ''}"><div class="hl-glyph">${placeGlyphSvg('dream', false)}</div><div class="hl-ink-label dream">${esc(p.name)}</div></div>`,
           iconSize: [0, 0],
         });
         const m = L.marker(toLatLng(p.x, p.y, 800), { icon }).addTo(layerGroups.settlements);
-        m.on('click', () => { state.selectedId = p.id; rebuildMapLayers(); refreshSidebar(); });
+        m.bindTooltip(makeFlyoutHtml(p.name, p.zone || 'Body of Dreams', stripMd(p.explicit?.[0] || p.landing || '')), {
+          className: 'hl-flyout', direction: 'top', offset: [0, -12],
+        });
+        m.on('click', () => {
+          state.selectedType = 'place';
+          state.selectedId = p.id;
+          ensureDrawerOpen();
+          rebuildMapLayers();
+          refreshSidebar();
+        });
       }
       return;
     }
 
     const placeMap = Object.fromEntries(atlas.places.map((p) => [p.id, p]));
 
-    // Roads, Passes & Sea Lanes (soft antique engraved hairlines)
+    // Tongues & Cultural Zones Layer (Tongues v0.8)
+    if (state.layers.tongues && (atlas.tongueZones || []).length) {
+      for (const tz of atlas.tongueZones) {
+        const lls = tz.poly.map(([x, y]) => toLatLng(x, y));
+        L.polygon(lls, {
+          color: tz.color,
+          weight: 1.5,
+          dashArray: '5,4',
+          fillColor: tz.color,
+          fillOpacity: 0.16,
+        })
+          .bindTooltip(makeFlyoutHtml(tz.name, 'Tongues v0.8 Territory', tz.note), { className: 'hl-flyout', sticky: true })
+          .addTo(layerGroups.tongues);
+
+        const lblIcon = L.divIcon({
+          className: 'hl-marker',
+          html: `<div class="hl-pin-wrap"><span class="hl-tongue-lbl" style="color:${tz.color};">${esc(tz.name.split(' (')[0])}</span></div>`,
+          iconSize: [0, 0],
+        });
+        L.marker(toLatLng(tz.labelX, tz.labelY), { icon: lblIcon, interactive: false }).addTo(layerGroups.tongues);
+      }
+    }
+
+    // Roads, Passes & Sea Lanes
     if (state.layers.routes) {
       for (const rt of atlas.routes) {
         const pts = rt.points.map((id) => placeMap[id]).filter(Boolean);
@@ -410,8 +681,8 @@ export function mountWorldAtlas(root, host) {
         const lls = pts.map((p) => toLatLng(p.x, p.y));
         const color = rt.kind === 'sea' ? '#365a7a' : rt.kind === 'pass' ? '#8c6236' : '#6b3a24';
         const dashArray = rt.kind === 'sea' ? '5,6' : rt.kind === 'pass' ? '3,4' : 'none';
-        L.polyline(lls, { color, weight: rt.kind === 'road' ? 1.6 : 1.35, dashArray, opacity: activeInEra ? 0.52 : 0.1 })
-          .bindTooltip(rt.name, { sticky: true })
+        L.polyline(lls, { color, weight: rt.kind === 'road' ? 1.6 : 1.35, dashArray, opacity: activeInEra ? 0.54 : 0.1 })
+          .bindTooltip(makeFlyoutHtml(rt.name, rt.kind === 'sea' ? 'Sea Lane' : rt.kind === 'pass' ? 'Mountain Pass / Track' : 'Royal / Trade Road', ''), { className: 'hl-flyout', sticky: true })
           .addTo(layerGroups.routes);
       }
     }
@@ -429,20 +700,21 @@ export function mountWorldAtlas(root, host) {
       }
     }
 
-    // Settlements & Ancient Pristine Ruins (3-Tier Semantic Zoom + Woodcut SVG Glyphs)
+    // Settlements & Ancient Pristine Ruins (with Runeterra Hover Flyout Cards!)
     for (const p of atlas.places) {
       const isRuin = p.kind === 'ruin';
       if (isRuin && !state.layers.ruins) continue;
       if (!isRuin && !state.layers.settlements) continue;
+      if (state.kindFilter !== 'all' && p.kind !== state.kindFilter) continue;
 
       const existsYet = era.year >= (p.founded || 0);
       const isFallenRuin = Boolean(p.ruined && era.year >= p.ruined);
-      const isSel = state.selectedId === p.id;
+      const isSel = state.selectedType === 'place' && state.selectedId === p.id;
       const tier = getPlaceTier(p, era.year);
       const glyphKind = isRuin ? (isFallenRuin ? 'ruin' : 'capital') : p.kind;
       const lblClass = isRuin ? (isFallenRuin ? 'ruin ruin-fallen' : 'capital') : p.kind;
       const wrapClass = `hl-tier-${tier} ${isFallenRuin ? 'is-fallen' : ''} ${isSel ? 'is-selected' : ''}`;
-      const wrapOpacity = !existsYet ? 'opacity:0.15;' : isFallenRuin ? '' : '';
+      const wrapOpacity = !existsYet ? 'opacity:0.15;' : '';
       const displayName = isFallenRuin ? `† ${p.name}` : p.name;
 
       const icon = L.divIcon({
@@ -459,15 +731,29 @@ export function mountWorldAtlas(root, host) {
         draggable: state.cartographerMode,
       }).addTo(isRuin ? layerGroups.ruins : layerGroups.settlements);
 
+      marker.bindTooltip(
+        makeFlyoutHtml(
+          displayName,
+          `${p.region || 'Hildarar'} · ${p.kind}${isFallenRuin ? ` (Ruined ${p.ruined} ATG)` : ''}`,
+          stripMd(p.explicit?.[0] || p.implicit?.[0] || 'Click to open archival folio.')
+        ),
+        { className: 'hl-flyout', direction: 'top', offset: [0, -14] }
+      );
+
       marker.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
+        closeContextMenu();
         if (state.toolMode === 'measure') {
           state.routeWaypoints.push({ name: p.name, x: p.x, y: p.y });
           host.toast(`Added <strong>${esc(p.name)}</strong> to route.`, 'ok');
           renderMeasureLayer();
           refreshRoutePanel();
+          updateScaleBar();
         } else {
+          state.selectedType = 'place';
           state.selectedId = p.id;
+          state.forgedLocalNpc = null;
+          ensureDrawerOpen();
           rebuildMapLayers();
           refreshSidebar();
         }
@@ -485,15 +771,67 @@ export function mountWorldAtlas(root, host) {
       }
     }
 
-    // Custom Pins
-    if (state.layers.customPins) {
-      for (const pin of state.customPins) {
+    // Canon Table Sessions Overlay (I-IX, 3379-3422 ATG)
+    if (state.layers.sessions && (atlas.canonSessions || []).length) {
+      for (const sess of atlas.canonSessions) {
+        const isSel = state.selectedType === 'session' && state.selectedId === sess.id;
         const icon = L.divIcon({
           className: 'hl-marker',
-          html: `<div class="hl-pin-wrap"><div class="hl-dot" style="background:${pin.color || '#367a46'};"></div><div class="hl-label">${esc(pin.name)}</div></div>`,
+          html: `<div class="hl-pin-wrap ${isSel ? 'is-selected' : ''}"><div class="hl-session-badge">${esc(sess.roman)}</div></div>`,
           iconSize: [0, 0],
         });
-        L.marker(toLatLng(pin.x, pin.y), { icon }).addTo(layerGroups.customPins);
+        const m = L.marker(toLatLng(sess.x, sess.y), { icon }).addTo(layerGroups.sessions);
+        m.bindTooltip(
+          makeFlyoutHtml(`Session ${sess.roman} — ${sess.title}`, `${sess.year} ATG · Body of ${sess.body} · ${sess.place}`, `Walking Souls: ${sess.souls.join(', ')}`),
+          { className: 'hl-flyout', direction: 'top', offset: [0, -14] }
+        );
+        m.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          state.selectedType = 'session';
+          state.selectedId = sess.id;
+          ensureDrawerOpen();
+          rebuildMapLayers();
+          refreshSidebar();
+        });
+      }
+    }
+
+    // Custom Pins (Fixed SVG Woodcut Markers + TT Secret Filtering + Click-to-Manage!)
+    if (state.layers.customPins) {
+      for (const pin of state.customPins) {
+        if (pin.secret && !state.ttMode) continue;
+        const isSel = state.selectedType === 'pin' && state.selectedId === pin.id;
+        const icon = L.divIcon({
+          className: 'hl-marker',
+          html: `<div class="hl-pin-wrap ${isSel ? 'is-selected' : ''}">
+            <div class="hl-glyph">${customPinSvg(pin.category || 'camp', pin.color)}</div>
+            <div class="hl-custom-lbl">${pin.secret ? '🔒 ' : ''}${esc(pin.name)}</div>
+          </div>`,
+          iconSize: [0, 0],
+        });
+        const m = L.marker(toLatLng(pin.x, pin.y), { icon, draggable: state.cartographerMode }).addTo(layerGroups.customPins);
+        m.bindTooltip(
+          makeFlyoutHtml(pin.name, `${pin.secret ? 'TT Secret Pin' : 'Custom Pin'} · (${pin.x}, ${pin.y})`, pin.note || 'Click to edit or delete pin.'),
+          { className: 'hl-flyout', direction: 'top', offset: [0, -14] }
+        );
+        m.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          state.selectedType = 'pin';
+          state.selectedId = pin.id;
+          ensureDrawerOpen();
+          rebuildMapLayers();
+          refreshSidebar();
+        });
+        if (state.cartographerMode) {
+          m.on('dragend', () => {
+            const pt = fromLatLng(m.getLatLng());
+            pin.x = pt.x;
+            pin.y = pt.y;
+            savePins();
+            rebuildMapLayers();
+            refreshSidebar();
+          });
+        }
       }
     }
 
@@ -535,28 +873,40 @@ export function mountWorldAtlas(root, host) {
     if (!state.pendingPin) { slot.innerHTML = ''; slot.style.display = 'none'; return; }
     slot.style.display = 'block';
     slot.innerHTML = `
-      <div class="row">
-        <input id="inp-pin-name" placeholder="Pin label (e.g. Party Camp, Beast Lair)..." style="flex:1;" />
-        <select id="inp-pin-color">
-          <option value="#336642">Green (Party)</option>
-          <option value="#8f2d1e">Crimson (Danger)</option>
-          <option value="#5d4a8a">Violet (Mystery)</option>
-          <option value="#9a7448">Ochre (Camp/Note)</option>
-        </select>
-        <button class="sm primary" id="btn-save-pin">Save Pin</button>
-        <button class="sm" id="btn-cancel-pin">Cancel</button>
+      <div class="stack" style="gap:0.45rem;">
+        <div class="row">
+          <input id="inp-pin-name" placeholder="Pin title (e.g. Party Camp, Beast Lair)..." style="flex:1;" />
+          <select id="inp-pin-cat">
+            ${PIN_CATEGORIES.map((c) => `<option value="${c.id}">${esc(c.label)}</option>`).join('')}
+          </select>
+          <label class="row" style="font-size:0.76rem;"><input type="checkbox" id="inp-pin-secret" /> TT Secret</label>
+        </div>
+        <div class="row">
+          <input id="inp-pin-note" placeholder="Optional note or rumor..." style="flex:1;" />
+          <button class="sm primary" id="btn-save-pin">Save Pin</button>
+          <button class="sm" id="btn-cancel-pin">Cancel</button>
+        </div>
       </div>
     `;
     slot.querySelector('#btn-save-pin')?.addEventListener('click', () => {
       const name = slot.querySelector('#inp-pin-name')?.value.trim();
-      const color = slot.querySelector('#inp-pin-color')?.value || '#367a46';
+      const catId = slot.querySelector('#inp-pin-cat')?.value || 'camp';
+      const cat = PIN_CATEGORIES.find((c) => c.id === catId) || PIN_CATEGORIES[1];
+      const note = slot.querySelector('#inp-pin-note')?.value.trim() || '';
+      const secret = Boolean(slot.querySelector('#inp-pin-secret')?.checked);
       if (!name) return;
-      state.customPins.push({ id: `pin-${Date.now()}`, ...state.pendingPin, name, color });
-      host.saveState(CUSTOM_PINS_KEY, state.customPins);
+      const newPin = { id: `pin-${Date.now()}`, ...state.pendingPin, name, category: cat.id, color: cat.color, note, secret };
+      state.customPins.push(newPin);
+      state.layers.customPins = true;
+      savePins();
       state.pendingPin = null;
       state.toolMode = 'inspect';
+      state.selectedType = 'pin';
+      state.selectedId = newPin.id;
       renderPendingPinPanel();
+      syncHudSubmenus();
       rebuildMapLayers();
+      refreshSidebar();
       host.toast(`Saved pin "${esc(name)}"`, 'ok');
     });
     slot.querySelector('#btn-cancel-pin')?.addEventListener('click', () => { state.pendingPin = null; renderPendingPinPanel(); });
@@ -568,6 +918,7 @@ export function mountWorldAtlas(root, host) {
     if (state.toolMode !== 'measure' && state.routeWaypoints.length === 0) {
       slot.style.display = 'none';
       slot.innerHTML = '';
+      updateScaleBar();
       return;
     }
     slot.style.display = 'block';
@@ -577,8 +928,7 @@ export function mountWorldAtlas(root, host) {
         <div class="row space-between">
           <strong>Beers / Vinos / Whiskeys Route &amp; Travel Calculator</strong>
           <div class="row">
-            ${state.routeWaypoints.length ? `<button class="sm" id="btn-clear-route">Clear Route</button>` : ''}
-            ${state.customPins.length ? `<button class="sm" id="btn-export-pins">Export Pins</button>` : ''}
+            ${state.routeWaypoints.length ? `<button class="sm" id="btn-undo-wp">Undo</button><button class="sm" id="btn-clear-route">Clear Route</button>` : ''}
           </div>
         </div>
         <div class="row">
@@ -608,18 +958,19 @@ export function mountWorldAtlas(root, host) {
             <div class="stat-box"><div class="lbl">Beers (km)</div><div class="val">${metrics.beers}</div></div>
             <div class="stat-box"><div class="lbl">Vinos</div><div class="val">${metrics.vinos}</div></div>
             <div class="stat-box"><div class="lbl">Whiskeys</div><div class="val">${metrics.whiskeys}</div></div>
-            <div class="stat-box"><div class="lbl">Travel Days</div><div class="val" style="color:var(--itrax);">${metrics.days} d</div></div>
+            <div class="stat-box"><div class="lbl">Travel Days</div><div class="val" style="color:var(--cinnabar-bright);">${metrics.days} d</div></div>
           </div>
           <div class="muted">${state.routeWaypoints.map((w) => esc(w.name)).join(' → ')} · ${esc(metrics.modeNote)}</div>
           ${metrics.waterWarning ? `<div class="alert danger"><strong>${esc(metrics.waterWarning)}</strong></div>` : ''}
-        ` : '<div class="muted">Switch to <strong>Measure Route</strong> (or click <em>+ Add to Route</em>) to measure Beers, Vinos, Whiskeys &amp; travel days.</div>'}
+        ` : '<div class="muted">Right-click anywhere or click cities in Route mode to measure Beers, Vinos, Whiskeys &amp; travel days.</div>'}
       </div>
     `;
+    slot.querySelector('#btn-undo-wp')?.addEventListener('click', () => { state.routeWaypoints.pop(); renderMeasureLayer(); refreshRoutePanel(); });
     slot.querySelector('#btn-clear-route')?.addEventListener('click', () => { state.routeWaypoints = []; renderMeasureLayer(); refreshRoutePanel(); });
-    slot.querySelector('#btn-export-pins')?.addEventListener('click', () => { host.exportJson('hildarar_atlas_pins.json', state.customPins); host.toast('Exported custom pins.', 'ok'); });
     slot.querySelector('#rt-mode')?.addEventListener('change', (e) => { state.travelMode = e.target.value; refreshRoutePanel(); });
     slot.querySelector('#rt-terrain')?.addEventListener('change', (e) => { state.terrainMult = Number(e.target.value) || 1; refreshRoutePanel(); });
     slot.querySelector('#rt-hiking')?.addEventListener('change', (e) => { state.hikingBonus = e.target.checked; refreshRoutePanel(); });
+    updateScaleBar();
   }
 
   function openLightbox(place) {
@@ -632,7 +983,7 @@ export function mountWorldAtlas(root, host) {
       <div class="atlas-lightbox-caption">
         <span class="plate-stamp ${isOfficial ? 'official' : 'placeholder'}">${isOfficial ? 'Official Art' : 'Placeholder · AI Inferred'}</span>
         <h3>${esc(place.name)}</h3>
-        <div class="muted" style="color:#c9baa0;">${esc(place.imageCaption || '')} · Click anywhere or press Esc to close</div>
+        <div class="muted">${esc(place.imageCaption || '')} · Click anywhere or press Esc to close</div>
       </div>
     `;
     const close = () => {
@@ -691,95 +1042,211 @@ export function mountWorldAtlas(root, host) {
     `;
   }
 
+  function forgeLocalNpcForPlace(place) {
+    const cultures = host.data.tonguesV08?.cultures || {};
+    const key = detectPlaceTongue(place);
+    const c = cultures[key] || cultures.low_west;
+    if (!c) return null;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const given = pick([...c.male, ...c.female]);
+    const sur = pick(c.surnames);
+    const occ = pick(c.occupations);
+    const full = key === 'silver' ? given : key === 'coarse' ? `A soul ${sur} (${given})` : key === 'low_east' ? `${given}${sur.startsWith('-') ? sur : ' ' + sur}` : `${given} ${sur}`;
+    return { full, occ, tongue: c.label.split(' (')[0] };
+  }
+
   function refreshSidebar() {
     const isWaking = state.realm === 'waking';
     const activeList = isWaking ? atlas.places : atlas.dreamPlaces;
-    const selected = activeList.find((p) => p.id === state.selectedId) || activeList[0];
-
     const dossierSlot = root.querySelector('#at-dossier-slot');
-    if (dossierSlot && selected) {
-      const statusBadgeClass = selected.canonStatus === 'Rich Literary Canon' ? 'ok' : selected.canonStatus === 'Map & Primer Only' ? '' : 'warn';
-      dossierSlot.innerHTML = `
-        <div class="stack" style="gap:0.75rem;">
-          ${renderDossierPlate(selected, isWaking)}
-          <div style="border-bottom:1px solid var(--hairline-strong); padding-bottom:0.65rem;">
-            <div class="row space-between">
-              <span class="eyebrow">${esc(selected.region || selected.zone)} ${selected.kind ? `· ${esc(selected.kind)}` : ''}</span>
-              <span class="badge ${statusBadgeClass}">${esc(selected.canonStatus || 'Canon')}</span>
-            </div>
-            <h2 style="margin:0.2rem 0 0.35rem; font-size:1.65rem;">${esc(selected.name)}</h2>
-            <div class="row space-between">
-              <span class="mono muted" style="font-size:0.75rem;">Coords (${selected.x}, ${selected.y}) ${selected.ruined ? `· Ruined ${selected.ruined} ATG` : ''}</span>
-              ${isWaking ? `<button class="sm accent" id="btn-add-to-route">+ Add to Route</button>` : ''}
-            </div>
-          </div>
 
-          ${selected.landing ? `<div class="alert"><strong>Onirism Landing:</strong> ${esc(selected.landing)}</div>` : ''}
-
-          ${selected.explicit?.length ? `
-            <div>
-              <div class="eyebrow" style="color:var(--cinnabar); margin-bottom:0.35rem;">Explicit in the Tales</div>
-              <ul style="margin:0; padding-left:1.1rem; font-family:var(--font-body); font-size:0.98rem; line-height:1.5; display:flex; flex-direction:column; gap:0.35rem;">
-                ${selected.explicit.map((line) => `<li>${formatCanon(line)}</li>`).join('')}
-              </ul>
-            </div>
-          ` : ''}
-
-          ${selected.implicit?.length ? `
-            <div class="inline-panel" style="border-left:2px solid var(--ochre);">
-              <div class="eyebrow" style="margin-bottom:0.3rem;">Implicit in the Literature</div>
-              <ul style="margin:0; padding-left:1.1rem; font-family:var(--font-body); font-style:italic; font-size:0.95rem; color:var(--ink-soft); line-height:1.48; display:flex; flex-direction:column; gap:0.28rem;">
-                ${selected.implicit.map((line) => `<li>${formatCanon(line)}</li>`).join('')}
-              </ul>
-            </div>
-          ` : ''}
-
-          ${selected.figures?.length ? `
-            <div>
-              <div class="eyebrow" style="margin-bottom:0.28rem;">Attested Figures</div>
-              <div class="row" style="gap:0.3rem;">
-                ${selected.figures.map((f) => `<span class="badge">${esc(f)}</span>`).join('')}
+    if (dossierSlot) {
+      if (state.selectedType === 'session') {
+        const sess = (atlas.canonSessions || []).find((s) => s.id === state.selectedId);
+        if (sess) {
+          dossierSlot.innerHTML = `
+            <div class="stack" style="gap:0.75rem;">
+              <div style="border-bottom:1px solid var(--hairline-strong); padding-bottom:0.65rem;">
+                <div class="row space-between">
+                  <span class="eyebrow">Canon Table Session ${esc(sess.roman)}</span>
+                  <span class="badge ok">${sess.year} ATG · ${esc(sess.body)}</span>
+                </div>
+                <h2 style="margin:0.25rem 0 0.35rem; font-size:1.55rem;">${esc(sess.title)}</h2>
+                <div class="muted">${esc(sess.place)}</div>
+              </div>
+              <p style="margin:0;">${esc(sess.summary)}</p>
+              <div>
+                <div class="eyebrow" style="margin-bottom:0.3rem;">Walking Souls</div>
+                <div class="row" style="gap:0.3rem;">${sess.souls.map((s) => `<span class="badge warn">${esc(s)}</span>`).join('')}</div>
+              </div>
+              <div class="row">
+                <button class="sm primary" id="btn-jump-chronicle">Open Full Chronicle →</button>
+                <button class="sm accent" id="btn-sess-to-route">+ Add to Route</button>
               </div>
             </div>
-          ` : ''}
-
-          ${selected.tales?.length ? `
-            <div>
-              <div class="eyebrow" style="margin-bottom:0.28rem;">Sources &amp; Tales</div>
-              <ul style="margin:0; padding-left:1.1rem; font-size:0.82rem; color:var(--ink-muted); line-height:1.45;">
-                ${selected.tales.map((t) => `<li>${esc(t)}</li>`).join('')}
-              </ul>
+          `;
+          dossierSlot.querySelector('#btn-jump-chronicle')?.addEventListener('click', () => {
+            document.querySelector('[data-tab="chronicle"]')?.click();
+          });
+          dossierSlot.querySelector('#btn-sess-to-route')?.addEventListener('click', () => {
+            state.routeWaypoints.push({ name: `Session ${sess.roman} (${sess.place})`, x: sess.x, y: sess.y });
+            renderMeasureLayer();
+            refreshRoutePanel();
+          });
+        }
+      } else if (state.selectedType === 'pin') {
+        const pin = state.customPins.find((p) => p.id === state.selectedId);
+        if (pin) {
+          dossierSlot.innerHTML = `
+            <div class="stack" style="gap:0.7rem;">
+              <div style="border-bottom:1px solid var(--hairline-strong); padding-bottom:0.6rem;">
+                <div class="row space-between">
+                  <span class="eyebrow">Custom Campaign Pin</span>
+                  <span class="badge ${pin.secret ? 'danger' : 'ok'}">${pin.secret ? '🔒 TT Secret' : 'Visible to Players'}</span>
+                </div>
+                <h2 style="margin:0.25rem 0 0.2rem; font-size:1.5rem;">${esc(pin.name)}</h2>
+                <div class="mono muted" style="font-size:0.75rem;">Coords (${pin.x}, ${pin.y})</div>
+              </div>
+              <label class="field">Pin Name<input id="ed-pin-name" value="${esc(pin.name)}" /></label>
+              <label class="field">Notes / Rumors<textarea id="ed-pin-note" rows="3">${esc(pin.note || '')}</textarea></label>
+              <label class="row" style="font-size:0.82rem;"><input type="checkbox" id="ed-pin-secret" ${pin.secret ? 'checked' : ''} /> Hide in Player View (TT Secret)</label>
+              <div class="row space-between">
+                <button class="sm accent" id="btn-pin-route">+ Add to Route</button>
+                <button class="sm danger" id="btn-pin-delete">Delete Pin</button>
+              </div>
             </div>
-          ` : ''}
-        </div>
-      `;
-      dossierSlot.querySelector('#btn-open-lightbox')?.addEventListener('click', () => openLightbox(selected));
-      dossierSlot.querySelector('#btn-expand-plate')?.addEventListener('click', () => openLightbox(selected));
-      dossierSlot.querySelector('#btn-add-to-route')?.addEventListener('click', () => {
-        state.routeWaypoints.push({ name: selected.name, x: selected.x, y: selected.y });
-        host.toast(`Added <strong>${esc(selected.name)}</strong> to route.`, 'ok');
-        renderMeasureLayer();
-        refreshRoutePanel();
-      });
+          `;
+          dossierSlot.querySelector('#ed-pin-name')?.addEventListener('change', (e) => { pin.name = e.target.value.trim() || pin.name; savePins(); rebuildMapLayers(); });
+          dossierSlot.querySelector('#ed-pin-note')?.addEventListener('change', (e) => { pin.note = e.target.value; savePins(); rebuildMapLayers(); });
+          dossierSlot.querySelector('#ed-pin-secret')?.addEventListener('change', (e) => { pin.secret = e.target.checked; savePins(); rebuildMapLayers(); refreshSidebar(); });
+          dossierSlot.querySelector('#btn-pin-route')?.addEventListener('click', () => {
+            state.routeWaypoints.push({ name: pin.name, x: pin.x, y: pin.y });
+            renderMeasureLayer();
+            refreshRoutePanel();
+          });
+          dossierSlot.querySelector('#btn-pin-delete')?.addEventListener('click', () => {
+            state.customPins = state.customPins.filter((x) => x.id !== pin.id);
+            savePins();
+            state.selectedType = 'place';
+            state.selectedId = 'palus';
+            rebuildMapLayers();
+            refreshSidebar();
+            host.toast(`Deleted custom pin "${esc(pin.name)}".`, 'danger');
+          });
+        }
+      } else {
+        const selected = activeList.find((p) => p.id === state.selectedId) || activeList[0];
+        if (selected) {
+          const statusBadgeClass = selected.canonStatus === 'Rich Literary Canon' ? 'ok' : selected.canonStatus === 'Map & Primer Only' ? '' : 'warn';
+          dossierSlot.innerHTML = `
+            <div class="stack" style="gap:0.75rem;">
+              ${renderDossierPlate(selected, isWaking)}
+              <div style="border-bottom:1px solid var(--hairline-strong); padding-bottom:0.65rem;">
+                <div class="row space-between">
+                  <span class="eyebrow">${esc(selected.region || selected.zone)} ${selected.kind ? `· ${esc(selected.kind)}` : ''}</span>
+                  <span class="badge ${statusBadgeClass}">${esc(selected.canonStatus || 'Canon')}</span>
+                </div>
+                <h2 style="margin:0.2rem 0 0.35rem; font-size:1.65rem;">${esc(selected.name)}</h2>
+                <div class="row space-between">
+                  <span class="mono muted" style="font-size:0.75rem;">Coords (${selected.x}, ${selected.y}) ${selected.ruined ? `· Ruined ${selected.ruined} ATG` : ''}</span>
+                  ${isWaking ? `
+                    <div class="row" style="gap:0.3rem;">
+                      <button class="sm" id="btn-forge-local-npc" title="Forge a canon-accurate local NPC using this city's Tongue">⚄ Local NPC</button>
+                      <button class="sm accent" id="btn-add-to-route">+ Route</button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              ${state.forgedLocalNpc ? `
+                <div class="alert ok" style="padding:0.5rem 0.7rem;">
+                  <div class="eyebrow">${esc(state.forgedLocalNpc.tongue)}</div>
+                  <div><strong>${esc(state.forgedLocalNpc.full)}</strong> — <span class="muted">${esc(state.forgedLocalNpc.occ)}</span></div>
+                </div>
+              ` : ''}
+
+              ${selected.landing ? `<div class="alert"><strong>Onirism Landing:</strong> ${esc(selected.landing)}</div>` : ''}
+
+              ${selected.explicit?.length ? `
+                <div>
+                  <div class="eyebrow" style="color:var(--cinnabar-bright); margin-bottom:0.35rem;">Explicit in the Tales</div>
+                  <ul style="margin:0; padding-left:1.1rem; font-family:var(--font-body); font-size:0.98rem; line-height:1.5; display:flex; flex-direction:column; gap:0.35rem;">
+                    ${selected.explicit.map((line) => `<li>${formatCanon(line)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+
+              ${selected.implicit?.length ? `
+                <div class="inline-panel" style="border-left:2px solid var(--gold);">
+                  <div class="eyebrow" style="margin-bottom:0.3rem;">Implicit in the Literature</div>
+                  <ul style="margin:0; padding-left:1.1rem; font-family:var(--font-body); font-style:italic; font-size:0.95rem; color:var(--text-soft); line-height:1.48; display:flex; flex-direction:column; gap:0.28rem;">
+                    ${selected.implicit.map((line) => `<li>${formatCanon(line)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+
+              ${selected.figures?.length ? `
+                <div>
+                  <div class="eyebrow" style="margin-bottom:0.28rem;">Attested Figures</div>
+                  <div class="row" style="gap:0.3rem;">
+                    ${selected.figures.map((f) => `<span class="badge">${esc(f)}</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${selected.tales?.length ? `
+                <div>
+                  <div class="eyebrow" style="margin-bottom:0.28rem;">Sources &amp; Tales</div>
+                  <ul style="margin:0; padding-left:1.1rem; font-size:0.82rem; color:var(--text-muted); line-height:1.45;">
+                    ${selected.tales.map((t) => `<li>${esc(t)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          dossierSlot.querySelector('#btn-open-lightbox')?.addEventListener('click', () => openLightbox(selected));
+          dossierSlot.querySelector('#btn-expand-plate')?.addEventListener('click', () => openLightbox(selected));
+          dossierSlot.querySelector('#btn-forge-local-npc')?.addEventListener('click', () => {
+            state.forgedLocalNpc = forgeLocalNpcForPlace(selected);
+            refreshSidebar();
+          });
+          dossierSlot.querySelector('#btn-add-to-route')?.addEventListener('click', () => {
+            state.routeWaypoints.push({ name: selected.name, x: selected.x, y: selected.y });
+            host.toast(`Added <strong>${esc(selected.name)}</strong> to route.`, 'ok');
+            renderMeasureLayer();
+            refreshRoutePanel();
+          });
+        }
+      }
     }
 
     const gazEl = root.querySelector('#at-gazetteer-list');
     if (gazEl) {
-      const filtered = state.search
-        ? activeList.filter((p) => `${p.name} ${p.region || p.zone} ${(p.explicit || []).join(' ')} ${(p.implicit || []).join(' ')} ${(p.figures || []).join(' ')}`.toLowerCase().includes(state.search.toLowerCase()))
-        : activeList;
-      gazEl.innerHTML = filtered.map((p) => `
-        <div class="row space-between" style="padding:0.42rem 0.58rem; border:1px solid ${selected?.id === p.id ? 'var(--gold)' : 'var(--slate-border)'}; background:${selected?.id === p.id ? 'rgba(200,170,110,0.16)' : 'rgba(21,33,47,0.65)'}; border-radius:2px; cursor:pointer; font-size:0.84rem;" data-gaz-id="${p.id}">
-          <span><strong style="color:${selected?.id === p.id ? 'var(--gold-bright)' : 'var(--text-bone)'};">${esc(p.name)}</strong> <span class="muted" style="font-size:0.74rem;">${esc(p.region || p.zone)}</span></span>
-          <span class="badge">${esc(p.kind || 'Dream')}</span>
-        </div>
-      `).join('');
+      let filtered = activeList;
+      if (isWaking && state.kindFilter !== 'all') {
+        filtered = filtered.filter((p) => p.kind === state.kindFilter);
+      }
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        filtered = filtered.filter((p) => `${p.name} ${p.region || p.zone} ${(p.explicit || []).join(' ')} ${(p.implicit || []).join(' ')} ${(p.figures || []).join(' ')}`.toLowerCase().includes(q));
+      }
+      gazEl.innerHTML = filtered.map((p) => {
+        const isSel = state.selectedType === 'place' && state.selectedId === p.id;
+        return `
+          <div class="row space-between" style="padding:0.42rem 0.58rem; border:1px solid ${isSel ? 'var(--gold)' : 'var(--slate-border)'}; background:${isSel ? 'rgba(200,170,110,0.16)' : 'rgba(21,33,47,0.65)'}; border-radius:2px; cursor:pointer; font-size:0.84rem;" data-gaz-id="${p.id}">
+            <span><strong style="color:${isSel ? 'var(--gold-bright)' : 'var(--text-bone)'};">${esc(p.name)}</strong> <span class="muted" style="font-size:0.74rem;">${esc(p.region || p.zone)}</span></span>
+            <span class="badge">${esc(p.kind || 'Dream')}</span>
+          </div>
+        `;
+      }).join('') || '<div class="muted">No matching places.</div>';
 
       gazEl.querySelectorAll('[data-gaz-id]').forEach((el) => {
         el.addEventListener('click', () => {
           const p = activeList.find((x) => x.id === el.dataset.gazId);
           if (!p) return;
+          state.selectedType = 'place';
           state.selectedId = p.id;
+          state.forgedLocalNpc = null;
           const H = isWaking ? atlas.mapHeight : 800;
           if (map) map.flyTo(toLatLng(p.x, p.y, H), isWaking ? 1.25 : 0.5, { duration: 0.65 });
           rebuildMapLayers();
@@ -793,6 +1260,7 @@ export function mountWorldAtlas(root, host) {
     root.querySelectorAll('[data-realm]').forEach((b) => {
       b.addEventListener('click', () => {
         state.realm = b.dataset.realm;
+        state.selectedType = 'place';
         state.selectedId = state.realm === 'waking' ? 'palus' : atlas.dreamPlaces[0]?.id;
         state.toolMode = 'inspect';
         renderShell();
@@ -812,9 +1280,24 @@ export function mountWorldAtlas(root, host) {
       });
     });
 
+    // ZERO-RESET Toggles (preserves pan/zoom!)
     root.querySelector('#btn-toggle-layers')?.addEventListener('click', () => {
       state.showLayersMenu = !state.showLayersMenu;
-      renderShell();
+      syncHudSubmenus();
+    });
+
+    root.querySelector('#btn-toggle-tt')?.addEventListener('click', () => {
+      state.ttMode = !state.ttMode;
+      syncHudSubmenus();
+      rebuildMapLayers();
+      host.toast(state.ttMode ? 'Switched to <strong>TT View</strong> (secret pins visible).' : 'Switched to <strong>Player View</strong> (TT secret pins hidden).', 'ok');
+    });
+
+    root.querySelector('#at-carto')?.addEventListener('change', (e) => {
+      state.cartographerMode = e.target.checked;
+      syncHudSubmenus();
+      rebuildMapLayers();
+      host.toast(state.cartographerMode ? 'Cartographer Mode enabled — drag pins to recalibrate.' : 'Cartographer Mode disabled.');
     });
 
     root.querySelector('#btn-toggle-drawer')?.addEventListener('click', () => {
@@ -826,11 +1309,6 @@ export function mountWorldAtlas(root, host) {
       setTimeout(() => map?.invalidateSize(), 240);
     });
 
-    root.querySelector('#at-tt-mode')?.addEventListener('change', (e) => { state.ttMode = e.target.checked; refreshSidebar(); });
-    root.querySelector('#at-carto')?.addEventListener('change', (e) => {
-      state.cartographerMode = e.target.checked;
-      renderShell();
-    });
     root.querySelector('#btn-export-atlas')?.addEventListener('click', () => {
       host.exportJson('atlas_v1.json', atlas);
       host.toast('Exported calibrated atlas_v1.json!', 'ok');
@@ -841,10 +1319,6 @@ export function mountWorldAtlas(root, host) {
       rebuildMapLayers();
       refreshSidebar();
       host.toast('Reset coordinates to calibrated PPTX defaults.');
-    });
-
-    root.querySelectorAll('[data-layer]').forEach((cb) => {
-      cb.addEventListener('change', () => { state.layers[cb.dataset.layer] = cb.checked; rebuildMapLayers(); });
     });
 
     root.querySelector('#at-era')?.addEventListener('input', (e) => {
@@ -858,6 +1332,37 @@ export function mountWorldAtlas(root, host) {
     });
 
     root.querySelector('#at-search')?.addEventListener('input', (e) => { state.search = e.target.value; refreshSidebar(); });
+
+    root.querySelectorAll('[data-kind-filter]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.kindFilter = b.dataset.kindFilter;
+        root.querySelectorAll('[data-kind-filter]').forEach((x) => x.classList.toggle('primary', x.dataset.kindFilter === state.kindFilter));
+        rebuildMapLayers();
+        refreshSidebar();
+      });
+    });
+
+    root.querySelector('#at-export-pins-gaz')?.addEventListener('click', () => {
+      host.exportJson('hildarar_atlas_pins.json', state.customPins);
+      host.toast(`Exported ${state.customPins.length} custom pins.`, 'ok');
+    });
+
+    root.querySelector('#at-import-pins')?.addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        if (Array.isArray(parsed)) {
+          state.customPins = [...state.customPins, ...parsed];
+          savePins();
+          rebuildMapLayers();
+          refreshSidebar();
+          host.toast(`Imported ${parsed.length} custom pins.`, 'ok');
+        }
+      } catch (err) {
+        host.toast(`Pin import failed: ${esc(err.message)}`, 'danger');
+      }
+    });
 
     root.querySelectorAll('[data-style]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -882,8 +1387,22 @@ export function mountWorldAtlas(root, host) {
     });
   }
 
+  // Keyboard shortcuts ('/' search, 'Esc' close context menu)
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      closeContextMenu();
+    } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+      e.preventDefault();
+      ensureDrawerOpen();
+      root.querySelector('#at-search')?.focus();
+    }
+  };
+  document.addEventListener('keydown', onKeyDown);
+
   renderShell();
   return () => {
+    document.removeEventListener('keydown', onKeyDown);
+    closeContextMenu();
     if (map) {
       map.remove();
       map = null;
