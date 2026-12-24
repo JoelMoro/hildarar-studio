@@ -109,7 +109,7 @@ export function mountWorldAtlas(root, host) {
     const isWaking = state.realm === 'waking';
 
     root.innerHTML = `
-      <div class="atlas-stage">
+      <div class="atlas-stage ${state.drawerOpen ? '' : 'drawer-closed'}" id="atlas-stage">
         <!-- FULL-VIEWPORT LEAFLET CANVAS -->
         <div id="hildarar-leaflet-map" class="atlas-map-wrap ${isWaking ? '' : 'dream-realm'}"></div>
 
@@ -525,35 +525,71 @@ export function mountWorldAtlas(root, host) {
     slot.querySelector('#rt-hiking')?.addEventListener('change', (e) => { state.hikingBonus = e.target.checked; refreshRoutePanel(); });
   }
 
+  function openLightbox(place) {
+    if (!place?.image) return;
+    const isOfficial = place.imageType === 'official';
+    const overlay = document.createElement('div');
+    overlay.className = 'atlas-lightbox';
+    overlay.innerHTML = `
+      <img src="${esc(place.image)}" alt="${esc(place.name)}" />
+      <div class="atlas-lightbox-caption">
+        <span class="plate-stamp ${isOfficial ? 'official' : 'placeholder'}">${isOfficial ? 'Official Art' : 'Placeholder · AI Inferred'}</span>
+        <h3>${esc(place.name)}</h3>
+        <div class="muted" style="color:#c9baa0;">${esc(place.imageCaption || '')} · Click anywhere or press Esc to close</div>
+      </div>
+    `;
+    const close = () => {
+      document.removeEventListener('keydown', onKey);
+      overlay.remove();
+    };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    overlay.addEventListener('click', (e) => { if (e.target === overlay || e.target.closest('.atlas-lightbox-caption')) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+  }
+
   function renderDossierPlate(p, isWaking) {
     if (p.image) {
       const isOfficial = p.imageType === 'official';
       return `
-        <div class="dossier-plate">
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
-          <span class="plate-stamp ${isOfficial ? 'official' : 'placeholder'}">${isOfficial ? 'Official Art' : 'Placeholder · AI Inferred'}</span>
-          ${p.imageCaption ? `<div class="plate-caption">${esc(p.imageCaption)}</div>` : ''}
+        <div class="dossier-plate-card">
+          <div class="dossier-plate-mat" id="btn-open-lightbox" title="Click to inspect full uncropped artwork">
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
+          </div>
+          <div class="plate-meta-bar">
+            <div class="plate-meta-top">
+              <span class="plate-stamp ${isOfficial ? 'official' : 'placeholder'}">${isOfficial ? 'Official Art' : 'Placeholder · AI Inferred'}</span>
+              <button class="sm" id="btn-expand-plate" style="min-height:22px; padding:0.1rem 0.45rem; font-size:0.7rem;">⤢ Full View</button>
+            </div>
+            ${p.imageCaption ? `<div class="plate-caption">${esc(p.imageCaption)}</div>` : ''}
+          </div>
         </div>
       `;
     }
-    // Engraved Cartographer's Placeholder Plate for locations without art yet (zero invented architecture)
     const bg = !isWaking ? '#18122b' : p.kind === 'ruin' ? '#261816' : '#231e18';
     const stroke = !isWaking ? '#d4af37' : p.kind === 'ruin' ? '#b8533e' : '#b08458';
     const motif = !isWaking
-      ? `<circle cx="160" cy="86" r="24" fill="none" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="3,3"/><circle cx="160" cy="86" r="6" fill="${stroke}"/>`
+      ? `<circle cx="160" cy="82" r="22" fill="none" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="3,3"/><circle cx="160" cy="82" r="6" fill="${stroke}"/>`
       : p.kind === 'ruin'
-        ? `<polygon points="160,60 184,86 160,112 136,86" fill="none" stroke="${stroke}" stroke-width="1.3" stroke-dasharray="4,3"/><line x1="115" y1="112" x2="205" y2="112" stroke="${stroke}" stroke-width="1"/>`
-        : `<path d="M90,112 Q125,84 160,96 T230,112" fill="none" stroke="${stroke}" stroke-width="1.3"/><circle cx="160" cy="72" r="9" fill="none" stroke="${stroke}" stroke-width="1.2"/>`;
+        ? `<polygon points="160,56 184,82 160,108 136,82" fill="none" stroke="${stroke}" stroke-width="1.3" stroke-dasharray="4,3"/><line x1="115" y1="108" x2="205" y2="108" stroke="${stroke}" stroke-width="1"/>`
+        : `<path d="M90,108 Q125,80 160,92 T230,108" fill="none" stroke="${stroke}" stroke-width="1.3"/><circle cx="160" cy="68" r="9" fill="none" stroke="${stroke}" stroke-width="1.2"/>`;
     return `
-      <div class="dossier-plate" style="background:${bg};">
-        <svg viewBox="0 0 320 200" style="width:100%; height:100%; display:block;">
-          <rect x="10" y="10" width="300" height="180" fill="none" stroke="${stroke}" stroke-opacity="0.35" stroke-width="1"/>
-          <rect x="15" y="15" width="290" height="170" fill="none" stroke="${stroke}" stroke-opacity="0.2" stroke-width="0.8"/>
-          ${motif}
-          <text x="160" y="142" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" fill="#f4efe2" letter-spacing="2">${esc(p.name.toUpperCase())}</text>
-          <text x="160" y="160" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="11" fill="${stroke}">${esc(p.region || p.zone || 'Hildarar')}</text>
-        </svg>
-        <span class="plate-stamp placeholder">Placeholder · No Art Yet</span>
+      <div class="dossier-plate-card">
+        <div class="dossier-plate-fallback" style="background:${bg};">
+          <svg viewBox="0 0 320 200" style="width:100%; height:100%; display:block;">
+            <rect x="10" y="10" width="300" height="180" fill="none" stroke="${stroke}" stroke-opacity="0.35" stroke-width="1"/>
+            <rect x="15" y="15" width="290" height="170" fill="none" stroke="${stroke}" stroke-opacity="0.2" stroke-width="0.8"/>
+            ${motif}
+            <text x="160" y="138" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" fill="#f4efe2" letter-spacing="2">${esc(p.name.toUpperCase())}</text>
+            <text x="160" y="156" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="11" fill="${stroke}">${esc(p.region || p.zone || 'Hildarar')}</text>
+          </svg>
+        </div>
+        <div class="plate-meta-bar">
+          <div class="plate-meta-top">
+            <span class="plate-stamp placeholder">Placeholder · No Art Yet</span>
+            <span class="muted" style="font-size:0.72rem;">Awaiting canon art</span>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -620,6 +656,8 @@ export function mountWorldAtlas(root, host) {
           ` : ''}
         </div>
       `;
+      dossierSlot.querySelector('#btn-open-lightbox')?.addEventListener('click', () => openLightbox(selected));
+      dossierSlot.querySelector('#btn-expand-plate')?.addEventListener('click', () => openLightbox(selected));
       dossierSlot.querySelector('#btn-add-to-route')?.addEventListener('click', () => {
         state.routeWaypoints.push({ name: selected.name, x: selected.x, y: selected.y });
         host.toast(`Added <strong>${esc(selected.name)}</strong> to route.`, 'ok');
@@ -684,6 +722,7 @@ export function mountWorldAtlas(root, host) {
 
     root.querySelector('#btn-toggle-drawer')?.addEventListener('click', () => {
       state.drawerOpen = !state.drawerOpen;
+      root.querySelector('#atlas-stage')?.classList.toggle('drawer-closed', !state.drawerOpen);
       root.querySelector('#atlas-drawer')?.classList.toggle('collapsed', !state.drawerOpen);
       const btn = root.querySelector('#btn-toggle-drawer');
       if (btn) btn.textContent = state.drawerOpen ? 'Hide Folio →' : '← Open Folio';
