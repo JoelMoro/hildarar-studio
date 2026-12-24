@@ -5,16 +5,46 @@
   "kmPerPixel": 2.7862,
   "scaleNote": "1 cm = 150 km (1.5 Whiskeys = 15 Vinos = 150 Beers). Calibrated against HILDARAR TOWNS AND CITIES.pptx srcRect.",
   "eras": [
-    { "year": 500, "label": "500 ATG — Pristine Supremacy", "desc": "Pristine capitals (Hugh Moldhur, Darhur, Iria, Pharos, Kuranos) dominate the Great Range; Mountain Tongue rules liturgy and chancery." },
-    { "year": 2443, "label": "2443 ATG — The Fall & Civil War", "desc": "An Account of the Peaks: Hugh Moldhur falls (2443), Darhur tunnels melt, Pristine flee north, Statues escape slavery (0 ATF at 2500 ATG)." },
-    { "year": 3000, "label": "3000 ATG — SouthWest Expansions", "desc": "Walled feudal cities rise along the Great River and Free Plains (Sinazo, Palus, Floris, Crucis, Mara, Torea)." },
-    { "year": 3422, "label": "3422 ATG — High Campaign Era", "desc": "Chronicle of Sessions (3379–3422 ATG): Roaming Tavern sails from Crucis, Viridian Dreamer travels SW, Dark Hand investigates Five Dark Steps." },
-    { "year": 3468, "label": "3468 ATG — TRPG 1.0.0 Present", "desc": "Colloquially 'the four hundred and sixty-eight'. TL3 feudal trade, Order rivalries, and quiet dread on the wild roads." },
-    { "year": 3821, "label": "3821 ATG — The Eastern Wall", "desc": "Sparkling Mist (3818) & The Green Guards (3821) along the eastern frontier; latest recorded canon." }
+    {
+      "year": 500,
+      "label": "500 ATG — Pristine Supremacy",
+      "desc": "Pristine capitals (Hugh Moldhur, Darhur, Iria, Pharos, Kuranos) dominate the Great Range; Mountain Tongue rules liturgy and chancery."
+    },
+    {
+      "year": 2443,
+      "label": "2443 ATG — The Fall & Civil War",
+      "desc": "An Account of the Peaks: Hugh Moldhur falls (2443), Darhur tunnels melt, Pristine flee north, Statues escape slavery (0 ATF at 2500 ATG)."
+    },
+    {
+      "year": 3000,
+      "label": "3000 ATG — SouthWest Expansions",
+      "desc": "Walled feudal cities rise along the Great River and Free Plains (Sinazo, Palus, Floris, Crucis, Mara, Torea)."
+    },
+    {
+      "year": 3422,
+      "label": "3422 ATG — High Campaign Era",
+      "desc": "Chronicle of Sessions (3379–3422 ATG): Roaming Tavern sails from Crucis, Viridian Dreamer travels SW, Dark Hand investigates Five Dark Steps."
+    },
+    {
+      "year": 3468,
+      "label": "3468 ATG — TRPG 1.0.0 Present",
+      "desc": "Colloquially 'the four hundred and sixty-eight'. TL3 feudal trade, Order rivalries, and quiet dread on the wild roads."
+    },
+    {
+      "year": 3821,
+      "label": "3821 ATG — The Eastern Wall",
+      "desc": "Sparkling Mist (3818) & The Green Guards (3821) along the eastern frontier; latest recorded canon."
+    }
   ],
   "places": [
     {
-      "id": "sinazo", "name": "Sinazo", "kind": "capital", "region": "SouthWest", "x": 262, "y": 1033, "founded": 2800,
+      "id": "sinazo",
+      "name": "Sinazo",
+      "kind": "capital",
+      "region": "SouthWest",
+      "x": 262,
+      "y": 1033,
+      "founded": 2800,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Major commercial and political center of the SouthWest under a King (*By Rights of the King of Sinazo*, *Welcome To The World of Hildarar*); its armies fly the golden sun (*Gritted Teeth*, *Viridian Dreamer*).",
@@ -26,11 +56,31 @@
         "Wields hegemonic authority stretching north to Crucis and south to Palus, generating fierce resentment in rival Mara (where anti-Sinazo mobs burn golden-sun buildings in 3407 ATG).",
         "Heavy military reliance on Erudites and hired Kin of Ondor shock troops in wars against Mara (*Gritted Teeth*, 3413 ATG)."
       ],
-      "figures": ["Gaspar Sathre (trained here)", "De Lunio House", "Saran (Erudite)", "Tavio, Rask & Cordelia (Session VII)"],
-      "tales": ["Asesino (3502 ATG, Compendio I)", "Gritted Teeth (3413 ATG, Long Spires)", "Travels of the Viridian Dreamer (3406 ATG)", "Trabajo (3405 ATG, village near Sinazo)", "Session VII: Children of Sinazo & Cult of Saran (3419 ATG)"]
+      "figures": [
+        "Gaspar Sathre (trained here)",
+        "De Lunio House",
+        "Saran (Erudite)",
+        "Tavio, Rask & Cordelia (Session VII)"
+      ],
+      "tales": [
+        "Asesino (3502 ATG, Compendio I)",
+        "Gritted Teeth (3413 ATG, Long Spires)",
+        "Travels of the Viridian Dreamer (3406 ATG)",
+        "Trabajo (3405 ATG, village near Sinazo)",
+        "Session VII: Children of Sinazo & Cult of Saran (3419 ATG)"
+      ],
+      "image": "./assets/places/sinazo.webp",
+      "imageType": "placeholder",
+      "imageCaption": "Inferred from Asesino & Viridian Dreamer"
     },
     {
-      "id": "palus", "name": "Palus", "kind": "city", "region": "SouthWest", "x": 231, "y": 1107, "founded": 2900,
+      "id": "palus",
+      "name": "Palus",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 231,
+      "y": 1107,
+      "founded": 2900,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Last southern bastion under direct Sinazo rule, divided by the Great River delta and street canals (*Travels of the Viridian Dreamer*, 3406 ATG).",
@@ -42,11 +92,32 @@
         "A damp, layered river-port where ordinary fishermen, cobblers, and sailors rub shoulders with foreign envoys, bounty hunters, card-sharpers, and clandestine organizations (*Constantino*, *El borracho*, *Viridian Dreamer*).",
         "Proximity to abandoned mines and sunken ruins brings strange artifacts and dream-phenomena into the docks (*El borracho*, 3325 ATG)."
       ],
-      "figures": ["Lord of Greenwood", "Gaspar Sathre", "Alonso Sigivaldo", "Makku (bounty hunter)", "Constantino"],
-      "tales": ["Travels of the Viridian Dreamer — Emerald Waters (3406 ATG)", "Constantino (3479 ATG, Compendio I)", "El borracho (3325 ATG, Compendio I)", "Cold Ruins (Cyclorama)", "Session IX: Roaming Tavern (3422 ATG)"]
+      "figures": [
+        "Lord of Greenwood",
+        "Gaspar Sathre",
+        "Alonso Sigivaldo",
+        "Makku (bounty hunter)",
+        "Constantino"
+      ],
+      "tales": [
+        "Travels of the Viridian Dreamer — Emerald Waters (3406 ATG)",
+        "Constantino (3479 ATG, Compendio I)",
+        "El borracho (3325 ATG, Compendio I)",
+        "Cold Ruins (Cyclorama)",
+        "Session IX: Roaming Tavern (3422 ATG)"
+      ],
+      "image": "./assets/places/palus.webp",
+      "imageType": "placeholder",
+      "imageCaption": "Inferred from Viridian Dreamer & Cold Ruins"
     },
     {
-      "id": "caun", "name": "Caún", "kind": "capital", "region": "SouthWest", "x": 154, "y": 1157, "founded": 2850,
+      "id": "caun",
+      "name": "Caún",
+      "kind": "capital",
+      "region": "SouthWest",
+      "x": 154,
+      "y": 1157,
+      "founded": 2850,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Major canal-and-island port at the mouth of the Great River Delta, with a Night District, sanitation tunnels, and submerged ancient structures including a sunken stained-glass bell tower (*Under the Waters*, 3455 ATG).",
@@ -58,11 +129,30 @@
         "A dense, humid maritime crossroads with active smuggling, boat-theft (e.g. Lug in *Constantino*), and deep criminal/occult undercurrents beneath its waterfront.",
         "Serves as the first relay point for coastal distress alerts coming from the Godless Ocean and Five Dark Steps toward Palus and Sinazo (*The Dark Hand*)."
       ],
-      "figures": ["Master Rodhlann Cyr", "Siracusa & Michael (The Dark Hand)", "Bran (innkeeper)", "Arith & Cassian"],
-      "tales": ["The Dark Hand (3422–3423 ATG)", "Under the Waters (3455 ATG, Tales From Other Worlds)", "A Song of the Sea (~3523 ATG, Deep Dark Slumber)", "Sobre el Horror que Viví en una Taverna (Compendio II)"]
+      "figures": [
+        "Master Rodhlann Cyr",
+        "Siracusa & Michael (The Dark Hand)",
+        "Bran (innkeeper)",
+        "Arith & Cassian"
+      ],
+      "tales": [
+        "The Dark Hand (3422–3423 ATG)",
+        "Under the Waters (3455 ATG, Tales From Other Worlds)",
+        "A Song of the Sea (~3523 ATG, Deep Dark Slumber)",
+        "Sobre el Horror que Viví en una Taverna (Compendio II)"
+      ],
+      "image": "./assets/places/caun.webp",
+      "imageType": "placeholder",
+      "imageCaption": "Inferred from Under the Waters & The Dark Hand"
     },
     {
-      "id": "mara", "name": "Mara", "kind": "capital", "region": "SouthWest", "x": 298, "y": 1162, "founded": 2850,
+      "id": "mara",
+      "name": "Mara",
+      "kind": "capital",
+      "region": "SouthWest",
+      "x": 298,
+      "y": 1162,
+      "founded": 2850,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Fertile southern capital flying purple banners (*Gritted Teeth*, *Welcome To The World of Hildarar*), famed for wool commerce (*Wools Gold*, 3415 ATG) and silk-painters (*Cold Ruins*).",
@@ -74,11 +164,31 @@
         "Fierce political and military rival to Sinazo, oscillating between wealthy wool-guild trade and bitter wars (clashing at Panum in 3413 ATG).",
         "The Four Orders—especially Itrax and Rakmond—wield decisive institutional reach inside the city (*Wools Gold*, *Viridian Dreamer*)."
       ],
-      "figures": ["Master Siracusa", "Kan Manson (trained here)", "Sir Hammond (outskirts)", "Heris (Maran soldier)"],
-      "tales": ["Wools Gold (3415 ATG, Tales From Other Worlds)", "Travels of the Viridian Dreamer (3407 ATG)", "Gritted Teeth (3413 ATG, Long Spires)", "The Moon (3567 ATG, Tales From Other Worlds)", "El castillo (3628 ATG, nearby Ratré)"]
+      "figures": [
+        "Master Siracusa",
+        "Kan Manson (trained here)",
+        "Sir Hammond (outskirts)",
+        "Heris (Maran soldier)"
+      ],
+      "tales": [
+        "Wools Gold (3415 ATG, Tales From Other Worlds)",
+        "Travels of the Viridian Dreamer (3407 ATG)",
+        "Gritted Teeth (3413 ATG, Long Spires)",
+        "The Moon (3567 ATG, Tales From Other Worlds)",
+        "El castillo (3628 ATG, nearby Ratré)"
+      ],
+      "image": "./assets/places/mara.webp",
+      "imageType": "official",
+      "imageCaption": "The Mist of Mara — Official HILDARAR/ART"
     },
     {
-      "id": "torea", "name": "Torea", "kind": "capital", "region": "SouthWest", "x": 377, "y": 1045, "founded": 2850,
+      "id": "torea",
+      "name": "Torea",
+      "kind": "capital",
+      "region": "SouthWest",
+      "x": 377,
+      "y": 1045,
+      "founded": 2850,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Major southern coastal trade center giving its name to the Torean Sea (*MAP.pptx*, *Welcome To The World of Hildarar*).",
@@ -88,11 +198,23 @@
       "implicit": [
         "Serves as a maritime and commercial hinge connecting SouthWest coastal trade with exotic eastern goods and distant northern/highland trade networks."
       ],
-      "figures": ["Tavern storytellers (3402 ATG)"],
-      "tales": ["Historia Local de un Hombre Gigante (3402 ATG, Compendio I)", "Cold Ruins (referenced)", "The Lands of Ondor (referenced)"]
+      "figures": [
+        "Tavern storytellers (3402 ATG)"
+      ],
+      "tales": [
+        "Historia Local de un Hombre Gigante (3402 ATG, Compendio I)",
+        "Cold Ruins (referenced)",
+        "The Lands of Ondor (referenced)"
+      ]
     },
     {
-      "id": "crucis", "name": "Crucis", "kind": "city", "region": "SouthWest", "x": 294, "y": 1002, "founded": 2950,
+      "id": "crucis",
+      "name": "Crucis",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 294,
+      "y": 1002,
+      "founded": 2950,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Last major northern bastion under Sinazo, enclosed by 6-sd walls facing the Green Mountains and divided by 4-sd sewage canals into 4 wards (*Placeholder Warlock Tales*, 3379–3397 ATG):",
@@ -104,11 +226,30 @@
         "Stark urban contrast between prestigious Academy scholarship/guild jurisprudence and lawless eastern slums where unregistered warlocks and fugitives vanish.",
         "Gateway between civilized Sinazo flatlands and the dangerous Green Mountains frontier."
       ],
-      "figures": ["Judge of Crucis", "Marcus 'El Amnésico'", "Lance (linguist)", "Barrabás (Session IX)"],
-      "tales": ["Placeholder Warlock Tales (3379–3397 ATG)", "La Taberna Errante (Compendio I)", "Session III (3405 ATG)", "Session IX: Roaming Tavern (3422 ATG)"]
+      "figures": [
+        "Judge of Crucis",
+        "Marcus 'El Amnésico'",
+        "Lance (linguist)",
+        "Barrabás (Session IX)"
+      ],
+      "tales": [
+        "Placeholder Warlock Tales (3379–3397 ATG)",
+        "La Taberna Errante (Compendio I)",
+        "Session III (3405 ATG)",
+        "Session IX: Roaming Tavern (3422 ATG)"
+      ],
+      "image": "./assets/places/crucis.webp",
+      "imageType": "placeholder",
+      "imageCaption": "Inferred from Placeholder Warlock Tales (4 Wards)"
     },
     {
-      "id": "sequor", "name": "Sequor", "kind": "city", "region": "SouthWest", "x": 278, "y": 1021, "founded": 2950,
+      "id": "sequor",
+      "name": "Sequor",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 278,
+      "y": 1021,
+      "founded": 2950,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Flatlands city situated along the Royal Road between Crucis and Sinazo (*MAP.pptx*, *La Taberna Errante*).",
@@ -117,11 +258,21 @@
       "implicit": [
         "Functions as a legal and administrative checkpoint along the busy Great River / Royal Road corridor linking Sinazo and Crucis."
       ],
-      "figures": ["Judge of Crucis (en route)"],
-      "tales": ["La Taberna Errante (Compendio I)"]
+      "figures": [
+        "Judge of Crucis (en route)"
+      ],
+      "tales": [
+        "La Taberna Errante (Compendio I)"
+      ]
     },
     {
-      "id": "floris", "name": "Floris", "kind": "city", "region": "SouthWest", "x": 405, "y": 1006, "founded": 2900,
+      "id": "floris",
+      "name": "Floris",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 405,
+      "y": 1006,
+      "founded": 2900,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Major western city and gateway to coastal trade (*Welcome To The World of Hildarar*); eastern edge of Soft West speech stretching to Sinazo (*TRPG 1.0.0*).",
@@ -132,11 +283,30 @@
       "implicit": [
         "Cosmopolitan port where eastern luxuries (hashish, resin), ruin-scavengers, mercenaries, and dreamers cross paths."
       ],
-      "figures": ["Balaji Morbalch", "Alonso Sigivaldo", "Bert (origin)", "Thralldull, Ingrid & Anseu (Session VIII)"],
-      "tales": ["Històries de Balaji Morbalch — La figura del Vel (3406 ATG)", "Bert's Tale (2975 ATG, Long Spires)", "Session V (3408 ATG)", "Session VIII (3421 ATG)"]
+      "figures": [
+        "Balaji Morbalch",
+        "Alonso Sigivaldo",
+        "Bert (origin)",
+        "Thralldull, Ingrid & Anseu (Session VIII)"
+      ],
+      "tales": [
+        "Històries de Balaji Morbalch — La figura del Vel (3406 ATG)",
+        "Bert's Tale (2975 ATG, Long Spires)",
+        "Session V (3408 ATG)",
+        "Session VIII (3421 ATG)"
+      ],
+      "image": "./assets/places/floris.webp",
+      "imageType": "placeholder",
+      "imageCaption": "Inferred from Bert's Tale & Balaji Morbalch"
     },
     {
-      "id": "antor", "name": "Antor", "kind": "city", "region": "SouthWest", "x": 334, "y": 1004, "founded": 2950,
+      "id": "antor",
+      "name": "Antor",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 334,
+      "y": 1004,
+      "founded": 2950,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Notable SouthWest settlement (*Welcome To The World of Hildarar*), referenced as a geographical boundary marker in *TRPG 1.0.0* ('Rare northwards of Antor, west of the Windward Spine').",
@@ -146,11 +316,23 @@
       "implicit": [
         "Inland crossroads settlement sitting between the Crucis–Floris axis and the wilder lands to the north."
       ],
-      "figures": ["Hannia of Antor (Session IV)"],
-      "tales": ["Session IV: Verdigris Fields (3406 ATG)", "Session VIII: Voyage of Southern Kingdoms (3421 ATG)", "Singing Monks (3369 ATG, referenced)"]
+      "figures": [
+        "Hannia of Antor (Session IV)"
+      ],
+      "tales": [
+        "Session IV: Verdigris Fields (3406 ATG)",
+        "Session VIII: Voyage of Southern Kingdoms (3421 ATG)",
+        "Singing Monks (3369 ATG, referenced)"
+      ]
     },
     {
-      "id": "fines", "name": "Fines", "kind": "city", "region": "MiddleWest", "x": 379, "y": 875, "founded": 2950,
+      "id": "fines",
+      "name": "Fines",
+      "kind": "city",
+      "region": "MiddleWest",
+      "x": 379,
+      "y": 875,
+      "founded": 2950,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Northern frontier town governed by a Viscount; beneath the town run subterranean mine-tunnels used by charcoal-robed necromantic cultists led by Sir Grimwald, the Viscount's half-brother (*Una ciudad bajo mi ventana*, Placeholder Warlock Tales).",
@@ -160,11 +342,30 @@
       "implicit": [
         "An isolated, harsh frontier settlement on the edge of the wilds where sheep-herding, mining, and constant Beast/occult dread define daily life."
       ],
-      "figures": ["Viscount of Fines", "Sir Grimwald", "Apris & Valar (nearby Vintar)"],
-      "tales": ["Una ciudad bajo mi ventana (Placeholder Warlock Tales)", "En la montaña de las ovejas (3323 ATG, Compendio I)", "La ventana (3322 ATG, Compendio I)", "The Yellow Door (3367 ATG)", "Itrax Pawns (3403 ATG, nearby Vintar)"]
+      "figures": [
+        "Viscount of Fines",
+        "Sir Grimwald",
+        "Apris & Valar (nearby Vintar)"
+      ],
+      "tales": [
+        "Una ciudad bajo mi ventana (Placeholder Warlock Tales)",
+        "En la montaña de las ovejas (3323 ATG, Compendio I)",
+        "La ventana (3322 ATG, Compendio I)",
+        "The Yellow Door (3367 ATG)",
+        "Itrax Pawns (3403 ATG, nearby Vintar)"
+      ],
+      "image": "./assets/places/fines.webp",
+      "imageType": "official",
+      "imageCaption": "Fines — Official HILDARAR/ART"
     },
     {
-      "id": "monidis", "name": "Monidis", "kind": "city", "region": "SouthWest", "x": 210, "y": 997, "founded": 2950,
+      "id": "monidis",
+      "name": "Monidis",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 210,
+      "y": 997,
+      "founded": 2950,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Described as a 'Regional power' of the SouthWest (*Welcome To The World of Hildarar_3.md*).",
@@ -173,11 +374,22 @@
       "implicit": [
         "Significant western urban center tucked beneath the Green Mountains; otherwise little detailed in surviving Tales."
       ],
-      "figures": ["Melborn & Gwen (nearby Ixen'Mohr, 3363 ATG)"],
-      "tales": ["The Ruins of Ixen'Mohr (3363 ATG, Tales from Campfires)", "Welcome To The World of Hildarar"]
+      "figures": [
+        "Melborn & Gwen (nearby Ixen'Mohr, 3363 ATG)"
+      ],
+      "tales": [
+        "The Ruins of Ixen'Mohr (3363 ATG, Tales from Campfires)",
+        "Welcome To The World of Hildarar"
+      ]
     },
     {
-      "id": "parvia", "name": "Parvia", "kind": "city", "region": "SouthWest", "x": 183, "y": 1051, "founded": 2950,
+      "id": "parvia",
+      "name": "Parvia",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 183,
+      "y": 1051,
+      "founded": 2950,
       "canonStatus": "Map & Primer Only",
       "explicit": [
         "Listed as a SouthWest 'Trading hub' (*Welcome To The World of Hildarar_3.md*) and placed on the western river branch on `MAP.pptx`.",
@@ -187,10 +399,19 @@
         "Positioned along the western river approach between Monidis, Eight Peaks, and Palus."
       ],
       "figures": [],
-      "tales": ["Welcome To The World of Hildarar", "MAP.pptx"]
+      "tales": [
+        "Welcome To The World of Hildarar",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "panum", "name": "Panum", "kind": "city", "region": "SouthWest", "x": 291, "y": 1120, "founded": 2950,
+      "id": "panum",
+      "name": "Panum",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 291,
+      "y": 1120,
+      "founded": 2950,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Free Plains town and site of the bloody Battle of Panum (3413 ATG) between Sinazo (with Ondor mercenaries and Erudites) and Mara (*Gritted Teeth*, *Books of Long Spires*).",
@@ -199,11 +420,25 @@
       "implicit": [
         "A contested strategic crossroads in the Free Plains repeatedly caught between Sinazo and Mara's armies."
       ],
-      "figures": ["Heris (Maran soldier)", "Saran & Dario (road to Panum, 3416 ATG)"],
-      "tales": ["Gritted Teeth (3413 ATG, Long Spires)", "Lines of Scars (3412 ATG, Long Spires)", "Saran (3416 ATG, Tales From Other Worlds)", "Of Spears and Gold (3415 ATG, referenced)"]
+      "figures": [
+        "Heris (Maran soldier)",
+        "Saran & Dario (road to Panum, 3416 ATG)"
+      ],
+      "tales": [
+        "Gritted Teeth (3413 ATG, Long Spires)",
+        "Lines of Scars (3412 ATG, Long Spires)",
+        "Saran (3416 ATG, Tales From Other Worlds)",
+        "Of Spears and Gold (3415 ATG, referenced)"
+      ]
     },
     {
-      "id": "equeter", "name": "Equeter", "kind": "city", "region": "SouthWest", "x": 372, "y": 1150, "founded": 2950,
+      "id": "equeter",
+      "name": "Equeter",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 372,
+      "y": 1150,
+      "founded": 2950,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Southern coastal settlement on the Torean Sea (*MAP.pptx*).",
@@ -212,11 +447,21 @@
       "implicit": [
         "Quiet provincial coastal region east of Mara; few urban details are explicitly narrated in the corpus."
       ],
-      "figures": ["Alonso Sigivaldo & Kan Manson (road north of Equeter)"],
-      "tales": ["Travels of the Viridian Dreamer — The Second Body (3407 ATG)"]
+      "figures": [
+        "Alonso Sigivaldo & Kan Manson (road north of Equeter)"
+      ],
+      "tales": [
+        "Travels of the Viridian Dreamer — The Second Body (3407 ATG)"
+      ]
     },
     {
-      "id": "anavis", "name": "Anavis", "kind": "city", "region": "SouthWest", "x": 245, "y": 1183, "founded": 2900,
+      "id": "anavis",
+      "name": "Anavis",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 245,
+      "y": 1183,
+      "founded": 2900,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Southern coastal city set among emerald-glass sea hills (*The Four Monks of Anavis*, *Tales From Other Worlds*) and listed as a major southern/eastern-leaning city (*Welcome To The World of Hildarar*).",
@@ -227,11 +472,23 @@
       "implicit": [
         "An older agrarian and coastal settlement shaped by monastic folklore and enduring pre-Fall cliffside shrines."
       ],
-      "figures": ["The Four Monks of Anavis", "Kan Manson (born here 3354 ATG)"],
-      "tales": ["The Four Monks of Anavis (Tales From Other Worlds)", "Travels of the Viridian Dreamer"]
+      "figures": [
+        "The Four Monks of Anavis",
+        "Kan Manson (born here 3354 ATG)"
+      ],
+      "tales": [
+        "The Four Monks of Anavis (Tales From Other Worlds)",
+        "Travels of the Viridian Dreamer"
+      ]
     },
     {
-      "id": "port_delta", "name": "Port", "kind": "port", "region": "SouthWest", "x": 124, "y": 1122, "founded": 2950,
+      "id": "port_delta",
+      "name": "Port",
+      "kind": "port",
+      "region": "SouthWest",
+      "x": 124,
+      "y": 1122,
+      "founded": 2950,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Named 'Port' on `MAP.pptx` at the outer mouth of the Great River on the Merchant's Sea.",
@@ -241,10 +498,19 @@
         "Primary deep-water departure point for long-distance northern shipping leaving the Great River Delta."
       ],
       "figures": [],
-      "tales": ["En el Norte (3450 ATG, Compendio I)", "Travels of the Viridian Dreamer (3407 ATG)"]
+      "tales": [
+        "En el Norte (3450 ATG, Compendio I)",
+        "Travels of the Viridian Dreamer (3407 ATG)"
+      ]
     },
     {
-      "id": "isjavanar", "name": "Isjavanar", "kind": "capital", "region": "SouthEast", "x": 612, "y": 981, "founded": 2600,
+      "id": "isjavanar",
+      "name": "Isjavanar",
+      "kind": "capital",
+      "region": "SouthEast",
+      "x": 612,
+      "y": 981,
+      "founded": 2600,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Capital of the East (*TRPG 1.0.0*, *The Jester*), described as a dense maze built of 'layer upon layer of shops, tents, cantines, inns and smoking rooms' (*TRPG 1.0.0* L5155).",
@@ -255,11 +521,30 @@
       "implicit": [
         "Far wealthier, denser, and more centralized than SouthWest cities, serving as the eastern source of rare spices, silks, saffron, and hashish caravans (*TRPG 1.0.0*)."
       ],
-      "figures": ["King Jaral", "The Jester", "Sar-Harin", "Gaspar (3458 ATG)", "The Old Woman"],
-      "tales": ["The Jester (3352 ATG, Long Spires)", "Welcome to Isjavanar I & II (3370 ATG, Tales from Campfires)", "The Old Woman (3458 ATG, Long Spires)"]
+      "figures": [
+        "King Jaral",
+        "The Jester",
+        "Sar-Harin",
+        "Gaspar (3458 ATG)",
+        "The Old Woman"
+      ],
+      "tales": [
+        "The Jester (3352 ATG, Long Spires)",
+        "Welcome to Isjavanar I & II (3370 ATG, Tales from Campfires)",
+        "The Old Woman (3458 ATG, Long Spires)"
+      ],
+      "image": "./assets/places/isjavanar.webp",
+      "imageType": "official",
+      "imageCaption": "Isjavanar — Official HILDARAR/ART"
     },
     {
-      "id": "anara", "name": "Anara", "kind": "city", "region": "SouthEast", "x": 608, "y": 1100, "founded": 2700,
+      "id": "anara",
+      "name": "Anara",
+      "kind": "city",
+      "region": "SouthEast",
+      "x": 608,
+      "y": 1100,
+      "founded": 2700,
       "canonStatus": "Map & Primer Only",
       "explicit": [
         "Listed as a SouthEast 'Regional center' (*Welcome To The World of Hildarar_3.md*) and positioned south of Isjavanar near the Green Trail and Broken Bay on `MAP.pptx`.",
@@ -269,10 +554,20 @@
         "Southern gateway linking the Green Trail pass to the eastern coastal seas."
       ],
       "figures": [],
-      "tales": ["Welcome To The World of Hildarar", "MAP.pptx"]
+      "tales": [
+        "Welcome To The World of Hildarar",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "hugh_moldhur", "name": "HUGH MOLDHUR", "kind": "ruin", "region": "The Great Range", "x": 479, "y": 884, "founded": 0, "ruined": 2443,
+      "id": "hugh_moldhur",
+      "name": "HUGH MOLDHUR",
+      "kind": "ruin",
+      "region": "The Great Range",
+      "x": 479,
+      "y": 884,
+      "founded": 0,
+      "ruined": 2443,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Colossal Pristine mountain metropolis beneath Moldhur Peak, seat of the Elder Council (Kervelt family) prior to its collapse in 2443 ATG (*An Account of the Peaks*, *La Muerte de Hugh Moldhur*).",
@@ -283,11 +578,32 @@
       "implicit": [
         "The Pristine Fall converged here through civil war, Belt slave revolts, a dream-rot plague believed by Runsdar to have begun in Moldhur, and a secret 10,000-man Crown tunnel invasion (*An Account of the Peaks*)."
       ],
-      "figures": ["Gaspar, Bert, Oldman & Sister (*Cold Ruins*)", "Harold & Vassily (*Account of the Peaks*)", "Kervelt Council", "Sir Armanold"],
-      "tales": ["Cold Ruins (Full Novel)", "An Account of the Peaks (2415–2443 ATG)", "La Muerte de Hugh Moldhur (2443 ATG, Compendio I)", "Red Rubies / Vassily (2257 ATG)", "Starry Skies (2012 ATG)"]
+      "figures": [
+        "Gaspar, Bert, Oldman & Sister (*Cold Ruins*)",
+        "Harold & Vassily (*Account of the Peaks*)",
+        "Kervelt Council",
+        "Sir Armanold"
+      ],
+      "tales": [
+        "Cold Ruins (Full Novel)",
+        "An Account of the Peaks (2415–2443 ATG)",
+        "La Muerte de Hugh Moldhur (2443 ATG, Compendio I)",
+        "Red Rubies / Vassily (2257 ATG)",
+        "Starry Skies (2012 ATG)"
+      ],
+      "image": "./assets/places/hugh_moldhur.webp",
+      "imageType": "official",
+      "imageCaption": "Ruinas de Mugh Moldhur — Official HILDARAR/ART"
     },
     {
-      "id": "hugh_darhur", "name": "HUGH DARHUR", "kind": "ruin", "region": "The Great Range", "x": 537, "y": 981, "founded": 0, "ruined": 2448,
+      "id": "hugh_darhur",
+      "name": "HUGH DARHUR",
+      "kind": "ruin",
+      "region": "The Great Range",
+      "x": 537,
+      "y": 981,
+      "founded": 0,
+      "ruined": 2448,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Ancient Pristine mountain settlement in the Great Range (*Welcome To The World of Hildarar*); home city of purple-eyed scribe/erudite Vassily (*An Account of the Peaks*).",
@@ -297,11 +613,23 @@
       "implicit": [
         "Acted as a scholarly and strategic sister-city to Hugh Moldhur before being ruined in the same civil collapse."
       ],
-      "figures": ["Vassily (scribe of Darhur)"],
-      "tales": ["An Account of the Peaks (2415–2443 ATG)", "A Message to Moldhur (2420 ATG, Deep Dark Slumber)"]
+      "figures": [
+        "Vassily (scribe of Darhur)"
+      ],
+      "tales": [
+        "An Account of the Peaks (2415–2443 ATG)",
+        "A Message to Moldhur (2420 ATG, Deep Dark Slumber)"
+      ]
     },
     {
-      "id": "iria", "name": "IRIA", "kind": "ruin", "region": "The Great Range", "x": 504, "y": 941, "founded": 0, "ruined": 2430,
+      "id": "iria",
+      "name": "IRIA",
+      "kind": "ruin",
+      "region": "The Great Range",
+      "x": 504,
+      "y": 941,
+      "founded": 0,
+      "ruined": 2430,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Carved Great Range Pristine city featuring a Hakkak Temple, *The Farrow* inn, Green South Gate, and a 500-year-old tunnel connecting to Blue Lake (*An Account of the Peaks*, Ch. 1–2).",
@@ -310,11 +638,26 @@
       "implicit": [
         "An early flashpoint of the Pristine civil war whose fall loosed feral Mule scavengers and starving deserters across the high mountain roads."
       ],
-      "figures": ["Harold (stonemason of Iria)", "Vassily"],
-      "tales": ["An Account of the Peaks (Ch. 1–2)"]
+      "figures": [
+        "Harold (stonemason of Iria)",
+        "Vassily"
+      ],
+      "tales": [
+        "An Account of the Peaks (Ch. 1–2)"
+      ],
+      "image": "./assets/places/iria.webp",
+      "imageType": "official",
+      "imageCaption": "Iria — Official HILDARAR/ART"
     },
     {
-      "id": "pharos", "name": "PHAROS", "kind": "ruin", "region": "The Great Range", "x": 523, "y": 941, "founded": 0, "ruined": 2441,
+      "id": "pharos",
+      "name": "PHAROS",
+      "kind": "ruin",
+      "region": "The Great Range",
+      "x": 523,
+      "y": 941,
+      "founded": 0,
+      "ruined": 2441,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Pristine peak-city fortified by 20-sd walls of translucent green melted rock, containing an Erudite Tower equipped with a green-pulsing Gift-detector (*An Account of the Peaks*, Ch. 3–4).",
@@ -324,11 +667,26 @@
       "implicit": [
         "One of the most esoterically advanced Pristine cities, whose collapse left behind green-veined obsidian ruins and unnatural horrors."
       ],
-      "figures": ["The Silver Man", "Armond (reanimated worker)", "Man & Woman (*The End of Man*)"],
-      "tales": ["An Account of the Peaks (Ch. 3–4)", "The End of Man (2441 ATG, Long Spires)", "A Message to Moldhur (2420 ATG)"]
+      "figures": [
+        "The Silver Man",
+        "Armond (reanimated worker)",
+        "Man & Woman (*The End of Man*)"
+      ],
+      "tales": [
+        "An Account of the Peaks (Ch. 3–4)",
+        "The End of Man (2441 ATG, Long Spires)",
+        "A Message to Moldhur (2420 ATG)"
+      ]
     },
     {
-      "id": "kuranos", "name": "KURANOS", "kind": "ruin", "region": "The Great Range", "x": 547, "y": 1002, "founded": 0, "ruined": 2444,
+      "id": "kuranos",
+      "name": "KURANOS",
+      "kind": "ruin",
+      "region": "The Great Range",
+      "x": 547,
+      "y": 1002,
+      "founded": 0,
+      "ruined": 2444,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Carved Great Range Pristine city retaining the archaic `-os` naming stratum (*Tongues Guideline v0.8*).",
@@ -338,11 +696,23 @@
       "implicit": [
         "Housed important royal or historical archives deemed valuable enough to salvage across dimensional tears during its fall."
       ],
-      "figures": ["The blind chronicler (2444 ATG)"],
-      "tales": ["Otra página (2444 ATG, Compendio I)", "An Account of the Peaks (Ch. 4)"]
+      "figures": [
+        "The blind chronicler (2444 ATG)"
+      ],
+      "tales": [
+        "Otra página (2444 ATG, Compendio I)",
+        "An Account of the Peaks (Ch. 4)"
+      ]
     },
     {
-      "id": "ivern", "name": "IVERN", "kind": "ruin", "region": "The Great Range", "x": 564, "y": 1027, "founded": 0, "ruined": 2445,
+      "id": "ivern",
+      "name": "IVERN",
+      "kind": "ruin",
+      "region": "The Great Range",
+      "x": 564,
+      "y": 1027,
+      "founded": 0,
+      "ruined": 2445,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Named on `MAP.pptx` and mentioned in *An Account of the Peaks* (Ch. 3 & Ch. 5) as a city of 'lots of dead weight and old designs fixed together'.",
@@ -351,11 +721,21 @@
       "implicit": [
         "An older, patched-together Pristine mountain settlement already crumbling during the 2400s ATG civil war."
       ],
-      "figures": ["The Ivern tailor (*Account of the Peaks*)"],
-      "tales": ["An Account of the Peaks (Ch. 3 & Ch. 5)"]
+      "figures": [
+        "The Ivern tailor (*Account of the Peaks*)"
+      ],
+      "tales": [
+        "An Account of the Peaks (Ch. 3 & Ch. 5)"
+      ]
     },
     {
-      "id": "glacatro", "name": "Glacatro", "kind": "capital", "region": "Far North", "x": 645, "y": 424, "founded": 2500,
+      "id": "glacatro",
+      "name": "Glacatro",
+      "kind": "capital",
+      "region": "Far North",
+      "x": 645,
+      "y": 424,
+      "founded": 2500,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Towering northern Pristine city in the Far Mountains, built vertically with blue, white, and orange roofs over geothermal springs (*The Supper*, 3489 ATG; *En el Norte*, 3450 ATG as Glacpatrum).",
@@ -365,11 +745,27 @@
       "implicit": [
         "Preserves pre-Fall Pristine geothermal, gas-lamp, and subterranean farming engineering far beyond SouthWest TL3 norms, hidden behind ruthless northern House politics."
       ],
-      "figures": ["Lord August Rhamnus", "Lady Dar Sayeh", "Houses Croppers, Sunspears & Briars"],
-      "tales": ["The Supper (3489 ATG, Long Spires)", "En el Norte (3450 ATG, Compendio I — Glacpatrum)"]
+      "figures": [
+        "Lord August Rhamnus",
+        "Lady Dar Sayeh",
+        "Houses Croppers, Sunspears & Briars"
+      ],
+      "tales": [
+        "The Supper (3489 ATG, Long Spires)",
+        "En el Norte (3450 ATG, Compendio I — Glacpatrum)"
+      ],
+      "image": "./assets/places/glacatro.webp",
+      "imageType": "placeholder",
+      "imageCaption": "Inferred from The Supper & En el Norte"
     },
     {
-      "id": "vallberg", "name": "Vallberg", "kind": "capital", "region": "Far North", "x": 510, "y": 486, "founded": 2600,
+      "id": "vallberg",
+      "name": "Vallberg",
+      "kind": "capital",
+      "region": "Far North",
+      "x": 510,
+      "y": 486,
+      "founded": 2600,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Northern stronghold (`Northern Substrate` naming stratum, *Tongues v0.8*).",
@@ -379,11 +775,22 @@
       "implicit": [
         "Rough frontier town frequented by mercenary companies, trappers, and treasure-hunters operating near the Far Mountains."
       ],
-      "figures": ["Lord Bies (eastern lands nearby)"],
-      "tales": ["Mercenarios (3545 ATG, Compendio I)", "La ciudad (3411 ATG, Compendio I)"]
+      "figures": [
+        "Lord Bies (eastern lands nearby)"
+      ],
+      "tales": [
+        "Mercenarios (3545 ATG, Compendio I)",
+        "La ciudad (3411 ATG, Compendio I)"
+      ]
     },
     {
-      "id": "orbisfeld", "name": "Orbisfeld", "kind": "capital", "region": "Far North", "x": 674, "y": 479, "founded": 2600,
+      "id": "orbisfeld",
+      "name": "Orbisfeld",
+      "kind": "capital",
+      "region": "Far North",
+      "x": 674,
+      "y": 479,
+      "founded": 2600,
       "canonStatus": "Map & Primer Only",
       "explicit": [
         "Named on `MAP.pptx` as a northern capital near Glacatro and The Flatlands.",
@@ -393,10 +800,18 @@
         "Part of the Far North urban cluster alongside Glacatro and Vallberg."
       ],
       "figures": [],
-      "tales": ["MAP.pptx"]
+      "tales": [
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "hallen", "name": "Hallen", "kind": "city", "region": "MiddleEast", "x": 694, "y": 841, "founded": 2600,
+      "id": "hallen",
+      "name": "Hallen",
+      "kind": "city",
+      "region": "MiddleEast",
+      "x": 694,
+      "y": 841,
+      "founded": 2600,
       "canonStatus": "Map & Primer Only",
       "explicit": [
         "Named on `MAP.pptx` north of Lake Blessing and cited in *TRPG 1.0.0* (`Tongues of the Whole World`, L1028) as a linguistic landmark ('Northwards of Lake Blessing and around Hallen, southwards of Sweetale').",
@@ -406,10 +821,19 @@
         "Regional settlement anchoring the northeastern linguistic zone north of Lake Blessing."
       ],
       "figures": [],
-      "tales": ["TRPG 1.0.0 (Tongues of the Whole World)", "MAP.pptx"]
+      "tales": [
+        "TRPG 1.0.0 (Tongues of the Whole World)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "monjarah", "name": "Monjarah", "kind": "city", "region": "SouthEast", "x": 671, "y": 958, "founded": 2700,
+      "id": "monjarah",
+      "name": "Monjarah",
+      "kind": "city",
+      "region": "SouthEast",
+      "x": 671,
+      "y": 958,
+      "founded": 2700,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Eastern city positioned east of Isjavanar on `MAP.pptx`.",
@@ -419,10 +843,19 @@
         "Part of the eastern urban network around Isjavanar, Harha, and the Emerald River."
       ],
       "figures": [],
-      "tales": ["The Jester (3352 ATG, Tales From Other Worlds)", "MAP.pptx"]
+      "tales": [
+        "The Jester (3352 ATG, Tales From Other Worlds)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "vadrum", "name": "Vadrum", "kind": "city", "region": "SouthEast", "x": 621, "y": 896, "founded": 2700,
+      "id": "vadrum",
+      "name": "Vadrum",
+      "kind": "city",
+      "region": "SouthEast",
+      "x": 621,
+      "y": 896,
+      "founded": 2700,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Eastern city north of Isjavanar along the Emerald River corridor (*MAP.pptx*).",
@@ -431,11 +864,22 @@
       "implicit": [
         "Frontier eastern city bordering the arid expanses and pre-Fall ruins to its northeast."
       ],
-      "figures": ["Chief, Burns, Rat & Paleface (NE of Vadrum, 3354 ATG)"],
-      "tales": ["The City of Twilight (3354 ATG, Long Spires)", "MAP.pptx"]
+      "figures": [
+        "Chief, Burns, Rat & Paleface (NE of Vadrum, 3354 ATG)"
+      ],
+      "tales": [
+        "The City of Twilight (3354 ATG, Long Spires)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "harha", "name": "Harha", "kind": "city", "region": "SouthEast", "x": 681, "y": 990, "founded": 2700,
+      "id": "harha",
+      "name": "Harha",
+      "kind": "city",
+      "region": "SouthEast",
+      "x": 681,
+      "y": 990,
+      "founded": 2700,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Eastern city southeast of Isjavanar (*MAP.pptx*), governed by the Lords of Harha who employed Gaspar in 3458 ATG (*The Old Woman*, *Books of Long Spires*).",
@@ -444,11 +888,24 @@
       "implicit": [
         "Built atop deep Pristine foundations and wields regional political authority in the East alongside Isjavanar."
       ],
-      "figures": ["Monk Pilmar (~3402 ATG)", "Lords of Harha (3458 ATG)"],
-      "tales": ["Pilmar's Cane (~3402 ATG, Tales From Other Worlds)", "The Old Woman (3458 ATG, Long Spires)", "MAP.pptx"]
+      "figures": [
+        "Monk Pilmar (~3402 ATG)",
+        "Lords of Harha (3458 ATG)"
+      ],
+      "tales": [
+        "Pilmar's Cane (~3402 ATG, Tales From Other Worlds)",
+        "The Old Woman (3458 ATG, Long Spires)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "inres", "name": "Inres", "kind": "city", "region": "SouthEast", "x": 705, "y": 916, "founded": 2700,
+      "id": "inres",
+      "name": "Inres",
+      "kind": "city",
+      "region": "SouthEast",
+      "x": 705,
+      "y": 916,
+      "founded": 2700,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Eastern settlement near Lake Blessing and the River of Inres (*MAP.pptx*).",
@@ -458,10 +915,19 @@
         "Borderland eastern town facing wild scavenger-roamed territory north of its river."
       ],
       "figures": [],
-      "tales": ["The Old Woman (3458 ATG, Tales From Other Worlds)", "MAP.pptx"]
+      "tales": [
+        "The Old Woman (3458 ATG, Tales From Other Worlds)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "naaqus", "name": "Naaqus", "kind": "city", "region": "Blue Desert", "x": 807, "y": 1006, "founded": 2700,
+      "id": "naaqus",
+      "name": "Naaqus",
+      "kind": "city",
+      "region": "Blue Desert",
+      "x": 807,
+      "y": 1006,
+      "founded": 2700,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Bell-tower city in the Blue Desert (*MAP.pptx*, *La Campanera*, 3798 ATG, Compendio II).",
@@ -470,11 +936,25 @@
       "implicit": [
         "A stark, ritually regimented desert bastion surviving on acoustic/esoteric defense against nocturnal eastern mists."
       ],
-      "figures": ["Arctur (custodio, 3798 ATG)"],
-      "tales": ["La Campanera (3798 ATG, Compendio II)", "MAP.pptx"]
+      "figures": [
+        "Arctur (custodio, 3798 ATG)"
+      ],
+      "tales": [
+        "La Campanera (3798 ATG, Compendio II)",
+        "MAP.pptx"
+      ],
+      "image": "./assets/places/naaqus.webp",
+      "imageType": "placeholder",
+      "imageCaption": "Inferred from La Campanera (Blue Desert)"
     },
     {
-      "id": "high_oak", "name": "High Oak", "kind": "city", "region": "NorthEast", "x": 773, "y": 689, "founded": 2800,
+      "id": "high_oak",
+      "name": "High Oak",
+      "kind": "city",
+      "region": "NorthEast",
+      "x": 773,
+      "y": 689,
+      "founded": 2800,
       "canonStatus": "Map & Primer Only",
       "explicit": [
         "Named on `MAP.pptx` in the far northeast and cited in *TRPG 1.0.0* (`Tongues of the Whole World`, L1020) as a northern latitude landmark ('north of the Great Range, west until The Broken Teeth, and at the altitude of High Oak town').",
@@ -484,10 +964,20 @@
         "Remote northern/northeastern frontier town."
       ],
       "figures": [],
-      "tales": ["TRPG 1.0.0 (Tongues of the Whole World)", "MAP.pptx"]
+      "tales": [
+        "TRPG 1.0.0 (Tongues of the Whole World)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "ausimara", "name": "Ausimāra (The Cursed City)", "kind": "ruin", "region": "The Great Range", "x": 522, "y": 1078, "founded": 0, "ruined": 2445,
+      "id": "ausimara",
+      "name": "Ausimāra (The Cursed City)",
+      "kind": "ruin",
+      "region": "The Great Range",
+      "x": 522,
+      "y": 1078,
+      "founded": 0,
+      "ruined": 2445,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Labeled 'Ausimāra / The Cursed City' on `MAP.pptx` at the southern flank of the Great Range.",
@@ -497,10 +987,20 @@
         "Ancient southern Great Range ruin bearing an ominous post-Fall reputation."
       ],
       "figures": [],
-      "tales": ["An Account of the Peaks (Ch. 9)", "MAP.pptx"]
+      "tales": [
+        "An Account of the Peaks (Ch. 9)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "aldcoros", "name": "ALDCOROS", "kind": "ruin", "region": "MiddleWest", "x": 414, "y": 853, "founded": 0, "ruined": 2445,
+      "id": "aldcoros",
+      "name": "ALDCOROS",
+      "kind": "ruin",
+      "region": "MiddleWest",
+      "x": 414,
+      "y": 853,
+      "founded": 0,
+      "ruined": 2445,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Ancient Pristine capital marked in ALL CAPS on `MAP.pptx` northwest of Hugh Moldhur.",
@@ -509,11 +1009,22 @@
       "implicit": [
         "Major pre-Fall Pristine center linked to northern mountain scholarship."
       ],
-      "figures": ["Master Pas (*Account of the Peaks*)"],
-      "tales": ["An Account of the Peaks (Ch. 9)", "MAP.pptx"]
+      "figures": [
+        "Master Pas (*Account of the Peaks*)"
+      ],
+      "tales": [
+        "An Account of the Peaks (Ch. 9)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "ruvermar", "name": "Ruvermar", "kind": "city", "region": "SouthWest", "x": 308, "y": 1068, "founded": 2950,
+      "id": "ruvermar",
+      "name": "Ruvermar",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 308,
+      "y": 1068,
+      "founded": 2950,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "SouthWest city in the Free Plains (*MAP.pptx*); birthplace/home of chronicler Alonso Sigivaldo of Ruvermar (*Travels of the Viridian Dreamer*).",
@@ -522,11 +1033,22 @@
       "implicit": [
         "A populous walled market city (Five Markets) caught directly in the mid-3410s SouthWest wars."
       ],
-      "figures": ["Alonso Sigivaldo of Ruvermar"],
-      "tales": ["Glance (3416 ATG, Tales From Other Worlds)", "Travels of the Viridian Dreamer"]
+      "figures": [
+        "Alonso Sigivaldo of Ruvermar"
+      ],
+      "tales": [
+        "Glance (3416 ATG, Tales From Other Worlds)",
+        "Travels of the Viridian Dreamer"
+      ]
     },
     {
-      "id": "rantho", "name": "Rantho", "kind": "city", "region": "SouthWest", "x": 241, "y": 1056, "founded": 2950,
+      "id": "rantho",
+      "name": "Rantho",
+      "kind": "city",
+      "region": "SouthWest",
+      "x": 241,
+      "y": 1056,
+      "founded": 2950,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "SouthWest town between Palus and Sinazo (*MAP.pptx*); ancestral home of the noble Sathre family (Gaspar Sathre, *Compendio I* intro).",
@@ -535,11 +1057,24 @@
       "implicit": [
         "Provincial market town tied to Sinazo's nobility and shadowed by nearby rural disappearances."
       ],
-      "figures": ["Sathre family (origin)", "Varanir (innkeeper)", "Brawanir & Rifrick"],
-      "tales": ["Travels of the Viridian Dreamer — Cursed (3406 ATG)", "Compendio I (Front Matter)"]
+      "figures": [
+        "Sathre family (origin)",
+        "Varanir (innkeeper)",
+        "Brawanir & Rifrick"
+      ],
+      "tales": [
+        "Travels of the Viridian Dreamer — Cursed (3406 ATG)",
+        "Compendio I (Front Matter)"
+      ]
     },
     {
-      "id": "ratre_castle", "name": "Ratre Castle", "kind": "landmark", "region": "SouthWest", "x": 322, "y": 1177, "founded": 2950,
+      "id": "ratre_castle",
+      "name": "Ratre Castle",
+      "kind": "landmark",
+      "region": "SouthWest",
+      "x": 322,
+      "y": 1177,
+      "founded": 2950,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Chaotic cliff-bay arcane university near Mara and Castillo de Umbra overlooking the jade ocean (*El castillo*, 3628 ATG, Compendio I).",
@@ -549,10 +1084,19 @@
         "One of the SouthWest's most eccentric and dangerous esoteric seats of learning."
       ],
       "figures": [],
-      "tales": ["El castillo (3628 ATG, Compendio I)", "MAP.pptx"]
+      "tales": [
+        "El castillo (3628 ATG, Compendio I)",
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "escur", "name": "Escur", "kind": "city", "region": "NorthWest", "x": 264, "y": 825, "founded": 2800,
+      "id": "escur",
+      "name": "Escur",
+      "kind": "city",
+      "region": "NorthWest",
+      "x": 264,
+      "y": 825,
+      "founded": 2800,
       "canonStatus": "Map & Primer Only",
       "explicit": [
         "Named on `MAP.pptx` in the NorthWest near Iron Woods and The Cold Wastes.",
@@ -562,10 +1106,18 @@
         "Isolated northwestern frontier settlement."
       ],
       "figures": [],
-      "tales": ["MAP.pptx"]
+      "tales": [
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "five_dark_steps", "name": "Five Dark Steps", "kind": "landmark", "region": "West Coast", "x": 98, "y": 913, "founded": 0,
+      "id": "five_dark_steps",
+      "name": "Five Dark Steps",
+      "kind": "landmark",
+      "region": "West Coast",
+      "x": 98,
+      "y": 913,
+      "founded": 0,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Five oily black sea-peaks rising off a fogbound western coast like 'spines of a dead leviathan' (*The Dark Hand*, 3422–3423 ATG).",
@@ -575,11 +1127,26 @@
       "implicit": [
         "One of the most dangerous known Breach-adjacent sites on the Godless Ocean coast; even seasoned Pawns of Itrax, Rakmond, and Runsdar vanished here."
       ],
-      "figures": ["Master Rodhlann Cyr", "Siracusa, Michael, Valar & Otto (The Dark Hand)"],
-      "tales": ["The Dark Hand (3422–3423 ATG)", "Welcome To The World of Hildarar"]
+      "figures": [
+        "Master Rodhlann Cyr",
+        "Siracusa, Michael, Valar & Otto (The Dark Hand)"
+      ],
+      "tales": [
+        "The Dark Hand (3422–3423 ATG)",
+        "Welcome To The World of Hildarar"
+      ],
+      "image": "./assets/places/five_dark_steps.webp",
+      "imageType": "placeholder",
+      "imageCaption": "Inferred from The Dark Hand"
     },
     {
-      "id": "pace_island", "name": "Pace Island", "kind": "landmark", "region": "Torean Sea", "x": 469, "y": 1190, "founded": 0,
+      "id": "pace_island",
+      "name": "Pace Island",
+      "kind": "landmark",
+      "region": "Torean Sea",
+      "x": 469,
+      "y": 1190,
+      "founded": 0,
       "canonStatus": "Map & Primer Only",
       "explicit": [
         "Named on `MAP.pptx` in the southern Torean Sea.",
@@ -589,10 +1156,18 @@
         "Lies directly along southern coastal sea lanes between the SouthWest (Mara/Equeter/Torea) and the Grotos Ocean."
       ],
       "figures": [],
-      "tales": ["MAP.pptx"]
+      "tales": [
+        "MAP.pptx"
+      ]
     },
     {
-      "id": "black_island", "name": "The Black Island", "kind": "landmark", "region": "Grotos Ocean", "x": 960, "y": 1104, "founded": 0,
+      "id": "black_island",
+      "name": "The Black Island",
+      "kind": "landmark",
+      "region": "Grotos Ocean",
+      "x": 960,
+      "y": 1104,
+      "founded": 0,
       "canonStatus": "Map & Primer Only",
       "explicit": [
         "Named on `MAP.pptx` off the far southeastern coast beyond The Broken Bay.",
@@ -602,66 +1177,625 @@
         "Large remote landmass separated from the Arid East and Broken Bay by open sea."
       ],
       "figures": [],
-      "tales": ["MAP.pptx"]
+      "tales": [
+        "MAP.pptx"
+      ]
     }
   ],
   "regions": [
-    { "name": "Free Plains", "x": 316, "y": 1092, "kind": "land" },
-    { "name": "Intermissum Forest", "x": 444, "y": 943, "kind": "land" },
-    { "name": "The Great Range", "x": 550, "y": 958, "kind": "mountain" },
-    { "name": "Green Mountains", "x": 261, "y": 978, "kind": "mountain" },
-    { "name": "Eight Peaks", "x": 106, "y": 1062, "kind": "mountain" },
-    { "name": "Great River Delta", "x": 144, "y": 1202, "kind": "water" },
-    { "name": "Torean Sea", "x": 458, "y": 1117, "kind": "water" },
-    { "name": "Grotos Ocean", "x": 580, "y": 1204, "kind": "water" },
-    { "name": "Godless Ocean", "x": 84, "y": 1014, "kind": "water" },
-    { "name": "Merchant's Sea", "x": 75, "y": 1140, "kind": "water" },
-    { "name": "Blue Desert", "x": 753, "y": 1006, "kind": "land" },
-    { "name": "Lake Blessing", "x": 751, "y": 899, "kind": "water" },
-    { "name": "The Arid East", "x": 734, "y": 1052, "kind": "land" },
-    { "name": "The Green Trail", "x": 573, "y": 1113, "kind": "land" },
-    { "name": "The Emerald River", "x": 660, "y": 932, "kind": "water" },
-    { "name": "The Broken Bay", "x": 741, "y": 1128, "kind": "water" },
-    { "name": "The Cold Wastes", "x": 520, "y": 650, "kind": "land" }
+    {
+      "name": "Free Plains",
+      "x": 316,
+      "y": 1092,
+      "kind": "land"
+    },
+    {
+      "name": "Intermissum Forest",
+      "x": 444,
+      "y": 943,
+      "kind": "land"
+    },
+    {
+      "name": "The Great Range",
+      "x": 550,
+      "y": 958,
+      "kind": "mountain"
+    },
+    {
+      "name": "Green Mountains",
+      "x": 261,
+      "y": 978,
+      "kind": "mountain"
+    },
+    {
+      "name": "Eight Peaks",
+      "x": 106,
+      "y": 1062,
+      "kind": "mountain"
+    },
+    {
+      "name": "Great River Delta",
+      "x": 144,
+      "y": 1202,
+      "kind": "water"
+    },
+    {
+      "name": "Torean Sea",
+      "x": 458,
+      "y": 1117,
+      "kind": "water"
+    },
+    {
+      "name": "Grotos Ocean",
+      "x": 580,
+      "y": 1204,
+      "kind": "water"
+    },
+    {
+      "name": "Godless Ocean",
+      "x": 84,
+      "y": 1014,
+      "kind": "water"
+    },
+    {
+      "name": "Merchant's Sea",
+      "x": 75,
+      "y": 1140,
+      "kind": "water"
+    },
+    {
+      "name": "Blue Desert",
+      "x": 753,
+      "y": 1006,
+      "kind": "land"
+    },
+    {
+      "name": "Lake Blessing",
+      "x": 751,
+      "y": 899,
+      "kind": "water"
+    },
+    {
+      "name": "The Arid East",
+      "x": 734,
+      "y": 1052,
+      "kind": "land"
+    },
+    {
+      "name": "The Green Trail",
+      "x": 573,
+      "y": 1113,
+      "kind": "land"
+    },
+    {
+      "name": "The Emerald River",
+      "x": 660,
+      "y": 932,
+      "kind": "water"
+    },
+    {
+      "name": "The Broken Bay",
+      "x": 741,
+      "y": 1128,
+      "kind": "water"
+    },
+    {
+      "name": "The Cold Wastes",
+      "x": 520,
+      "y": 650,
+      "kind": "land"
+    }
   ],
   "routes": [
-    { "id": "royal_road", "name": "Royal Road (SW Spine)", "kind": "road", "points": ["caun", "palus", "sinazo", "sequor", "crucis", "antor", "floris", "torea"] },
-    { "id": "southern_road", "name": "Southern Road", "kind": "road", "points": ["palus", "panum", "mara", "equeter"] },
-    { "id": "west_river", "name": "Great River Approach", "kind": "sea", "points": ["port_delta", "caun", "palus", "parvia", "monidis"] },
-    { "id": "torean_lane", "name": "Torean Coastal Sea Lane", "kind": "sea", "points": ["anavis", "mara", "equeter", "pace_island", "torea", "floris"] },
-    { "id": "frontier_north", "name": "Fines Frontier Track", "kind": "road", "points": ["crucis", "fines", "hugh_moldhur"] },
-    { "id": "green_trail", "name": "The Green Trail (East-West Pass)", "kind": "pass", "points": ["torea", "ivern", "anara", "isjavanar"] },
-    { "id": "darhur_pass", "name": "High Darhur Pass", "kind": "pass", "points": ["floris", "hugh_darhur", "kuranos", "isjavanar"] },
-    { "id": "grotos_lane", "name": "Grotos Southern Route", "kind": "sea", "points": ["pace_island", "anara", "black_island"] },
-    { "id": "east_emerald", "name": "Emerald River & Lake Blessing Road", "kind": "road", "points": ["isjavanar", "vadrum", "hallen", "high_oak"] },
-    { "id": "east_desert", "name": "Blue Desert Caravan Track", "kind": "pass", "points": ["isjavanar", "monjarah", "harha", "naaqus"] },
-    { "id": "east_inres", "name": "Inres Lake Track", "kind": "road", "points": ["monjarah", "inres", "hallen"] }
+    {
+      "id": "royal_road",
+      "name": "Royal Road (SW Spine)",
+      "kind": "road",
+      "points": [
+        "caun",
+        "palus",
+        "sinazo",
+        "sequor",
+        "crucis",
+        "antor",
+        "floris",
+        "torea"
+      ]
+    },
+    {
+      "id": "southern_road",
+      "name": "Southern Road",
+      "kind": "road",
+      "points": [
+        "palus",
+        "panum",
+        "mara",
+        "equeter"
+      ]
+    },
+    {
+      "id": "west_river",
+      "name": "Great River Approach",
+      "kind": "sea",
+      "points": [
+        "port_delta",
+        "caun",
+        "palus",
+        "parvia",
+        "monidis"
+      ]
+    },
+    {
+      "id": "torean_lane",
+      "name": "Torean Coastal Sea Lane",
+      "kind": "sea",
+      "points": [
+        "anavis",
+        "mara",
+        "equeter",
+        "pace_island",
+        "torea",
+        "floris"
+      ]
+    },
+    {
+      "id": "frontier_north",
+      "name": "Fines Frontier Track",
+      "kind": "road",
+      "points": [
+        "crucis",
+        "fines",
+        "hugh_moldhur"
+      ]
+    },
+    {
+      "id": "green_trail",
+      "name": "The Green Trail (East-West Pass)",
+      "kind": "pass",
+      "points": [
+        "torea",
+        "ivern",
+        "anara",
+        "isjavanar"
+      ]
+    },
+    {
+      "id": "darhur_pass",
+      "name": "High Darhur Pass",
+      "kind": "pass",
+      "points": [
+        "floris",
+        "hugh_darhur",
+        "kuranos",
+        "isjavanar"
+      ]
+    },
+    {
+      "id": "grotos_lane",
+      "name": "Grotos Southern Route",
+      "kind": "sea",
+      "points": [
+        "pace_island",
+        "anara",
+        "black_island"
+      ]
+    },
+    {
+      "id": "east_emerald",
+      "name": "Emerald River & Lake Blessing Road",
+      "kind": "road",
+      "points": [
+        "isjavanar",
+        "vadrum",
+        "hallen",
+        "high_oak"
+      ]
+    },
+    {
+      "id": "east_desert",
+      "name": "Blue Desert Caravan Track",
+      "kind": "pass",
+      "points": [
+        "isjavanar",
+        "monjarah",
+        "harha",
+        "naaqus"
+      ]
+    },
+    {
+      "id": "east_inres",
+      "name": "Inres Lake Track",
+      "kind": "road",
+      "points": [
+        "monjarah",
+        "inres",
+        "hallen"
+      ]
+    }
   ],
   "dreamPlaces": [
-    { "id": "marble_temple", "name": "Marble Temple of the Setting Sun", "x": 180, "y": 180, "zone": "West Horizon", "canonStatus": "Attested in Dream Map & Decks", "landing": "Visited once (-2) / Journal (+1)", "explicit": ["Named on DREAM MAP.pptx and paired with The Dreamer (Card 5 of Rakmond) in the Dreamer/Stargazer Decks."], "implicit": ["Associated with the eternal-sunset horizon of the Body of Dreams (*Onírico*)."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },
-    { "id": "pillar_elderisin", "name": "The Pillar of Elderisin (Enechlon)", "x": 380, "y": 150, "zone": "High Spire", "canonStatus": "Rich Literary Canon", "landing": "Name only (-8)", "explicit": ["Silver spire near a melted black basalt ruin and empty moldering yellow robes; horse-nomads warn elderly Gaspar that the Enechlon unties dreamers forever (*The Pillar of Begotten Times*, 3545 ATG)."], "implicit": ["Linked to the yellow-shrouded Hastur and the danger of permanently losing the waking body."], "tales": ["The Pillar of Begotten Times (3545 ATG, Long Spires)", "DREAM MAP.pptx"] },
-    { "id": "crying_maze", "name": "The Crying Maze", "x": 580, "y": 190, "zone": "Hakkak's Border", "canonStatus": "Attested in Dream Map & Decks", "landing": "Name only (-8)", "explicit": ["Named on DREAM MAP.pptx and paired with The Silent (Card 7 of Hakkak) in the Dreamer Deck."], "implicit": ["Labyrinthine dream-threshold of solitude and endurance."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },
-    { "id": "peaks_settleton", "name": "The Peaks of Settleton", "x": 790, "y": 160, "zone": "Far Crags", "canonStatus": "Attested in Dream Map & Decks", "landing": "Seen on horizon (-5)", "explicit": ["Named on DREAM MAP.pptx and linked to The Climber (Card 6 of Hakkak) in the Dreamer Deck."], "implicit": ["High dream-peaks representing steep ascent and ambition."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },
-    { "id": "mountains_beyond", "name": "Mountains Beyond this World", "x": 960, "y": 230, "zone": "Outer Rim", "canonStatus": "Attested in Dream Map & Decks", "landing": "Name only (-8)", "explicit": ["Named on DREAM MAP.pptx and paired with The Beast Hunter (Card 8 of Itrax) in the Dreamer Deck."], "implicit": ["Outer mountainous boundary of mortal dreamscapes."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },
-    { "id": "scarred_coast", "name": "Scarred Coast", "x": 150, "y": 340, "zone": "Western Shore", "canonStatus": "Attested in Tales & Dream Map", "landing": "Seen on horizon (-5)", "explicit": ["Named on DREAM MAP.pptx (also Scarped Coast near Irshan in *Of Irshan and Other Gods*) and linked to The Branded (Card 6 of Itrax)."], "implicit": ["Harsh dream-coast bordering the Seven Sea Cities."], "tales": ["DREAM MAP.pptx", "Of Irshan and Other Gods (Tales From Other Worlds)"] },
-    { "id": "docks_dusk", "name": "The Docks of Always Dusk", "x": 270, "y": 460, "zone": "Dream Sea", "canonStatus": "Attested in Dream Map & Decks", "landing": "Visited once (-2)", "explicit": ["Named on DREAM MAP.pptx and paired with The Watcher at the Edge (Card 9 of Hakkak)."], "implicit": ["Harbor threshold for dream-voyages across the pale-blue sunset sea."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },
-    { "id": "emerald_hills", "name": "The Emerald Hills", "x": 430, "y": 360, "zone": "Heartland", "canonStatus": "Rich Literary Canon", "landing": "Visited 3+ times (+0)", "explicit": ["Dreamland meadows visited by Anseu (*The Pedestal*) and crossed beyond Emerald Fields by Alonso Sigivaldo & Balaji Morvalch when meeting the Yellow Merchant (*Session V*, 3408 ATG)."], "implicit": ["One of the more accessible heartland regions of the Body of Dreams."], "tales": ["The Pedestal (Tales From Other Worlds)", "Session V (3408 ATG)", "DREAM MAP.pptx"] },
-    { "id": "verdigris_fields", "name": "The Verdigris Fields", "x": 620, "y": 380, "zone": "Heartland", "canonStatus": "Rich Literary Canon", "landing": "Visited once (-2)", "explicit": ["Verdigris tallgrass plains traversed in both the Body of Dreams (*The Pillar of Begotten Times*, *Session IV* 3406 ATG with Amestris the Grey Dreamer & Marcus) and mirrored in the Free Plains (*Verdigris Fields*, 3401 ATG)."], "implicit": ["Thin-veil expanse where waking and dreaming geography echo each other."], "tales": ["Session IV (3406 ATG)", "The Pillar of Begotten Times (3545 ATG)", "DREAM MAP.pptx"] },
-    { "id": "sunset_ridge", "name": "The Sunset Ridge", "x": 820, "y": 350, "zone": "East Ridge", "canonStatus": "Attested in Dream Map & Decks", "landing": "Seen on horizon (-5)", "explicit": ["Named on DREAM MAP.pptx and paired with The Vigil (Card 5 of Itrax)."], "implicit": ["Watchful ridge overlooking the eastern dream horizon."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },
-    { "id": "basar", "name": "Basar, the Silver Terrace", "x": 490, "y": 520, "zone": "Dream Cities", "canonStatus": "Rich Literary Canon", "landing": "Visited once (-2)", "explicit": ["Dream-city visited by Gaspar (*The Pillar of Begotten Times*, lapis-lazuli bat gates, Hastur's 50-man caravan) and Anseu (*The Pedestal*, Basar docks); paired with The Writer of Lore (Card 9 of Rakmond)."], "implicit": ["Major urban hub of the Body of Dreams with docks and caravan trade."], "tales": ["The Pillar of Begotten Times (3545 ATG)", "The Pedestal (Tales From Other Worlds)", "DREAM MAP.pptx"] },
-    { "id": "hash", "name": "Hash (City of White Spires)", "x": 680, "y": 530, "zone": "Dream Cities", "canonStatus": "Rich Literary Canon", "landing": "Seen on horizon (-5)", "explicit": ["Dream-city where a mourning dreamer attended a moonless carnival where blind gods become men (*Starry Skies*, 2012 ATG); paired with The Alchemist (Card 8 of Rakmond)."], "implicit": ["Violent acts committed in Hash's carnivals can bleed directly into waking murder."], "tales": ["Starry Skies (2012 ATG, Long Spires)", "DREAM MAP.pptx"] },
-    { "id": "il_sanna", "name": "Il-Sanna, the Last City", "x": 890, "y": 500, "zone": "Outer Rim", "canonStatus": "Attested in Dream Map & Decks", "landing": "Name only (-8)", "explicit": ["Named 'Il-Sanna, the last city' on DREAM MAP.pptx and paired with The Mourner (Card 9 of Runsdar)."], "implicit": ["Outermost dream metropolis before the edge of the Dreamlands."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },
-    { "id": "seven_sea_cities", "name": "The Seven Sea Cities (Irshan)", "x": 240, "y": 640, "zone": "Southern Dream Sea", "canonStatus": "Rich Literary Canon", "landing": "Seen on horizon (-5)", "explicit": ["Irshan, last of the Seven Sea Cities, features three pearly lighthouses (*Yawn*), guards who admit dreamers naming Rakmond, and outlawed preachers wearing heavy wooden punishment disks around their necks (*Of Irshan and Other Gods*)."], "implicit": ["Maritime dream-civilization where forbidden deities like Kar-khas are secretly invoked at night."], "tales": ["Of Irshan and Other Gods (Tales From Other Worlds)", "Yawn (Tales From Other Worlds)", "DREAM MAP.pptx"] },
-    { "id": "hasan", "name": "Hasan (Hissan)", "x": 410, "y": 670, "zone": "Southern Dream Sea", "canonStatus": "Attested in Tales & Dream Map", "landing": "Name only (-8)", "explicit": ["Named on DREAM MAP.pptx, referenced alongside Basar in *The Pillar of Begotten Times*, and paired with The Sacrifice (Card 6 of Runsdar)."], "implicit": ["Part of the southern dream-city network."], "tales": ["The Pillar of Begotten Times (3545 ATG)", "DREAM MAP.pptx"] },
-    { "id": "mled", "name": "Mléd", "x": 560, "y": 690, "zone": "Southern Dream Sea", "canonStatus": "Attested in Dream Map & Decks", "landing": "Name only (-8)", "explicit": ["Named on DREAM MAP.pptx and paired with The Plough (Card 7 of Runsdar)."], "implicit": ["No detailed narrative Tale set in Mléd appears yet in the corpus."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },
-    { "id": "mandaroon", "name": "Mandaroon", "x": 710, "y": 670, "zone": "Deep South", "canonStatus": "Attested in Dream Map", "landing": "Name only (-8)", "explicit": ["Named on DREAM MAP.pptx. No detailed narrative Tale appears yet in the corpus."], "implicit": ["Southern dream-city on the route between Mléd and Bethmoora."], "tales": ["DREAM MAP.pptx"] },
-    { "id": "bethmoora", "name": "Bethmoora & Ibb", "x": 860, "y": 680, "zone": "Deep South", "canonStatus": "Attested in Dream Map & Decks", "landing": "Name only (-8)", "explicit": ["Named on DREAM MAP.pptx; Bethmoora is paired with The Last (Card 6 of Drornruk'ja) in the Dreamer Deck."], "implicit": ["Remote southern dream-cities echoing Lord Dunsany's aesthetic touchstone."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] }
+    {
+      "id": "marble_temple",
+      "name": "Marble Temple of the Setting Sun",
+      "x": 180,
+      "y": 180,
+      "zone": "West Horizon",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Visited once (-2) / Journal (+1)",
+      "explicit": [
+        "Named on DREAM MAP.pptx and paired with The Dreamer (Card 5 of Rakmond) in the Dreamer/Stargazer Decks."
+      ],
+      "implicit": [
+        "Associated with the eternal-sunset horizon of the Body of Dreams (*Onírico*)."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    },
+    {
+      "id": "pillar_elderisin",
+      "name": "The Pillar of Elderisin (Enechlon)",
+      "x": 380,
+      "y": 150,
+      "zone": "High Spire",
+      "canonStatus": "Rich Literary Canon",
+      "landing": "Name only (-8)",
+      "explicit": [
+        "Silver spire near a melted black basalt ruin and empty moldering yellow robes; horse-nomads warn elderly Gaspar that the Enechlon unties dreamers forever (*The Pillar of Begotten Times*, 3545 ATG)."
+      ],
+      "implicit": [
+        "Linked to the yellow-shrouded Hastur and the danger of permanently losing the waking body."
+      ],
+      "tales": [
+        "The Pillar of Begotten Times (3545 ATG, Long Spires)",
+        "DREAM MAP.pptx"
+      ],
+      "image": "./assets/places/pillar_elderisin.webp",
+      "imageType": "official",
+      "imageCaption": "Pilar — Official HILDARAR/ART"
+    },
+    {
+      "id": "crying_maze",
+      "name": "The Crying Maze",
+      "x": 580,
+      "y": 190,
+      "zone": "Hakkak's Border",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Name only (-8)",
+      "explicit": [
+        "Named on DREAM MAP.pptx and paired with The Silent (Card 7 of Hakkak) in the Dreamer Deck."
+      ],
+      "implicit": [
+        "Labyrinthine dream-threshold of solitude and endurance."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    },
+    {
+      "id": "peaks_settleton",
+      "name": "The Peaks of Settleton",
+      "x": 790,
+      "y": 160,
+      "zone": "Far Crags",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Seen on horizon (-5)",
+      "explicit": [
+        "Named on DREAM MAP.pptx and linked to The Climber (Card 6 of Hakkak) in the Dreamer Deck."
+      ],
+      "implicit": [
+        "High dream-peaks representing steep ascent and ambition."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    },
+    {
+      "id": "mountains_beyond",
+      "name": "Mountains Beyond this World",
+      "x": 960,
+      "y": 230,
+      "zone": "Outer Rim",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Name only (-8)",
+      "explicit": [
+        "Named on DREAM MAP.pptx and paired with The Beast Hunter (Card 8 of Itrax) in the Dreamer Deck."
+      ],
+      "implicit": [
+        "Outer mountainous boundary of mortal dreamscapes."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    },
+    {
+      "id": "scarred_coast",
+      "name": "Scarred Coast",
+      "x": 150,
+      "y": 340,
+      "zone": "Western Shore",
+      "canonStatus": "Attested in Tales & Dream Map",
+      "landing": "Seen on horizon (-5)",
+      "explicit": [
+        "Named on DREAM MAP.pptx (also Scarped Coast near Irshan in *Of Irshan and Other Gods*) and linked to The Branded (Card 6 of Itrax)."
+      ],
+      "implicit": [
+        "Harsh dream-coast bordering the Seven Sea Cities."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "Of Irshan and Other Gods (Tales From Other Worlds)"
+      ]
+    },
+    {
+      "id": "docks_dusk",
+      "name": "The Docks of Always Dusk",
+      "x": 270,
+      "y": 460,
+      "zone": "Dream Sea",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Visited once (-2)",
+      "explicit": [
+        "Named on DREAM MAP.pptx and paired with The Watcher at the Edge (Card 9 of Hakkak)."
+      ],
+      "implicit": [
+        "Harbor threshold for dream-voyages across the pale-blue sunset sea."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    },
+    {
+      "id": "emerald_hills",
+      "name": "The Emerald Hills",
+      "x": 430,
+      "y": 360,
+      "zone": "Heartland",
+      "canonStatus": "Rich Literary Canon",
+      "landing": "Visited 3+ times (+0)",
+      "explicit": [
+        "Dreamland meadows visited by Anseu (*The Pedestal*) and crossed beyond Emerald Fields by Alonso Sigivaldo & Balaji Morvalch when meeting the Yellow Merchant (*Session V*, 3408 ATG)."
+      ],
+      "implicit": [
+        "One of the more accessible heartland regions of the Body of Dreams."
+      ],
+      "tales": [
+        "The Pedestal (Tales From Other Worlds)",
+        "Session V (3408 ATG)",
+        "DREAM MAP.pptx"
+      ]
+    },
+    {
+      "id": "verdigris_fields",
+      "name": "The Verdigris Fields",
+      "x": 620,
+      "y": 380,
+      "zone": "Heartland",
+      "canonStatus": "Rich Literary Canon",
+      "landing": "Visited once (-2)",
+      "explicit": [
+        "Verdigris tallgrass plains traversed in both the Body of Dreams (*The Pillar of Begotten Times*, *Session IV* 3406 ATG with Amestris the Grey Dreamer & Marcus) and mirrored in the Free Plains (*Verdigris Fields*, 3401 ATG)."
+      ],
+      "implicit": [
+        "Thin-veil expanse where waking and dreaming geography echo each other."
+      ],
+      "tales": [
+        "Session IV (3406 ATG)",
+        "The Pillar of Begotten Times (3545 ATG)",
+        "DREAM MAP.pptx"
+      ]
+    },
+    {
+      "id": "sunset_ridge",
+      "name": "The Sunset Ridge",
+      "x": 820,
+      "y": 350,
+      "zone": "East Ridge",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Seen on horizon (-5)",
+      "explicit": [
+        "Named on DREAM MAP.pptx and paired with The Vigil (Card 5 of Itrax)."
+      ],
+      "implicit": [
+        "Watchful ridge overlooking the eastern dream horizon."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    },
+    {
+      "id": "basar",
+      "name": "Basar, the Silver Terrace",
+      "x": 490,
+      "y": 520,
+      "zone": "Dream Cities",
+      "canonStatus": "Rich Literary Canon",
+      "landing": "Visited once (-2)",
+      "explicit": [
+        "Dream-city visited by Gaspar (*The Pillar of Begotten Times*, lapis-lazuli bat gates, Hastur's 50-man caravan) and Anseu (*The Pedestal*, Basar docks); paired with The Writer of Lore (Card 9 of Rakmond)."
+      ],
+      "implicit": [
+        "Major urban hub of the Body of Dreams with docks and caravan trade."
+      ],
+      "tales": [
+        "The Pillar of Begotten Times (3545 ATG)",
+        "The Pedestal (Tales From Other Worlds)",
+        "DREAM MAP.pptx"
+      ]
+    },
+    {
+      "id": "hash",
+      "name": "Hash (City of White Spires)",
+      "x": 680,
+      "y": 530,
+      "zone": "Dream Cities",
+      "canonStatus": "Rich Literary Canon",
+      "landing": "Seen on horizon (-5)",
+      "explicit": [
+        "Dream-city where a mourning dreamer attended a moonless carnival where blind gods become men (*Starry Skies*, 2012 ATG); paired with The Alchemist (Card 8 of Rakmond)."
+      ],
+      "implicit": [
+        "Violent acts committed in Hash's carnivals can bleed directly into waking murder."
+      ],
+      "tales": [
+        "Starry Skies (2012 ATG, Long Spires)",
+        "DREAM MAP.pptx"
+      ]
+    },
+    {
+      "id": "il_sanna",
+      "name": "Il-Sanna, the Last City",
+      "x": 890,
+      "y": 500,
+      "zone": "Outer Rim",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Name only (-8)",
+      "explicit": [
+        "Named 'Il-Sanna, the last city' on DREAM MAP.pptx and paired with The Mourner (Card 9 of Runsdar)."
+      ],
+      "implicit": [
+        "Outermost dream metropolis before the edge of the Dreamlands."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    },
+    {
+      "id": "seven_sea_cities",
+      "name": "The Seven Sea Cities (Irshan)",
+      "x": 240,
+      "y": 640,
+      "zone": "Southern Dream Sea",
+      "canonStatus": "Rich Literary Canon",
+      "landing": "Seen on horizon (-5)",
+      "explicit": [
+        "Irshan, last of the Seven Sea Cities, features three pearly lighthouses (*Yawn*), guards who admit dreamers naming Rakmond, and outlawed preachers wearing heavy wooden punishment disks around their necks (*Of Irshan and Other Gods*)."
+      ],
+      "implicit": [
+        "Maritime dream-civilization where forbidden deities like Kar-khas are secretly invoked at night."
+      ],
+      "tales": [
+        "Of Irshan and Other Gods (Tales From Other Worlds)",
+        "Yawn (Tales From Other Worlds)",
+        "DREAM MAP.pptx"
+      ]
+    },
+    {
+      "id": "hasan",
+      "name": "Hasan (Hissan)",
+      "x": 410,
+      "y": 670,
+      "zone": "Southern Dream Sea",
+      "canonStatus": "Attested in Tales & Dream Map",
+      "landing": "Name only (-8)",
+      "explicit": [
+        "Named on DREAM MAP.pptx, referenced alongside Basar in *The Pillar of Begotten Times*, and paired with The Sacrifice (Card 6 of Runsdar)."
+      ],
+      "implicit": [
+        "Part of the southern dream-city network."
+      ],
+      "tales": [
+        "The Pillar of Begotten Times (3545 ATG)",
+        "DREAM MAP.pptx"
+      ]
+    },
+    {
+      "id": "mled",
+      "name": "Mléd",
+      "x": 560,
+      "y": 690,
+      "zone": "Southern Dream Sea",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Name only (-8)",
+      "explicit": [
+        "Named on DREAM MAP.pptx and paired with The Plough (Card 7 of Runsdar)."
+      ],
+      "implicit": [
+        "No detailed narrative Tale set in Mléd appears yet in the corpus."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    },
+    {
+      "id": "mandaroon",
+      "name": "Mandaroon",
+      "x": 710,
+      "y": 670,
+      "zone": "Deep South",
+      "canonStatus": "Attested in Dream Map",
+      "landing": "Name only (-8)",
+      "explicit": [
+        "Named on DREAM MAP.pptx. No detailed narrative Tale appears yet in the corpus."
+      ],
+      "implicit": [
+        "Southern dream-city on the route between Mléd and Bethmoora."
+      ],
+      "tales": [
+        "DREAM MAP.pptx"
+      ]
+    },
+    {
+      "id": "bethmoora",
+      "name": "Bethmoora & Ibb",
+      "x": 860,
+      "y": 680,
+      "zone": "Deep South",
+      "canonStatus": "Attested in Dream Map & Decks",
+      "landing": "Name only (-8)",
+      "explicit": [
+        "Named on DREAM MAP.pptx; Bethmoora is paired with The Last (Card 6 of Drornruk'ja) in the Dreamer Deck."
+      ],
+      "implicit": [
+        "Remote southern dream-cities echoing Lord Dunsany's aesthetic touchstone."
+      ],
+      "tales": [
+        "DREAM MAP.pptx",
+        "The Dreamer Deck"
+      ]
+    }
   ],
   "dreamRoutes": [
-    ["marble_temple", "scarred_coast", "docks_dusk", "seven_sea_cities"],
-    ["docks_dusk", "emerald_hills", "verdigris_fields", "sunset_ridge", "il_sanna"],
-    ["pillar_elderisin", "emerald_hills", "basar", "hash", "il_sanna"],
-    ["seven_sea_cities", "hasan", "mled", "mandaroon", "bethmoora"],
-    ["crying_maze", "verdigris_fields", "peaks_settleton", "mountains_beyond"]
+    [
+      "marble_temple",
+      "scarred_coast",
+      "docks_dusk",
+      "seven_sea_cities"
+    ],
+    [
+      "docks_dusk",
+      "emerald_hills",
+      "verdigris_fields",
+      "sunset_ridge",
+      "il_sanna"
+    ],
+    [
+      "pillar_elderisin",
+      "emerald_hills",
+      "basar",
+      "hash",
+      "il_sanna"
+    ],
+    [
+      "seven_sea_cities",
+      "hasan",
+      "mled",
+      "mandaroon",
+      "bethmoora"
+    ],
+    [
+      "crying_maze",
+      "verdigris_fields",
+      "peaks_settleton",
+      "mountains_beyond"
+    ]
   ]
 }

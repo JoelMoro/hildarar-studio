@@ -525,6 +525,39 @@ export function mountWorldAtlas(root, host) {
     slot.querySelector('#rt-hiking')?.addEventListener('change', (e) => { state.hikingBonus = e.target.checked; refreshRoutePanel(); });
   }
 
+  function renderDossierPlate(p, isWaking) {
+    if (p.image) {
+      const isOfficial = p.imageType === 'official';
+      return `
+        <div class="dossier-plate">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
+          <span class="plate-stamp ${isOfficial ? 'official' : 'placeholder'}">${isOfficial ? 'Official Art' : 'Placeholder · AI Inferred'}</span>
+          ${p.imageCaption ? `<div class="plate-caption">${esc(p.imageCaption)}</div>` : ''}
+        </div>
+      `;
+    }
+    // Engraved Cartographer's Placeholder Plate for locations without art yet (zero invented architecture)
+    const bg = !isWaking ? '#18122b' : p.kind === 'ruin' ? '#261816' : '#231e18';
+    const stroke = !isWaking ? '#d4af37' : p.kind === 'ruin' ? '#b8533e' : '#b08458';
+    const motif = !isWaking
+      ? `<circle cx="160" cy="86" r="24" fill="none" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="3,3"/><circle cx="160" cy="86" r="6" fill="${stroke}"/>`
+      : p.kind === 'ruin'
+        ? `<polygon points="160,60 184,86 160,112 136,86" fill="none" stroke="${stroke}" stroke-width="1.3" stroke-dasharray="4,3"/><line x1="115" y1="112" x2="205" y2="112" stroke="${stroke}" stroke-width="1"/>`
+        : `<path d="M90,112 Q125,84 160,96 T230,112" fill="none" stroke="${stroke}" stroke-width="1.3"/><circle cx="160" cy="72" r="9" fill="none" stroke="${stroke}" stroke-width="1.2"/>`;
+    return `
+      <div class="dossier-plate" style="background:${bg};">
+        <svg viewBox="0 0 320 200" style="width:100%; height:100%; display:block;">
+          <rect x="10" y="10" width="300" height="180" fill="none" stroke="${stroke}" stroke-opacity="0.35" stroke-width="1"/>
+          <rect x="15" y="15" width="290" height="170" fill="none" stroke="${stroke}" stroke-opacity="0.2" stroke-width="0.8"/>
+          ${motif}
+          <text x="160" y="142" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" fill="#f4efe2" letter-spacing="2">${esc(p.name.toUpperCase())}</text>
+          <text x="160" y="160" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="11" fill="${stroke}">${esc(p.region || p.zone || 'Hildarar')}</text>
+        </svg>
+        <span class="plate-stamp placeholder">Placeholder · No Art Yet</span>
+      </div>
+    `;
+  }
+
   function refreshSidebar() {
     const isWaking = state.realm === 'waking';
     const activeList = isWaking ? atlas.places : atlas.dreamPlaces;
@@ -535,6 +568,7 @@ export function mountWorldAtlas(root, host) {
       const statusBadgeClass = selected.canonStatus === 'Rich Literary Canon' ? 'ok' : selected.canonStatus === 'Map & Primer Only' ? '' : 'warn';
       dossierSlot.innerHTML = `
         <div class="stack" style="gap:0.75rem;">
+          ${renderDossierPlate(selected, isWaking)}
           <div style="border-bottom:1px solid var(--hairline-strong); padding-bottom:0.65rem;">
             <div class="row space-between">
               <span class="eyebrow">${esc(selected.region || selected.zone)} ${selected.kind ? `· ${esc(selected.kind)}` : ''}</span>

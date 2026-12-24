@@ -629,6 +629,59 @@ tbody tr:hover { background: rgba(154, 116, 72, 0.06); }
 .zoom-mid .hl-label.port { opacity: 0; }
 .zoom-mid .hl-pin-wrap:hover .hl-label { opacity: 1; }
 
+/* Illustrated Dossier Plate (Official Art vs Placeholder Stamp) */
+.dossier-plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: #1c1814;
+  margin-bottom: 0.25rem;
+}
+.dossier-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.03) sepia(0.08);
+}
+.plate-stamp {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 1px;
+  backdrop-filter: blur(4px);
+}
+.plate-stamp.official {
+  background: rgba(22, 19, 16, 0.82);
+  color: #f4dfae;
+  border: 1px solid rgba(176, 132, 88, 0.7);
+}
+.plate-stamp.placeholder {
+  background: rgba(143, 45, 30, 0.88);
+  color: #fff8f0;
+  border: 1px solid rgba(255, 224, 195, 0.55);
+}
+.plate-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.35rem 0.55rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(22, 19, 16, 0.86) 100%);
+  color: #e9e0cf;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.78rem;
+}
+
 .footer {
   margin-top: 2rem;
   padding: 0.9rem 1.35rem;
