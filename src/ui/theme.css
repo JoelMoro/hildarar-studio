@@ -352,7 +352,8 @@ body.is-atlas-view .codex-main {
    ========================================================================== */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
-.grid-sidebar { display: grid; grid-template-columns: 276px minmax(0, 1fr); gap: 1.35rem; align-items: start; }
+.grid-sidebar { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.grid-2 > *, .grid-3 > *, .grid-sidebar > * { min-width: 0; }
 
 @media (max-width: 960px) {
   .grid-2, .grid-3, .grid-sidebar { grid-template-columns: 1fr; }
@@ -396,13 +397,15 @@ body.is-atlas-view .codex-main {
 label.field {
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   gap: 0.24rem;
   font-family: var(--font-display);
-  font-size: 0.62rem;
+  font-size: 0.61rem;
   color: var(--text-muted);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 input, select, textarea {
@@ -676,7 +679,7 @@ tr.is-highlighted { background: rgba(184, 145, 82, 0.14) !important; outline: 1p
 }
 .timeline-canvas {
   position: relative;
-  height: 310px;
+  height: 360px;
 }
 .timeline-axis {
   position: absolute;
@@ -758,7 +761,7 @@ tr.is-highlighted { background: rgba(184, 145, 82, 0.14) !important; outline: 1p
   line-height: 1;
   white-space: nowrap;
   color: var(--text-soft);
-  max-height: 112px;
+  max-height: 132px;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: color 0.14s;
@@ -882,10 +885,10 @@ tr.is-highlighted { background: rgba(184, 145, 82, 0.14) !important; outline: 1p
   border-color: var(--cinnabar-bright);
 }
 
-/* Engraved Antique Compass Rose Watermark (sits cleanly below +/- zoom) */
+/* Engraved Antique Compass Rose Watermark (sits cleanly below +/- zoom & 2-row HUD) */
 .atlas-compass-rose {
   position: absolute;
-  top: 106px;
+  top: 134px;
   left: 10px;
   z-index: 15;
   pointer-events: none;

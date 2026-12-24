@@ -194,12 +194,12 @@ export function mountEquipmentWorkshop(root, host) {
                     <td><strong>${esc(r.loc.name)}</strong></td>
                     <td class="mono muted">${Math.round(r.loc.mult * 100)}%</td>
                     <td>
-                      <select data-arm-loc="${r.loc.id}" data-arm-slot="outer">
+                      <select data-arm-loc="${r.loc.id}" data-arm-slot="outer" style="max-width:155px; width:100%;">
                         ${eq.armorTypes.map((a) => `<option value="${a.id}" ${r.outer.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.drSplit || a.dr}, TL${a.tl})</option>`).join('')}
                       </select>
                     </td>
                     <td>
-                      <select data-arm-loc="${r.loc.id}" data-arm-slot="inner">
+                      <select data-arm-loc="${r.loc.id}" data-arm-slot="inner" style="max-width:135px; width:100%;">
                         ${eq.armorTypes.filter((a) => a.flexible).map((a) => `<option value="${a.id}" ${r.inner.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.dr})</option>`).join('')}
                       </select>
                     </td>
