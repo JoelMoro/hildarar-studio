@@ -352,11 +352,14 @@ body.is-atlas-view .codex-main {
    ========================================================================== */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
-.grid-sidebar { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.grid-sidebar { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 .grid-2 > *, .grid-3 > *, .grid-sidebar > * { min-width: 0; }
 
+@media (max-width: 1180px) {
+  .grid-sidebar { grid-template-columns: 1fr; }
+}
 @media (max-width: 960px) {
-  .grid-2, .grid-3, .grid-sidebar { grid-template-columns: 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
 }
 
 .card {
@@ -888,7 +891,7 @@ tr.is-highlighted { background: rgba(184, 145, 82, 0.14) !important; outline: 1p
 /* Engraved Antique Compass Rose Watermark (sits cleanly below +/- zoom & 2-row HUD) */
 .atlas-compass-rose {
   position: absolute;
-  top: 134px;
+  top: 162px;
   left: 10px;
   z-index: 15;
   pointer-events: none;
