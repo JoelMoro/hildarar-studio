@@ -120,22 +120,22 @@ export function mountNavalCombat(root, host) {
         const r = rOff - Math.floor(q / 2);
         const { x, y } = axialToPixel(q, r);
         const isSelHex = selected && selected.q === q && selected.r === r;
-        hexSvg += `<polygon points="${hexPolygonPoints(x, y, HEX_SIZE - 1)}" fill="${isSelHex ? '#1d3242' : '#11202c'}" stroke="${isSelHex ? '#b89152' : '#2a4152'}" stroke-width="${isSelHex ? 1.4 : 0.9}" data-hex-q="${q}" data-hex-r="${r}" style="cursor:pointer;" />`;
-        hexSvg += `<text x="${x}" y="${y + HEX_SIZE - 8}" text-anchor="middle" font-size="7.5" fill="#4f6c80" pointer-events="none">${q},${r}</text>`;
+        hexSvg += `<polygon points="${hexPolygonPoints(x, y, HEX_SIZE - 1)}" fill="${isSelHex ? '#244761' : '#183044'}" stroke="${isSelHex ? '#e8d5a8' : '#3b5d78'}" stroke-width="${isSelHex ? 1.5 : 0.95}" data-hex-q="${q}" data-hex-r="${r}" style="cursor:pointer;" />`;
+        hexSvg += `<text x="${x}" y="${y + HEX_SIZE - 8}" text-anchor="middle" font-size="7.5" fill="#7094b0" pointer-events="none">${q},${r}</text>`;
       }
     }
 
     // Engraved Brass Wind Compass Rose
     hexSvg += `
       <g transform="translate(454, 40)">
-        <circle cx="0" cy="0" r="25" fill="#120f0c" fill-opacity="0.92" stroke="#b89152" stroke-width="1.2" />
-        <circle cx="0" cy="0" r="21" fill="none" stroke="#b89152" stroke-opacity="0.3" stroke-width="0.7" stroke-dasharray="2,2" />
-        <text x="0" y="-13" text-anchor="middle" font-size="6.5" font-weight="700" fill="#b89152" letter-spacing="1">WIND</text>
+        <circle cx="0" cy="0" r="25" fill="#152434" fill-opacity="0.94" stroke="#c8aa6e" stroke-width="1.3" />
+        <circle cx="0" cy="0" r="21" fill="none" stroke="#c8aa6e" stroke-opacity="0.35" stroke-width="0.7" stroke-dasharray="2,2" />
+        <text x="0" y="-13" text-anchor="middle" font-size="6.5" font-weight="700" fill="#e8d5a8" letter-spacing="1">WIND</text>
         <g transform="rotate(${wind.angleDeg})">
-          <line x1="-11" y1="0" x2="10" y2="0" stroke="#7ab0e0" stroke-width="2.2" />
-          <polygon points="15,0 8,-4.5 8,4.5" fill="#7ab0e0" />
+          <line x1="-11" y1="0" x2="10" y2="0" stroke="#4fd1e3" stroke-width="2.2" />
+          <polygon points="15,0 8,-4.5 8,4.5" fill="#4fd1e3" />
         </g>
-        <text x="0" y="19" text-anchor="middle" font-size="7.5" font-weight="700" fill="#e3d9c6">${wind.label}</text>
+        <text x="0" y="19" text-anchor="middle" font-size="7.5" font-weight="700" fill="#f0e6d2">${wind.label}</text>
       </g>
     `;
 

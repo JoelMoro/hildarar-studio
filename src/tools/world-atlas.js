@@ -663,8 +663,8 @@ export function mountWorldAtlas(root, host) {
         </div>
       `;
     }
-    const bg = !isWaking ? '#18122b' : p.kind === 'ruin' ? '#261816' : '#231e18';
-    const stroke = !isWaking ? '#d4af37' : p.kind === 'ruin' ? '#b8533e' : '#b08458';
+    const bg = !isWaking ? '#20173b' : p.kind === 'ruin' ? '#2c1e24' : '#18283a';
+    const stroke = !isWaking ? '#d4af37' : p.kind === 'ruin' ? '#d96a54' : '#c8aa6e';
     const motif = !isWaking
       ? `<circle cx="160" cy="82" r="22" fill="none" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="3,3"/><circle cx="160" cy="82" r="6" fill="${stroke}"/>`
       : p.kind === 'ruin'
@@ -769,7 +769,7 @@ export function mountWorldAtlas(root, host) {
         ? activeList.filter((p) => `${p.name} ${p.region || p.zone} ${(p.explicit || []).join(' ')} ${(p.implicit || []).join(' ')} ${(p.figures || []).join(' ')}`.toLowerCase().includes(state.search.toLowerCase()))
         : activeList;
       gazEl.innerHTML = filtered.map((p) => `
-        <div class="row space-between" style="padding:0.42rem 0.58rem; border:1px solid ${selected?.id === p.id ? 'var(--gold)' : 'var(--hairline)'}; background:${selected?.id === p.id ? 'rgba(184,145,82,0.14)' : 'rgba(12,10,8,0.4)'}; border-radius:1px; cursor:pointer; font-size:0.84rem;" data-gaz-id="${p.id}">
+        <div class="row space-between" style="padding:0.42rem 0.58rem; border:1px solid ${selected?.id === p.id ? 'var(--gold)' : 'var(--slate-border)'}; background:${selected?.id === p.id ? 'rgba(200,170,110,0.16)' : 'rgba(21,33,47,0.65)'}; border-radius:2px; cursor:pointer; font-size:0.84rem;" data-gaz-id="${p.id}">
           <span><strong style="color:${selected?.id === p.id ? 'var(--gold-bright)' : 'var(--text-bone)'};">${esc(p.name)}</strong> <span class="muted" style="font-size:0.74rem;">${esc(p.region || p.zone)}</span></span>
           <span class="badge">${esc(p.kind || 'Dream')}</span>
         </div>

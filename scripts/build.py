@@ -43,7 +43,7 @@ def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path],
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} — Hildarar Standalone (v0.10 Pre-Release)</title>
+  <title>{title} — Hildarar Standalone (v0.11 Pre-Release)</title>
   <style>
 {css}
   </style>
@@ -53,13 +53,13 @@ def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path],
   <header class="topbar">
     <div class="brand">
       <h1>{title}</h1>
-      <span class="subtitle">{subtitle} · Pre-Release v0.10 Standalone</span>
+      <span class="subtitle">{subtitle} · Pre-Release v0.11 Standalone</span>
     </div>
-    <span class="badge warn">Pre-Release v0.10 · Offline HTML</span>
+    <span class="badge warn">Pre-Release v0.11 · Offline HTML</span>
   </header>
   <main class="container" id="app-root"></main>
   <footer class="footer">
-    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.10 Pre-Release).</span>
+    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.11 Pre-Release).</span>
     <span>Works 100% offline from any folder or Drive download.</span>
   </footer>
   <script>

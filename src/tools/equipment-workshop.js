@@ -7,11 +7,11 @@ function esc(str) {
 }
 
 function drFill(dr) {
-  if (dr >= 6) return '#b89152';
-  if (dr >= 4) return '#5c89b5';
-  if (dr >= 2) return '#7c5c39';
-  if (dr >= 1) return '#463b30';
-  return '#1f1a15';
+  if (dr >= 6) return '#c8aa6e';
+  if (dr >= 4) return '#2f82a6';
+  if (dr >= 2) return '#7c6648';
+  if (dr >= 1) return '#43586e';
+  return '#243547';
 }
 
 export function mountEquipmentWorkshop(root, host) {

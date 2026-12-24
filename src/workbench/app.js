@@ -1,15 +1,15 @@
 // Hildarar Studio v0.10 (Pre-Release) — Unified Nocturnal Codex Workbench Shell (All 9 Integrated Modules)
 
-import { createHildararHost } from '../ui/host.js?v=0.10';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.10.1';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.10';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.10';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.10.1';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.10';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.10';
-import { mountNameForge } from '../tools/name-forge.js?v=0.10';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.10';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.10';
+import { createHildararHost } from '../ui/host.js?v=0.11';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.11';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.11';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.11';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.11';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.11';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.11';
+import { mountNameForge } from '../tools/name-forge.js?v=0.11';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.11';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.11';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -70,7 +70,7 @@ function renderOfflineDownloads(root, meta) {
 
 async function boot() {
   const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1] = await Promise.all([
-    loadJson('./data/meta.json?v=0.10'),
+    loadJson('./data/meta.json?v=0.11'),
     loadJson('./data/ships_v2.json?v=0.10'),
     loadJson('./data/gift_rules.json?v=0.10'),
     loadJson('./data/dead_folk.json?v=0.10'),

@@ -22,13 +22,13 @@ function godSigilSvg(godId, color, size = 48) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 28 28"><path d="M3 14 Q14 6 25 14 Q14 22 3 14 Z" fill="none" stroke="${color}" stroke-width="1.6"/><path d="M15 10 A4.5 4.5 0 1 0 15 18 A3.2 3.2 0 1 1 15 10 Z" fill="${color}"/></svg>`;
 }
 
-// Deep obsidian-velvet palette for each God (faithful to Pol's elder-gods-cards_final.html)
+// Luminous jewel-toned twilight palette for each Elder God (rich, mysterious, never murky black)
 const GOD_DARK_THEME = {
-  itrax: { bg: 'linear-gradient(165deg, #24110e 0%, #110908 100%)', border: '#c44a34', accent: '#e06953' },
-  rakmond: { bg: 'linear-gradient(165deg, #101a26 0%, #090e14 100%)', border: '#5c89b5', accent: '#8cb6e0' },
-  runsdar: { bg: 'linear-gradient(165deg, #101f15 0%, #09110c 100%)', border: '#4d8a5e', accent: '#80c292' },
-  hakkak: { bg: 'linear-gradient(165deg, #241c11 0%, #110d08 100%)', border: '#b89152', accent: '#e0bd7b' },
-  drorn: { bg: 'linear-gradient(165deg, #1a1228 0%, #0c0814 100%)', border: '#8a70bd', accent: '#b79de6' },
+  itrax: { bg: 'radial-gradient(circle at 50% 30%, #4a1e18 0%, #241213 100%)', border: '#d95a45', accent: '#f5927f' },
+  rakmond: { bg: 'radial-gradient(circle at 50% 30%, #193b54 0%, #112233 100%)', border: '#38b2d1', accent: '#8ee2f5' },
+  runsdar: { bg: 'radial-gradient(circle at 50% 30%, #1c4430 0%, #11261d 100%)', border: '#4db87e', accent: '#9ae6bc' },
+  hakkak: { bg: 'radial-gradient(circle at 50% 30%, #44351c 0%, #211c16 100%)', border: '#d4ac63', accent: '#f3d99d' },
+  drorn: { bg: 'radial-gradient(circle at 50% 30%, #342354 0%, #1a152e 100%)', border: '#a386e8', accent: '#d2c0fa' },
 };
 
 export function mountSacredDecks(root, host) {
