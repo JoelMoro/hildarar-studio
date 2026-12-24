@@ -1,0 +1,5622 @@
+{
+  "version": "TRPG 1.0.0 & PLANTILLA (Dec 2026)",
+  "defaultBudget": 95,
+  "powerLevels": [
+    {
+      "label": "Feeble (<50 CP)",
+      "cp": 45
+    },
+    {
+      "label": "La Taverna Errante / Competent (95 CP)",
+      "cp": 95
+    },
+    {
+      "label": "Standard Survivor (100 CP)",
+      "cp": 100
+    },
+    {
+      "label": "Heroic (125 CP)",
+      "cp": 125
+    },
+    {
+      "label": "Exceptional (150 CP)",
+      "cp": 150
+    }
+  ],
+  "damageTable": [
+    {
+      "st": 1,
+      "thr": "1d-6",
+      "sw": "1d-5"
+    },
+    {
+      "st": 2,
+      "thr": "1d-6",
+      "sw": "1d-5"
+    },
+    {
+      "st": 3,
+      "thr": "1d-5",
+      "sw": "1d-4"
+    },
+    {
+      "st": 4,
+      "thr": "1d-5",
+      "sw": "1d-4"
+    },
+    {
+      "st": 5,
+      "thr": "1d-4",
+      "sw": "1d-3"
+    },
+    {
+      "st": 6,
+      "thr": "1d-4",
+      "sw": "1d-3"
+    },
+    {
+      "st": 7,
+      "thr": "1d-3",
+      "sw": "1d-2"
+    },
+    {
+      "st": 8,
+      "thr": "1d-3",
+      "sw": "1d-2"
+    },
+    {
+      "st": 9,
+      "thr": "1d-2",
+      "sw": "1d-1"
+    },
+    {
+      "st": 10,
+      "thr": "1d-2",
+      "sw": "1d"
+    },
+    {
+      "st": 11,
+      "thr": "1d-1",
+      "sw": "1d+1"
+    },
+    {
+      "st": 12,
+      "thr": "1d-1",
+      "sw": "1d+2"
+    },
+    {
+      "st": 13,
+      "thr": "1d-1",
+      "sw": "2d-1"
+    },
+    {
+      "st": 14,
+      "thr": "1d",
+      "sw": "2d"
+    },
+    {
+      "st": 15,
+      "thr": "1d+1",
+      "sw": "2d+1"
+    },
+    {
+      "st": 16,
+      "thr": "1d+1",
+      "sw": "2d+2"
+    },
+    {
+      "st": 17,
+      "thr": "1d+2",
+      "sw": "3d-1"
+    },
+    {
+      "st": 18,
+      "thr": "1d+2",
+      "sw": "3d"
+    },
+    {
+      "st": 19,
+      "thr": "2d-1",
+      "sw": "3d+1"
+    },
+    {
+      "st": 20,
+      "thr": "2d-1",
+      "sw": "3d+2"
+    },
+    {
+      "st": 21,
+      "thr": "2d",
+      "sw": "4d"
+    },
+    {
+      "st": 22,
+      "thr": "2d",
+      "sw": "4d+1"
+    },
+    {
+      "st": 23,
+      "thr": "2d+1",
+      "sw": "4d+1"
+    },
+    {
+      "st": 24,
+      "thr": "2d+1",
+      "sw": "4d+2"
+    },
+    {
+      "st": 25,
+      "thr": "2d+2",
+      "sw": "5d-1"
+    },
+    {
+      "st": 26,
+      "thr": "2d+2",
+      "sw": "5d"
+    },
+    {
+      "st": 27,
+      "thr": "3d-1",
+      "sw": "5d+1"
+    },
+    {
+      "st": 28,
+      "thr": "3d-1",
+      "sw": "5d+1"
+    },
+    {
+      "st": 29,
+      "thr": "3d",
+      "sw": "5d+2"
+    },
+    {
+      "st": 30,
+      "thr": "3d",
+      "sw": "5d+2"
+    },
+    {
+      "st": 31,
+      "thr": "3d+1",
+      "sw": "6d-1"
+    },
+    {
+      "st": 32,
+      "thr": "3d+1",
+      "sw": "6d"
+    },
+    {
+      "st": 33,
+      "thr": "3d+2",
+      "sw": "6d"
+    },
+    {
+      "st": 34,
+      "thr": "3d+2",
+      "sw": "6d+1"
+    },
+    {
+      "st": 35,
+      "thr": "4d-1",
+      "sw": "6d+1"
+    },
+    {
+      "st": 36,
+      "thr": "4d-1",
+      "sw": "6d+2"
+    },
+    {
+      "st": 37,
+      "thr": "4d",
+      "sw": "6d+2"
+    },
+    {
+      "st": 38,
+      "thr": "4d",
+      "sw": "7d-1"
+    },
+    {
+      "st": 39,
+      "thr": "4d+1",
+      "sw": "7d-1"
+    },
+    {
+      "st": 40,
+      "thr": "4d+1",
+      "sw": "7d+1"
+    },
+    {
+      "st": 45,
+      "thr": "5d",
+      "sw": "7d+1"
+    },
+    {
+      "st": 50,
+      "thr": "5d+2",
+      "sw": "7d+1"
+    },
+    {
+      "st": 55,
+      "thr": "6d",
+      "sw": "7d+1"
+    },
+    {
+      "st": 60,
+      "thr": "7d+1",
+      "sw": "8d+1"
+    },
+    {
+      "st": 65,
+      "thr": "7d+1",
+      "sw": "9d"
+    },
+    {
+      "st": 70,
+      "thr": "8d",
+      "sw": "9d+2"
+    },
+    {
+      "st": 75,
+      "thr": "8d+2",
+      "sw": "10d"
+    },
+    {
+      "st": 80,
+      "thr": "9d",
+      "sw": "10d+2"
+    },
+    {
+      "st": 85,
+      "thr": "9d+2",
+      "sw": "11d"
+    },
+    {
+      "st": 90,
+      "thr": "10d",
+      "sw": "12d"
+    },
+    {
+      "st": 95,
+      "thr": "10d+2",
+      "sw": "12d+2"
+    },
+    {
+      "st": 100,
+      "thr": "11d",
+      "sw": "13d"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Athletics",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Distance Weapon",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Blowpipe",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Bow",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Crossbow",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Cloak",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Net",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Sling",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Lockpicking",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Shortsword",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Flail",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Spear",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Polearm",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Rapier",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Two-Handed Axe/Mace",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Two-Handed Flail",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Two-Handed Sword",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Whips",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Riding",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Sex Appeal",
+      "att": "HT",
+      "diff": "A"
+    },
+    {
+      "name": "Administration",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Animal Handling",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Region Knowledge",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Region Knowledge (SouthWest)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Region Knowledge (SouthEast)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Region Knowledge (MiddleWest)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Region Knowledge (MiddleEast)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Region Knowledge (NorthWest)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Region Knowledge (NorthEast)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Armskeeping",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Cooking)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Carpentry)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Masonry)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Leatherworking)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Sewing)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Smith)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Barber)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Beast Lore",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Cartography",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Disguise",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Fast Talk",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Fortune-Telling",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Herbalism",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Hiking",
+      "att": "HT",
+      "diff": "A"
+    },
+    {
+      "name": "Leadership",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Merchant",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Seafarer",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Smuggling",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Streetwise",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Teaching",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Traps",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Writing",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Search",
+      "att": "Per",
+      "diff": "A"
+    },
+    {
+      "name": "Survival",
+      "att": "Per",
+      "diff": "A"
+    },
+    {
+      "name": "Tracking",
+      "att": "Per",
+      "diff": "A"
+    },
+    {
+      "name": "Intimidation",
+      "att": "Will",
+      "diff": "A"
+    },
+    {
+      "name": "Brawling",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Fast Draw",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Grappling",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Axe/Mace",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Garrote",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Staff",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Knife",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Shield",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Axe/Mace)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Dart)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Knife)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Spear)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Harpoon)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "First Aid",
+      "att": "IQ",
+      "diff": "E"
+    },
+    {
+      "name": "Carousing",
+      "att": "HT",
+      "diff": "E"
+    },
+    {
+      "name": "Camouflage",
+      "att": "IQ",
+      "diff": "E"
+    },
+    {
+      "name": "Farming",
+      "att": "IQ",
+      "diff": "E"
+    },
+    {
+      "name": "Social Tact",
+      "att": "IQ",
+      "diff": "E"
+    },
+    {
+      "name": "Social Tact (Military)",
+      "att": "IQ",
+      "diff": "E"
+    },
+    {
+      "name": "Social Tact (Religious Orders)",
+      "att": "IQ",
+      "diff": "E"
+    },
+    {
+      "name": "Social Tact (High Society)",
+      "att": "IQ",
+      "diff": "E"
+    },
+    {
+      "name": "Fishing",
+      "att": "Per",
+      "diff": "E"
+    },
+    {
+      "name": "Melee Weapon",
+      "att": "DX",
+      "diff": "E/A"
+    },
+    {
+      "name": "Sleight of Hand",
+      "att": "DX",
+      "diff": "H"
+    },
+    {
+      "name": "Stealth",
+      "att": "DX",
+      "diff": "A"
+    },
+    {
+      "name": "Alchemy",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Artist",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Artist (Dancing)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Artist (Literature)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Artist (Musical Instrument)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Artist (Acting)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Artist (Poetry)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Artist (Singing)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Artist (Sculpture)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Diplomacy",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Forgery",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Gambling",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Law",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Linguistics",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Medicine",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Navigation",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Psychology",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Science",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Tactics",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Detect Lies",
+      "att": "Per",
+      "diff": "H"
+    },
+    {
+      "name": "Hidden Lore",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Hidden Lore (The Body of the Gods)",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Hidden Lore (The Body of Dreams)",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Hidden Lore (The Body of the Dead)",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Knowledge",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Fire Knowledge",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Wind Knowledge",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Earth Knowledge",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Water Knowledge",
+      "att": "IQ",
+      "diff": "VH"
+    },
+    {
+      "name": "Dreaming",
+      "att": "Will",
+      "diff": "VH"
+    },
+    {
+      "name": "Orbit Rituals",
+      "att": "Will",
+      "diff": "VH"
+    },
+    {
+      "name": "Artisan (Carpentry)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Cooking)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Masonry)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Leatherworking)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Sewing)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Smith)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Artisan (Barber)",
+      "att": "IQ",
+      "diff": "A"
+    },
+    {
+      "name": "Sciences (Of Societies)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Sciences (Of Temples)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Sciences (Of Stars)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Sciences (Of Living Things)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Sciences (Of Bodies)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Sciences (Of Gods)",
+      "att": "IQ",
+      "diff": "H"
+    },
+    {
+      "name": "Thrown Weapon (Axe/Mace)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Dart)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Harpoon)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Knife)",
+      "att": "DX",
+      "diff": "E"
+    },
+    {
+      "name": "Thrown Weapon (Spear)",
+      "att": "DX",
+      "diff": "E"
+    }
+  ],
+  "races": [
+    {
+      "name": "Statue",
+      "cost": 4,
+      "traits": [
+        {
+          "name": "The Body of the Gods -1",
+          "pts": -5
+        },
+        {
+          "name": "Damage Resistance 2 (Tough Skin, -40%)",
+          "pts": 6
+        },
+        {
+          "name": "Slow Riser",
+          "pts": 3
+        }
+      ],
+      "statMods": {},
+      "aging": [
+        50,
+        70,
+        90
+      ]
+    },
+    {
+      "name": "Mule",
+      "cost": 0,
+      "traits": [
+        {
+          "name": "The Body of the Gods 0",
+          "pts": 0
+        }
+      ],
+      "statMods": {},
+      "aging": [
+        50,
+        70,
+        90
+      ]
+    },
+    {
+      "name": "Pristine",
+      "cost": 28,
+      "traits": [
+        {
+          "name": "The Body of the Gods +1",
+          "pts": 5
+        },
+        {
+          "name": "IQ +1 (set the IQ box to 11)",
+          "pts": 0
+        },
+        {
+          "name": "Night Vision 7",
+          "pts": 7
+        },
+        {
+          "name": "SM -1",
+          "pts": 0
+        },
+        {
+          "name": "Extended Lifespan 1",
+          "pts": 2
+        },
+        {
+          "name": "Weakness to Sunlight",
+          "pts": -6
+        }
+      ],
+      "statMods": {
+        "IQ": 1
+      },
+      "aging": [
+        100,
+        140,
+        180
+      ]
+    },
+    {
+      "name": "Of Ondor",
+      "cost": -1,
+      "traits": [
+        {
+          "name": "The Body of the Gods 0",
+          "pts": 0
+        },
+        {
+          "name": "Mad With Wisdom",
+          "pts": -15
+        },
+        {
+          "name": "ST +1 (set the ST box to 11)",
+          "pts": 0
+        },
+        {
+          "name": "Fearlessness 3",
+          "pts": 6
+        },
+        {
+          "name": "Susceptible to the Breach",
+          "pts": -2
+        }
+      ],
+      "statMods": {
+        "ST": 1
+      },
+      "aging": [
+        50,
+        70,
+        90
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "name": "Urchin",
+      "skills": [
+        {
+          "name": "Streetwise",
+          "pts": 4
+        },
+        {
+          "name": "Search",
+          "pts": 1
+        },
+        {
+          "name": "Knife",
+          "pts": 1
+        },
+        {
+          "name": "Stealth",
+          "pts": 1
+        },
+        {
+          "name": "Fast Talk",
+          "pts": 1
+        },
+        {
+          "name": "Sleight of Hand",
+          "pts": 1
+        },
+        {
+          "name": "Region Knowledge",
+          "pts": 1
+        },
+        {
+          "name": "Brawling",
+          "pts": 1
+        },
+        {
+          "name": "Detect Lies",
+          "pts": 1
+        },
+        {
+          "name": "Gambling",
+          "pts": 1
+        },
+        {
+          "name": "Lockpicking",
+          "pts": 1
+        },
+        {
+          "name": "Smuggling",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Social Status -1",
+          "pts": -5
+        },
+        {
+          "name": "Contacts",
+          "pts": 5
+        }
+      ],
+      "choices": []
+    },
+    {
+      "name": "Apprentice of Artisan",
+      "skills": [
+        {
+          "name": "» pick a 2nd Artisan craft",
+          "pts": 3
+        },
+        {
+          "name": "Merchant",
+          "pts": 2
+        },
+        {
+          "name": "Diplomacy",
+          "pts": 1
+        },
+        {
+          "name": "» pick any non-combat skill",
+          "pts": 1
+        },
+        {
+          "name": "» pick any non-combat skill",
+          "pts": 1
+        },
+        {
+          "name": "» pick any non-combat skill",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Language: read & write the standard tongue",
+          "pts": 3
+        }
+      ],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick an Artisan craft",
+          "pts": 3
+        }
+      ]
+    },
+    {
+      "name": "Farmhand",
+      "skills": [
+        {
+          "name": "Herbalism",
+          "pts": 2
+        },
+        {
+          "name": "» pick the other of Farming / Animal Handling",
+          "pts": 2
+        },
+        {
+          "name": "Fishing",
+          "pts": 1
+        },
+        {
+          "name": "Hiking",
+          "pts": 1
+        },
+        {
+          "name": "» pick any Weapon skill",
+          "pts": 1
+        },
+        {
+          "name": "Survival",
+          "pts": 1
+        },
+        {
+          "name": "Athletics",
+          "pts": 1
+        }
+      ],
+      "traits": [],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick Farming or Animal Handling",
+          "pts": 6
+        }
+      ]
+    },
+    {
+      "name": "Noble Son",
+      "skills": [
+        {
+          "name": "Social Tact (High Society)",
+          "pts": 1
+        },
+        {
+          "name": "Diplomacy",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Social Status +2",
+          "pts": 10
+        },
+        {
+          "name": "Language: read & write the standard tongue",
+          "pts": 3
+        }
+      ],
+      "choices": []
+    },
+    {
+      "name": "Religious Order (Itrax)",
+      "skills": [
+        {
+          "name": "Shield",
+          "pts": 2
+        },
+        {
+          "name": "» pick a 2nd Weapon skill",
+          "pts": 1
+        },
+        {
+          "name": "Hiking",
+          "pts": 1
+        },
+        {
+          "name": "Riding",
+          "pts": 1
+        },
+        {
+          "name": "Fast Draw",
+          "pts": 1
+        },
+        {
+          "name": "First Aid",
+          "pts": 1
+        },
+        {
+          "name": "Navigation",
+          "pts": 1
+        },
+        {
+          "name": "Survival",
+          "pts": 1
+        }
+      ],
+      "traits": [],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick any Weapon skill",
+          "pts": 6
+        }
+      ]
+    },
+    {
+      "name": "Religious Order (Rakmond)",
+      "skills": [
+        {
+          "name": "Sciences (Of Gods)",
+          "pts": 2
+        },
+        {
+          "name": "Law",
+          "pts": 2
+        },
+        {
+          "name": "Diplomacy",
+          "pts": 2
+        },
+        {
+          "name": "Cartography",
+          "pts": 1
+        },
+        {
+          "name": "» pick an Artisan craft",
+          "pts": 1
+        },
+        {
+          "name": "» pick an Artist field",
+          "pts": 1
+        },
+        {
+          "name": "Social Tact (Religious Orders)",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Language: read & write the standard tongue",
+          "pts": 3
+        }
+      ],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick another Sciences specialty",
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "name": "Religious Order (Runsdar)",
+      "skills": [
+        {
+          "name": "Psychology",
+          "pts": 4
+        },
+        {
+          "name": "Medicine",
+          "pts": 2
+        },
+        {
+          "name": "First Aid",
+          "pts": 2
+        },
+        {
+          "name": "Diplomacy",
+          "pts": 1
+        },
+        {
+          "name": "Farming",
+          "pts": 1
+        },
+        {
+          "name": "Carousing",
+          "pts": 1
+        },
+        {
+          "name": "Beast Lore",
+          "pts": 1
+        },
+        {
+          "name": "Detect Lies",
+          "pts": 1
+        },
+        {
+          "name": "Teaching",
+          "pts": 1
+        },
+        {
+          "name": "Streetwise",
+          "pts": 1
+        }
+      ],
+      "traits": [],
+      "choices": []
+    },
+    {
+      "name": "Religious Order (Hakkak)",
+      "skills": [
+        {
+          "name": "Athletics",
+          "pts": 4
+        },
+        {
+          "name": "Hiking",
+          "pts": 2
+        },
+        {
+          "name": "Navigation",
+          "pts": 2
+        },
+        {
+          "name": "Region Knowledge",
+          "pts": 2
+        },
+        {
+          "name": "Tracking",
+          "pts": 1
+        },
+        {
+          "name": "Beast Lore",
+          "pts": 1
+        },
+        {
+          "name": "Linguistics",
+          "pts": 1
+        },
+        {
+          "name": "Stealth",
+          "pts": 1
+        }
+      ],
+      "traits": [],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick an Artisan craft",
+          "pts": 1
+        }
+      ]
+    },
+    {
+      "name": "Mercenary Follower",
+      "skills": [
+        {
+          "name": "Shield",
+          "pts": 4
+        },
+        {
+          "name": "» pick a 2nd Weapon skill",
+          "pts": 2
+        },
+        {
+          "name": "Fast Talk",
+          "pts": 1
+        },
+        {
+          "name": "Stealth",
+          "pts": 1
+        },
+        {
+          "name": "Fast Draw",
+          "pts": 1
+        },
+        {
+          "name": "First Aid",
+          "pts": 1
+        },
+        {
+          "name": "Survival",
+          "pts": 1
+        },
+        {
+          "name": "Smuggling",
+          "pts": 1
+        },
+        {
+          "name": "Streetwise",
+          "pts": 1
+        },
+        {
+          "name": "Athletics",
+          "pts": 1
+        },
+        {
+          "name": "Brawling",
+          "pts": 1
+        },
+        {
+          "name": "Grappling",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Any Physical Disadvantage (choose)",
+          "pts": -5
+        }
+      ],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick any Weapon skill",
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "name": "Beggar",
+      "skills": [
+        {
+          "name": "Streetwise",
+          "pts": 4
+        },
+        {
+          "name": "Search",
+          "pts": 4
+        },
+        {
+          "name": "Fast Talk",
+          "pts": 4
+        },
+        {
+          "name": "Knife",
+          "pts": 4
+        },
+        {
+          "name": "Stealth",
+          "pts": 2
+        },
+        {
+          "name": "Sleight of Hand",
+          "pts": 1
+        },
+        {
+          "name": "Brawling",
+          "pts": 1
+        },
+        {
+          "name": "Detect Lies",
+          "pts": 1
+        },
+        {
+          "name": "Gambling",
+          "pts": 1
+        },
+        {
+          "name": "Diplomacy",
+          "pts": 1
+        },
+        {
+          "name": "Disguise",
+          "pts": 1
+        },
+        {
+          "name": "Carousing",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Social Status -2",
+          "pts": -10
+        }
+      ],
+      "choices": []
+    },
+    {
+      "name": "Tavern Helper",
+      "skills": [
+        {
+          "name": "Fast Talk",
+          "pts": 3
+        },
+        {
+          "name": "Diplomacy",
+          "pts": 3
+        },
+        {
+          "name": "Detect Lies",
+          "pts": 3
+        },
+        {
+          "name": "Gambling",
+          "pts": 2
+        },
+        {
+          "name": "Brawling",
+          "pts": 1
+        },
+        {
+          "name": "Merchant",
+          "pts": 1
+        },
+        {
+          "name": "Sex Appeal",
+          "pts": 1
+        },
+        {
+          "name": "Carousing",
+          "pts": 1
+        }
+      ],
+      "traits": [],
+      "choices": []
+    },
+    {
+      "name": "Son of a Hunter",
+      "skills": [
+        {
+          "name": "Distance Weapon",
+          "pts": 4
+        },
+        {
+          "name": "Tracking",
+          "pts": 2
+        },
+        {
+          "name": "Survival",
+          "pts": 1
+        },
+        {
+          "name": "Navigation",
+          "pts": 1
+        },
+        {
+          "name": "Fishing",
+          "pts": 1
+        },
+        {
+          "name": "Knife",
+          "pts": 1
+        },
+        {
+          "name": "Herbalism",
+          "pts": 1
+        },
+        {
+          "name": "Hiking",
+          "pts": 1
+        },
+        {
+          "name": "Athletics",
+          "pts": 1
+        }
+      ],
+      "traits": [],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick Traps or Animal Handling",
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "name": "Son of a Persecuted Cult",
+      "skills": [
+        {
+          "name": "» pick a Sciences specialty",
+          "pts": 4
+        },
+        {
+          "name": "» pick any Weapon skill",
+          "pts": 2
+        },
+        {
+          "name": "Disguise",
+          "pts": 4
+        },
+        {
+          "name": "Camouflage",
+          "pts": 2
+        },
+        {
+          "name": "» pick Orbit Rituals or Dreaming",
+          "pts": 2
+        },
+        {
+          "name": "Herbalism",
+          "pts": 2
+        },
+        {
+          "name": "Alchemy",
+          "pts": 2
+        },
+        {
+          "name": "Shield",
+          "pts": 1
+        },
+        {
+          "name": "Survival",
+          "pts": 1
+        },
+        {
+          "name": "Tracking",
+          "pts": 1
+        },
+        {
+          "name": "Farming",
+          "pts": 1
+        },
+        {
+          "name": "Fortune-Telling",
+          "pts": 1
+        },
+        {
+          "name": "First Aid",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Enemy",
+          "pts": -5
+        },
+        {
+          "name": "Any Mental Disadvantage (choose)",
+          "pts": -5
+        }
+      ],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick a Hidden Lore specialty",
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "name": "Bandit",
+      "skills": [
+        {
+          "name": "» pick a 2nd Weapon skill",
+          "pts": 4
+        },
+        {
+          "name": "Survival",
+          "pts": 2
+        },
+        {
+          "name": "Region Knowledge",
+          "pts": 2
+        },
+        {
+          "name": "Intimidation",
+          "pts": 2
+        },
+        {
+          "name": "Diplomacy",
+          "pts": 2
+        },
+        {
+          "name": "Brawling",
+          "pts": 2
+        },
+        {
+          "name": "Camouflage",
+          "pts": 2
+        },
+        {
+          "name": "Shield",
+          "pts": 2
+        },
+        {
+          "name": "Fast Talk",
+          "pts": 1
+        },
+        {
+          "name": "Search",
+          "pts": 1
+        },
+        {
+          "name": "Tracking",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Enemy",
+          "pts": -5
+        },
+        {
+          "name": "Social Stigma -5, or a second Enemy -5",
+          "pts": -5
+        }
+      ],
+      "choices": [
+        {
+          "type": "Skill",
+          "prompt": "» pick any Weapon skill",
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "name": "Amnesiac (Amnesia -10)",
+      "skills": [],
+      "traits": [
+        {
+          "name": "Amnesia",
+          "pts": -10
+        }
+      ],
+      "choices": []
+    },
+    {
+      "name": "Amnesiac (all previous years -25)",
+      "skills": [],
+      "traits": [
+        {
+          "name": "Amnesia to all previous years  (needs heavy TT involvement)",
+          "pts": -25
+        },
+        {
+          "name": "You may skip standard creation, but must still take one Way of Surviving",
+          "pts": 0
+        }
+      ],
+      "choices": []
+    },
+    {
+      "name": "Nomad (Kin of Ondor)",
+      "skills": [
+        {
+          "name": "Survival",
+          "pts": 4
+        },
+        {
+          "name": "Animal Handling",
+          "pts": 2
+        },
+        {
+          "name": "Navigation",
+          "pts": 2
+        },
+        {
+          "name": "Tracking",
+          "pts": 2
+        },
+        {
+          "name": "Hiking",
+          "pts": 1
+        },
+        {
+          "name": "Beast Lore",
+          "pts": 1
+        },
+        {
+          "name": "Region Knowledge (MiddleWest)",
+          "pts": 1
+        },
+        {
+          "name": "Melee Weapon",
+          "pts": 1
+        },
+        {
+          "name": "Brawling",
+          "pts": 1
+        }
+      ],
+      "traits": [
+        {
+          "name": "Absolute Direction",
+          "pts": 5
+        },
+        {
+          "name": "Low TL",
+          "pts": -5
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "waysSpecs": [
+    {
+      "key": "Worker – Landmen",
+      "way": "Worker",
+      "spec": "Landmen",
+      "enterAttr": "IQ",
+      "enterMod": 3,
+      "survAttr": "IQ",
+      "survMod": 2,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": ""
+    },
+    {
+      "key": "Worker – Sailor",
+      "way": "Worker",
+      "spec": "Sailor",
+      "enterAttr": "IQ",
+      "enterMod": 3,
+      "survAttr": "DX",
+      "survMod": 1,
+      "bcAttr": "DX",
+      "bcMod": 1,
+      "notes": ""
+    },
+    {
+      "key": "Worker – Noble's Hand",
+      "way": "Worker",
+      "spec": "Noble's Hand",
+      "enterAttr": "IQ",
+      "enterMod": 3,
+      "survAttr": "IQ",
+      "survMod": 3,
+      "bcAttr": "IQ",
+      "bcMod": -1,
+      "notes": ""
+    },
+    {
+      "key": "Worker – Colonist",
+      "way": "Worker",
+      "spec": "Colonist",
+      "enterAttr": "IQ",
+      "enterMod": 3,
+      "survAttr": "DX",
+      "survMod": -1,
+      "bcAttr": "DX",
+      "bcMod": 2,
+      "notes": ""
+    },
+    {
+      "key": "Lord – Lord",
+      "way": "Lord",
+      "spec": "Lord",
+      "enterAttr": "Status",
+      "enterMod": 2,
+      "survAttr": "IQ",
+      "survMod": 2,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": "Requires Social Status – enter without roll"
+    },
+    {
+      "key": "Scavenger – Tunnel Crawler",
+      "way": "Scavenger",
+      "spec": "Tunnel Crawler",
+      "enterAttr": "DX",
+      "enterMod": 0,
+      "survAttr": "DX",
+      "survMod": -2,
+      "bcAttr": "HT",
+      "bcMod": -1,
+      "notes": ""
+    },
+    {
+      "key": "Scavenger – Explorer",
+      "way": "Scavenger",
+      "spec": "Explorer",
+      "enterAttr": "DX",
+      "enterMod": 0,
+      "survAttr": "DX",
+      "survMod": -1,
+      "bcAttr": "HT",
+      "bcMod": -2,
+      "notes": ""
+    },
+    {
+      "key": "Roughneck – I Know a Lad",
+      "way": "Roughneck",
+      "spec": "I Know a Lad",
+      "enterAttr": "IQ",
+      "enterMod": 3,
+      "survAttr": "IQ",
+      "survMod": 1,
+      "bcAttr": "IQ",
+      "bcMod": -1,
+      "notes": ""
+    },
+    {
+      "key": "Roughneck – Thief",
+      "way": "Roughneck",
+      "spec": "Thief",
+      "enterAttr": "IQ",
+      "enterMod": 3,
+      "survAttr": "DX",
+      "survMod": 0,
+      "bcAttr": "DX",
+      "bcMod": 0,
+      "notes": ""
+    },
+    {
+      "key": "Roughneck – Spy",
+      "way": "Roughneck",
+      "spec": "Spy",
+      "enterAttr": "IQ",
+      "enterMod": 3,
+      "survAttr": "DX",
+      "survMod": -2,
+      "bcAttr": "IQ",
+      "bcMod": 2,
+      "notes": ""
+    },
+    {
+      "key": "Roughneck – Assassin",
+      "way": "Roughneck",
+      "spec": "Assassin",
+      "enterAttr": "IQ",
+      "enterMod": 3,
+      "survAttr": "IQ",
+      "survMod": -1,
+      "bcAttr": "IQ",
+      "bcMod": 1,
+      "notes": ""
+    },
+    {
+      "key": "Bandit – Chief",
+      "way": "Bandit",
+      "spec": "Chief",
+      "enterAttr": "HT",
+      "enterMod": 0,
+      "survAttr": "IQ",
+      "survMod": 0,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Bandit – Plunderer",
+      "way": "Bandit",
+      "spec": "Plunderer",
+      "enterAttr": "HT",
+      "enterMod": 0,
+      "survAttr": "ST",
+      "survMod": 0,
+      "bcAttr": "ST",
+      "bcMod": 0,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Bandit – Highwayman",
+      "way": "Bandit",
+      "spec": "Highwayman",
+      "enterAttr": "HT",
+      "enterMod": 0,
+      "survAttr": "DX",
+      "survMod": 0,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Bandit – Sea Wolf",
+      "way": "Bandit",
+      "spec": "Sea Wolf",
+      "enterAttr": "HT",
+      "enterMod": 0,
+      "survAttr": "DX",
+      "survMod": 0,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Loner – Savage",
+      "way": "Loner",
+      "spec": "Savage",
+      "enterAttr": "DX",
+      "enterMod": 3,
+      "survAttr": "HT",
+      "survMod": -3,
+      "bcAttr": "DX",
+      "bcMod": -2,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Loner – Hermit",
+      "way": "Loner",
+      "spec": "Hermit",
+      "enterAttr": "DX",
+      "enterMod": 3,
+      "survAttr": "HT",
+      "survMod": -1,
+      "bcAttr": "IQ",
+      "bcMod": -4,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Mercenary – Mercenary's Company",
+      "way": "Mercenary",
+      "spec": "Mercenary's Company",
+      "enterAttr": "DX",
+      "enterMod": 0,
+      "survAttr": "HT",
+      "survMod": -1,
+      "bcAttr": "DX",
+      "bcMod": 1,
+      "notes": ""
+    },
+    {
+      "key": "Mercenary – Trader's Guard",
+      "way": "Mercenary",
+      "spec": "Trader's Guard",
+      "enterAttr": "DX",
+      "enterMod": 0,
+      "survAttr": "DX",
+      "survMod": 0,
+      "bcAttr": "HT",
+      "bcMod": 0,
+      "notes": ""
+    },
+    {
+      "key": "Mercenary – Beast Hunter",
+      "way": "Mercenary",
+      "spec": "Beast Hunter",
+      "enterAttr": "DX",
+      "enterMod": 0,
+      "survAttr": "DX",
+      "survMod": -2,
+      "bcAttr": "HT",
+      "bcMod": 3,
+      "notes": ""
+    },
+    {
+      "key": "Merchant – Sea Farer",
+      "way": "Merchant",
+      "spec": "Sea Farer",
+      "enterAttr": "IQ",
+      "enterMod": -1,
+      "survAttr": "IQ",
+      "survMod": 0,
+      "bcAttr": "IQ",
+      "bcMod": 1,
+      "notes": ""
+    },
+    {
+      "key": "Merchant – Caravan Member",
+      "way": "Merchant",
+      "spec": "Caravan Member",
+      "enterAttr": "IQ",
+      "enterMod": -1,
+      "survAttr": "IQ",
+      "survMod": 1,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": ""
+    },
+    {
+      "key": "Merchant – Farland's Trader",
+      "way": "Merchant",
+      "spec": "Farland's Trader",
+      "enterAttr": "IQ",
+      "enterMod": -1,
+      "survAttr": "HT",
+      "survMod": -1,
+      "bcAttr": "IQ",
+      "bcMod": 2,
+      "notes": ""
+    },
+    {
+      "key": "Merchant – Artifact Seller",
+      "way": "Merchant",
+      "spec": "Artifact Seller",
+      "enterAttr": "IQ",
+      "enterMod": -1,
+      "survAttr": "IQ",
+      "survMod": 2,
+      "bcAttr": "IQ",
+      "bcMod": -1,
+      "notes": ""
+    },
+    {
+      "key": "Pawn of a God – Itrax",
+      "way": "Pawn of a God",
+      "spec": "Itrax",
+      "enterAttr": "IQ",
+      "enterMod": 0,
+      "survAttr": "DX",
+      "survMod": 0,
+      "bcAttr": "DX",
+      "bcMod": 1,
+      "notes": ""
+    },
+    {
+      "key": "Pawn of a God – Rakmond",
+      "way": "Pawn of a God",
+      "spec": "Rakmond",
+      "enterAttr": "IQ",
+      "enterMod": 0,
+      "survAttr": "IQ",
+      "survMod": 2,
+      "bcAttr": "IQ",
+      "bcMod": -1,
+      "notes": ""
+    },
+    {
+      "key": "Pawn of a God – Runsdar",
+      "way": "Pawn of a God",
+      "spec": "Runsdar",
+      "enterAttr": "IQ",
+      "enterMod": 0,
+      "survAttr": "IQ",
+      "survMod": 1,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": ""
+    },
+    {
+      "key": "Pawn of a God – Hakkak",
+      "way": "Pawn of a God",
+      "spec": "Hakkak",
+      "enterAttr": "IQ",
+      "enterMod": 0,
+      "survAttr": "HT",
+      "survMod": -2,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": "* Special conditions – see book"
+    },
+    {
+      "key": "Soldier – City's Guard",
+      "way": "Soldier",
+      "spec": "City's Guard",
+      "enterAttr": "DX",
+      "enterMod": 2,
+      "survAttr": "Per",
+      "survMod": 2,
+      "bcAttr": "Per",
+      "bcMod": -2,
+      "notes": ""
+    },
+    {
+      "key": "Soldier – Trail Keeper",
+      "way": "Soldier",
+      "spec": "Trail Keeper",
+      "enterAttr": "DX",
+      "enterMod": 2,
+      "survAttr": "Per",
+      "survMod": 0,
+      "bcAttr": "Per",
+      "bcMod": 0,
+      "notes": ""
+    },
+    {
+      "key": "Soldier – Lord's Retinue",
+      "way": "Soldier",
+      "spec": "Lord's Retinue",
+      "enterAttr": "DX",
+      "enterMod": 2,
+      "survAttr": "DX",
+      "survMod": 1,
+      "bcAttr": "DX",
+      "bcMod": -1,
+      "notes": "* Special conditions – see book"
+    },
+    {
+      "key": "Soldier – Army Pawn",
+      "way": "Soldier",
+      "spec": "Army Pawn",
+      "enterAttr": "DX",
+      "enterMod": 2,
+      "survAttr": "ST",
+      "survMod": 0,
+      "bcAttr": "HT",
+      "bcMod": 0,
+      "notes": ""
+    },
+    {
+      "key": "Seeker of Wonder – For the Lord's Pleasures",
+      "way": "Seeker of Wonder",
+      "spec": "For the Lord's Pleasures",
+      "enterAttr": "IQ",
+      "enterMod": -2,
+      "survAttr": "IQ",
+      "survMod": -2,
+      "bcAttr": "IQ",
+      "bcMod": 1,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Seeker of Wonder – For the Poorman's Vices",
+      "way": "Seeker of Wonder",
+      "spec": "For the Poorman's Vices",
+      "enterAttr": "IQ",
+      "enterMod": -2,
+      "survAttr": "HT",
+      "survMod": 0,
+      "bcAttr": "IQ",
+      "bcMod": -1,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Seeker of Wonder – Seeking the Gods Whispers",
+      "way": "Seeker of Wonder",
+      "spec": "Seeking the Gods Whispers",
+      "enterAttr": "IQ",
+      "enterMod": -2,
+      "survAttr": "IQ",
+      "survMod": 0,
+      "bcAttr": "IQ",
+      "bcMod": -1,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Prisoner – Slave",
+      "way": "Prisoner",
+      "spec": "Slave",
+      "enterAttr": "—",
+      "enterMod": 0,
+      "survAttr": "HT",
+      "survMod": 1,
+      "bcAttr": "IQ",
+      "bcMod": -2,
+      "notes": "* No entry roll; special conditions – see book"
+    },
+    {
+      "key": "Wanderer – Outcast",
+      "way": "Wanderer",
+      "spec": "Outcast",
+      "enterAttr": "—",
+      "enterMod": 0,
+      "survAttr": "DX",
+      "survMod": -2,
+      "bcAttr": "DX",
+      "bcMod": -1,
+      "notes": "No entry roll"
+    },
+    {
+      "key": "Wanderer – Roamer",
+      "way": "Wanderer",
+      "spec": "Roamer",
+      "enterAttr": "—",
+      "enterMod": 0,
+      "survAttr": "IQ",
+      "survMod": -2,
+      "bcAttr": "IQ",
+      "bcMod": -1,
+      "notes": "No entry roll"
+    },
+    {
+      "key": "Wanderer – Of Loose Virtues",
+      "way": "Wanderer",
+      "spec": "Of Loose Virtues",
+      "enterAttr": "—",
+      "enterMod": 0,
+      "survAttr": "HT",
+      "survMod": -2,
+      "bcAttr": "IQ",
+      "bcMod": -1,
+      "notes": "No entry roll"
+    },
+    {
+      "key": "Erudite – Erudite of a God",
+      "way": "Erudite",
+      "spec": "Erudite of a God",
+      "enterAttr": "IQ",
+      "enterMod": -1,
+      "survAttr": "HT",
+      "survMod": -1,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Erudite – Erudite",
+      "way": "Erudite",
+      "spec": "Erudite",
+      "enterAttr": "IQ",
+      "enterMod": -1,
+      "survAttr": "IQ",
+      "survMod": -1,
+      "bcAttr": "IQ",
+      "bcMod": 0,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Warlock – Advocate",
+      "way": "Warlock",
+      "spec": "Advocate",
+      "enterAttr": "Will",
+      "enterMod": -1,
+      "survAttr": "Will",
+      "survMod": -1,
+      "bcAttr": "Will",
+      "bcMod": -2,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Warlock – Keeper of Pacts",
+      "way": "Warlock",
+      "spec": "Keeper of Pacts",
+      "enterAttr": "Will",
+      "enterMod": -1,
+      "survAttr": "HT",
+      "survMod": 0,
+      "bcAttr": "Will",
+      "bcMod": -3,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Dreamer – Messenger Tracker",
+      "way": "Dreamer",
+      "spec": "Messenger Tracker",
+      "enterAttr": "Will",
+      "enterMod": -4,
+      "survAttr": "Will",
+      "survMod": -1,
+      "bcAttr": "Will",
+      "bcMod": -2,
+      "notes": "* Special entry rules – see book"
+    },
+    {
+      "key": "Scutier – Itrax",
+      "way": "Scutier",
+      "spec": "Itrax",
+      "enterAttr": "IQ",
+      "enterMod": 1,
+      "survAttr": "DX",
+      "survMod": 2,
+      "bcAttr": "—",
+      "bcMod": 0,
+      "notes": "Only before age 20 (16-19 term). Enter = IQ+1 +Status (+2 if Raised by a Religious Order). Surv column = How It Fared; success → +2 to enter Pawn of a God next term, failure → How It Fared table."
+    },
+    {
+      "key": "Scutier – Rakmond",
+      "way": "Scutier",
+      "spec": "Rakmond",
+      "enterAttr": "IQ",
+      "enterMod": 1,
+      "survAttr": "IQ",
+      "survMod": 4,
+      "bcAttr": "—",
+      "bcMod": 0,
+      "notes": "Only before age 20 (16-19 term). Enter = IQ+1 +Status (+2 if Raised by a Religious Order). Surv column = How It Fared; success → +2 to enter Pawn of a God next term, failure → How It Fared table."
+    },
+    {
+      "key": "Scutier – Runsdar",
+      "way": "Scutier",
+      "spec": "Runsdar",
+      "enterAttr": "IQ",
+      "enterMod": 1,
+      "survAttr": "IQ",
+      "survMod": 3,
+      "bcAttr": "—",
+      "bcMod": 0,
+      "notes": "Only before age 20 (16-19 term). Enter = IQ+1 +Status (+2 if Raised by a Religious Order). Surv column = How It Fared; success → +2 to enter Pawn of a God next term, failure → How It Fared table."
+    },
+    {
+      "key": "Scutier – Hakkak",
+      "way": "Scutier",
+      "spec": "Hakkak",
+      "enterAttr": "IQ",
+      "enterMod": 1,
+      "survAttr": "HT",
+      "survMod": 1,
+      "bcAttr": "—",
+      "bcMod": 0,
+      "notes": "Only before age 20 (16-19 term). Enter = IQ+1 +Status (+2 if Raised by a Religious Order). Surv column = How It Fared; success → +2 to enter Pawn of a God next term, failure → How It Fared table."
+    }
+  ],
+  "wayDetails": {
+    "Scavenger": {
+      "pleaseGods": [
+        "Cartography",
+        "Herbalism",
+        "First Aid",
+        "Medicine",
+        "Unarmed Combat",
+        "Streetwise"
+      ],
+      "specs": {
+        "Tunnel Crawler": {
+          "specSkills": [
+            "Any Weapon",
+            "Athletics",
+            "Stealth",
+            "Search",
+            "Survival",
+            "Hiking"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Picker",
+              "skill": "Athletics"
+            },
+            {
+              "step": 2,
+              "title": "Crow",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "Delver",
+              "skill": "Any Weapon"
+            },
+            {
+              "step": 4,
+              "title": "Salvager",
+              "skill": "Stealth"
+            },
+            {
+              "step": 5,
+              "title": "Relicmaster",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "Warden",
+              "skill": "—"
+            }
+          ]
+        },
+        "Explorer": {
+          "specSkills": [
+            "Hiking",
+            "Region Knowledge",
+            "Navigation",
+            "Seafarer",
+            "Any Weapon",
+            "Fast-Talk"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Picker",
+              "skill": "—"
+            },
+            {
+              "step": 2,
+              "title": "Crow",
+              "skill": "Region Knowledge"
+            },
+            {
+              "step": 3,
+              "title": "Delver",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "Salvager",
+              "skill": "Hiking"
+            },
+            {
+              "step": 5,
+              "title": "Relicmaster",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "Warden",
+              "skill": "Diplomacy"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Valuable land/ruins: automatically promoted a Step.",
+        "3": "Serve a powerful Lord: improve Diplomacy or +4 next Better Chances.",
+        "4": "Fringes of civilization: Survival or Region Knowledge -2; success extra Reward, failure improve that skill.",
+        "5": "Good treasures: Smuggling or Merchant; success +1 Wealth level, failure improve the skill.",
+        "6": "Roll Life Events.",
+        "7": "Leading caravans: gain a Language [2] or Area Knowledge.",
+        "8": "Roll Life Events at +2.",
+        "9": "Bandit ambush: Fast-Talk/Diplomacy/Psychology -2 or Weapon; success Ally [5], failure Life Events at -6.",
+        "10": "Strange lands: gain Region Knowledge (any), Survival, or +5 pts Perception.",
+        "11": "Beast ambush: Athletics or Weapon at -3; failure → Wounds & Scars.",
+        "12": "Roll on Survival table, not forced to leave."
+      },
+      "survival": {
+        "1": "Injured: Wounds & Scars; stay but lose Rewards.",
+        "2": "Found unconscious on a road: stay but lose all Rewards.",
+        "3": "Conflict caused by findings: Enemy [-5] and Diplomacy skill.",
+        "4": "Expedition destroyed: lose an Ally gained in this Way, or 5-pt mental disadvantage.",
+        "5": "Traumatised: 10-pt mental disadvantage.",
+        "6": "Severely injured: roll Wounds & Scars twice, take worse; must leave."
+      },
+      "rewards": {
+        "1": "Silver: 10d gold | Goods: Artifact",
+        "2": "Silver: 1d gold | Goods: Small Property",
+        "3": "Silver: 3d silver | Goods: Jewelry",
+        "4": "Silver: 10 silver | Goods: Weapon",
+        "5": "Silver: 1d silver | Goods: Bag",
+        "6": "Silver: 10 bronze | Goods: Animal"
+      }
+    },
+    "Lord": {
+      "pleaseGods": [
+        "Linguistics",
+        "Gambling",
+        "Sciences",
+        "Artist",
+        "Cartography",
+        "Psychology"
+      ],
+      "specs": {
+        "Lord": {
+          "specSkills": [
+            "Writing",
+            "Administration",
+            "Law",
+            "Fast-Talk",
+            "Diplomacy",
+            "Detect Lies"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Page",
+              "skill": "Fast-Talk"
+            },
+            {
+              "step": 2,
+              "title": "Squire",
+              "skill": "Social Tact"
+            },
+            {
+              "step": 3,
+              "title": "Knight",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 4,
+              "title": "Castellan",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Lord",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "High Lord",
+              "skill": "Detect Lies"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Acts renowned: improve Social Rank.",
+        "3": "Powerful alliance with a Lord/King: automatically move a Step.",
+        "4": "Rule considered wise: +4 next Better Chances, Enemy [-5].",
+        "5": "Conspiracy recruits you. Refuse: Enemy [-5]. Accept: Diplomacy/Fast-Talk -2; fail → Survival table; success → +1 level Diplomacy, Carousing or Tactics.",
+        "6": "Roll Life Events at -2.",
+        "7": "Immersed in politics: gain Law or Diplomacy, plus Enemy [-5].",
+        "8": "Roll Life Events.",
+        "9": "Inherit land: +2 next Better Chances.",
+        "10": "Wide experience: gain Riding, Art, Carousing or Streetwise.",
+        "11": "Duel for honour. Refuse: -1 Social Rank. Accept: any Melee Blade; success +1 Social Rank, failure Wounds & Scars and -1 Social Rank. Either way improve that blade, Leadership or Tactics.",
+        "12": "Roll on Survival table, not forced to leave."
+      },
+      "survival": {
+        "1": "Injured: Wounds & Scars; stay but lose Rewards.",
+        "2": "Assassin: HT-2, fail → Wounds & Scars; stay in Way.",
+        "3": "War: Stealth or Fast-Talk -2, fail → Wounds & Scars.",
+        "4": "Political moves: improve Detect Lies or Diplomacy, Enemy [-5].",
+        "5": "Family scandal: leave Way, -1 Social Rank.",
+        "6": "Severely injured: roll Wounds & Scars twice, take worse; must leave."
+      },
+      "rewards": {
+        "1": "Silver: 4d gold | Goods: Great Property",
+        "2": "Silver: 1d gold | Goods: Jewelry",
+        "3": "Silver: 1d gold | Goods: Jewelry",
+        "4": "Silver: 4d silver | Goods: Animal",
+        "5": "Silver: 10 silver | Goods: Clothes",
+        "6": "Silver: 1d silver | Goods: Writing Instruments"
+      }
+    },
+    "Roughneck": {
+      "pleaseGods": [
+        "Any Weapon",
+        "Sex Appeal",
+        "Forgery",
+        "Unarmed Combat",
+        "Law",
+        "Psychology"
+      ],
+      "specs": {
+        "I Know a Lad": {
+          "specSkills": [
+            "Fast-Talk",
+            "Diplomacy",
+            "Carousing",
+            "Detect Lies",
+            "Intimidation",
+            "Streetwise"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Brawler",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 2,
+              "title": "Enforcer",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "Foreman",
+              "skill": "Detect Lies"
+            },
+            {
+              "step": 4,
+              "title": "Iron",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "Chief",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "Street Lord",
+              "skill": "Leadership"
+            }
+          ]
+        },
+        "Thief": {
+          "specSkills": [
+            "Stealth",
+            "Streetwise",
+            "Sleight of Hand",
+            "Lockpicking",
+            "Smuggling",
+            "Unarmed Combat"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Brawler",
+              "skill": "Sleight of Hand"
+            },
+            {
+              "step": 2,
+              "title": "Enforcer",
+              "skill": "Search"
+            },
+            {
+              "step": 3,
+              "title": "Foreman",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "Iron",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "Chief",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "Street Lord",
+              "skill": "Intimidation"
+            }
+          ]
+        },
+        "Spy": {
+          "specSkills": [
+            "Disguise",
+            "Detect Lies",
+            "Knife",
+            "Acting",
+            "Stealth",
+            "Fast-Talk"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Brawler",
+              "skill": "Acting"
+            },
+            {
+              "step": 2,
+              "title": "Enforcer",
+              "skill": "Detect Lies"
+            },
+            {
+              "step": 3,
+              "title": "Foreman",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "Iron",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "Chief",
+              "skill": "Fast-Talk"
+            },
+            {
+              "step": 6,
+              "title": "Street Lord",
+              "skill": "—"
+            }
+          ]
+        },
+        "Assassin": {
+          "specSkills": [
+            "Melee Blade",
+            "Stealth",
+            "Camouflage",
+            "Sex Appeal",
+            "Psychology",
+            "Alchemy"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Brawler",
+              "skill": "Stealth"
+            },
+            {
+              "step": 2,
+              "title": "Enforcer",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "Foreman",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "Iron",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "Chief",
+              "skill": "Intimidation"
+            },
+            {
+              "step": 6,
+              "title": "Street Lord",
+              "skill": "Carousing"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Legendary crime: automatically climb a Step.",
+        "3": "Crime lord protects you: Patron [5] or +8 next Better Chances.",
+        "4": "Gambling ring: gain Gambling; may wager Reward rolls (Gambling -2: fail lose them, success gain half, round up).",
+        "5": "Feud with rivals: Stealth or Weapon; fail Wounds & Scars, success extra Reward.",
+        "6": "Underworld experience: gain Streetwise, Stealth, Unarmed Combat or Weapon.",
+        "7": "Roll Life Events.",
+        "8": "Backstab a fellow: yes +6 next Better Chances; refuse Ally [5].",
+        "9": "Roll Life Events at +2.",
+        "10": "Plan a heist: gain Tactics, Tracking, Region Knowledge, Leadership or Reputation [5].",
+        "11": "Arrested: Law-2 or hire spokesperson (Law 12) for a Reward roll. Success: forgiven (Ally [2] if hired). Fail: Enemy, roll 1d; 4+ → Prisoner Way next term (1-2: 3 yrs, 3-4: 6, 5-6: 9).",
+        "12": "Roll on Survival table, not forced to leave."
+      },
+      "survival": {
+        "1": "Injured: Wounds & Scars; stay but lose Rewards.",
+        "2": "Beaten by rivals: you've been replaced.",
+        "3": "Job gone wrong, leave the city: gain Hiking, Fast-Talk or Athletics.",
+        "4": "Betrayed: an Ally becomes Enemy (or gain Enemy); roll 1d, 4+ → Prisoner Way (1-2: 3 yrs, 3-4: 6, 5-6: 9).",
+        "5": "Sentenced: next term Prisoner Way for 1d×3 years.",
+        "6": "Severely injured: roll Wounds & Scars twice, take worse; must leave."
+      },
+      "rewards": {
+        "1": "Silver: 3d gold | Goods: Small Property",
+        "2": "Silver: 2d gold | Goods: Animal",
+        "3": "Silver: 3d silver | Goods: Bag",
+        "4": "Silver: 10 bronze | Goods: Weapon",
+        "5": "Silver: — | Goods: Clothes",
+        "6": "Silver: — | Goods: Gambling Set"
+      }
+    },
+    "Bandit": {
+      "pleaseGods": [
+        "Beast Lore",
+        "Animal Handling",
+        "First Aid",
+        "Fast-Talk",
+        "Artisan",
+        "Herbalism"
+      ],
+      "specs": {
+        "Chief": {
+          "specSkills": [
+            "Fast-Talk",
+            "Smuggling",
+            "Merchant",
+            "Tactics",
+            "Diplomacy",
+            "Psychology"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Wildman",
+              "skill": "Fast-Talk"
+            },
+            {
+              "step": 2,
+              "title": "Danger",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "Hunted",
+              "skill": "Merchant"
+            },
+            {
+              "step": 4,
+              "title": "For a Bounty",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "Ill Famed",
+              "skill": "Smuggling"
+            },
+            {
+              "step": 6,
+              "title": "Cursed Name",
+              "skill": "Psychology"
+            }
+          ]
+        },
+        "Plunderer": {
+          "specSkills": [
+            "Weapon",
+            "Weapon",
+            "Brawling",
+            "Athletics",
+            "Track",
+            "Survival"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Wildman",
+              "skill": "—"
+            },
+            {
+              "step": 2,
+              "title": "Danger",
+              "skill": "Athletics"
+            },
+            {
+              "step": 3,
+              "title": "Hunted",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "For a Bounty",
+              "skill": "Weapon"
+            },
+            {
+              "step": 5,
+              "title": "Ill Famed",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "Cursed Name",
+              "skill": "—"
+            }
+          ]
+        },
+        "Highwayman": {
+          "specSkills": [
+            "Stealth",
+            "Track",
+            "Weapon",
+            "Merchant",
+            "Riding",
+            "Traps"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Wildman",
+              "skill": "Search"
+            },
+            {
+              "step": 2,
+              "title": "Danger",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "Hunted",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 4,
+              "title": "For a Bounty",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "Ill Famed",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "Cursed Name",
+              "skill": "—"
+            }
+          ]
+        },
+        "Sea Wolf": {
+          "specSkills": [
+            "Cartography",
+            "Region Knowledge",
+            "Weapon",
+            "Merchant",
+            "Seafarer",
+            "Fishing"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Wildman",
+              "skill": "Fishing"
+            },
+            {
+              "step": 2,
+              "title": "Danger",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "Hunted",
+              "skill": "Merchant"
+            },
+            {
+              "step": 4,
+              "title": "For a Bounty",
+              "skill": "Language"
+            },
+            {
+              "step": 5,
+              "title": "Ill Famed",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "Cursed Name",
+              "skill": "Cartography"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Legendary crime: climb a Step, Reputation [5] among criminals.",
+        "3": "Rob a rich caravan: Stealth/Camouflage/Athletics/Fast-Talk; fail Secret Identity [-10], success two Rewards.",
+        "4": "Heinous crime for riches (optional): Reward + Will roll, fail Guilt Complex [-5]. Refuse: Mental Advantage [5] + Enemy [-5].",
+        "5": "Conflict with other bandits. Join: Diplomacy/Fast-Talk MoS 2+ → Reputation [5] and +4 BC, else Survival table (stay). Exterminate: Weapon/Tactics; success Reward + Enemy [-5], failure Wounds & Scars.",
+        "6": "Special job – Chief: Smuggling → 2d gold; Plunderer: Weapon -2 → Weapon/Armor reward; Highwayman: Riding/Stealth/Traps → two Animal rewards; Sea Wolf: Seafarer → Jewelry. Failure → Survival table.",
+        "7": "Roll Life Events.",
+        "8": "Backstab a fellow: yes +6 next Better Chances; refuse Ally [5].",
+        "9": "Roll Life Events at +4.",
+        "10": "Ambush an important caravan: any Specification skill; success +2 BC and Reputation [+5], failure Reputation [-5].",
+        "11": "Arrested: Law-2 or spokesperson (Law 12) for a Reward roll. Fail → Prisoner Way (1-2: 6 yrs, 3-4: 9, 5-6: 12).",
+        "12": "Beast encounter: Beast Lore; success Wounds & Scars, failure Wounds & Scars at +5. Gain Beast Lore."
+      },
+      "survival": {
+        "1": "Injured: Wounds & Scars; stay but lose Rewards.",
+        "2": "Crimes registered: Secret [-10].",
+        "3": "Living off roots: lose a Wealth level.",
+        "4": "Recognised: Social Stigma [-5].",
+        "5": "Sentenced: next term Prisoner Way for 1d×3 years.",
+        "6": "Severely injured: roll Wounds & Scars twice, take worse; must leave unless you have no Step."
+      },
+      "rewards": {
+        "1": "Silver: 4d gold | Goods: Small Property",
+        "2": "Silver: 2d gold | Goods: Jewelry",
+        "3": "Silver: 3d silver | Goods: Armor",
+        "4": "Silver: 10 bronze | Goods: Weapon",
+        "5": "Silver: — | Goods: Bag",
+        "6": "Silver: — | Goods: Gambling Set"
+      }
+    },
+    "Loner": {
+      "pleaseGods": [
+        "Beast Lore",
+        "Herbalism",
+        "Science",
+        "First Aid",
+        "Fishing",
+        "Dreaming"
+      ],
+      "specs": {
+        "Savage": {
+          "specSkills": [
+            "Survival",
+            "Artisan",
+            "Hiking",
+            "Traps",
+            "Distance Weapon",
+            "Athletics"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Stray",
+              "skill": "Survival"
+            },
+            {
+              "step": 2,
+              "title": "Dog",
+              "skill": "Traps"
+            },
+            {
+              "step": 3,
+              "title": "Miserable",
+              "skill": "Animal Handling"
+            },
+            {
+              "step": 4,
+              "title": "Good Enough",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "Poorman",
+              "skill": "Beast Lore"
+            },
+            {
+              "step": 6,
+              "title": "Sufficient",
+              "skill": "—"
+            }
+          ]
+        },
+        "Hermit": {
+          "specSkills": [
+            "Survival",
+            "Artisan",
+            "Psychology",
+            "Detect Lies",
+            "Herbalism",
+            "Alchemy"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Stray",
+              "skill": "—"
+            },
+            {
+              "step": 2,
+              "title": "Dog",
+              "skill": "Dreaming"
+            },
+            {
+              "step": 3,
+              "title": "Miserable",
+              "skill": "Distance Weapon"
+            },
+            {
+              "step": 4,
+              "title": "Good Enough",
+              "skill": "Alchemy"
+            },
+            {
+              "step": 5,
+              "title": "Poorman",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "Sufficient",
+              "skill": "—"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Nature blesses you: automatically upgrade a Step.",
+        "3": "You like danger: upgrade or learn any skill.",
+        "4": "Adventure offered (optional), roll 1d: 1-2 Wounds & Scars; 3-4 Ally [5]; 5-6 +4 next Better Chances.",
+        "5": "Attacked by bandits/scavengers: Enemy [-5]; fighting skill roll to avoid Wounds & Scars.",
+        "6": "Roll Life Events.",
+        "7": "Town offers a job: next term enter any other Way with +2 to Entering In.",
+        "8": "Roll Life Events at +2.",
+        "9": "Learn something new: any skill except Unconventional & Esoteric.",
+        "10": "Something unusual: may take Hidden Lore plus Dreaming or Orbit Ritual.",
+        "11": "Savage: drafted → Soldier Way next term, or flee (Beast Lore; fail Wounds & Scars; gain Beast Lore). Hermit: Will roll; fail Moon Madness or Corruption roll; gain Hidden Lore.",
+        "12": "Roll on Survival table, not forced to leave."
+      },
+      "survival": {
+        "1": "Injured: Wounds & Scars; stay but lose Rewards.",
+        "2": "Behaviour deemed like a dog's: -1 Social Rank.",
+        "3": "Natural illness: HT-2; fail physical disadvantage [-10] or lose equal traits.",
+        "4": "Accused of a crime: Stealth or Athletics to flee; fail Prisoner Way 9 years.",
+        "5": "Lost three years: lose a Reward, [-5] mental disadvantage.",
+        "6": "Severely injured: roll Wounds & Scars twice, take worse; must leave."
+      },
+      "rewards": {}
+    },
+    "Scutier": {
+      "pleaseGods": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—"
+      ],
+      "specs": {
+        "Itrax": {
+          "specSkills": [
+            "Melee Weapon",
+            "Distance Weapon",
+            "Armskeeping",
+            "Shield",
+            "Animal Handling",
+            "Artisan (Cooking)"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 2,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "—",
+              "skill": "—"
+            }
+          ]
+        },
+        "Rakmond": {
+          "specSkills": [
+            "Science (Of Gods)",
+            "Writing",
+            "Artisan",
+            "Diplomacy",
+            "Art",
+            "Law"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 2,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "—",
+              "skill": "—"
+            }
+          ]
+        },
+        "Runsdar": {
+          "specSkills": [
+            "Herbalism",
+            "First Aid",
+            "Medicine",
+            "Detect Lies",
+            "Farming",
+            "Psychology"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 2,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "—",
+              "skill": "—"
+            }
+          ]
+        },
+        "Hakkak": {
+          "specSkills": [
+            "Hiking",
+            "First Aid",
+            "Art",
+            "Artisan (Cooking)",
+            "Survival",
+            "Region Knowledge"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 2,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 3,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 4,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 5,
+              "title": "—",
+              "skill": "—"
+            },
+            {
+              "step": 6,
+              "title": "—",
+              "skill": "—"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Valuable member of the order: enter Pawn of a God next term without the Entering In roll.",
+        "3": "Your Pawn gives you equipment: one Pawn of a God Reward (Goods only).",
+        "4": "Your Pawn knows some of The Gift: gain a Knowledge.",
+        "5": "You save your Pawn: Patron [5].",
+        "6": "Travelling towns and cities: gain Fast-Talk, Persuasion or Merchant.",
+        "7": "Roll Life Events.",
+        "8": "Idle days partying: gain Carousing, Sex Appeal or Brawling.",
+        "9": "Friend with another Scutier: Ally [5].",
+        "10": "Offered travel to far lands: if accepted, Language [2] and an adjacent Region Knowledge.",
+        "11": "Excel at a minor task: gain any Easy skill.",
+        "12": "Your Pawn dies in your service: Mental Disadvantage [-5] and a Weapon, Armor or Animal reward."
+      },
+      "survival": {},
+      "rewards": {}
+    },
+    "Worker": {
+      "pleaseGods": [
+        "Any weapon",
+        "Any athletics",
+        "Writing",
+        "Beast Lore",
+        "Carousing",
+        "Region Knowledge"
+      ],
+      "specs": {
+        "Landmen": {
+          "specSkills": [
+            "Unarmed Combat",
+            "Skill 1",
+            "Athletics",
+            "Region Knowledge",
+            "Skill 2",
+            "Fast-Talk"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Laborer",
+              "skill": "Farming"
+            },
+            {
+              "step": 2,
+              "title": "Craftsman",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Landowner",
+              "skill": "Artisan"
+            },
+            {
+              "step": 4,
+              "title": "Guildsman",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Guild Master",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Patron of Trades",
+              "skill": "Writing"
+            }
+          ]
+        },
+        "Sailor": {
+          "specSkills": [
+            "Unarmed Combat",
+            "Fast-Talk",
+            "Fishing",
+            "Seafarer",
+            "Search",
+            "Swimming"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Laborer",
+              "skill": "Fishing"
+            },
+            {
+              "step": 2,
+              "title": "Craftsman",
+              "skill": "Seafarer"
+            },
+            {
+              "step": 3,
+              "title": "Landowner",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Guildsman",
+              "skill": "Seafarer"
+            },
+            {
+              "step": 5,
+              "title": "Guild Master",
+              "skill": "Merchant"
+            },
+            {
+              "step": 6,
+              "title": "Patron of Trades",
+              "skill": "-"
+            }
+          ]
+        },
+        "Noble’s Hand": {
+          "specSkills": [
+            "Carousing",
+            "Fast-Talk",
+            "Social Tact",
+            "Psychology",
+            "Streetwise",
+            "Artisan"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Laborer",
+              "skill": "Law"
+            },
+            {
+              "step": 2,
+              "title": "Craftsman",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Landowner",
+              "skill": "Detect Lies"
+            },
+            {
+              "step": 4,
+              "title": "Guildsman",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Guild Master",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Patron of Trades",
+              "skill": "Writing"
+            }
+          ]
+        },
+        "Colonist": {
+          "specSkills": [
+            "Any weapon",
+            "Region Knowledge",
+            "Artisan",
+            "Navigation",
+            "Farming",
+            "First Aid"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Laborer",
+              "skill": "Any Weapon"
+            },
+            {
+              "step": 2,
+              "title": "Craftsman",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Landowner",
+              "skill": "Hiking"
+            },
+            {
+              "step": 4,
+              "title": "Guildsman",
+              "skill": "Any athletics"
+            },
+            {
+              "step": 5,
+              "title": "Guild Master",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Patron of Trades",
+              "skill": "Region Knowledge"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Treasure! The character gains 75 pieces of silver found buried on a field. Its theirs for taking!",
+        "3": "The character receives strange visions in dreams which he cannot understand. Roll for Dreaming Skill. If successful, get this skill.",
+        "4": "Starting a pilgrimage, your character gets lost. Roll for Hiking or Region Knowledge. With a success, the character finds old ruins on which he can, automatically, enter the Scavenger Way with a +5 to the first Better the Chances roll. If failed, get the Herbalism skill.",
+        "5": "The character finds an opportunity to inherit a fertile piece of land. Roll for Law or Intimidation; if successful, get an additional Reward. If used Intimidation and got a critical failure, get unto the Prisoner Way.",
+        "6": "Roll for Carousing. If successful, after a hard day of work the character makes a new friend in town. Get an Ally [3] or get the Artisan skill. If failed, get the Unarmed Combat skill.",
+        "7": "Days come and go, the sun will rise tomorrow and night will come. Roll in the Life Events table.",
+        "8": "Roll for Farming, Fishing or Animal Handling. If successful, gain 2d pieces of silver.",
+        "9": "Roll for Life Events with a +3.",
+        "10": "You are offered the option to smuggle stolen goods on to your town or city. If accepted, roll for Smuggling or Stealth. If successful, get 6d6 pieces of silver. If failed, you are forced to take the Prisoner Way.",
+        "11": "Beasts roam the land and attack your home while sleeping. Roll for any Weapon skill or Stealth or Camouflage. If failed, roll on the Wounds & Scars table with a -10.",
+        "12": "Floods, wildfires or a heavy tempest destroy your properties. You are forced to diminish your Wealth level by one factor. If not able, you forcefully exit the Worker career."
+      },
+      "survival": {
+        "1": "Injured. Roll on the Wound & Scars table, but you are not forced to leave this Way (though you lose possible Rewards).",
+        "2": "You are harassed by a criminal gang or bandits. You are not forced to leave this Way, but lose possible Rewards of these three years and gain an Enemy [5].",
+        "3": "Hard times makes you sell your properties to survive. Reduce Wealth by a level.",
+        "4": "Your goods and guild are investigated by the local Lord. If you cooperate, you are forced to leave this Way but gain a +3 to Entering In your new Way for your help. Refuse, and gain an Ally [5].",
+        "5": "A revolt sends the whole town in chaos, and forces you out of your city. Roll for Streetwise. If successful, gain a point in any skill of Stealth & Subterfuge.",
+        "6": "Roll twice in the Wounds & Scars table and take the worst result. You are forced to leave this Way."
+      },
+      "rewards": {
+        "1": "Silver: 2d pieces of silver | Goods: Small Property",
+        "2": "Silver: 1d pieces of silver | Goods: Animal",
+        "3": "Silver: 3d pieces of bronze | Goods: Bag",
+        "4": "Silver: 1d pieces of silver | Goods: Weapon",
+        "5": "Silver: 10 pieces of bronze | Goods: Clothes",
+        "6": "Silver: - | Goods: Tools"
+      }
+    },
+    "Mercenary": {
+      "pleaseGods": [
+        "Herbalism",
+        "Athletics",
+        "First Aid",
+        "Medicine",
+        "Seafarer",
+        "Streetwise"
+      ],
+      "specs": {
+        "Mercenary’s Company": {
+          "specSkills": [
+            "Armskeeping",
+            "Unarmed Combat",
+            "Fast Draw",
+            "Melee Weapon",
+            "Distance Weapon",
+            "Shield"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Blade-For-Hire",
+              "skill": "First Aid"
+            },
+            {
+              "step": 2,
+              "title": "Company Man",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Sergeant-At-Arms",
+              "skill": "Tactics"
+            },
+            {
+              "step": 4,
+              "title": "Gold Seeker",
+              "skill": "Leadership"
+            },
+            {
+              "step": 5,
+              "title": "Fortune Man",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Master",
+              "skill": "Writing"
+            }
+          ]
+        },
+        "Trader’s Guard": {
+          "specSkills": [
+            "Search",
+            "Hiking",
+            "Navigation",
+            "Distance Weapon",
+            "Melee Weapon",
+            "Animal Handling"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Blade-For-Hire",
+              "skill": "Merchant"
+            },
+            {
+              "step": 2,
+              "title": "Company Man",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Sergeant-At-Arms",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 4,
+              "title": "Gold Seeker",
+              "skill": "Cartography"
+            },
+            {
+              "step": 5,
+              "title": "Fortune Man",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Master",
+              "skill": "Linguistics"
+            }
+          ]
+        },
+        "Beast Hunter": {
+          "specSkills": [
+            "Beast Lore",
+            "Region Knowledge",
+            "Melee Weapon",
+            "Distance Weapon",
+            "Shield",
+            "Track"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Blade-For-Hire",
+              "skill": "Herbalism"
+            },
+            {
+              "step": 2,
+              "title": "Company Man",
+              "skill": "Region Knowledge"
+            },
+            {
+              "step": 3,
+              "title": "Sergeant-At-Arms",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Gold Seeker",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Fortune Man",
+              "skill": "Beast Lore"
+            },
+            {
+              "step": 6,
+              "title": "Master",
+              "skill": "-"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "You display heroism in battle in the service of a Lord. Gain Social Status [5] and the possibility to join the Lord’s Retinue Way of Surviving, or instantly get promoted.",
+        "3": "You commander takes interest in your work. Gain a +7 to the next Better Chances roll.",
+        "4": "Surrounded and outnumbered, you hold out until reinforcements arrive. Gain a +3 to the next Better Chances roll or an extra Reward.",
+        "5": "You are given advanced training. Roll for IQ. If successful, improve one skill you already have.",
+        "6": "You are thrown unto a brutal ground conflict. Roll for HT -2 to avoid rolling in the Wounds & Scars table. If you succeed, gain Any Weapon or Leadership.",
+        "7": "Life Event.",
+        "8": "You are given a special assignment or duty. Roll for any Stealth & Subterfuge or Combat & Weapon skill. On a success, improve the skill used and get an extra Reward. On a failure, roll on the Wounds & Scars table.",
+        "9": "Roll for Life Event with a +4.",
+        "10": "Your unit participates in a siege, even if not by decision. Gain Streetwise, Survival, Detect Lies, Fast Talk or any Weapon.",
+        "11": "You are assigned to a region with a hostile landscape. Gain Survival or Beast Lore.",
+        "12": "Disaster. Roll on the survival table, but you are not expelled from this Way."
+      },
+      "survival": {
+        "1": "Injured. Roll on the Wound & Scars table, but you are not forced to leave this Way (though you lose possible Rewards).",
+        "2": "You discover a superior is engaged in some illegal activity. You may help him and gain an Ally and gain a Reward before being expelled, or reveal the complot to gain an Enemy, lose a lose the Reward and stay in this Way.",
+        "3": "You are bullied by a superior. Gain an Enemy.",
+        "4": "You are sent to a very unpleasant region, and are discharged due to stress, injury, sickness or simple necessity. Increase Survival or Perception by one level, but gain a mental disadvantage [-5].",
+        "5": "Your unit is slaughtered in a disastrous battle or ambush, for which you blame your commander. Gain an Enemy [-5] and be discharged from this Way.",
+        "6": "Severely injured. Roll twice on the Wound & Scars table and take the worse result. You must leave this way."
+      },
+      "rewards": {
+        "1": "Silver: 4d pieces of gold | Goods: Armor, Weapon",
+        "2": "Silver: 1d pieces of gold | Goods: Animal",
+        "3": "Silver: 2d pieces of silver | Goods: Armor",
+        "4": "Silver: 6 pieces of silver | Goods: Weapon",
+        "5": "Silver: 10 pieces of bronze | Goods: Weapon",
+        "6": "Silver: - | Goods: Survival Equipment"
+      }
+    },
+    "Merchant": {
+      "pleaseGods": [
+        "Cartography",
+        "Science (Of Societies)",
+        "Administration",
+        "Artisan",
+        "Riding",
+        "Social Tact"
+      ],
+      "specs": {
+        "Sea Farer": {
+          "specSkills": [
+            "Navigation",
+            "Seafarer",
+            "Fishing",
+            "Fortune-Telling",
+            "Merchant",
+            "Melee Weapon"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Peddler",
+              "skill": "Merchant"
+            },
+            {
+              "step": 2,
+              "title": "Trader",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Second Merchant",
+              "skill": "Any Weapon"
+            },
+            {
+              "step": 4,
+              "title": "Master",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Owner",
+              "skill": "Athletics"
+            },
+            {
+              "step": 6,
+              "title": "Patriarch",
+              "skill": "-"
+            }
+          ]
+        },
+        "Caravan Member": {
+          "specSkills": [
+            "Hiking",
+            "Athletics",
+            "Merchant",
+            "Detect Lies",
+            "Fast Talk",
+            "Diplomacy"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Peddler",
+              "skill": "Cartography"
+            },
+            {
+              "step": 2,
+              "title": "Trader",
+              "skill": "Merchant"
+            },
+            {
+              "step": 3,
+              "title": "Second Merchant",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Master",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Owner",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Patriarch",
+              "skill": "Writing"
+            }
+          ]
+        },
+        "Farland’s Trader": {
+          "specSkills": [
+            "Merchant",
+            "Hiking",
+            "Navigation",
+            "Linguistics",
+            "Detect Lies",
+            "Search"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Peddler",
+              "skill": "Language"
+            },
+            {
+              "step": 2,
+              "title": "Trader",
+              "skill": "Culture"
+            },
+            {
+              "step": 3,
+              "title": "Second Merchant",
+              "skill": "Language"
+            },
+            {
+              "step": 4,
+              "title": "Master",
+              "skill": "Culture"
+            },
+            {
+              "step": 5,
+              "title": "Owner",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Patriarch",
+              "skill": "-"
+            }
+          ]
+        },
+        "Artifact Seller": {
+          "specSkills": [
+            "Detect Lies",
+            "Diplomacy",
+            "Merchant",
+            "Streetwise",
+            "Artisan",
+            "Social Tact"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Peddler",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Trader",
+              "skill": "Hidden Lore"
+            },
+            {
+              "step": 3,
+              "title": "Second Merchant",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Master",
+              "skill": "Merchant"
+            },
+            {
+              "step": 5,
+              "title": "Owner",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Patriarch",
+              "skill": "Language"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "An enterprises goes surprisingly well. Gain a level of Wealth or two levels on Social Status.",
+        "3": "You befriend a useful ally. Gain the Patron [10] advantage.",
+        "4": "A good deal ensures you are living the good life. Automatically promoted.",
+        "5": "You go unto strange lands, and make a few new friends. Gain another Language, Cultural Familiarity, or Region Knowledge.",
+        "6": "Roll for Life Events.",
+        "7": "Roll for Life Events.",
+        "8": "You make a contact. Gain Ally.",
+        "9": "You are given the opportunity to enroll on a possibly lucrative deal. If you want, gamble as many Rewards as you want with Gambling or Merchant-2. If you succeed, gain half as many Rewards as you risked. If you lose, lose all the risks. Either way, if you have participated, gain a level in that skill.",
+        "10": "You deal with supplies and caravans. Gain Animal Handling, Merchant, Administration or Artisan.",
+        "11": "You are offered the opportunity to smuggle some items. If you accept, roll for Smuggling or Fast-Talk with a -2 to gain two extra Rewards and Streetwise. If failed, do a successful Law roll or be forced to go unto the Prisoner way for three years.",
+        "12": "Disaster. You roll on the Survival table but are not removed from this Way."
+      },
+      "survival": {
+        "1": "Injured. Roll on the Wound & Scars table, but you are not forced to leave this Way (though you lose possible Rewards).",
+        "2": "Trade restrictions force you out of business. You may take the Roughneck Way for your next three years without an Entering In roll.",
+        "3": "Your caravan is destroyed by criminal. Gain an Enemy [5].",
+        "4": "A sudden war destroys your trade routes and contacts, forcing you to flee. Gain Any Weapon or Riding.",
+        "5": "You are bankrupted by a rival. Lose all Rewards from this career, and gain the other trader as a Rival.",
+        "6": "Severely injured. Roll twice on the Wound & Scars table and take the worse result. You must leave this way."
+      },
+      "rewards": {
+        "1": "Silver: 4d pieces of gold | Goods: Artifact",
+        "2": "Silver: 2d pieces of gold | Goods: Ally",
+        "3": "Silver: 6d pieces of silver | Goods: Jewelry",
+        "4": "Silver: 3d pieces of silver | Goods: Bag",
+        "5": "Silver: 1d pieces of silver | Goods: Animal",
+        "6": "Silver: - | Goods: Clothes"
+      }
+    },
+    "Pawn of a God": {
+      "pleaseGods": [
+        "Beast Lore",
+        "Social Tact",
+        "Science (Of Gods)",
+        "Writing",
+        "Language",
+        "Any Knowledge"
+      ],
+      "specs": {
+        "Itrax": {
+          "specSkills": [
+            "Melee Weapon",
+            "Distance Weapon",
+            "Armskeeping",
+            "Shield",
+            "Diplomacy",
+            "Search"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Pawn of",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "Beast Lore"
+            },
+            {
+              "step": 3,
+              "title": "Supplicant",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Servant of",
+              "skill": "Tactics"
+            },
+            {
+              "step": 5,
+              "title": "Archpriest",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Preacher",
+              "skill": "Leadership"
+            }
+          ]
+        },
+        "Rakmond": {
+          "specSkills": [
+            "Science",
+            "Writing",
+            "Hidden Lore",
+            "Artisan",
+            "Any Knowledge",
+            "Law"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Pawn of",
+              "skill": "Law"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 3,
+              "title": "Supplicant",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Servant of",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Archpriest",
+              "skill": "Dreaming"
+            },
+            {
+              "step": 6,
+              "title": "Preacher",
+              "skill": "Hidden Lore"
+            }
+          ]
+        },
+        "Runsdar": {
+          "specSkills": [
+            "Herbalism",
+            "First Aid",
+            "Medicine",
+            "Detect Lies",
+            "Science (Of Gods)",
+            "Psychology"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Pawn of",
+              "skill": "Medicine"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Supplicant",
+              "skill": "Science"
+            },
+            {
+              "step": 4,
+              "title": "Servant of",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Archpriest",
+              "skill": "Psychology"
+            },
+            {
+              "step": 6,
+              "title": "Preacher",
+              "skill": "-"
+            }
+          ]
+        },
+        "Hakkak": {
+          "specSkills": [
+            "Hiking",
+            "Navigation",
+            "Cane",
+            "Science",
+            "Survival",
+            "Region Knowledge"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Pawn of",
+              "skill": "Athletics"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "Athletics"
+            },
+            {
+              "step": 3,
+              "title": "Supplicant",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Servant of",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Archpriest",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Preacher",
+              "skill": "Hidden Lore"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "You exhibit yourself in a mission send by the order. You are automatically promoted.",
+        "3": "Your work is perceived by a superior. Get a +4 to the next Better Chances roll",
+        "4": "You are sent with a team to fight off a roaming cult. Roll with a -2 for Any Weapon, Medicine or The Body of the Gods. On a success, gain Reputation [5]. On a failure, roll for Wounds & Scars. Either way, level up the skill used.",
+        "5": "Times come and go with ease. Make another Way of Surviving skill roll.",
+        "6": "Roll for Life Events.",
+        "7": "Roll for Life Events with a +2.",
+        "8": "You get assigned a Scutier on your watch. How would you work with him? Choose one of these options: After many days upon the road, you celebrate with a fresh pint of ale on your favorite tavern. Roll for Carousing. If successful, gain an Ally. If failed, upgrade the Carousing skill. Your days always end with a lesson. Roll for Teaching. With a success, you gain any of the skills listed on your Pawn of a God skill table. With a failure, gain Teaching. You are a harsh master, and take your Scutier to the wildlands to hunt beasts. Roll for Survival or Beast Lore. With a failure, roll on the Wounds & Scars table. With a success, you may gain a Reputation [3]. Either way, gain a Contact [1].",
+        "9": "Your group is stricken by disaster. Roll on the Survival table, but you are not expelled from this Way.",
+        "10": "You are offered to travel to far off lands. If you want it, get Region Knowledge or Language. If you do not, gain +4 to next Better Chances roll.",
+        "11": "(Itrax): You are sent in a mission to strike at an Orbit cult. Roll for Will. If you fail, you may join the Warlock Way of Surviving. If you succeed, gain Hidden Lore. (Rakmond): A superior of your order reveals to you the power of dreams. Next three years, you may join the Dreamer Way of Surviving. (Runsdar): Horrible, unspeakable illness strikes some individuals. Roll for Medicine-2 or HT-2. With a success, gain Favor [10]. With a failure, gain a level of Corruption. (Hakkak): You find in your many travels something you should have not seen. Roll for Will. On a failure, gain Hidden Lore and a Mental Disadvantage [-5]. On a success, be automatically promoted",
+        "12": "You are sent to a particularly gruesome task. You can deny going unto it. But if you do, you encounter some sort of Corruption. Roll for Will. On a failure, you get a Corruption 1 effect, and are instantly expelled by your order while gaining Hidden Lore. On a success, you get automatically promoted."
+      },
+      "survival": {
+        "1": "Roll on the Wounds & Scars table, but you are not ejected from this Way. Lose the Rewards for these three years.",
+        "2": "You are accused of breaking your vows by a superior. Roll for IQ or Will. On a failure, get bad Reputation [-5].",
+        "3": "You are expelled as a result of infighting inside your order. If you had an Ally inside the group, get an extra Reward as compensation.",
+        "4": "An expedition or voyage goes wrong, leaving you stranded in wilderness. Gain Survival or Athletics. By the time you find your way home, you have been replaced and told to experience the world by yourself for some years.",
+        "5": "A roaming beast, plague, tempest or famine assails you. Roll for a skill related to your God. On a success, you leave your Way but gain an Ally [5]. With a failure, you are forced to take a physical mental disadvantage [-5].",
+        "6": "Severely injured. Roll twice on the Wound & Scars table and pick the worse result. You must leave this Way."
+      },
+      "rewards": {
+        "1": "Silver: 10 pieces of gold | Goods: Artifact",
+        "2": "Silver: 2d pieces of gold | Goods: Bag",
+        "3": "Silver: 10 pieces of silver | Goods: Armor",
+        "4": "Silver: 10 pieces of bronze | Goods: Weapon",
+        "5": "Silver: - | Goods: Survival Equipment",
+        "6": "Silver: - | Goods: Writing Instruments"
+      }
+    },
+    "Soldier": {
+      "pleaseGods": [
+        "First Aid",
+        "Gambling",
+        "Tactics",
+        "Seafarer",
+        "Armskeeping",
+        "Survival"
+      ],
+      "specs": {
+        "City’s Guard": {
+          "specSkills": [
+            "Search",
+            "Smuggling",
+            "Spear",
+            "Bow",
+            "Unarmed Combat",
+            "Detect Lies"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Soldier",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Guardsman",
+              "skill": "Gambling"
+            },
+            {
+              "step": 3,
+              "title": "Bannerman",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Man-At-Arms",
+              "skill": "Search"
+            },
+            {
+              "step": 5,
+              "title": "Officer",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Sergeant",
+              "skill": "Administration"
+            }
+          ]
+        },
+        "Trail Keeper": {
+          "specSkills": [
+            "Track",
+            "Riding",
+            "Search",
+            "Melee Weapon",
+            "Distance Weapon",
+            "Camouflage"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Soldier",
+              "skill": "Track"
+            },
+            {
+              "step": 2,
+              "title": "Guardsman",
+              "skill": "Survival"
+            },
+            {
+              "step": 3,
+              "title": "Bannerman",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Man-At-Arms",
+              "skill": "Riding"
+            },
+            {
+              "step": 5,
+              "title": "Officer",
+              "skill": "Law"
+            },
+            {
+              "step": 6,
+              "title": "Sergeant",
+              "skill": "-"
+            }
+          ]
+        },
+        "Lord’s Retinue": {
+          "specSkills": [
+            "Social Tact",
+            "Athletics",
+            "Riding",
+            "Melee Weapon",
+            "Leadership",
+            "Tactics"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Soldier",
+              "skill": "Tactics"
+            },
+            {
+              "step": 2,
+              "title": "Guardsman",
+              "skill": "Social Tact"
+            },
+            {
+              "step": 3,
+              "title": "Bannerman",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Man-At-Arms",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 5,
+              "title": "Officer",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Sergeant",
+              "skill": "Leadership"
+            }
+          ]
+        },
+        "Army Pawn": {
+          "specSkills": [
+            "Unarmed Combat",
+            "Melee Weapon",
+            "Distance Weapon",
+            "Survival",
+            "Shield",
+            "Tactics"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Soldier",
+              "skill": "Social Tact"
+            },
+            {
+              "step": 2,
+              "title": "Guardsman",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Bannerman",
+              "skill": "Social Tact"
+            },
+            {
+              "step": 4,
+              "title": "Man-At-Arms",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Officer",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Sergeant",
+              "skill": "Leadership"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "You display heroism in battle. Either upgrade automatically two Steps above, or gain Reputation [10].",
+        "3": "Your commander takes interest in you. Gain Tactics or get a +6 to the next Better Chances roll.",
+        "4": "You are offered to be a part of a special operation of secrecy. Roll for Stealth, Camouflage, or Fast-Talk. With a success, gain +4 to the next Better Chances roll. With a failure, improve the skill used but roll on the Wounds and Scars table.",
+        "5": "A mission goes terribly wrong due to your superior incompetence. If you report him, get a +6 to the next Better Chances roll and get an Enemy [-5]. If you do not, gain an Ally [5].",
+        "6": "Roll for Life Event.",
+        "7": "You are on the front lines of an assault. Get Any Weapon, Leadership, Tactics or Shield. Then, roll for the skill chosen. With a success, get a Reputation [3]. On a failure, gain a Reputation [-3].",
+        "8": "Roll for Life Event.",
+        "9": "After a heavy night of drinking, roll for Carousing or HT. With a success, gain Ally [5]. With a failure, gain Unarmed Combat.",
+        "10": "You are assigned an easy security job. Gain Shield or Fast-Talk.",
+        "11": "You are trapped on enemy lines, and survive on your own. Roll for Survival or Streetwise. With a failure, roll on the Wound & Scars table. With a success, improve the skill used and get a +2 to the next Better Chances roll.",
+        "12": "You are wounded in battle. Roll on the Survival table, but are not ejected from this Way."
+      },
+      "survival": {
+        "1": "Roll on the Wounds & Scars table, but you are not ejected from this Way. Lose the Rewards for these three years.",
+        "2": "In peacetime there is no pay for you. You are ejected of this Way.",
+        "3": "You march to a lost war and deflect to avoid death. Roll for Stealth, Fast-Talk or Region Knowledge. With a success, no one notices you. With a failure, get Bad Reputation [-5].",
+        "4": "You are wounded in an ambush and deemed unfit for your position. Roll on the Wounds & Scars table.",
+        "5": "You are arrested and charged. Roll for Law or hire a spokesperson (Law 14) for a Reward roll. If successful, the crime is forgiven and gain an Ally [2] if you hired a spokesperson. If failed, gain an Enemy and roll a 1d. If you roll a 5 or more, next term you must take the Prisoner Way for three years.",
+        "6": "Severely injured. Roll twice on the Wound & Scars table and pick the worse result. You must leave this Way."
+      },
+      "rewards": {
+        "1": "Silver: 3d pieces of gold | Goods: Weapon x2",
+        "2": "Silver: 1d pieces of gold | Goods: Animalx2",
+        "3": "Silver: 3d pieces of silver | Goods: Weapon",
+        "4": "Silver: 6 pieces of silver | Goods: Armor",
+        "5": "Silver: 10 pieces of bronze | Goods: Armor",
+        "6": "Silver: 20 pieces of bronze | Goods: Bag"
+      }
+    },
+    "Seeker of Wonder": {
+      "pleaseGods": [
+        "Streetwise",
+        "Region Knowledge",
+        "Artist",
+        "Diplomacy",
+        "Unarmed Combat",
+        "Writing"
+      ],
+      "specs": {
+        "For the Lord’s Pleasures": {
+          "specSkills": [
+            "Diplomacy",
+            "Carousing",
+            "Psychology",
+            "Social Tact",
+            "Merchant",
+            "Artist"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Piece a Day",
+              "skill": "Psychology"
+            },
+            {
+              "step": 2,
+              "title": "Known in Town",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Artist",
+              "skill": "Artist"
+            },
+            {
+              "step": 4,
+              "title": "Teller of Tales",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Woven in Chambers",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 6,
+              "title": "Found in Ruins",
+              "skill": "Artist"
+            }
+          ]
+        },
+        "For the Poorman’s Vices": {
+          "specSkills": [
+            "Carousing",
+            "Artist",
+            "Language",
+            "Fast-Talk",
+            "Unarmed Combat",
+            "Sex Appeal"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Piece a Day",
+              "skill": "Region Knowledge"
+            },
+            {
+              "step": 2,
+              "title": "Known in Town",
+              "skill": "Hiking"
+            },
+            {
+              "step": 3,
+              "title": "Artist",
+              "skill": "Navigation"
+            },
+            {
+              "step": 4,
+              "title": "Teller of Tales",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Woven in Chambers",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Found in Ruins",
+              "skill": "-"
+            }
+          ]
+        },
+        "Seeking the Gods Whispers": {
+          "specSkills": [
+            "Fortune-Telling",
+            "Diplomacy",
+            "Sleight of Hand",
+            "Gambling",
+            "Fast-Talk",
+            "Streetwise"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Piece a Day",
+              "skill": "Dreaming"
+            },
+            {
+              "step": 2,
+              "title": "Known in Town",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Artist",
+              "skill": "Fast-Talk"
+            },
+            {
+              "step": 4,
+              "title": "Teller of Tales",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Woven in Chambers",
+              "skill": "Dreaming"
+            },
+            {
+              "step": 6,
+              "title": "Found in Ruins",
+              "skill": "-"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "A particularly good performance or work leaves your audience speechless. Gain Reputation [3] and get a +2 to your next Better Chances roll.",
+        "3": "Lord’s Pleasures: roll for Artist. If you succeed, gain a +6 to the next Better Chances roll and an extra Reward. Poorman’s Vices: Roll for Artist or Carousing. If successful, gain a Reputation [5]. Gods Whispers: roll for Fortune-Telling. If successful, gain the Oracle trait.",
+        "4": "You find yourself amidst plague, war or pillage. Lord’s Pleasures: roll for Diplomacy or Fast Talk to maintain your earnings. If you fail, lose a Step. People is spending money elsewhere! If you succeed, your work inspire those around you, and gain a Patron. Poorman’s Vices: Disaster plagues on but you keep your performance steady. Roll for HT. If you succeed, gain a Reputation [3] and a Favor. If you fail, roll on the Wounds&Scars table. Gods Whispers: roll for Fortune-Telling and interpret the results. The TT then rolls against a 10 with a modifier equal to your roll and a possible bonus for good roleplay. If successful, gain two extra Rewards, as you invest on what you saw would win. If you fail, gain the Debt trait!",
+        "5": "You have the opportunity to criticize one of your colleagues work. If you do so, roll for Diplomacy, Fast Talk, or Psychology. With a success, gain an Enemy but get an automatic promotion. With a failure, improve the skill used and get a -5 to the next Better Chances roll!",
+        "6": "Roll for Life Event -2",
+        "7": "Life goes on. Roll for Artisan or Fortune-Telling Lord’s Pleasures: With a success, one of your works is displayed to the Lords, which praise your technique. Gain a level of Wealth, Reputation [5] or Patron [5]. Fail the roll and such poor display of technique forces you to roll on the Survival table, but you are not expelled from this Way. Poorman’s Vices: Roll for Carousing or Sex Appeal. If you succeed, a warm encounter with a person of faraway lands grants you Cultural Familiarity or Language [2]. With a failure, things have gone out of hand; treat it as a 12 in the Life Events roll table. Gods Whispers: If you succeed, a caravanner comes to thank you for your help. Gain an Ally [5] or an extra Reward. With a failure, their expedition is doomed and you have sent them to their death. Get a mental disadvantage worth 5 points.",
+        "8": "Roll for Life Event +3",
+        "9": "A new contract from a powerful Patron comes in. Roll for Social Tact or Diplomacy-2. If you succeed, you may take the Social Status [5] trait.",
+        "10": "You go to the lower levels of society to find inspiration. Roll for Streetwise or Fast Talk. If successful, improve Artist or Fortune-Telling, depending on your Way. If you fail, roll for HT and succeed or roll on the Wound&Scars table.",
+        "11": "Long nights and strange techniques force you to try new things. You may gain Dreaming or Hidden Lore, but must take a Mental Disadvantage equal to -5 points or more.",
+        "12": "You are offered to work for a strange group of men. Roll for Artist-2. If successful, you can try to join the Dreamer or Orbit Ritual Way in your next term, and if you fail the Entering In roll, you are not expelled from the Seeker of Wonder Way. Fail, and nothing happens."
+      },
+      "survival": {
+        "1": "On one of your many strolls to get inspiration for a new work, you fail to a beast or bandit attack. Roll for Wounds&Scars, but are not expelled from this Way.",
+        "2": "You fear your lack of real world experience may worsen your works. You leave this Way, but may return after a term without an Entering In roll nor without losing your Step.",
+        "3": "A contractor, innkeeper or lord accuses you of not delivering one of your works. You are expelled from this Way and pay a Reward or get Bad Reputation [-5]",
+        "4": "A horrible accident related to your works turns you to depression. Roll twice in the Wound&Scars table, and get the worst mental disadvantage result. If you roll no mental disadvantage effect, gain or lose no traits!",
+        "5": "You represent something which should not exist. Gain a level of Corruption.",
+        "6": "A long period without inspiration nor contracts leaves you with little earnings. You are forced to leave this Way, and lose a possible Reward."
+      },
+      "rewards": {
+        "1": "Silver: 2d gp | Goods: Artifact",
+        "2": "Silver: 3d gp | Goods: Jewelry",
+        "3": "Silver: 10d bp | Goods: Clothes",
+        "4": "Silver: 5d bp | Goods: Animal",
+        "5": "Silver: 2d bp | Goods: Tool",
+        "6": "Silver: - | Goods: Bag"
+      }
+    },
+    "Prisoner": {
+      "pleaseGods": [
+        "Any skill",
+        "Gambling",
+        "Athletics",
+        "Knife",
+        "Sex Appeal",
+        "Smuggling"
+      ],
+      "specs": {
+        "Slave": {
+          "specSkills": [
+            "Farming",
+            "Artisan",
+            "Fast Talk",
+            "Unarmed Combat",
+            "Detect Lies",
+            "Streetwise"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Slave",
+              "skill": "Streetwise"
+            },
+            {
+              "step": 2,
+              "title": "Worker",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Forced Man",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Enforcer",
+              "skill": "Intimidation"
+            },
+            {
+              "step": 5,
+              "title": "Chained",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "House Slave",
+              "skill": "Administration"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Heroism. You have the opportunity to save a guard or officer. If you take the risk, roll for HT. On a failure, roll on the Wound & Scars table. On a success, gain an Ally [5] and reduce your sentence in three years.",
+        "3": "The Lord takes interest in your case. Reduce your sentence by six years.",
+        "4": "You are given responsibilities in the prison. Gain Administration, Law, Farming, or Artisan.",
+        "5": "You plead to the Lord. Reduce your sentence by three years.",
+        "6": "Life Event.",
+        "7": "Prison Event: 1. Riot. Roll 1d. On a 1-2, roll for Wounds & Scars. On a 5-6, you get to loot something useful. Get an additional Reward. 2. New contact: Gain a new Contact. 3 New Enemy. Gain the Enemy [-5] trait. 4. Transferred to a different prison: roll 1d. On a 1-2-3, get three years removed from your sentence. On a 4-5-6, get three additional years. 5. Good behavior. Get three less years on your sentence. 6. You are attacked by another inmate. Roll for Unarmed Combat-2, and if you fail, roll on the Wound & Scars table.",
+        "8": "Job training. Roll for IQ. If successful, gain any skill.",
+        "9": "You have the option to join a gang. Make a Diplomacy or Unarmed Combat check to do so. If you fail, gain an Enemy [-5]. If you fail, get three additional years, but gain a +1 to all future Survival rolls in this Way and get one of the following skills: Fast-Talk, Diplomacy, Unarmed Combat, Stealth.",
+        "10": "You are assigned to hard labor. Roll for HT-2. On a failure, get three additional years. On a success, remove three years from your sentence and gain Athletics, Farming or Unarmed Combat.",
+        "11": "Opportunity to escape! Check the rules for escaping.",
+        "12": "Disaster. Roll on the Survival table."
+      },
+      "survival": {
+        "1": "Roll on the Wounds & Scars table, but you are not ejected from this Way. Lose the Rewards for these three years.",
+        "2": "You are accused of assaulting a guard and stealing. Get additional 6 years to your sentence.",
+        "3": "A gang persecutes you. If you fight back, roll for Unarmed Combat-2. Fail, and roll twice and take the worst result on the Wounds & Scars table. Succeed, and gain an Enemy [-5] and get three additional years. You can lose all Benefits rolls from your Prisoner Way to avoid the fight.",
+        "4": "A guard dislikes you and makes your life impossible. Gain an Enemy [-5] and get three additional years.",
+        "5": "Words of your crimes reach your homeland. Lose one level of Social Rank.",
+        "6": "Severely injured. Roll twice on the Wound & Scars table and pick the worse result. You must leave this Way."
+      },
+      "rewards": {
+        "1": "Silver: 1 piece of gold | Goods: Weapon",
+        "2": "Silver: 1d pieces of silver | Goods: Fast-Talk",
+        "3": "Silver: 10 pieces of bronze | Goods: Bag",
+        "4": "Silver: - | Goods: Bag",
+        "5": "Silver: - | Goods: Survival Equipment",
+        "6": "Silver: - | Goods: Gambling Set"
+      }
+    },
+    "Wanderer": {
+      "pleaseGods": [
+        "Art",
+        "Beast Lore",
+        "Artisan",
+        "Lockpicking",
+        "First Aid",
+        "Psychology"
+      ],
+      "specs": {
+        "Outcast": {
+          "specSkills": [
+            "Hiking",
+            "Navigation",
+            "Herbalism",
+            "Unarmed Combat",
+            "Search",
+            "Survival"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Wanderer",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Seeker of Paths",
+              "skill": "Hiking"
+            },
+            {
+              "step": 3,
+              "title": "Walking Tale",
+              "skill": "Carousing"
+            }
+          ]
+        },
+        "Roamer": {
+          "specSkills": [
+            "Detect Lies",
+            "Fast Talk",
+            "Intimidation",
+            "Unarmed Combat",
+            "Fortune-Telling",
+            "Sleight Of Hand"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Wanderer",
+              "skill": "Riding"
+            },
+            {
+              "step": 2,
+              "title": "Seeker of Paths",
+              "skill": "Fast Talk"
+            },
+            {
+              "step": 3,
+              "title": "Walking Tale",
+              "skill": "-"
+            }
+          ]
+        },
+        "Of Loose Virtues": {
+          "specSkills": [
+            "Sex Appeal",
+            "Stealth",
+            "Knife",
+            "Unarmed Combat",
+            "Fast Talk",
+            "Disguise"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Wanderer",
+              "skill": "Sex Appeal"
+            },
+            {
+              "step": 2,
+              "title": "Seeker of Paths",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Walking Tale",
+              "skill": "Fast Talk"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "You save a Noble Lord from death. Gain access to any Way of Surviving without an entering roll (Except Erudite, Warlock or Dreamer), and roll an extra Benefit for this term.",
+        "3": "A strike of luck improves your life. You can leave this Way of Surviving after this term, and get a +2 to enter any other Way of Surviving.",
+        "4": "Life on the edge makes you stay alert. Improve one of your skills.",
+        "5": "Life Event.",
+        "6": "You are offered the option to smuggle stolen goods unto a town. Roll for Stealth or Smuggling. With a success, roll for two extra Rewards. With a failure, you get beaten up by guards and thrown in a river, then roll in the Wounds & Scars table.",
+        "7": "In one of your many travels, you end up making new friends. Gain an Ally.",
+        "8": "Life Event with a +4",
+        "9": "You get lost in far off paths, and discover some ruins of interest which you can explore. Roll for Search. With a success, gain 3 extra Rewards. With a failure, roll on the Wound & Scars table with a +3.",
+        "10": "You are forcefully drafted unto the army. The next term, join the Army Pawn Way of Surviving, and then you are free to rejoin this Way of Surviving or choose another one.",
+        "11": "You anger a guard with your actions. Roll for Fast Talk or Law. On a failure, you are forced unto the Prisoner Way of Surviving for 1d-3 terms (minimum of 1). Either way, improve the skill used.",
+        "12": "Your long travels reveal things better forgotten. Gain a level of Corruption."
+      },
+      "survival": {
+        "1": "Injured and quicked out of your town. Roll on the Wounds & Scars table and lose a level of Social Rank.",
+        "2": "You get beaten up by the locals and forced to leave town. You crawl back to your camp to find you have been replaced. Lose a level of Wealth.",
+        "3": "Plague, war or famine desolate the land. Roll for HT, Herbalism or Medicine. On a failure, you get a negative physical trait worth -5 points.",
+        "4": "Outcast: a bad strike of luck makes you lose some money. Lose 10 sp of your starting gear. Roamer: you are betrayed by a friend. Lose an Ally and gain an Enemy. If you did not have an Ally, gain two Enemies! Of Loose Virtues: you reproduce! Treat this as a roll of 12 on Life Events.",
+        "5": "You are sentenced for your crimes. Next Way, you are forced to take the Prisoner Way for 1d x 3 years.",
+        "6": "Severely injured. Roll twice on the Wound & Scars table and take the worse result. You must leave this way."
+      },
+      "rewards": {
+        "1": "Silver: 1d gp | Goods: Jewelry",
+        "2": "Silver: 10 sp | Goods: Animal",
+        "3": "Silver: 10 bp | Goods: Weapon",
+        "4": "Silver: - | Goods: Clothes",
+        "5": "Silver: - | Goods: Bag",
+        "6": "Silver: - | Goods: -"
+      }
+    },
+    "Erudite": {
+      "pleaseGods": [
+        "Beast Lore",
+        "Social Tact",
+        "Science",
+        "Writing",
+        "Language",
+        "Any Knowledge"
+      ],
+      "specs": {
+        "Itrax": {
+          "specSkills": [
+            "Knowledge",
+            "Knowledge",
+            "Melee Weapon",
+            "Beast Lore",
+            "Social Tact",
+            "Hidden Lore"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Scriptor",
+              "skill": "Melee Weapon"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Seeker of Books",
+              "skill": "Knowledge"
+            },
+            {
+              "step": 4,
+              "title": "Apprentice",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Tester",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Student",
+              "skill": "Knowledge"
+            }
+          ]
+        },
+        "Rakmond": {
+          "specSkills": [
+            "Knowledge",
+            "Knowledge",
+            "Science",
+            "Hidden Lore",
+            "Science",
+            "Social Tact"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Scriptor",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "Knowledge"
+            },
+            {
+              "step": 3,
+              "title": "Seeker of Books",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Apprentice",
+              "skill": "Science"
+            },
+            {
+              "step": 5,
+              "title": "Tester",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Student",
+              "skill": "Hidden Lore"
+            }
+          ]
+        },
+        "Runsdar": {
+          "specSkills": [
+            "Knowledge",
+            "Science",
+            "Social Tact",
+            "Medicine",
+            "Herbalism",
+            "Alchemy"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Scriptor",
+              "skill": "Medicine"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Seeker of Books",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Apprentice",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Tester",
+              "skill": "Alchemy"
+            },
+            {
+              "step": 6,
+              "title": "Student",
+              "skill": "Hidden Lore"
+            }
+          ]
+        },
+        "Hakkak": {
+          "specSkills": [
+            "Knowledge",
+            "Science",
+            "Hiking",
+            "Navigation",
+            "Linguistics",
+            "Survival"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Scriptor",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Seeker of Books",
+              "skill": "Knowledge"
+            },
+            {
+              "step": 4,
+              "title": "Apprentice",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Tester",
+              "skill": "Navigation"
+            },
+            {
+              "step": 6,
+              "title": "Student",
+              "skill": "-"
+            }
+          ]
+        },
+        "Erudite": {
+          "specSkills": [
+            "Knowledge",
+            "Knowledge",
+            "Social Tact",
+            "Fast Talk",
+            "Diplomacy",
+            "Science"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Scriptor",
+              "skill": "Social Tact"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Seeker of Books",
+              "skill": "Knowledge"
+            },
+            {
+              "step": 4,
+              "title": "Apprentice",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Tester",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 6,
+              "title": "Student",
+              "skill": "Writing"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "A strange, old scroll comes to your hands. After careful inspection, you discover it belongs to a censored author. Keep it, and your character gains The Necessary Problem artifact, alongside its consequences. Give it to the Order of Rakmond, and gain a Reward on the Pawn of a God Way of Surviving with a +2 on the roll and a Mental Advantage [5] of your choosing.",
+        "3": "Religious Order background: You are automatically promoted due to your discipline. Other backgrounds: You can upgrade your Wealth level or your Social Status through the profitable and renowned works you perform.",
+        "4": "You gain a mentor. Gain Patron [5] and a +4 to your next Better Chances roll.",
+        "5": "Life Event, or reroll for these events!",
+        "6": "You are free to increase on one or two levels your FP due to intense training. If not increased, gain a Knowledge.",
+        "7": "Scavengers bring interesting goods to the market. Roll for Science, Hidden Lore or Merchant. On a success, you identify a valuable item profitable to your use. Gain an extra Reward.",
+        "8": "Life Event.",
+        "9": "You have an option to gain social standing or respect through the not so ethical use of your knowledges. If you do so, roll for Knowledge. With a success, gain an additional level of Wealth or increase Social Status. With a failure, gain or upgrade Guilt Complex [-5].",
+        "10": "Your Lord or Order sends you on a special mission. Erudite of Itrax: roll 1d. On a 1-3, you fight against a Beast. Roll for Knowledge. On a success, gain Beast Lore and a Reputation [5]. With a failure, gain Knowledge and roll for Wound & Scars with a +3. On a 4-6, you fight against a cult. Roll for Knowledge. On a success, gain Hidden Lore and a skill of your choice. On a failure, gain Hidden Lore and a Mental Disadvantage [-10]. Erudite of Rakmond: You are tasked to identify a strange piece of art, artifact or relic. Roll for a Knowledge or Science. With a success, improve the skill used and a Hidden Lore. With a failure, take a Mental Disadvantage [-10] and a Hidden Lore. Erudite of Runsdar: you are sent to a town plagued by disaster, disease or strange occurrences. Roll for Medicine or a relevant Science. If you succeed, gain a Reputation [5] among the locals and improve the skill used. With a failure, roll on the Wound & Scars table with a +4, and improve the skill used. Erudite of Hakkak: You leave with a group to faraway lands, where there is no known trace of civilization. Roll for Navigation, Hiking or Survival with a -2. With a success, you come back with more than decent findings, and gain a Knowledge and a Hidden Lore. With a failure, you gain a Hidden lore and a Mental Disadvantage [-10] related to things you have witnessed. Other background: you are sent to war. Roll for HT to avoid rolling for Wound & Scars. Then, roll for Knowledge. With a success, upgrade your Social Status, as you prove worthy to your lord.",
+        "11": "Your long periods of study make you uncomfortable to be around. Gain the Odious Personal Habit [-5] trait.",
+        "12": "Disaster! Roll on the Survival table, but you are not ejected from this career."
+      },
+      "survival": {
+        "1": "Roll on the Wounds & Scars table, but you are not ejected from this Way. Lose the Rewards for these three years.",
+        "2": "The long periods of study begin to wear you down. Make a HT roll. If failed, take a Physical Disadvantage [-5].",
+        "3": "Strange cults attack you. Roll 1d. On a 1 or 2, roll on the Wounds & Scars table. On a 3-4, get a Bad Reputation [-5]. On a 5-6 nothing happens, but you still must leave this career.",
+        "4": "Religious Order: You are asked to use your Knowledge in ways that contradict the Gods. Accept, and you may continue in this career, but gain a mental disadvantage [-10]. Other backgrounds: your necessary supplies begin to eat your savings. You begin to trade with merchants and scavengers of dubious morality to scrap off costs. Gain a Reputation [-5] and an Enemy [-5] from unpaid debts you were not aware of…",
+        "5": "Religious Order: funds are diverted to another apprentice. Roll Will to avoid gaining an Enemy [-5]. Other backgrounds: you become trapped in The Body of the Gods as an accident, and exit only through falling unto the void. Check the The Body of the Gods chapter for the outcome of this act.",
+        "6": "You encounter something dangerous in your work. Roll to avoid Corruption."
+      },
+      "rewards": {
+        "1": "Silver: 4d pieces of gold | Goods: Artifact",
+        "2": "Silver: 2d pieces of gold | Goods: Small Property",
+        "3": "Silver: 6d pieces of silver | Goods: Jewelry",
+        "4": "Silver: 3d pieces of silver | Goods: Jewelry",
+        "5": "Silver: 1d pieces of silver | Goods: Armor",
+        "6": "Silver: - | Goods: Writing Instrument"
+      }
+    },
+    "Warlock": {
+      "pleaseGods": [
+        "Detect Lies",
+        "Medicine",
+        "Fast Talk",
+        "First Aid",
+        "Intimidation",
+        "Herbalism"
+      ],
+      "specs": {
+        "Advocate": {
+          "specSkills": [
+            "Orbit Ritual",
+            "Hidden Lore",
+            "Orbit Ritual",
+            "Diplomacy",
+            "Law",
+            "Psychology"
+          ],
+          "steps": []
+        },
+        "Keeper of Pacts": {
+          "specSkills": [
+            "Orbit Ritual",
+            "Unarmed Combat",
+            "Melee Weapon",
+            "Streetwise",
+            "Intimidation",
+            "Stealth"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Initiate",
+              "skill": "Orbit Ritual"
+            },
+            {
+              "step": 2,
+              "title": "Priest",
+              "skill": "-"
+            },
+            {
+              "step": 3,
+              "title": "Teeth Keeper",
+              "skill": "Law"
+            },
+            {
+              "step": 4,
+              "title": "Bone Caster",
+              "skill": "Melee Weapon"
+            },
+            {
+              "step": 5,
+              "title": "Lawyer",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Deadman",
+              "skill": "Orbit Ritual"
+            }
+          ]
+        },
+        "Warlock": {
+          "specSkills": [],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Initiate",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Priest",
+              "skill": "Orbit Ritual"
+            },
+            {
+              "step": 3,
+              "title": "Teeth Keeper",
+              "skill": "Orbit Ritual"
+            },
+            {
+              "step": 4,
+              "title": "Bone Caster",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 5,
+              "title": "Lawyer",
+              "skill": "Psychology"
+            },
+            {
+              "step": 6,
+              "title": "Deadman",
+              "skill": "-"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "Gain the trait Medium, along a Delusion [-5].",
+        "3": "You are offered an interesting job and display loyalty to your group. You are automatically promoted.",
+        "4": "You pick a few useful skills. Gain Stealth, Diplomacy, or Knife, and roll for Will to gain Orbit Rituals.",
+        "5": "Contracts given by powerful lords earn you considerable money. Improve your Wealth or gain Favor [5]",
+        "6": "Life Event.",
+        "7": "Through your rituals, you gain contact with strange entities. Roll for Will. On a success, gain Hidden Lore. On a failure gain a mental disadvantage [-5].",
+        "8": "Life Event.",
+        "9": "A massive hunt by the Pawns of the Gods seek to destroy your work. Roll for Stealth, Melee Blade, or Diplomacy. On a success, you are left. On a failure, you suffer a roll on the Wounds & Scars table. Either way, improve the skill used.",
+        "10": "Your live pends on the edge of a blade. You can increase any skill you already have, but must roll on the Wound & Scars table with a -3.",
+        "11": "Group infighting turns sour. Roll for Unarmed Combat or Melee Weapon. If successful, get a +2 to the next Better Chances roll. If you fail, get an Enemy [-5].",
+        "12": "Disaster. Roll on the Survival table, but you are not ejected from this Way."
+      },
+      "survival": {
+        "1": "Roll on the Wounds & Scars table, but you are not ejected from this Way. Lose the Rewards for these three years.",
+        "2": "Your organization is dismantled by Pawns of Itrax. You managed to leave unscathed.",
+        "3": "There are things rambling in your rituals. Gain a [-10] mental disadvantage.",
+        "4": "An enemy sends you an Ash of the Dead to kill you. Roll for HT or IQ-2. With a failure, roll twice on the Wounds & Scars table, and pick the worst result.",
+        "5": "Your cult betrays you. Roll for Stealth or any Weapon. If successful, you leave unscathed but gain Enemy [-5]. If you failed, roll in the Wound & Scars table, and get an Enemy [-5]",
+        "6": "You are accused of participating on forbidden cults. Roll for Law. With a success, your sentence is reduced to 3 years in the Prisoner Way for collaborating with despisable folk. With a failure, you are condemned a number of terms to the Prisoner Way equal to the MoF of the roll."
+      },
+      "rewards": {
+        "1": "Silver: 2d gold pieces | Goods: Small Property",
+        "2": "Silver: 3 gold pieces | Goods: Jewelry",
+        "3": "Silver: 2d silver pieces | Goods: Animal",
+        "4": "Silver: 3 bronze pieces | Goods: Weapon",
+        "5": "Silver: 10 bronze pieces | Goods: Teeth",
+        "6": "Silver: - | Goods: Orbit Ritual"
+      }
+    },
+    "Dreamer": {
+      "pleaseGods": [
+        "Streetwise",
+        "Herbalism",
+        "Writing",
+        "Psychology",
+        "Alchemy",
+        "Melee Weapon"
+      ],
+      "specs": {
+        "Dreamer": {
+          "specSkills": [
+            "Dreaming",
+            "Cartography",
+            "Navigation",
+            "Region Knowledge",
+            "Dreaming",
+            "Diplomacy"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Walker",
+              "skill": "Onirism"
+            },
+            {
+              "step": 2,
+              "title": "Notekeeper",
+              "skill": "Writing"
+            },
+            {
+              "step": 3,
+              "title": "Man of Afar",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Saunterer",
+              "skill": "-"
+            },
+            {
+              "step": 5,
+              "title": "Message Tracker",
+              "skill": "Region Knowledge"
+            },
+            {
+              "step": 6,
+              "title": "Lucid",
+              "skill": "Dreaming"
+            }
+          ]
+        }
+      },
+      "events": {
+        "2": "You help a powerful woman of the land of dreams. Automatically get promoted.",
+        "3": "Gain the Oracle trait.",
+        "4": "A good letter may be better than what you thought. Gain any skill desired of E, A or H difficulty, or Hidden Lore (The Body of Dreams).",
+        "5": "You get the Onirism trait, or improve it if you already had it.",
+        "6": "Gain the Delusion [-5] trait. These can stack! If you reach Delusion [-15], switch to Split Personalities [-15].",
+        "7": "Life Event.",
+        "8": "Dreams distract you from the real world. Remove a level of Wealth, but gain Dreaming.",
+        "9": "You fancy a Patron [5] in the land of dreams. Treat this as the normal Patron trait but with a 50% discount: the patron only acts in the Body of Dreams.",
+        "10": "You go unto a long journey through one of the many landscapes of the lands of dreams. Roll for Region Knowledge. With a success, get Hiking, Seafarer or Navigation, and gain an Ally [5]. With a failure, you get lost, and meet an old foe. Remove a mental disadvantage worth [-5].",
+        "11": "You are the object of strange entities from the land of Dreams. Roll for Will. On a success, you cast them away, and may gain an additional Willpower level. On a failure, gain Sleepwalker [-5].",
+        "12": "Disaster! Roll for Survival, but you are not ejected from this Way."
+      },
+      "survival": {
+        "1": "You get a Delusion [-10] but are not expelled from this Way.",
+        "2": "The Gods have sent you a message. You must go to the outside world for a time before returning to dreams. You are ejected from this way, but get a +2 to joining a Pawn of a God (Rakmond) Way.",
+        "3": "Your dream-self becomes trapped in a strange city or land from which you need years to escape. Gain a skill and a mental disadvantage [-5].",
+        "4": "Your dreams are assaulted by nightmares of unknown origin. You gain Hidden Lore and the Nightmares [-5] trait.",
+        "5": "You suffer from a long period of dreamless nights that you fear will assail you all your life. Get Depression [-5].",
+        "6": "On one long night you sleepwalk outside your walls, and face danger. Roll twice in the Wounds & Scars table and pick the worse result. You must leave this Way."
+      },
+      "rewards": {
+        "1": "Silver: 1d pieces of gold | Goods: Artifact",
+        "2": "Silver: 2 pieces of gold. | Goods: Writing Instruments",
+        "3": "Silver: 2d pieces of silver | Goods: Animal",
+        "4": "Silver: 1d pieces of silver | Goods: Weapon",
+        "5": "Silver: 1d pieces of silver | Goods: Clothes",
+        "6": "Silver: 10 pieces of bronze | Goods: Bag"
+      }
+    }
+  },
+  "wealthLevels": [
+    {
+      "name": "Dead Broke",
+      "level": -3,
+      "pts": -25
+    },
+    {
+      "name": "Poor",
+      "level": -2,
+      "pts": -15
+    },
+    {
+      "name": "Struggling",
+      "level": -1,
+      "pts": -10
+    },
+    {
+      "name": "Average",
+      "level": 0,
+      "pts": 0
+    },
+    {
+      "name": "Comfortable",
+      "level": 1,
+      "pts": 10
+    },
+    {
+      "name": "Wealthy",
+      "level": 2,
+      "pts": 20
+    },
+    {
+      "name": "Very Wealthy",
+      "level": 3,
+      "pts": 30
+    },
+    {
+      "name": "Filthy Rich",
+      "level": 4,
+      "pts": 50
+    }
+  ],
+  "languageLevels": [
+    {
+      "name": "None",
+      "pts": 0
+    },
+    {
+      "name": "Broken",
+      "pts": 2
+    },
+    {
+      "name": "Accented",
+      "pts": 3
+    },
+    {
+      "name": "Native",
+      "pts": 5
+    }
+  ],
+  "lifeEvents": [
+    {
+      "roll": 0,
+      "effect": "Gain the Blessed, Patron God or Divine Favor trait, along the Pious (Prayer) quirk. The player can automatically join any Pawn of God way."
+    },
+    {
+      "roll": 1,
+      "effect": "The character joins or finances a finding party which returns with immense wealth. He can spend 20 points in Wealth, Reputation, Independent Income, Status, Contact and/or Ally; or spend all its earned wealth to join any Way of Surviving of its desire without rolling for Entering In nor Survival on the first three years."
+    },
+    {
+      "roll": 2,
+      "effect": "Gain the Destiny [15] trait."
+    },
+    {
+      "roll": 3,
+      "effect": "The character is contacted by a strange group. Roll 1d: On a 1,2 or 3: gain Dreaming, and can automatically join the Dreaming Way. On a 4, 5 or 6: can automatically join the Orbit Ritual Way."
+    },
+    {
+      "roll": 4,
+      "effect": "The character is assaulted by a beast, which he kills. He can take 7 points in various skills related to combat or gain a Reputation [7]."
+    },
+    {
+      "roll": 5,
+      "effect": "The character meets a man of far away lands. Roll for Fast-Talk or Merchant. On a Fast-Talk success, gain 1 point in any skill desired. On a Merchant success, the character sees a business opportunity and acts as an intermediary for the newcomer, gaining two Rewards from the Merchant Way. On a failure on any of these two, improve the skill used."
+    },
+    {
+      "roll": 6,
+      "effect": "Through a favor, friend, expedition to lost ruins or finding of an esoteric tome, you learn a Knowledge."
+    },
+    {
+      "roll": 7,
+      "effect": "The character joins or finances a finding party with great returns. He can spend 5 points in Wealth, Reputation, Independent Income, Status, Contact or Ally."
+    },
+    {
+      "roll": 8,
+      "effect": "The character has a romantic endeavor, and gains the Ally [5] advantage."
+    },
+    {
+      "roll": 9,
+      "effect": "The character spends a good night in a new town. Roll for Gambling or Carousing. If rolled for Gambling and successful, get a Weapon or Armor. If rolled for Carousing and successful, gain an Ally [5]. If the character fails either of these two rolls, get an Enemy [-5]."
+    },
+    {
+      "roll": 10,
+      "effect": "The character is forced to leave his Way of Surviving and join the Army’s Pawn for three years. After that, he is expelled, and is able to immediately return to his Way of Surviving, but loses one step. If he was already in the Army’s Pawn way, he gets a +5 to the next ladder roll."
+    },
+    {
+      "roll": 11,
+      "effect": "The character fights in a battle, voluntarily or not. Roll for any weapon skill or shield. If successful, gain 2 points in combat skills. If failed, roll on the Wounds and Scars table."
+    },
+    {
+      "roll": 12,
+      "effect": "The character reproduces! Roll for HT. If successful, he must take care of it by gaining the Dependent [-5] trait or get the Enemy [-5] trait. If the HT roll is negative, gain 5 points in negative mental disadvantages."
+    },
+    {
+      "roll": 13,
+      "effect": "The character is hunted down by a bandit, wounded in battle, mauled by a beast or injured during a journey. He must take a roll in the Wounds & Scars table."
+    },
+    {
+      "roll": 14,
+      "effect": "The character witnesses a horrific event. He must take a [-5] mental disadvantage related to his disgrace."
+    },
+    {
+      "roll": 15,
+      "effect": "The character participates in a traumatic event. He must take a [-10] mental disadvantage"
+    },
+    {
+      "roll": 16,
+      "effect": "You are wrongly (or not) accused of a crime. Roll 1d and multiply by 3 to know the number of years you will serve."
+    },
+    {
+      "roll": 17,
+      "effect": "The character is followed and attacked by a group of bandits. He must take a roll in the Wounds & Scars table with a +5 modifier."
+    },
+    {
+      "roll": 18,
+      "effect": "The character is mauled down by a beast. He must take a roll in the Wounds & Scars table with a +10 modifier."
+    },
+    {
+      "roll": 19,
+      "effect": "The character has been affected by the corruption of The Breach. He must take the corruption disadvantage."
+    },
+    {
+      "roll": 20,
+      "effect": "Gods, why! You have wronged the Gods! Gain the Divine Curse (Epilepsy) trait. If he already has it, gain the Unluckiness trait."
+    }
+  ],
+  "woundsScars": [
+    {
+      "range": "1-2",
+      "min": 1,
+      "max": 2,
+      "effect": "The character not only leaves without real harm, but can upgrade his appearance a level due to the scars obtained in combat."
+    },
+    {
+      "range": "3-4",
+      "min": 3,
+      "max": 4,
+      "effect": "The character heals surprisingly well or is only superficially harmed."
+    },
+    {
+      "range": "5-6",
+      "min": 5,
+      "max": 6,
+      "effect": "The character is barely hurt and heals well his wounds. Take a -3 physical or mental disadvantage or remove the equivalent points in basic characteristics."
+    },
+    {
+      "range": "7-10",
+      "min": 7,
+      "max": 10,
+      "effect": "The character suffers a considerable injury. Take a -5 physical or mental disadvantage or remove the equivalent points in basic characteristics."
+    },
+    {
+      "range": "10-11",
+      "min": 10,
+      "max": 11,
+      "effect": "The character is hurt on one of his perception organs (ears, eyes, nose, sensible skin) and loses a level in a perception characteristic."
+    },
+    {
+      "range": "12-13",
+      "min": 12,
+      "max": 13,
+      "effect": "The character suffers an important injury. Take a -7 physical disadvantage or remove the equivalent points in basic characteristics."
+    },
+    {
+      "range": "14-16",
+      "min": 14,
+      "max": 16,
+      "effect": "The character nears death for his afflictions. Take a -10 physical disadvantage or remove the equivalent points in basic characteristics."
+    },
+    {
+      "range": "17-18",
+      "min": 17,
+      "max": 18,
+      "effect": "The character is forever changed by his wounds. Take a -15 physical disadvantage or remove the equivalent points in basic characteristics."
+    },
+    {
+      "range": "19-20",
+      "min": 19,
+      "max": 20,
+      "effect": "The character is brutally mauled or suffers a horrible affliction. Take a -20 physical disadvantage or remove the equivalent points in basic characteristics."
+    }
+  ],
+  "curatedTraits": [
+    {
+      "name": "Combat Reflexes",
+      "pts": 15,
+      "cat": "Advantage",
+      "note": "+1 Active Defenses, +2 Fright Checks, never freeze in Partial Surprise."
+    },
+    {
+      "name": "High Pain Threshold",
+      "pts": 10,
+      "cat": "Advantage",
+      "note": "No Shock penalty, +3 HT vs knockdown/stunning/torture."
+    },
+    {
+      "name": "Fit",
+      "pts": 5,
+      "cat": "Advantage",
+      "note": "+1 HT rolls, recover FP at double rate."
+    },
+    {
+      "name": "Very Fit",
+      "pts": 15,
+      "cat": "Advantage",
+      "note": "+2 HT rolls, half FP loss, double FP recovery."
+    },
+    {
+      "name": "Fearlessness +1",
+      "pts": 2,
+      "cat": "Advantage",
+      "note": "+1 Will vs Fright Checks & Intimidation."
+    },
+    {
+      "name": "Hard to Kill +1",
+      "pts": 2,
+      "cat": "Advantage",
+      "note": "+1 HT to avoid death below -1×HP."
+    },
+    {
+      "name": "Acute Vision / Hearing +1",
+      "pts": 2,
+      "cat": "Advantage",
+      "note": "+1 Sense rolls for that sense."
+    },
+    {
+      "name": "Night Vision +2",
+      "pts": 2,
+      "cat": "Advantage",
+      "note": "Reduces darkness penalty by 2."
+    },
+    {
+      "name": "The Gift (Body of the Gods) +1",
+      "pts": 5,
+      "cat": "Esoteric",
+      "note": "+1 Knowledge skills & Draw Limit."
+    },
+    {
+      "name": "Onirism +1",
+      "pts": 5,
+      "cat": "Esoteric",
+      "note": "Deepens access to the Body of Dreams (levels 1–4)."
+    },
+    {
+      "name": "Ally (Companion)",
+      "pts": 5,
+      "cat": "Social",
+      "note": "Trusted comrade from your past."
+    },
+    {
+      "name": "Claim to Hospitality (Order)",
+      "pts": 5,
+      "cat": "Social",
+      "note": "Shelter & food among Order houses (10 pts for Hakkak)."
+    },
+    {
+      "name": "Reputation +1",
+      "pts": 5,
+      "cat": "Social",
+      "note": "+1 Reaction among those who know your name."
+    },
+    {
+      "name": "Vows of Itrax",
+      "pts": -20,
+      "cat": "Order Vow",
+      "note": "Always carry weapon; never leave a companion; obey orders in Gods' name."
+    },
+    {
+      "name": "Vows of Rakmond",
+      "pts": -17,
+      "cat": "Order Vow",
+      "note": "Never marry/family; never hide/destroy knowledge; never lie to a Pawn."
+    },
+    {
+      "name": "Vows of Runsdar",
+      "pts": -16,
+      "cat": "Order Vow",
+      "note": "Always help the sick & frail; never act against good deeds from vice."
+    },
+    {
+      "name": "Vows of Hakkak",
+      "pts": -15,
+      "cat": "Order Vow",
+      "note": "Never stop wandering (≤2 days per town, own only what fits on back)."
+    },
+    {
+      "name": "Disciplines of Faith (Order)",
+      "pts": -7,
+      "cat": "Order Vow",
+      "note": "Mandatory Pawn discipline (Rakmond/Itrax)."
+    },
+    {
+      "name": "Disciplines of Faith (Asceticism)",
+      "pts": -15,
+      "cat": "Order Vow",
+      "note": "Mandatory Pawn of Hakkak austerity."
+    },
+    {
+      "name": "Enemy (Rival / Hunter)",
+      "pts": -5,
+      "cat": "Disadvantage",
+      "note": "Someone from your past seeks your ruin."
+    },
+    {
+      "name": "Dependent",
+      "pts": -5,
+      "cat": "Disadvantage",
+      "note": "Child, kin, or ward you must protect."
+    },
+    {
+      "name": "Sense of Duty (Companions)",
+      "pts": -5,
+      "cat": "Disadvantage",
+      "note": "Cannot abandon companions in danger."
+    },
+    {
+      "name": "Code of Honor",
+      "pts": -5,
+      "cat": "Disadvantage",
+      "note": "Bound by martial, guild, or road code."
+    },
+    {
+      "name": "Bad Temper (SC 12)",
+      "pts": -10,
+      "cat": "Mental",
+      "note": "Must roll SC 12 or erupt under provocation."
+    },
+    {
+      "name": "Nightmares (SC 12)",
+      "pts": -5,
+      "cat": "Mental",
+      "note": "Haunted sleep from Hildarar's horrors."
+    },
+    {
+      "name": "Alcoholism / Addiction",
+      "pts": -10,
+      "cat": "Mental",
+      "note": "Dependence on drink or hashish."
+    },
+    {
+      "name": "Low Pain Threshold",
+      "pts": -10,
+      "cat": "Wound",
+      "note": "Double Shock penalty, -4 HT vs knockdown/stun."
+    },
+    {
+      "name": "Bad Sight / One Eye",
+      "pts": -15,
+      "cat": "Wound",
+      "note": "Severe scar to vision."
+    },
+    {
+      "name": "Lame (Limping)",
+      "pts": -10,
+      "cat": "Wound",
+      "note": "Old leg wound reduces mobility."
+    },
+    {
+      "name": "Chronic Pain / Illness",
+      "pts": -5,
+      "cat": "Illness",
+      "note": "Lingering fever or old injury flare-ups."
+    },
+    {
+      "name": "Corruption (The Breach)",
+      "pts": -10,
+      "cat": "Mental",
+      "note": "Touched by the Breach; +1 per level to Life Event rolls."
+    },
+    {
+      "name": "Pious (Elder Gods)",
+      "pts": -5,
+      "cat": "Disadvantage",
+      "note": "Playtest trait: strict observance of rites."
+    },
+    {
+      "name": "Tracte de Tavernes",
+      "pts": 2,
+      "cat": "Advantage",
+      "note": "Playtest trait: +1 social/Merchant in taverns & ports."
+    }
+  ],
+  "nativeRegions": [
+    "Sinazo-Floris (Low West — Soft)",
+    "Palus / Crucis / Sequor (Great River)",
+    "Anavis-Torea (Low West — Hard)",
+    "Mara / Southern Kingdoms",
+    "Isjavanar / Harha (Low East)",
+    "Glacatro / Glacpatrum (Mountain Tongue)",
+    "Northern Statue Enclave (Silver Tongue)",
+    "Far Mountains / Lake Blessing (Coarse Tongue)",
+    "Vallberg / Far North (Northern Substrate)"
+  ]
+}

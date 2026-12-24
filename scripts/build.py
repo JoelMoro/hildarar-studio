@@ -43,7 +43,7 @@ def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path],
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} — Hildarar Standalone (v0.11 Pre-Release)</title>
+  <title>{title} — Hildarar Standalone (v0.12 Pre-Release)</title>
   <style>
 {css}
   </style>
@@ -53,13 +53,13 @@ def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path],
   <header class="topbar">
     <div class="brand">
       <h1>{title}</h1>
-      <span class="subtitle">{subtitle} · Pre-Release v0.11 Standalone</span>
+      <span class="subtitle">{subtitle} · Pre-Release v0.12 Standalone</span>
     </div>
-    <span class="badge warn">Pre-Release v0.11 · Offline HTML</span>
+    <span class="badge warn">Pre-Release v0.12 · Offline HTML</span>
   </header>
   <main class="container" id="app-root"></main>
   <footer class="footer">
-    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.11 Pre-Release).</span>
+    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.12 Pre-Release).</span>
     <span>Works 100% offline from any folder or Drive download.</span>
   </footer>
   <script>
@@ -111,6 +111,7 @@ def main():
     tongues_v08 = load("tongues_v08.json")
     chronicle_timeline = load("chronicle_timeline.json")
     atlas_v1 = load("atlas_v1.json")
+    creator_v1 = load("creator_v1.json")
     wash_b64 = base64.b64encode((ROOT / "assets" / "hildarar_map_wash.webp").read_bytes()).decode("ascii")
     ink_b64 = base64.b64encode((ROOT / "assets" / "hildarar_map_ink.webp").read_bytes()).decode("ascii")
     wash_data_url = f"data:image/webp;base64,{wash_b64}"
@@ -126,11 +127,11 @@ def main():
     # 2. Build all 8 Self-Contained Single-File HTMLs
     build_standalone(
         slug="survivor-ledger",
-        title="Hildarar — Survivor Ledger & Dead Folk",
-        subtitle="TRPG 1.0.0 · Live Basket & .xlsx Bridge",
-        js_files=core_common + [ROOT / "src" / "tools" / "survivor-ledger.js"],
+        title="Hildarar — Survivor Ledger, Guided Creator & Dead Folk",
+        subtitle="TRPG 1.0.0 · 6-Step Lifepath Creator, Live Basket & .xlsx Bridge",
+        js_files=core_common + [ROOT / "src" / "core" / "creator.js", ROOT / "src" / "tools" / "survivor-creator.js", ROOT / "src" / "tools" / "survivor-ledger.js"],
         mount_fn="mountSurvivorLedger",
-        embedded_data={"meta": meta, "deadFolk": dead_folk},
+        embedded_data={"meta": meta, "deadFolk": dead_folk, "creatorV1": creator_v1, "tonguesV08": tongues_v08},
     )
 
     build_standalone(

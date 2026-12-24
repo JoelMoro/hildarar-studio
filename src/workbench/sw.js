@@ -1,4 +1,4 @@
-const CACHE = 'hildarar-studio-v0.11';
+const CACHE = 'hildarar-studio-v0.12';
 const ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,8 @@ const ASSETS = [
   './src/core/gift.js',
   './src/core/naval.js',
   './src/core/xlsx-bridge.js',
+  './src/core/creator.js',
+  './src/tools/survivor-creator.js',
   './src/tools/survivor-ledger.js',
   './src/tools/gift-tt-desk.js',
   './src/tools/naval-combat-v2.js',
@@ -34,6 +36,7 @@ const ASSETS = [
   './data/tongues_v08.json',
   './data/chronicle_timeline.json',
   './data/atlas_v1.json',
+  './data/creator_v1.json',
 ];
 
 self.addEventListener('install', (e) => {

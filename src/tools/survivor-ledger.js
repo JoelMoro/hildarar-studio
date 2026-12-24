@@ -1,4 +1,4 @@
-// Tool 1 (v0.10): Survivor Ledger, Vitality Thresholds, Encumbrance Table, Live Basket, .xlsx Bridge & Dead Folk
+// Tool 1 (v0.12): Survivor Ledger, Guided Lifepath Creator, Vitality Thresholds, Encumbrance, Live Basket, .xlsx Bridge & Dead Folk
 
 import { roll3d6, evaluate3d6 } from '../core/dice.js';
 import {
@@ -12,6 +12,7 @@ import {
   createBlankSurvivor,
   survivorToDeadFolkEntry,
 } from '../core/survivor.js';
+import { renderGuidedCreator } from './survivor-creator.js';
 
 function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,22 +44,29 @@ export function mountSurvivorLedger(root, host) {
           </div>
           <div class="row">
             <button class="${subTab === 'ledger' ? 'primary' : ''}" data-subtab="ledger">Living Survivors (${survivors.length})</button>
+            <button class="${subTab === 'creator' ? 'primary' : 'accent'}" data-subtab="creator">✦ Create Survivor (Lifepath)</button>
             <button class="${subTab === 'deadfolk' ? 'primary' : ''}" data-subtab="deadfolk">Dead Folk (${deadFolk.length})</button>
-            <button class="accent" id="btn-new-survivor">+ New Survivor</button>
-            <label class="btn" style="cursor:pointer;">
+            <button class="sm" id="btn-new-survivor">+ Quick Blank</button>
+            <label class="btn sm" style="cursor:pointer;">
               Import .xlsx / .json
               <input type="file" id="file-import" accept=".xlsx,.json" style="display:none;" />
             </label>
           </div>
         </div>
 
-        <div class="dropzone" id="surv-dropzone">
-          <strong>Drop an Archive Sheet</strong> — drag any Hildarar <code>.xlsx</code> sheet (<code>PLANTILLA_V2</code> or compact) or <code>.hildarar.json</code> here; parsed 100% offline in your browser.
-        </div>
+        ${subTab !== 'creator' ? `
+          <div class="dropzone" id="surv-dropzone">
+            <strong>Drop an Archive Sheet</strong> — drag any Hildarar <code>.xlsx</code> sheet (<code>PLANTILLA_V2</code> / Dec 2026 <code>PLANTILLA</code>) or <code>.hildarar.json</code> here; parsed 100% offline in your browser.
+          </div>
+        ` : ''}
 
-        ${lastRollBanner ? `<div class="alert ok">${lastRollBanner}</div>` : ''}
+        ${lastRollBanner && subTab === 'ledger' ? `<div class="alert ok">${lastRollBanner}</div>` : ''}
 
-        ${subTab === 'deadfolk' ? renderDeadFolk(deadFolk) : renderLedger(survivors, active, recentRolls)}
+        ${subTab === 'creator'
+          ? `<div id="creator-mount-slot"></div>`
+          : subTab === 'deadfolk'
+            ? renderDeadFolk(deadFolk)
+            : renderLedger(survivors, active, recentRolls)}
       </div>
     `;
 
@@ -329,6 +337,28 @@ export function mountSurvivorLedger(root, host) {
               </div>
             </div>
           </div>
+
+          ${(active.traits?.length || active.lifepath?.length) ? `
+            <div class="grid-2">
+              <div class="card card-hakkak stack">
+                <div class="card-header"><h3>Traits, Heritage &amp; Order Vows</h3><span class="badge">${active.traits?.length || 0}</span></div>
+                <div class="row" style="gap:0.35rem;">
+                  ${(active.traits || []).map((t) => `<span class="badge ${t.pts < 0 ? 'danger' : t.pts > 0 ? 'ok' : ''}">${esc(t.name)} [${t.pts >= 0 ? '+' : ''}${t.pts}]</span>`).join('') || '<span class="muted">None recorded.</span>'}
+                </div>
+              </div>
+              <div class="card card-runsdar stack">
+                <div class="card-header"><h3>Lifepath Chronicle</h3><span class="badge">${active.lifepath?.length || 0} Terms</span></div>
+                <div class="stack" style="gap:0.4rem;">
+                  ${(active.lifepath || []).map((lp) => `
+                    <div class="inline-panel" style="padding:0.48rem 0.65rem; font-size:0.82rem;">
+                      <div class="row space-between"><strong>${esc(lp.age)} · ${esc(lp.way)}</strong><span class="badge ${lp.surv === 'Survived' ? 'ok' : 'danger'}">${esc(lp.rank || lp.surv)}</span></div>
+                      <div class="muted" style="margin-top:0.2rem;">${esc(lp.description)}</div>
+                    </div>
+                  `).join('') || '<span class="muted">No 3-year terms recorded.</span>'}
+                </div>
+              </div>
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
@@ -338,6 +368,20 @@ export function mountSurvivorLedger(root, host) {
     root.querySelectorAll('[data-subtab]').forEach((btn) => {
       btn.addEventListener('click', () => { subTab = btn.dataset.subtab; render(); });
     });
+
+    if (subTab === 'creator') {
+      const slot = root.querySelector('#creator-mount-slot');
+      if (slot) {
+        renderGuidedCreator(slot, host, {
+          onComplete: (newSurv) => {
+            activeId = newSurv.id;
+            subTab = 'ledger';
+            render();
+          },
+        });
+      }
+      return;
+    }
 
     const dz = root.querySelector('#surv-dropzone');
     const fileInput = root.querySelector('#file-import');

@@ -29,6 +29,7 @@ const GOD_DARK_THEME = {
   runsdar: { bg: 'radial-gradient(circle at 50% 30%, #1c4430 0%, #11261d 100%)', border: '#4db87e', accent: '#9ae6bc' },
   hakkak: { bg: 'radial-gradient(circle at 50% 30%, #44351c 0%, #211c16 100%)', border: '#d4ac63', accent: '#f3d99d' },
   drorn: { bg: 'radial-gradient(circle at 50% 30%, #342354 0%, #1a152e 100%)', border: '#a386e8', accent: '#d2c0fa' },
+  drornrukja: { bg: 'radial-gradient(circle at 50% 30%, #342354 0%, #1a152e 100%)', border: '#a386e8', accent: '#d2c0fa' },
 };
 
 export function mountSacredDecks(root, host) {

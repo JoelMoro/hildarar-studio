@@ -51,7 +51,16 @@ def test_data_spine():
     assert len(atlas["routes"]) >= 8
     assert (ROOT / "assets" / "hildarar_map.jpg").exists()
 
-    print("[PASS] All 10 canonical JSON datasets & base map validated.")
+    creator = load("creator_v1.json")
+    assert len(creator["skills"]) >= 130
+    assert len(creator["races"]) == 4
+    assert len(creator["backgrounds"]) == 17
+    assert len(creator["waysSpecs"]) == 48
+    assert len(creator["wayDetails"]) == 17
+    assert len(creator["lifeEvents"]) == 21
+    assert len(creator["woundsScars"]) == 9
+
+    print("[PASS] All 11 canonical JSON datasets & base map validated.")
 
 
 def test_build_outputs():
