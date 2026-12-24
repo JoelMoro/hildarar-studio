@@ -1,10 +1,24 @@
-const CACHE = 'hildarar-studio-v2';
+const CACHE = 'hildarar-studio-v1.1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './src/ui/theme.css',
+  './src/ui/host.js',
   './src/workbench/app.js',
+  './src/core/dice.js',
+  './src/core/survivor.js',
+  './src/core/gift.js',
+  './src/core/naval.js',
+  './src/core/xlsx-bridge.js',
+  './src/tools/survivor-ledger.js',
+  './src/tools/gift-tt-desk.js',
+  './src/tools/naval-combat-v2.js',
+  './src/tools/equipment-workshop.js',
+  './src/tools/combat-maneuvers.js',
+  './src/tools/sacred-decks.js',
+  './src/tools/name-forge.js',
+  './src/tools/chronicle-timeline.js',
   './data/meta.json',
   './data/ships_v2.json',
   './data/gift_rules.json',
@@ -21,7 +35,11 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (e) => {

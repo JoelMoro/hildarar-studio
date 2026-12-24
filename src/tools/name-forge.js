@@ -1,4 +1,4 @@
-// Tool 7: Tongues & Name Forge 2.0 (Upgrades hildarar_name_forge_1126.html + Tongues Guideline v0.8)
+// Tool 7 (v1.1): Tongues & Name Forge 2.0 (with 1-Click Copy & Silver Tongue Checker)
 
 function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,7 +33,7 @@ export function mountNameForge(root, host) {
       if (state.culture === 'silver') {
         full = given;
       } else if (state.culture === 'coarse') {
-        full = `A soul ${sur} (internal name: ${given})`;
+        full = `A soul ${sur} (internal: ${given})`;
       } else if (state.culture === 'low_east') {
         full = `${given}${sur.startsWith('-') ? sur : ' ' + sur}`;
       } else {
@@ -45,7 +45,6 @@ export function mountNameForge(root, host) {
   }
 
   function softenToSilver(word) {
-    // Silver Tongue rule: zero stops (p/b->v, t/d->l, k/g/q->h, c/x/z->s)
     return word
       .replace(/[pb]/gi, 'v')
       .replace(/[td]/gi, 'l')
@@ -66,7 +65,7 @@ export function mountNameForge(root, host) {
           <div class="card-header">
             <div>
               <h2>The Name Forge of Hildarar (Tongues v0.8)</h2>
-              <div class="muted">Names drawn through the chain of tongues, from harsh Old roots to the worn speech of the South.</div>
+              <div class="muted">Click any forged name to copy it straight to your clipboard.</div>
             </div>
             <div class="row">
               <select id="nf-culture">
@@ -84,17 +83,19 @@ export function mountNameForge(root, host) {
           <div class="alert">${esc(c.note)}</div>
 
           <div class="grid-2">
-            ${state.generated.map((item) => `
-              <div class="card" style="background:var(--bg-parchment);">
-                <h3 style="margin-bottom:0.2rem;">${esc(item.full)}</h3>
-                <div class="muted">Occupation: <strong>${esc(item.occ)}</strong> · Local Place: <strong>${esc(item.place)}</strong></div>
+            ${state.generated.map((item, idx) => `
+              <div class="card" style="background:var(--bg-parchment); cursor:pointer;" data-copy-name="${idx}" title="Click to copy">
+                <div class="row space-between">
+                  <h3 style="margin:0;">${esc(item.full)}</h3>
+                  <span class="badge">Copy</span>
+                </div>
+                <div class="muted" style="margin-top:0.25rem;">Occupation: <strong>${esc(item.occ)}</strong> · Local Place: <strong>${esc(item.place)}</strong></div>
               </div>
             `).join('')}
           </div>
         </div>
 
         <div class="grid-2">
-          <!-- SILVER TONGUE ZERO-STOP CHECKER -->
           <div class="card card-rakmond stack">
             <h3>Silver Tongue Zero-Stop Checker (Statues)</h3>
             <div class="muted">Statues forbid all stop consonants (<code>p, t, k, b, d, g</code>). Test any word or loanword:</div>
@@ -105,23 +106,24 @@ export function mountNameForge(root, host) {
             <div class="alert">Softened Loanword: <strong style="font-family:var(--serif); font-size:1.05rem;">${esc(softened)}</strong></div>
           </div>
 
-          <!-- SOUND-CHANGE COMPARISON TABLE -->
           <div class="card card-itrax stack">
             <h3>Canonical Sound-Change Chain</h3>
-            <table>
-              <thead><tr><th>Old</th><th>Mountain ◆</th><th>Low West ◆</th><th>Low East ◆</th><th>Coarse ◆</th></tr></thead>
-              <tbody>
-                ${data.comparison.map((r) => `
-                  <tr>
-                    <td><strong>${esc(r.old)}</strong></td>
-                    <td>${esc(r.mountain)}</td>
-                    <td>${esc(r.lowWest)}</td>
-                    <td>${esc(r.lowEast)}</td>
-                    <td class="mono">${esc(r.coarse)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Old</th><th>Mountain ◆</th><th>Low West ◆</th><th>Low East ◆</th><th>Coarse ◆</th></tr></thead>
+                <tbody>
+                  ${data.comparison.map((r) => `
+                    <tr>
+                      <td><strong>${esc(r.old)}</strong></td>
+                      <td>${esc(r.mountain)}</td>
+                      <td>${esc(r.lowWest)}</td>
+                      <td>${esc(r.lowEast)}</td>
+                      <td class="mono">${esc(r.coarse)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -131,6 +133,14 @@ export function mountNameForge(root, host) {
     root.querySelector('#nf-gender')?.addEventListener('change', (e) => { state.gender = e.target.value; generateBatch(6); render(); });
     root.querySelector('#btn-forge')?.addEventListener('click', () => { generateBatch(6); render(); });
     root.querySelector('#nf-silver')?.addEventListener('input', (e) => { state.silverInput = e.target.value; render(); });
+    root.querySelectorAll('[data-copy-name]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const item = state.generated[Number(el.dataset.copyName)];
+        if (!item) return;
+        navigator.clipboard?.writeText(item.full).catch(() => {});
+        host.toast(`Copied <strong>${esc(item.full)}</strong>`, 'ok');
+      });
+    });
   }
 
   render();

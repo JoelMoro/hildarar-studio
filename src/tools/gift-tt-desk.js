@@ -1,4 +1,4 @@
-// Tool 2: The Gift (Body of the Gods) Calculator & Live Tale Teller 3d6 Resolution Desk
+// Tool 2 (v1.1): The Gift (Body of the Gods) Calculator & Live Tale Teller 3d6 Resolution Desk
 
 import {
   roll3d6,
@@ -16,8 +16,9 @@ function esc(str) {
 
 export function mountGiftTTDesk(root, host) {
   const giftData = host.data.giftRules || {};
+  const initSurv = host.loadSurvivors()[0] || null;
   const state = {
-    // The Gift
+    eruditeId: initSurv?.id || '',
     knowledge: 'Water',
     verb: 'bring',
     baseSkill: 12,
@@ -31,11 +32,10 @@ export function mountGiftTTDesk(root, host) {
     volumeM3: 0.25,
     forceMult: 16,
     depthSd: 3,
-    currentFP: 10,
-    maxFP: 10,
+    currentFP: initSurv?.attributes?.currentFP ?? 10,
+    maxFP: initSurv?.attributes?.FP ?? 10,
     isFireIgnition: false,
     giftRollResult: '',
-    // Smelling the Exchange
     smellSkill: 12,
     smellSame: true,
     smellDist: 10,
@@ -43,7 +43,6 @@ export function mountGiftTTDesk(root, host) {
     smellHotspot: 0,
     smellSearching: false,
     smellFp: 2,
-    // TT Desk
     ttSkill: 12,
     ttResult: '',
     qcSkillA: 12,
@@ -52,8 +51,8 @@ export function mountGiftTTDesk(root, host) {
     reactMod: 0,
     reactResult: '',
     aidingMos: 4,
-    frightTargetId: host.loadSurvivors()[0]?.id || '',
-    frightWill: 11,
+    frightTargetId: initSurv?.id || '',
+    frightWill: initSurv?.attributes?.Will ?? 11,
     frightMod: 0,
     frightResult: null,
   };
@@ -71,41 +70,51 @@ export function mountGiftTTDesk(root, host) {
     });
     const survivors = host.loadSurvivors();
     const aidBonus = asymmetricAidingBonus(state.aidingMos);
+    const drawPct = Math.min(100, Math.round((calc.rawFp / Math.max(0.1, calc.drawLimit)) * 100));
 
     root.innerHTML = `
       <div class="grid-2">
         <!-- LEFT: THE GIFT (BODY OF THE GODS) -->
         <div class="stack">
-          <div class="card card-rakmond">
+          <div class="card card-rakmond stack">
             <div class="card-header">
               <div>
                 <h2>The Gift — Body of the Gods</h2>
                 <div class="muted">5-Question FP Formula, Precision Ladder, Draw Limit &amp; Exhaustion (Gift v3.1)</div>
               </div>
-              <span class="badge">Eff ${calc.effectiveSkill} · Limit ${calc.drawLimit} FP</span>
+              <span class="badge ${calc.exceedsDrawLimit ? 'danger' : 'ok'}">Eff ${calc.effectiveSkill} · Limit ${calc.drawLimit} FP</span>
             </div>
 
-            <div class="grid-3" style="margin-bottom:0.65rem;">
+            <div class="row space-between">
+              <label class="row" style="font-size:0.82rem;"><strong>Link Erudite:</strong>
+                <select id="g-erudite">
+                  <option value="">— Standalone —</option>
+                  ${survivors.map((s) => `<option value="${s.id}" ${state.eruditeId === s.id ? 'selected' : ''}>${esc(s.identity.name)} (FP ${s.attributes.currentFP}/${s.attributes.FP})</option>`).join('')}
+                </select>
+              </label>
+              <label class="row" style="font-size:0.82rem;">
+                <input type="checkbox" id="g-spark" ${state.isFireIgnition ? 'checked' : ''} /> Flat 1 FP Fire Spark
+              </label>
+            </div>
+
+            <div class="grid-3">
               <label class="field">Knowledge
                 <select id="g-knowledge">${['Water', 'Wind', 'Stone', 'Fire'].map((k) => `<option ${state.knowledge === k ? 'selected' : ''}>${k}</option>`).join('')}</select>
               </label>
               <label class="field">Verb
                 <select id="g-verb">
                   <option value="bring" ${state.verb === 'bring' ? 'selected' : ''}>To Bring</option>
-                  <option value="return" ${state.verb === 'return' ? 'selected' : ''}>To Return (loose only)</option>
+                  <option value="return" ${state.verb === 'return' ? 'selected' : ''}>To Return (loose)</option>
                 </select>
               </label>
               <label class="field">Precision Ladder
                 <select id="g-prec">
-                  ${(giftData.precisionLadder || [
-                    { label: 'Crude (+2)', mod: 2 }, { label: 'Rough (+1)', mod: 1 }, { label: 'Directed (0)', mod: 0 },
-                    { label: 'Fine (-1)', mod: -1 }, { label: 'Exact (-2)', mod: -2 }, { label: 'Masterful (-3)', mod: -3 }, { label: 'Unreasonable (-4)', mod: -4 }
-                  ]).map((p) => `<option value="${p.mod}" ${state.precisionMod === p.mod ? 'selected' : ''}>${esc(p.label)} (${p.mod >= 0 ? '+' : ''}${p.mod})</option>`).join('')}
+                  ${(giftData.precisionLadder || []).map((p) => `<option value="${p.mod}" ${state.precisionMod === p.mod ? 'selected' : ''}>${esc(p.label)} (${p.mod >= 0 ? '+' : ''}${p.mod})</option>`).join('')}
                 </select>
               </label>
             </div>
 
-            <div class="row" style="margin-bottom:0.65rem;">
+            <div class="row">
               <label class="field">Base Skill<input id="g-skill" type="number" value="${state.baseSkill}" /></label>
               <label class="field">The Gift<input id="g-trait" type="number" value="${state.giftLevel}" /></label>
               <label class="field">Expertise<input id="g-exp" type="number" min="0" value="${state.knowledgeExpertise}" /></label>
@@ -113,7 +122,7 @@ export function mountGiftTTDesk(root, host) {
               <label class="field">Working #<input id="g-stack" type="number" min="1" value="${state.workingNumber}" /></label>
             </div>
 
-            <div class="grid-2" style="margin-bottom:0.65rem;">
+            <div class="grid-2">
               <label class="field">Matter
                 <select id="g-matter">
                   <option value="0.1" ${state.matterMult === 0.1 ? 'selected' : ''}>Gas / Air (×0.1)</option>
@@ -142,26 +151,32 @@ export function mountGiftTTDesk(root, host) {
               </div>
             </div>
 
-            <div class="row" style="margin-bottom:0.65rem;">
+            <div class="row">
               <label class="field">Current FP<input id="g-curfp" type="number" value="${state.currentFP}" /></label>
               <label class="field">Max FP<input id="g-maxfp" type="number" value="${state.maxFP}" /></label>
-              <label class="row" style="font-size:0.84rem; margin-top:0.9rem;">
-                <input type="checkbox" id="g-spark" ${state.isFireIgnition ? 'checked' : ''} /> Flat 1 FP Fire Ignition Spark
-              </label>
+              <div style="flex:1;">
+                <div class="row space-between" style="font-size:0.74rem; margin-bottom:0.2rem;">
+                  <span class="muted">Draw Limit Usage</span>
+                  <span class="mono"><strong>${calc.rawFp}</strong> / ${calc.drawLimit} FP</span>
+                </div>
+                <div class="meter-bar">
+                  <div class="meter-fill" style="width:${drawPct}%; background:${calc.exceedsDrawLimit ? 'var(--itrax)' : drawPct > 75 ? 'var(--hakkak)' : 'var(--rakmond)'};"></div>
+                </div>
+              </div>
             </div>
 
-            <div class="stat-grid" style="margin-bottom:0.65rem;">
+            <div class="stat-grid">
               <div class="stat-box"><div class="lbl">Effective Skill</div><div class="val">${calc.effectiveSkill}</div></div>
               <div class="stat-box"><div class="lbl">Draw Limit</div><div class="val">${calc.drawLimit}</div></div>
               <div class="stat-box"><div class="lbl">Raw FP</div><div class="val">${calc.rawFp}</div></div>
               <div class="stat-box"><div class="lbl">FP Cost</div><div class="val">${calc.fpCost} <span style="font-size:0.7rem;">(fail ${calc.failFpCost})</span></div></div>
             </div>
 
-            <div class="stack" style="margin-bottom:0.65rem;">
+            <div class="stack">
               <div class="alert">${esc(calc.effectSummary)} <span class="muted">(Range ${calc.rangePenalty}, Stacking ${calc.stackingPenalty})</span></div>
-              ${calc.exceedsDrawLimit ? `<div class="alert danger"><strong>EXCEEDS DRAW LIMIT!</strong> Raw FP (${calc.rawFp}) exceeds your Draw Limit (${calc.drawLimit}). Reduce Volume/Force or raise Skill/Expertise.</div>` : ''}
-              ${calc.tellTriggered ? `<div class="alert warn"><strong>Physical Tell:</strong> Spending &gt;1/3 FP (or dropping below 2/3 FP) triggers nosebleed, shaking, sweat, or bloodshot eyes.</div>` : ''}
-              ${calc.brainHemorrhageRisk ? `<div class="alert danger"><strong>BRAIN HEMORRHAGE RISK!</strong> Dropping to ${calc.fpAfterSuccess} FP costs ${calc.negativeDeficit} HP and requires <code>HT - ${calc.negativeDeficit}</code> or suffer -3 DX/IQ for 1d days (Crit Fail = HT - MoF or instant death).</div>` : ''}
+              ${calc.exceedsDrawLimit ? `<div class="alert danger"><strong>EXCEEDS DRAW LIMIT!</strong> Raw FP (${calc.rawFp}) exceeds Draw Limit (${calc.drawLimit}).</div>` : ''}
+              ${calc.tellTriggered ? `<div class="alert warn"><strong>Physical Tell:</strong> Spending &gt;1/3 FP triggers nosebleed, shaking, sweat, or bloodshot eyes.</div>` : ''}
+              ${calc.brainHemorrhageRisk ? `<div class="alert danger"><strong>BRAIN HEMORRHAGE RISK!</strong> Dropping to ${calc.fpAfterSuccess} FP costs ${calc.negativeDeficit} HP &amp; requires <code>HT - ${calc.negativeDeficit}</code>.</div>` : ''}
             </div>
 
             <div class="row space-between">
@@ -170,17 +185,17 @@ export function mountGiftTTDesk(root, host) {
             </div>
           </div>
 
-          <div class="card card-hakkak">
+          <div class="card card-hakkak stack">
             <div class="card-header"><h3>Canonical Anchors &amp; Smelling the Exchange</h3></div>
-            <div class="row" style="margin-bottom:0.65rem;">
+            <div class="row">
               ${(giftData.anchors || []).map((anc, i) => `<button class="sm" data-anchor="${i}" title="${esc(anc.note)}">${esc(anc.name)} (${anc.fp} FP)</button>`).join('')}
             </div>
             <div class="row" style="border-top:1px solid var(--border); padding-top:0.55rem;">
               <strong style="font-size:0.84rem;">Smelling the Exchange:</strong>
-              <label class="field">Skill<input id="sm-skill" type="number" value="${state.smellSkill}" style="width:60px;" /></label>
-              <label class="field">Dist (sd)<input id="sm-dist" type="number" value="${state.smellDist}" style="width:60px;" /></label>
-              <label class="field">Hrs Ago<input id="sm-hrs" type="number" value="${state.smellHours}" style="width:54px;" /></label>
-              <label class="field">FP<input id="sm-fp" type="number" value="${state.smellFp}" style="width:54px;" /></label>
+              <label class="field">Skill<input id="sm-skill" type="number" value="${state.smellSkill}" style="width:58px;" /></label>
+              <label class="field">Dist (sd)<input id="sm-dist" type="number" value="${state.smellDist}" style="width:58px;" /></label>
+              <label class="field">Hrs<input id="sm-hrs" type="number" value="${state.smellHours}" style="width:52px;" /></label>
+              <label class="field">FP<input id="sm-fp" type="number" value="${state.smellFp}" style="width:52px;" /></label>
               <span class="badge ok">Target: ${smell.target}</span>
             </div>
           </div>
@@ -188,67 +203,60 @@ export function mountGiftTTDesk(root, host) {
 
         <!-- RIGHT: LIVE TALE TELLER 3d6 DESK -->
         <div class="stack">
-          <div class="card card-itrax">
+          <div class="card card-itrax stack">
             <div class="card-header">
               <h2>Tale Teller 3d6 Resolution Desk</h2>
               <span class="badge">TRPG 1.0.0</span>
             </div>
 
-            <div class="stack">
-              <!-- Skill Roll -->
-              <div class="row space-between" style="padding-bottom:0.55rem; border-bottom:1px solid var(--border);">
-                <div class="row">
-                  <label class="field">Effective Skill<input id="tt-skill" type="number" value="${state.ttSkill}" /></label>
-                  <button class="primary" id="btn-tt-roll" style="margin-top:0.9rem;">Roll 3d6</button>
-                </div>
-                <div>${state.ttResult || '<span class="muted">Crits: 3–4 (5 at 15+, 6 at 16+)</span>'}</div>
+            <div class="row space-between" style="padding-bottom:0.55rem; border-bottom:1px solid var(--border);">
+              <div class="row">
+                <label class="field">Effective Skill<input id="tt-skill" type="number" value="${state.ttSkill}" /></label>
+                <button class="primary" id="btn-tt-roll" style="margin-top:0.9rem;">Roll 3d6</button>
               </div>
+              <div>${state.ttResult || '<span class="muted">Crits: 3–4 (5 at 15+, 6 at 16+)</span>'}</div>
+            </div>
 
-              <!-- Quick Contest -->
-              <div class="row space-between" style="padding-bottom:0.55rem; border-bottom:1px solid var(--border);">
-                <div class="row">
-                  <label class="field">Actor A<input id="qc-a" type="number" value="${state.qcSkillA}" style="width:64px;" /></label>
-                  <label class="field">Actor B<input id="qc-b" type="number" value="${state.qcSkillB}" style="width:64px;" /></label>
-                  <button id="btn-qc-roll" style="margin-top:0.9rem;">Quick Contest</button>
-                </div>
-                <div>${state.qcResult || '<span class="muted">Compare Margins of Success</span>'}</div>
+            <div class="row space-between" style="padding-bottom:0.55rem; border-bottom:1px solid var(--border);">
+              <div class="row">
+                <label class="field">Actor A<input id="qc-a" type="number" value="${state.qcSkillA}" style="width:62px;" /></label>
+                <label class="field">Actor B<input id="qc-b" type="number" value="${state.qcSkillB}" style="width:62px;" /></label>
+                <button id="btn-qc-roll" style="margin-top:0.9rem;">Quick Contest</button>
               </div>
+              <div>${state.qcResult || '<span class="muted">Compare Margins of Success</span>'}</div>
+            </div>
 
-              <!-- Inverted Reaction Roll -->
-              <div class="row space-between" style="padding-bottom:0.55rem; border-bottom:1px solid var(--border);">
-                <div class="row">
-                  <label class="field">Reaction Mod<input id="react-mod" type="number" value="${state.reactMod}" style="width:64px;" /></label>
-                  <button id="btn-react-roll" style="margin-top:0.9rem;">Inverted Reaction (3d6)</button>
-                </div>
-                <div>${state.reactResult || '<span class="muted">3–4 Excellent · 16–18 Very Bad</span>'}</div>
+            <div class="row space-between" style="padding-bottom:0.55rem; border-bottom:1px solid var(--border);">
+              <div class="row">
+                <label class="field">Reaction Mod<input id="react-mod" type="number" value="${state.reactMod}" style="width:62px;" /></label>
+                <button id="btn-react-roll" style="margin-top:0.9rem;">Inverted Reaction (3d6)</button>
               </div>
+              <div>${state.reactResult || '<span class="muted">3–4 Excellent · 16–18 Very Bad</span>'}</div>
+            </div>
 
-              <!-- Asymmetric Aiding -->
-              <div class="row space-between">
-                <div class="row">
-                  <label class="field">Helper's MoS<input id="aid-mos" type="number" value="${state.aidingMos}" style="width:64px;" /></label>
-                  <span style="margin-top:0.9rem;">→ Modifier to Lead Actor: <span class="badge ${aidBonus > 0 ? 'ok' : aidBonus < 0 ? 'danger' : ''}">${aidBonus >= 0 ? '+' : ''}${aidBonus}</span></span>
-                </div>
-                <span class="muted">+8→+4 · +4→+2 · 0→0 · -2→-2 · -4→-4 · -8→-6</span>
+            <div class="row space-between">
+              <div class="row">
+                <label class="field">Helper's MoS<input id="aid-mos" type="number" value="${state.aidingMos}" style="width:62px;" /></label>
+                <span style="margin-top:0.9rem;">→ Lead Actor Mod: <span class="badge ${aidBonus > 0 ? 'ok' : aidBonus < 0 ? 'danger' : ''}">${aidBonus >= 0 ? '+' : ''}${aidBonus}</span></span>
               </div>
+              <span class="muted">+8→+4 · +4→+2 · 0→0 · -2→-2 · -4→-4 · -8→-6</span>
             </div>
           </div>
 
-          <!-- FRIGHT CHECK -> BASKET PIPELINE -->
-          <div class="card card-drorn">
+          <div class="card card-drorn stack">
             <div class="card-header">
               <h3>Fright Check (Rule of 14) → The Basket</h3>
               <span class="badge">Will Capped at 13</span>
             </div>
-            <div class="row" style="margin-bottom:0.65rem;">
+            <div class="row">
               <label class="field" style="flex:1;">Survivor (Optional)
                 <select id="fc-surv">
                   <option value="">— Standalone Roll —</option>
                   ${survivors.map((s) => `<option value="${s.id}" ${state.frightTargetId === s.id ? 'selected' : ''}>${esc(s.identity.name)} (Will ${s.attributes.Will}, Basket ${s.basket.points}/${s.attributes.Will * 5})</option>`).join('')}
                 </select>
               </label>
-              <label class="field">Will<input id="fc-will" type="number" value="${state.frightWill}" style="width:64px;" /></label>
-              <label class="field">Mod<input id="fc-mod" type="number" value="${state.frightMod}" style="width:64px;" /></label>
+              <label class="field">Will<input id="fc-will" type="number" value="${state.frightWill}" style="width:62px;" /></label>
+              <label class="field">Mod<input id="fc-mod" type="number" value="${state.frightMod}" style="width:62px;" /></label>
               <button class="danger" id="btn-fright-roll" style="margin-top:0.9rem;">Roll Fright Check</button>
             </div>
             ${state.frightResult ? `
@@ -257,11 +265,11 @@ export function mountGiftTTDesk(root, host) {
                 ${!state.frightResult.success && state.frightTargetId ? `
                   <div class="row" style="margin-top:0.45rem;">
                     <input id="fc-event-name" placeholder="Name this traumatic event..." style="flex:1;" />
-                    <button class="sm danger" id="btn-push-basket">Push +${state.frightResult.basketAdded} to Survivor's Basket</button>
+                    <button class="sm danger" id="btn-push-basket">Push +${state.frightResult.basketAdded} to Basket</button>
                   </div>
                 ` : ''}
               </div>
-            ` : '<div class="muted">Failures roll 3d6 + MoF directly into The Basket.</div>'}
+            ` : '<div class="muted">Failures add 3d6 + MoF directly into The Basket.</div>'}
           </div>
         </div>
       </div>
@@ -273,6 +281,16 @@ export function mountGiftTTDesk(root, host) {
   function bindEvents(calc, survivors) {
     const bindNum = (id, key) => root.querySelector(id)?.addEventListener('change', (e) => { state[key] = Number(e.target.value) || 0; render(); });
     const bindVal = (id, key) => root.querySelector(id)?.addEventListener('change', (e) => { state[key] = e.target.value; render(); });
+
+    root.querySelector('#g-erudite')?.addEventListener('change', (e) => {
+      state.eruditeId = e.target.value;
+      const s = survivors.find((x) => x.id === state.eruditeId);
+      if (s) {
+        state.currentFP = s.attributes.currentFP;
+        state.maxFP = s.attributes.FP;
+      }
+      render();
+    });
 
     bindVal('#g-knowledge', 'knowledge');
     bindVal('#g-verb', 'verb');
@@ -335,8 +353,15 @@ export function mountGiftTTDesk(root, host) {
       const ev = evaluate3d6(calc.effectiveSkill, r.total);
       const spent = ev.outcome === 'crit_failure' || ev.success ? calc.fpCost : calc.failFpCost;
       state.currentFP -= spent;
-      state.giftRollResult = `[${r.dice.join('+')}] = ${r.total} → ${ev.label} (Spent ${spent} FP)`;
-      host.pushRollLog({ actor: 'Erudite', check: `The Gift (${state.knowledge} ${calc.effectiveSkill})`, total: r.total, outcome: `${ev.label}, -${spent} FP` });
+      if (state.eruditeId) {
+        const s = survivors.find((x) => x.id === state.eruditeId);
+        if (s) {
+          s.attributes.currentFP = state.currentFP;
+          host.upsertSurvivor(s);
+        }
+      }
+      state.giftRollResult = `[${r.dice.join('+')}] = ${r.total} → ${ev.label} (-${spent} FP)`;
+      host.toast(`The Gift (${state.knowledge}): ${r.total} → ${ev.label} (-${spent} FP)`, ev.success ? 'ok' : 'danger');
       render();
     });
 
@@ -344,7 +369,7 @@ export function mountGiftTTDesk(root, host) {
       const r = roll3d6();
       const ev = evaluate3d6(state.ttSkill, r.total);
       state.ttResult = `[${r.dice.join('+')}] = <strong>${r.total}</strong> → <span class="badge ${ev.success ? 'ok' : 'danger'}">${ev.label}</span>`;
-      host.pushRollLog({ actor: 'TT', check: `Skill ${state.ttSkill}`, total: r.total, outcome: ev.label });
+      host.toast(`3d6 vs ${state.ttSkill}: [${r.dice.join('+')}] = ${r.total} (${ev.label})`, ev.success ? 'ok' : 'danger');
       render();
     });
 
@@ -376,6 +401,7 @@ export function mountGiftTTDesk(root, host) {
       surv.basket.points = (surv.basket.points || 0) + state.frightResult.basketAdded;
       surv.basket.namedEvents.unshift({ title, points: state.frightResult.basketAdded, discharged: false });
       host.upsertSurvivor(surv);
+      host.toast(`Pushed +${state.frightResult.basketAdded} into ${esc(surv.identity.name)}'s Basket.`, 'danger');
       state.frightResult = { ...state.frightResult, summary: `Pushed +${state.frightResult.basketAdded} ("${title}") into ${surv.identity.name}'s Basket!`, success: true };
       render();
     });

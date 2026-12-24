@@ -1,4 +1,4 @@
-// HildararHost — Unified Storage & File Interchange Adapter
+// HildararHost — Unified Storage, File Interchange & Toast Notification Adapter
 // Works identically in the Unified GitHub Pages PWA AND in Standalone Single-File HTML builds.
 
 import { normalizeSurvivor, createBlankSurvivor } from '../core/survivor.js';
@@ -20,6 +20,25 @@ export function createHildararHost(embeddedData = {}) {
     }
   }
 
+  function toast(message, kind = 'info', durationMs = 3400) {
+    let shelf = document.getElementById('hildarar-toast-shelf');
+    if (!shelf) {
+      shelf = document.createElement('div');
+      shelf.id = 'hildarar-toast-shelf';
+      shelf.className = 'toast-shelf';
+      document.body.appendChild(shelf);
+    }
+    const el = document.createElement('div');
+    el.className = `toast ${kind}`;
+    el.innerHTML = message;
+    shelf.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s';
+      setTimeout(() => el.remove(), 260);
+    }, durationMs);
+  }
+
   function loadSurvivors() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.survivors);
@@ -28,7 +47,6 @@ export function createHildararHost(embeddedData = {}) {
         if (Array.isArray(arr) && arr.length) return arr.map(normalizeSurvivor);
       }
     } catch (_) {}
-    // Seed with one starter Survivor so the table is immediately playable
     const starter = createBlankSurvivor('Garrick of Palus');
     starter.identity.origin = 'Palus';
     starter.identity.background = 'River Caravan Guard';
@@ -107,6 +125,18 @@ export function createHildararHost(embeddedData = {}) {
     URL.revokeObjectURL(url);
   }
 
+  function exportText(filename, text, mime = 'text/markdown') {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
   async function importFile(file) {
     const lower = file.name.toLowerCase();
     if (lower.endsWith('.xlsx')) {
@@ -158,6 +188,7 @@ export function createHildararHost(embeddedData = {}) {
     data: embeddedData,
     keys: STORAGE_KEYS,
     on: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
+    toast,
     loadSurvivors,
     saveSurvivors,
     upsertSurvivor,
@@ -165,6 +196,7 @@ export function createHildararHost(embeddedData = {}) {
     loadDeadFolk,
     addLocalDeadFolk,
     exportJson,
+    exportText,
     importFile,
     loadState,
     saveState,

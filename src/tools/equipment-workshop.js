@@ -1,5 +1,4 @@
-// Tool 4: Unified Armour Builder (v1.0.0), Bag/Burden Workshop & Weapon Mods
-// Upgrades legacy hildarar-armour-builder (v0.7.3) & hildarar-bag-builder_deff to TRPG 1.0.0
+// Tool 4 (v1.1): Unified Armour Builder (v1.0.0), Bag/Burden Workshop & Weapon Mods
 
 import { calcEncumbrance, bpToCoins } from '../core/survivor.js';
 
@@ -12,10 +11,9 @@ export function mountEquipmentWorkshop(root, host) {
   const survivors = host.loadSurvivors();
 
   const state = {
-    subTab: 'armour', // 'armour' | 'bags' | 'weapons'
+    subTab: 'armour',
     st: survivors[0]?.attributes?.ST || 10,
     selectedSurvId: survivors[0]?.id || '',
-    // Per location: { outer: armorId, inner: armorId }
     loadout: {
       torso: { outer: 'light_mail', inner: 'padded' },
       head: { outer: 'hard_leather', inner: 'none' },
@@ -25,7 +23,6 @@ export function mountEquipmentWorkshop(root, host) {
       legs: { outer: 'med_leather', inner: 'none' },
       feet: { outer: 'med_leather', inner: 'none' },
     },
-    // Bag builder
     bagId: 'soldier_burden',
     bagItems: [
       { name: 'Waterskin', slots: 4, weightKg: 1.0 },
@@ -33,7 +30,6 @@ export function mountEquipmentWorkshop(root, host) {
       { name: 'Bandages & Blackroot', slots: 4, weightKg: 0.3 },
       { name: 'Lantern & Oil', slots: 16, weightKg: 1.2 },
     ],
-    // Weapon mods
     selectedMods: ['grip', 'handguard'],
   };
 
@@ -46,7 +42,6 @@ export function mountEquipmentWorkshop(root, host) {
       const pick = state.loadout[loc.id] || { outer: 'none', inner: 'none' };
       const outer = eq.armorTypes.find((a) => a.id === pick.outer) || eq.armorTypes[0];
       const inner = eq.armorTypes.find((a) => a.id === pick.inner) || eq.armorTypes[0];
-      const validLayer = inner.id === 'none' || (inner.flexible && inner.concealable);
       const wt = (outer.weightKg + inner.weightKg) * loc.mult;
       const cost = (outer.costBp + inner.costBp) * loc.mult;
       totalWeight += wt;
@@ -58,7 +53,6 @@ export function mountEquipmentWorkshop(root, host) {
         outer,
         inner,
         drTotal: outer.dr + inner.dr,
-        validLayer,
         wt: Number(wt.toFixed(2)),
         cost: Number(cost.toFixed(1)),
       };
@@ -94,7 +88,7 @@ export function mountEquipmentWorkshop(root, host) {
               </label>
               <label class="row" style="font-size:0.82rem;">ST <input id="eq-st" type="number" value="${state.st}" style="width:58px;" /></label>
               <span class="badge ${enc.level >= 3 ? 'danger' : enc.level >= 1 ? 'warn' : 'ok'}">${totalGearKg} kg · ${enc.name} (Dodge ${enc.dodgeMod})</span>
-              ${state.selectedSurvId ? `<button class="sm accent" id="btn-sync-weight">Sync Weight to Survivor</button>` : ''}
+              ${state.selectedSurvId ? `<button class="sm accent" id="btn-sync-weight">Sync Weight</button>` : ''}
             </div>
           </div>
         </div>
@@ -120,35 +114,46 @@ export function mountEquipmentWorkshop(root, host) {
           </div>
         </div>
 
+        <div class="stat-grid">
+          ${armour.rows.map((r) => `
+            <div class="stat-box">
+              <div class="lbl">${esc(r.loc.name.split(' ')[0])}</div>
+              <div class="val" style="color:${r.drTotal > 0 ? 'var(--ink)' : 'var(--ink-muted)'};">DR ${r.drTotal}</div>
+            </div>
+          `).join('')}
+        </div>
+
         <div class="row">
           ${armour.layeredPenalty ? `<span class="badge warn">Layered Armour: -1 DX</span>` : `<span class="badge ok">No Layering DX Penalty</span>`}
           ${armour.reactionPenalty < 0 ? `<span class="badge warn">Non-Combat Reaction: ${armour.reactionPenalty} (rigid torso/helm)</span>` : `<span class="badge ok">No Rigid Reaction Penalty</span>`}
         </div>
 
-        <table>
-          <thead><tr><th>Location</th><th>Mult</th><th>Outer Layer</th><th>Inner Layer (Flexible*)</th><th>Total DR</th><th>Wt (kg)</th><th>Cost (bp)</th></tr></thead>
-          <tbody>
-            ${armour.rows.map((r) => `
-              <tr>
-                <td><strong>${esc(r.loc.name)}</strong></td>
-                <td class="mono muted">${Math.round(r.loc.mult * 100)}%</td>
-                <td>
-                  <select data-arm-loc="${r.loc.id}" data-arm-slot="outer">
-                    ${eq.armorTypes.map((a) => `<option value="${a.id}" ${r.outer.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.drSplit || a.dr}, TL${a.tl})</option>`).join('')}
-                  </select>
-                </td>
-                <td>
-                  <select data-arm-loc="${r.loc.id}" data-arm-slot="inner">
-                    ${eq.armorTypes.filter((a) => a.flexible).map((a) => `<option value="${a.id}" ${r.inner.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.dr})</option>`).join('')}
-                  </select>
-                </td>
-                <td class="mono"><strong>DR ${r.drTotal}</strong></td>
-                <td class="mono">${r.wt}</td>
-                <td class="mono">${r.cost}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Location</th><th>Mult</th><th>Outer Layer</th><th>Inner Layer (Flexible*)</th><th>Total DR</th><th>Wt (kg)</th><th>Cost (bp)</th></tr></thead>
+            <tbody>
+              ${armour.rows.map((r) => `
+                <tr>
+                  <td><strong>${esc(r.loc.name)}</strong></td>
+                  <td class="mono muted">${Math.round(r.loc.mult * 100)}%</td>
+                  <td>
+                    <select data-arm-loc="${r.loc.id}" data-arm-slot="outer">
+                      ${eq.armorTypes.map((a) => `<option value="${a.id}" ${r.outer.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.drSplit || a.dr}, TL${a.tl})</option>`).join('')}
+                    </select>
+                  </td>
+                  <td>
+                    <select data-arm-loc="${r.loc.id}" data-arm-slot="inner">
+                      ${eq.armorTypes.filter((a) => a.flexible).map((a) => `<option value="${a.id}" ${r.inner.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.dr})</option>`).join('')}
+                    </select>
+                  </td>
+                  <td class="mono"><strong>DR ${r.drTotal}</strong></td>
+                  <td class="mono">${r.wt}</td>
+                  <td class="mono">${r.cost}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
       </div>
     `;
   }
@@ -174,7 +179,7 @@ export function mountEquipmentWorkshop(root, host) {
           </div>
           ${over ? `<div class="alert danger">Overstuffed by ${usedSlots - bag.capacity} slots! Choose a larger pack or drop gear.</div>` : ''}
 
-          <div class="row" style="margin-top:0.4rem;">
+          <div class="row">
             <input id="inp-item-name" placeholder="Item name (e.g. Rope, Torch, Tome)" style="flex:1;" />
             <select id="inp-item-slots">
               ${eq.burdenUnits.map((u) => `<option value="${u.slots}">${u.size} (${u.slots})</option>`).join('')}
@@ -183,30 +188,34 @@ export function mountEquipmentWorkshop(root, host) {
             <button class="sm primary" id="btn-add-item">+ Pack</button>
           </div>
 
-          <table>
-            <thead><tr><th>Packed Item</th><th>Slots</th><th>Wt (kg)</th><th></th></tr></thead>
-            <tbody>
-              ${state.bagItems.map((it, i) => `
-                <tr>
-                  <td>${esc(it.name)}</td>
-                  <td class="mono">${it.slots}</td>
-                  <td class="mono">${it.weightKg}</td>
-                  <td><button class="sm" data-del-item="${i}">✕</button></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Packed Item</th><th>Slots</th><th>Wt (kg)</th><th></th></tr></thead>
+              <tbody>
+                ${state.bagItems.map((it, i) => `
+                  <tr>
+                    <td>${esc(it.name)}</td>
+                    <td class="mono">${it.slots}</td>
+                    <td class="mono">${it.weightKg}</td>
+                    <td><button class="sm" data-del-item="${i}">✕</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
           <div class="muted">Contents weight: <strong>${bagItemsWeight.toFixed(2)} kg</strong> + Bag (${bag.weightKg} kg)</div>
         </div>
 
         <div class="card card-hakkak stack">
           <h3>Burden Slot Reference (4× per step)</h3>
-          <table>
-            <thead><tr><th>Size</th><th>Slots</th><th>Typical Hildarar Items</th></tr></thead>
-            <tbody>
-              ${eq.burdenUnits.map((u) => `<tr><td><strong>${esc(u.size)}</strong></td><td class="mono">${u.slots}</td><td class="muted">${esc(u.examples)}</td></tr>`).join('')}
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Size</th><th>Slots</th><th>Typical Hildarar Items</th></tr></thead>
+              <tbody>
+                ${eq.burdenUnits.map((u) => `<tr><td><strong>${esc(u.size)}</strong></td><td class="mono">${u.slots}</td><td class="muted">${esc(u.examples)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     `;
@@ -256,7 +265,7 @@ export function mountEquipmentWorkshop(root, host) {
       if (!s) return;
       s.gearWeightKg = totalGearKg;
       host.upsertSurvivor(s);
-      alert(`Updated ${s.identity.name}'s gear weight to ${totalGearKg} kg!`);
+      host.toast(`Synced ${totalGearKg} kg to <strong>${esc(s.identity.name)}</strong>.`, 'ok');
     });
 
     root.querySelectorAll('[data-arm-loc]').forEach((sel) => {
