@@ -1,15 +1,15 @@
 // Hildarar Studio — Unified Workbench PWA Shell (All 8 Integrated Modules)
 
-import { createHildararHost } from '../ui/host.js';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js';
-import { mountSacredDecks } from '../tools/sacred-decks.js';
-import { mountNameForge } from '../tools/name-forge.js';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js';
-import { mountWorldAtlas } from '../tools/world-atlas.js';
+import { createHildararHost } from '../ui/host.js?v=0.6.1';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.6.1';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.6.1';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.6.1';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.6.1';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.6.1';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.6.1';
+import { mountNameForge } from '../tools/name-forge.js?v=0.6.1';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.6.1';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.6.1';
 
 async function loadJson(path) {
   const res = await fetch(path);
