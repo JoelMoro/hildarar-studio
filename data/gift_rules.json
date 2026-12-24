@@ -1,51 +1,129 @@
 {
-  "version": "TRPG 1.0.0 / Gift Chapter v3.1",
+  "version": "TRPG 1.0.0 / Gift Chapter v3.1 (v0.17 Full Four-Bodies Desk)",
   "knowledges": ["Water", "Wind", "Stone", "Fire"],
   "precisionLadder": [
-    { "id": "crude", "label": "Crude (open space)", "mod": 2 },
-    { "id": "rough", "label": "Rough (rough shape)", "mod": 1 },
-    { "id": "directed", "label": "Directed (visible target)", "mod": 0 },
-    { "id": "fine", "label": "Fine (small / moving target)", "mod": -1 },
-    { "id": "exact", "label": "Exact (thread gap / carve)", "mod": -2 },
-    { "id": "masterful", "label": "Masterful (multitasking / unseen)", "mod": -3 },
-    { "id": "unreasonable", "label": "Unreasonable", "mod": -4 }
+    { "id": "crude", "label": "Crude (open space, no shape/target)", "mod": 2 },
+    { "id": "rough", "label": "Rough (chosen place, rough shape)", "mod": 1 },
+    { "id": "directed", "label": "Directed (visible target, considered)", "mod": 0 },
+    { "id": "fine", "label": "Fine (small/moving target or held shape)", "mod": -1 },
+    { "id": "exact", "label": "Exact (thread gap, carve, touch 1 of many)", "mod": -2 },
+    { "id": "masterful", "label": "Masterful (sustained multitasking / unseen)", "mod": -3 },
+    { "id": "unreasonable", "label": "Unreasonable (past the ladder)", "mod": -4 }
   ],
   "drawLimitRungs": [
-    { "minSkill": 0, "maxSkill": 3, "limit": 0.1, "label": "≤3" },
-    { "minSkill": 4, "maxSkill": 6, "limit": 0.5, "label": "4–6" },
-    { "minSkill": 7, "maxSkill": 9, "limit": 1, "label": "7–9" },
-    { "minSkill": 10, "maxSkill": 12, "limit": 3, "label": "10–12" },
-    { "minSkill": 13, "maxSkill": 15, "limit": 8, "label": "13–15" },
-    { "minSkill": 16, "maxSkill": 18, "limit": 20, "label": "16–18" },
-    { "minSkill": 19, "maxSkill": 21, "limit": 50, "label": "19–21" },
-    { "minSkill": 22, "maxSkill": 99, "limit": 100, "label": "22+" }
+    { "minSkill": 0, "maxSkill": 3, "limit": 0.1, "label": "≤3", "example": "Spark on ready fuel; 1 m³ drifting air" },
+    { "minSkill": 4, "maxSkill": 6, "limit": 0.5, "label": "4–6", "example": "Handful of dust; carved letter in stone" },
+    { "minSkill": 7, "maxSkill": 9, "limit": 1, "label": "7–9", "example": "Stone shard; candle held for a bell" },
+    { "minSkill": 10, "maxSkill": 12, "limit": 3, "label": "10–12", "example": "Wall of loose earth; small blast; room mist" },
+    { "minSkill": 13, "maxSkill": 15, "limit": 8, "label": "13–15", "example": "Gust across bowshot; field under dust" },
+    { "minSkill": 16, "maxSkill": 18, "limit": 20, "label": "16–18", "example": "Wall of stone; cellar drained of water" },
+    { "minSkill": 19, "maxSkill": 21, "limit": 50, "label": "19–21", "example": "Works of the Kingdom (rare in this age)" },
+    { "minSkill": 22, "maxSkill": 99, "limit": 100, "label": "22+", "example": "TT judgment; little is recorded" }
   ],
   "matterTypes": [
-    { "id": "gas", "label": "Gas / Air", "mult": 0.1, "residence": "2d beats" },
+    { "id": "gas", "label": "Gas / Air / Vapor (◆)", "mult": 0.1, "residence": "2d beats" },
     { "id": "water", "label": "Water / Liquid", "mult": 1, "residence": "8d beats" },
-    { "id": "loose_dirt", "label": "Loose Dirt / Mud / Sand", "mult": 1, "residence": "1d bells" },
-    { "id": "compacted_dirt", "label": "Compacted Dirt", "mult": 2, "residence": "1d bells" },
+    { "id": "loose_dirt", "label": "Loose Dirt / Mud / Sand / Gravel", "mult": 1, "residence": "1d bells" },
+    { "id": "compacted_dirt", "label": "Compacted Dirt / Forest Ground", "mult": 2, "residence": "1d bells" },
     { "id": "stone", "label": "Stone / Rock / Ore", "mult": 3, "residence": "1d bells" }
   ],
   "compositions": [
-    { "id": "common", "label": "Common", "mult": 1 },
-    { "id": "particular", "label": "Particular (flammable gas, smoke, poison, pure metal)", "mult": 10 }
+    { "id": "common", "label": "Common (plain air, water, dirt, rock)", "mult": 1 },
+    { "id": "particular", "label": "Particular: flammable gas, smoke, poison, metal (◆)", "mult": 10 }
   ],
   "forces": [
-    { "id": "drift", "label": "Drift (settles; all Returns & Fire gas)", "mult": 1, "effect": "Settles gently" },
-    { "id": "push", "label": "Push (shoves / bruises)", "mult": 4, "effect": "Shoves or bruises; air/water 4d kb/FP" },
-    { "id": "strike", "label": "Strike (lethal impact)", "mult": 16, "effect": "1d damage per full FP" },
-    { "id": "burst", "label": "Burst (shatters rigid matter)", "mult": 64, "effect": "Same dice, upgrades wound type / shatters" }
+    { "id": "drift", "label": "Drift (×1 — settles; all Returns & Fire gas)", "mult": 1, "effect": "Settles gently; cannot wound or move a man" },
+    { "id": "push", "label": "Push (×4 — shoves / bruises)", "mult": 4, "effect": "Shoves/unbalances/bruises; air/water 4d kb/FP" },
+    { "id": "strike", "label": "Strike (×16 — weapon force)", "mult": 16, "effect": "1d damage per full FP at Strike (air/water: 4d kb/FP)" },
+    { "id": "burst", "label": "Burst (×64 — shatters / upgrades wound)", "mult": 64, "effect": "Same dice as Strike; upgrades wound type (imp/ex) or shatters rigid matter" }
+  ],
+  "physicalTells": [
+    "1 — Nose bleeding.",
+    "2 — Blood vessels appear on the eyes.",
+    "3 — Face turns white as paper.",
+    "4 — Considerable shaking of hands.",
+    "5 — Profuse sweating of neck and head.",
+    "6 — Major stuttering, difficulty speaking."
+  ],
+  "broughtWalls": [
+    { "id": "loose_dirt", "label": "Loose dirt, sand, gravel", "dr": 2, "hp": 5, "residence": "1d bells", "note": "Slumps. Will not stand above 2 shields." },
+    { "id": "compacted_dirt", "label": "Compacted dirt", "dr": 4, "hp": 10, "residence": "1d bells", "note": "Holds a face if raised slowly." },
+    { "id": "stone", "label": "Stone, unbonded (rubble)", "dr": 8, "hp": 20, "residence": "1d bells", "note": "Unbonded rubble, not masonry (quarried stone is DR 15, HP 30)." },
+    { "id": "water", "label": "Water", "dr": 0, "hp": 0, "residence": "8d beats", "note": "Stops nothing; grants brief cover against arrows only." }
   ],
   "anchors": [
-    { "name": "Spark (Ignition)", "fp": 1, "minEff": 3, "note": "Flat 1 FP ignition working; counts as 2nd working for stacking." },
-    { "name": "Stone Shard (1d cr)", "fp": 1, "minEff": 7, "note": "Compact lethal stone projectile." },
-    { "name": "Small Gas Burst (1d ex)", "fp": 1, "minEff": 10, "note": "1 FP reactive gas + separate 1 FP spark." },
-    { "name": "Choking Smoke Corridor", "fp": 2, "minEff": 10, "note": "Obscures & chokes a hallway." },
-    { "name": "Air Slam (8d kb)", "fp": 2, "minEff": 10, "note": "Massive knockback gust." },
-    { "name": "Piercing Water Jet (1d imp)", "fp": 2, "minEff": 10, "note": "High-pressure focused jet." },
-    { "name": "Loose Earth Wall", "fp": 3, "minEff": 10, "note": "DR 2, HP 5 cover." },
-    { "name": "Stone Wall", "fp": 9, "minEff": 16, "note": "DR 8, HP 20 fortification." },
-    { "name": "Smash Pillar", "fp": 20, "minEff": 16, "note": "Structural demolition." }
+    { "name": "Spark on ready fuel", "tier": "low", "fp": 1, "minEff": 3, "note": "Flat 1 FP ignition working; counts as 2nd working for stacking.", "preset": { "isFireIgnition": true, "knowledge": "Fire", "verb": "bring", "matterMult": 0.1, "compositionMult": 10, "volumeM3": 0.05, "forceMult": 1, "precisionMod": 0 } },
+    { "name": "Gentle current (lifts paper)", "tier": "low", "fp": 1, "minEff": 3, "note": "Air 1 m³ at Drift; Fine to Masterful (-1 to -3).", "preset": { "isFireIgnition": false, "knowledge": "Wind", "verb": "bring", "matterMult": 0.1, "compositionMult": 1, "volumeM3": 1, "forceMult": 1, "precisionMod": -1 } },
+    { "name": "Deflect a fist mid-swing", "tier": "low", "fp": 1, "minEff": 3, "note": "Air 0.2 m³ at Push (0.08 → 1 FP floor), Fine (-1).", "preset": { "isFireIgnition": false, "knowledge": "Wind", "verb": "bring", "matterMult": 0.1, "compositionMult": 1, "volumeM3": 0.2, "forceMult": 4, "precisionMod": -1 } },
+    { "name": "Carve a face in rock", "tier": "low", "fp": 1, "minEff": 4, "note": "Stone 0.05 m³ at Drift (0.15 → 1 FP floor), Masterful (-3).", "preset": { "isFireIgnition": false, "knowledge": "Stone", "verb": "bring", "matterMult": 3, "compositionMult": 1, "volumeM3": 0.05, "forceMult": 1, "precisionMod": -3 } },
+    { "name": "Candle flame (sustained / bell)", "tier": "low", "fp": 1, "minEff": 7, "note": "Trace reactive gas kept alight, 1 FP / bell, Masterful (-3).", "preset": { "isFireIgnition": false, "knowledge": "Fire", "verb": "bring", "matterMult": 0.1, "compositionMult": 10, "volumeM3": 0.1, "forceMult": 1, "precisionMod": -3 } },
+    { "name": "Stone shard (1d cr)", "tier": "low", "fp": 1, "minEff": 7, "note": "Stone 0.02 m³ at Strike (0.96 → 1 FP, 1d cr), Fine (-1).", "preset": { "isFireIgnition": false, "knowledge": "Stone", "verb": "bring", "matterMult": 3, "compositionMult": 1, "volumeM3": 0.02, "forceMult": 16, "precisionMod": -1 } },
+
+    { "name": "Small gas release (1d ex)", "tier": "mid", "fp": 1, "minEff": 10, "note": "Reactive gas 1 m³ at Drift (1 FP) + separate 1 FP Spark.", "preset": { "isFireIgnition": false, "knowledge": "Fire", "verb": "bring", "matterMult": 0.1, "compositionMult": 10, "volumeM3": 1, "forceMult": 1, "precisionMod": 1 } },
+    { "name": "Choking smoke corridor", "tier": "mid", "fp": 2, "minEff": 10, "note": "Particular smoke 2 m³ at Drift (-2 Sight, HT-2 choking), Rough (+1).", "preset": { "isFireIgnition": false, "knowledge": "Wind", "verb": "bring", "matterMult": 0.1, "compositionMult": 10, "volumeM3": 2, "forceMult": 1, "precisionMod": 1 } },
+    { "name": "Fog at -2 over a road", "tier": "mid", "fp": 2, "minEff": 10, "note": "Vapor 12 m³ across 60 m³ at Drift (1.2 → 2 FP, -2 Sight), Crude (+2).", "preset": { "isFireIgnition": false, "knowledge": "Wind", "verb": "bring", "matterMult": 0.1, "compositionMult": 1, "volumeM3": 12, "forceMult": 1, "precisionMod": 2 } },
+    { "name": "Mud to the ankle (9 m²)", "tier": "mid", "fp": 2, "minEff": 10, "note": "Loose mud 1.8 m³ at Drift (Bad Footing +2 MP/hex), Rough (+1).", "preset": { "isFireIgnition": false, "knowledge": "Stone", "verb": "bring", "matterMult": 1, "compositionMult": 1, "volumeM3": 1.8, "forceMult": 1, "precisionMod": 1 } },
+    { "name": "Room filled with mist", "tier": "mid", "fp": 3, "minEff": 10, "note": "Vapor 30 m³ in 300 m³ at Drift (-1 Sight), Crude (+2).", "preset": { "isFireIgnition": false, "knowledge": "Wind", "verb": "bring", "matterMult": 0.1, "compositionMult": 1, "volumeM3": 30, "forceMult": 1, "precisionMod": 2 } },
+    { "name": "Slam of air (8d kb)", "tier": "mid", "fp": 2, "minEff": 10, "note": "Air 1 m³ at Strike (1.6 → 2 FP, 8d knockback), Directed (0).", "preset": { "isFireIgnition": false, "knowledge": "Wind", "verb": "bring", "matterMult": 0.1, "compositionMult": 1, "volumeM3": 1, "forceMult": 16, "precisionMod": 0 } },
+    { "name": "Piercing water jet (1d imp)", "tier": "mid", "fp": 2, "minEff": 10, "note": "Water 0.03 m³ at Burst (1.92 → 2 FP; Strike cost 0.48 → 1d imp), Fine (-1).", "preset": { "isFireIgnition": false, "knowledge": "Water", "verb": "bring", "matterMult": 1, "compositionMult": 1, "volumeM3": 0.03, "forceMult": 64, "precisionMod": -1 } },
+    { "name": "Wall of loose earth", "tier": "mid", "fp": 3, "minEff": 10, "note": "Loose earth 3 m³ at Drift (DR 2, HP 5 cover), Rough (+1).", "preset": { "isFireIgnition": false, "knowledge": "Stone", "verb": "bring", "matterMult": 1, "compositionMult": 1, "volumeM3": 3, "forceMult": 1, "precisionMod": 1 } },
+    { "name": "Return air (sealed room)", "tier": "mid", "fp": 3, "minEff": 10, "note": "Return 30 m³ of air at Drift (3 FP), Rough (+1).", "preset": { "isFireIgnition": false, "knowledge": "Wind", "verb": "return", "matterMult": 0.1, "compositionMult": 1, "volumeM3": 30, "forceMult": 1, "precisionMod": 1 } },
+
+    { "name": "Doubled-density blast (2d ex)", "tier": "high", "fp": 4, "minEff": 13, "note": "Reactive gas 2 m³ compressed in 1 m³ (2–4 FP, 2d ex), Fine (-1 to hold).", "preset": { "isFireIgnition": false, "knowledge": "Fire", "verb": "bring", "matterMult": 0.1, "compositionMult": 10, "volumeM3": 4, "forceMult": 1, "precisionMod": -1 } },
+    { "name": "Dust cloud over a field", "tier": "high", "fp": 5, "minEff": 13, "note": "Loose dust 5 m³ at Drift (obscures & chokes), Crude (+2).", "preset": { "isFireIgnition": false, "knowledge": "Stone", "verb": "bring", "matterMult": 1, "compositionMult": 1, "volumeM3": 5, "forceMult": 1, "precisionMod": 2 } },
+    { "name": "Gust fouls a bowshot", "tier": "high", "fp": 8, "minEff": 13, "note": "Air 20 m³ at Push (8 FP), Rough (+1).", "preset": { "isFireIgnition": false, "knowledge": "Wind", "verb": "bring", "matterMult": 0.1, "compositionMult": 1, "volumeM3": 20, "forceMult": 4, "precisionMod": 1 } },
+    { "name": "Wall of stone (DR 8, HP 20)", "tier": "high", "fp": 9, "minEff": 16, "note": "Unbonded stone 3 m³ at Drift (9 FP, reverts after 1d bells), Rough (+1).", "preset": { "isFireIgnition": false, "knowledge": "Stone", "verb": "bring", "matterMult": 3, "compositionMult": 1, "volumeM3": 3, "forceMult": 1, "precisionMod": 1 } },
+    { "name": "Cellar drained of water", "tier": "high", "fp": 20, "minEff": 16, "note": "Return 20 m³ of water at Drift (20 FP), Crude (+2).", "preset": { "isFireIgnition": false, "knowledge": "Water", "verb": "return", "matterMult": 1, "compositionMult": 1, "volumeM3": 20, "forceMult": 1, "precisionMod": 2 } },
+    { "name": "Pillar smashed by stone", "tier": "high", "fp": 20, "minEff": 16, "note": "Stone 0.1 m³ at Burst (19.2 → 20 FP; Strike cost 4.8 → 5d shatter), Directed (0).", "preset": { "isFireIgnition": false, "knowledge": "Stone", "verb": "bring", "matterMult": 3, "compositionMult": 1, "volumeM3": 0.1, "forceMult": 64, "precisionMod": 0 } }
+  ],
+  "absoluteLimits": [
+    "Never alters existing earth directly — only brings or returns matter.",
+    "Never returns bound matter (worked stone, metal, wood, ice, or living tissue).",
+    "Never brings matter inside solid matter or inside a living body.",
+    "Nothing is created or destroyed; brought matter reverts after its natural residence.",
+    "No pure energy (fire is reactive gas + ignition spark); no healing.",
+    "One Knowledge per action (may chain multiple workings in a turn with stacking penalties)."
+  ],
+  "onirismTiers": [
+    { "level": 1, "reqMos": 0, "summary": "Repeating dreamscapes; unlocks Hidden Lore (Body of Dreams); limited involuntary visits." },
+    { "level": 2, "reqMos": 2, "summary": "Voluntarily enter Body of Dreams (keep normal skills; fluid time; anxiety forces Will roll → fail rolls Dreaming − Will MoF)." },
+    { "level": 3, "reqMos": 3, "summary": "Enter others' dreams (hours visualizing; 2nd Dreaming roll −8 unknown to +8 close intimate; witness +0, minor edits +0, major edits heavy penalty)." },
+    { "level": 4, "reqMos": 4, "summary": "Astral Projection — walking unseen in distant waking lands." }
+  ],
+  "dreamLandingLocations": [
+    { "label": "Name only", "mod": -8 },
+    { "label": "Seen on horizon", "mod": -5 },
+    { "label": "Visited once", "mod": -2 },
+    { "label": "Visited 3+ times", "mod": 0 }
+  ],
+  "dreamLandingFolk": [
+    { "label": "Not seeking a specific soul (0)", "mod": 0 },
+    { "label": "Dream native (-6)", "mod": -6 },
+    { "label": "Living dreamer asleep there (-10)", "mod": -10 },
+    { "label": "Living dreamer searching for you (-8)", "mod": -8 },
+    { "label": "Living dreamer avoiding you (-12)", "mod": -12 }
+  ],
+  "orbitObjects": [
+    { "label": "Body part of deceased (+3)", "mod": 3 },
+    { "label": "Deeply personal heirloom (+1)", "mod": 1 },
+    { "label": "Related object (-1)", "mod": -1 },
+    { "label": "Briefly handled (-3)", "mod": -3 },
+    { "label": "Barely relevant (-5)", "mod": -5 }
+  ],
+  "corruptionPaths": [
+    { "level": 1, "cost": "[-10]", "general": "Gray nightmares, −1 Will/day; irreversible and hunted if exposed." },
+    { "level": 2, "cost": "[-15]", "flesh": "−8 Appearance, Odious Habits, +1 HT", "mind": "Phantom Voices, +2 Will (non-Corruption)", "other": ">1 bell rest (awake) risks auto Cross the Mark" },
+    { "level": 3, "cost": "[-25]", "flesh": "Bark/iron/glass skin (+1 ST, DR 2) + Enemy: Orders/Itrax [-15]", "mind": "Oracle, Non-Iconographic + Enemy: Orders/Itrax [-15]", "other": "The Gift +2, bypass VH cap + Enemy: Orders/Itrax [-15]" },
+    { "level": 4, "cost": "[-50]", "flesh": "Final playable stage: DR 3, Disturbing Voice (Lvl 5 = Beast/Lost)", "mind": "Absent-Mindedness, Unfazeable (except Breach) (Lvl 5 = Lost)", "other": "+4 Cross the Mark, The Gift 4 (Lvl 5 = Lost to Body)" }
+  ],
+  "frightModifiers": [
+    { "id": "touch", "label": "Threat touches you", "mod": -1 },
+    { "id": "isolated", "label": "Physically isolated", "mod": -1 },
+    { "id": "dark", "label": "Night / darkness", "mod": -1 },
+    { "id": "ash", "label": "First witness: Ashes of the Dead", "mod": -5 },
+    { "id": "far", "label": "Witnessed at 100+ sd", "mod": 1 },
+    { "id": "remote", "label": "Viewed remotely (Dreaming)", "mod": 3 },
+    { "id": "exp", "label": "Prior personal experience", "mod": 1 },
+    { "id": "report", "label": "Detailed report beforehand (+2)", "mod": 2 }
   ]
 }

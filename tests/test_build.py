@@ -23,6 +23,12 @@ def test_data_spine():
     gift = load("gift_rules.json")
     assert len(gift["precisionLadder"]) == 7
     assert len(gift["drawLimitRungs"]) == 8
+    assert len(gift["anchors"]) == 21
+    assert len(gift["physicalTells"]) == 6
+    assert len(gift["onirismTiers"]) == 4
+    assert len(gift["orbitObjects"]) == 5
+    assert len(gift["corruptionPaths"]) == 4
+    assert len(gift["frightModifiers"]) == 8
 
     eq = load("equipment_v1.json")
     assert len(eq["armorTypes"]) == 10

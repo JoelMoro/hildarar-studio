@@ -2,7 +2,7 @@
 
 > **Purpose:** Living checklist of canon ratifications, source verifications, creative decisions, and art/data assets that require **Joel & Pol's** input before we build **Wave 2** and **Wave 3** upgrades for each Folio.
 > **Rule:** Zero invention — every Studio update waits on this ledger wherever canon is silent, conflicting, or requires authorial approval.
-> **Last Updated:** `v0.16` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**.
+> **Last Updated:** `v0.17` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**.
 
 ---
 
@@ -14,7 +14,7 @@
 | **Folio II** | Chronicle & Eras | Audited | Shipped (`v0.15`) | 7 items |
 | **Folio III** | Tongues & Name Forge | Audited | Shipped (`v0.16`) | 6 items |
 | **Folio IV** | Survivors, Creator & Dead Folk | Audited (`v0.13`) | Shipped (`v0.13`) | 0 (check later) |
-| **Folio V** | The Gift & TT Desk | Pending audit | — | — |
+| **Folio V** | The Gift & TT Desk | Audited | Shipped (`v0.17`) | 4 items |
 | **Folio VI** | Naval Combat V2 Table | Pending audit | — | — |
 | **Folio VII** | Armour, Bags & Mods | Pending audit | — | — |
 | **Folio VIII** | Combat & Wounds Desk | Pending audit | — | — |
@@ -81,6 +81,22 @@
 
 ---
 
-## Folio IV – Folio IX *(Upcoming Audits)*
+## Folio V — The Gift & Tale Teller’s Desk
+
+*Wave 1 shipped in `v0.17` (fixed all 6 TRPG 1.0.0 mechanical bugs in `src/core/gift.js` & `gift-tt-desk.js`: `-ceil(dist/10)` range penalty, Strike-cost Burst dice, `< 0` Brain Hemorrhage, Hotspot/Hide-Smell/Distraction modifiers, all 21 canonical derived Anchors, `The Purger` + live Smell/Tell/Hemorrhage rolls; plus Obscurement/Footing/Brought Walls, Cross the Mark, Body of Dreams Onirism 1–4, Body of the Dead Orbit Rituals Blood-Payment & Soul Slaver Contest, Corruption/Moon-Madness, Fright Situation Checklist, Live Session Roll Feed & Full TRPG 1.0.0 Quick Screen). The items below unlock **Wave 2** ratification and parity with Pol's PDF screen.*
+
+### Wave 2 — Gift Chapter `◆` Ratification & TT Screen Parity
+- [ ] **[Pol] Ratify 4 Provisional `◆` Numbers in Gift Chapter v3.1 (`TRPG_1_0_0_light.md`):** Confirm whether these 4 `◆`-marked figures are now final canon:
+  1. Gas / Air base rate = **`0.1 FP/m³`** (`L13640`)
+  2. Particular Matter multiplier = **`×10`** (`L13653`)
+  3. Footing: **Knee-deep (`0.5 sd`)** = Bad Footing + Move halved (`L13733`)
+  4. Footing: **Waist-deep (`1 sd`)** = Move quartered, `-2` attacks, DX check if struck (`L13734`)
+- [ ] **[Pol] Export Clean `tale_teller_screen.pdf` (Fix Broken TeX Build):** The copy of `tale_teller_screen` in `TOOLS OF THE TRADE/` currently contains a MiKTeX fresh-install error message instead of the table screen. Once Pol exports the real screen, we will mirror every table into Folio V's TT Screen verbatim.
+- [ ] **[Pol] Confirm Fright Check Rule of 14 Edge Case (`L14685`):** Confirm that `final, modified Will` is capped at `13` (`min(13, Will + mod)`, matching `L14685` literally) rather than capping base Will before applying negative modifiers.
+- [ ] **[Pol + Joel] Survivor Sheet Integration for Corruption, Moon-Madness & Hidden Lore Toll (Optional Wave 2):** Decide whether **Corruption Level (1–4 + Path)** and **Moon-Madness (10-Day Countdown)** should be persisted directly on each Survivor in **Folio IV** (`survivor.js`) or remain TT-only trackers inside **Folio V**.
+
+---
+
+## Folio VI – Folio IX *(Upcoming Audits)*
 
 - *(Sections will be appended automatically as each remaining Folio is audited.)*
