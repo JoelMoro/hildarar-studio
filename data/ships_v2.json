@@ -139,5 +139,27 @@
     { "step": 6, "title": "Volleys & Sea Weapons", "desc": "Declare Same-Hex stance (Hold / Cover / Jump). Resolve volleys, personal shots, fire arrows, pitch, quicklime, and soft-soap pots." },
     { "step": 7, "title": "Boarding", "desc": "If either side declared Jump while grappled or spur-bridged, transition to 1-second Deck Combat / Rail Frontage." },
     { "step": 8, "title": "Damage Control & Morale", "desc": "Fight fires (3 stages), patch leaks, check crew Morale (at 25%/50%/75% losses), and roll Fright Checks if catastrophe strikes." }
+  ],
+  "seaWeapons": [
+    { "id": "fire_arrows", "name": "Fire Arrows", "range": "Up to 1 hex", "roll": "Volley −4", "effect": "No casualties. Raised sail catches fire on ≤9 (≤6 if wet decks). Oared ships with stowed sails immune." },
+    { "id": "pitch", "name": "Pitch Pot", "range": "Same hex", "roll": "Thrown Weapon", "effect": "Starts Stage 1 deck fire (or +1 Fire Stage). Crit Fail ignites thrower's own deck!" },
+    { "id": "quicklime", "name": "Quicklime Pot (Calç viva)", "range": "Same hex", "roll": "Thrown Weapon (−2 upwind)", "effect": "Enemy suffers −2 to Volleys & Boarding next round (1s turns: HT or Coughing + Blinded 1d turns)." },
+    { "id": "soap", "name": "Soft-Soap Pot (Sabó)", "range": "Same hex", "roll": "Thrown Weapon", "effect": "Coats deck for 2 rounds: enemy suffers −2 to Boarding group rolls (1s turns: DX−2 / Athletics or prone)." }
+  ],
+  "pcStations": [
+    { "station": "Helmsman (Nauxer)", "skill": "Seafarer", "effect": "Rolls Initiative, Oar-Raking, avoiding rocks. If fallen: Seafarer −4 until relieved." },
+    { "station": "Captain (Patró / Còmit)", "skill": "Leadership / Tactics", "effect": "Grants +1 (+2 on MoS 4+) to any one station this round, or rolls Morale." },
+    { "station": "Erudite", "skill": "Knowledge (Wind / Water)", "effect": "1 working/round per ship (Step 3, or 1 FP Water fire-fighting in Step 8)." },
+    { "station": "Head of Shooters", "skill": "Leadership", "effect": "Grants +1 (+2 on MoS 4+) to one volley group." },
+    { "station": "Boatswain / Shipwright", "skill": "Seafarer / Carpentry (+2)", "effect": "Counts as 5 men fighting fire or patching leaks in Step 8." },
+    { "station": "Shooter / Thrower", "skill": "Bow / Crossbow / Thrown", "effect": "Personal shot (0 same hex, −6 at 1 hex) or throws pitch/quicklime/soap pot." },
+    { "station": "Healer (Runsdar)", "skill": "First Aid / Medicine", "effect": "Stabilizes 1d−2 (min 1) fallen crewmen below decks & grants +1 to next Morale." },
+    { "station": "Lookout", "skill": "Perception / Nav / Beast Lore", "effect": "Spots shoals 3 hexes out, enemy ruses, or approaching Gray Sails." }
+  ],
+  "openingEdges": [
+    { "id": "gauge", "name": "Sun or Wind Gauge", "effect": "Choose starting wind direction and place fleet up-sun (−1 to enemy volleys on Round 1)." },
+    { "id": "reserve", "name": "Hidden Cove / Reserve Squadron", "effect": "Hold up to 1/3 of ships off-map; enter any flank hex on Round 3–4 at full rower stamina." },
+    { "id": "feint", "name": "Feigned Retreat", "effect": "Enemy ships must declare Full Speed on Round 1, breaking their formation to pursue." },
+    { "id": "lanterns", "name": "Night Lanterns (Three Lamps)", "effect": "Trick foe into thinking fleet is triple size (−2 enemy opening Morale; triggers Gray Sail check!)." }
   ]
 }

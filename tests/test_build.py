@@ -19,6 +19,9 @@ def test_data_spine():
     assert len(ships["ships"]) == 6
     assert len(ships["skyRatings"]) == 5
     assert len(ships["roundSteps"]) == 8
+    assert len(ships["seaWeapons"]) == 4
+    assert len(ships["pcStations"]) == 8
+    assert len(ships["openingEdges"]) == 4
 
     gift = load("gift_rules.json")
     assert len(gift["precisionLadder"]) == 7

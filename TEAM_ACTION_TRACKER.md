@@ -2,7 +2,7 @@
 
 > **Purpose:** Living checklist of canon ratifications, source verifications, creative decisions, and art/data assets that require **Joel & Pol's** input before we build **Wave 2** and **Wave 3** upgrades for each Folio.
 > **Rule:** Zero invention — every Studio update waits on this ledger wherever canon is silent, conflicting, or requires authorial approval.
-> **Last Updated:** `v0.17` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**.
+> **Last Updated:** `v0.18` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**, **Folio VI (Naval Combat V2)**.
 
 ---
 
@@ -15,7 +15,7 @@
 | **Folio III** | Tongues & Name Forge | Audited | Shipped (`v0.16`) | 6 items |
 | **Folio IV** | Survivors, Creator & Dead Folk | Audited (`v0.13`) | Shipped (`v0.13`) | 0 (check later) |
 | **Folio V** | The Gift & TT Desk | Audited | Shipped (`v0.17`) | 4 items |
-| **Folio VI** | Naval Combat V2 Table | Pending audit | — | — |
+| **Folio VI** | Naval Combat V2 Table | Audited | Shipped (`v0.18`) | 3 items |
 | **Folio VII** | Armour, Bags & Mods | Pending audit | — | — |
 | **Folio VIII** | Combat & Wounds Desk | Pending audit | — | — |
 | **Folio IX** | Sacred Decks & Fate | Pending audit | — | — |
@@ -97,6 +97,17 @@
 
 ---
 
-## Folio VI – Folio IX *(Upcoming Audits)*
+## Folio VI — Naval Combat V2 Table
+
+*Wave 1 shipped in `v0.18` (fixed all 5 mechanical bugs: §6.7 Morale `0/−3/−6/−3 Capt`, bounded hex chart + Dead Calm, separate Oar-Rake `−2` vs Spur `−1` oar penalties, full fleet Volley modifiers + Crit Fail bolt waste, Naval Gift apply/At the Impact; plus Hex Hazard Painter & Collision Resolver, Oar-Raking Contest, Part VII 5-Turn Group Boarding Exchange with Rail Frontage & §7.2 Height, Medieval Sea Weapons, Step 8 Damage Control, Night/Gray Sails check, Part IX Opening Edge, Reference Tables & 1-click Palus Worked Example). The items below unlock **Wave 2** final ratification.*
+
+### Wave 2 — Naval V2 Ratification & Canonical Fleet Presets
+- [ ] **[Pol] Cross-Model Audit & Final Ratification of `NAVAL_COMBAT_V2.md` (`♦` Sections II–VII & IX):** Review the `♦` revised numbers (Ship Table, Rowers 8-round sprint, Gift at Sea synergy cap `+5`, Spur vs Ram tables, Volley ready-bolt cadence, Boarding Rail Frontage & Height doubling, and Fleet Formations) and confirm any balance tweaks from Pol's Opus audit so we sync `ships_v2.json` & `naval.js`.
+- [ ] **[Pol + Joel] Ratify `TRPG 1.0.0` Cross-Chapter Amendments:** Confirm applying the graded **§7.2 Height Defense Table** (`≤0.5→±1`, `≤1→±2`, `≤2→±3`) across land combat too (syncing **Folio VIII — Combat & Wounds**) and adding *Fast Raider (Lleny)*, *War Galley (TL3)*, and *Round Merchant* to `TRPG 1.0.0` Sea Vehicles.
+- [ ] **[Joel + Pol] Canonical Hildarar Fleet & Scenario Presets (Optional):** Pick 3–5 iconic canon battle scenarios (e.g., *Palus Shoals Galley vs Cog* worked example, *Torean Corsair Ambush*, *Caún Delta Smugglers*, *Five Dark Steps Night Fog & Gray Sails*) to ship as 1-click Battle Presets.
+
+---
+
+## Folio VII – Folio IX *(Upcoming Audits)*
 
 - *(Sections will be appended automatically as each remaining Folio is audited.)*
