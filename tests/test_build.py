@@ -105,7 +105,19 @@ def test_data_spine():
         if ws["way"] != "Scutier":
             assert len(wd["rewards"]) == 6, f"Rewards != 6 on {ws['way']}"
 
-    print("[PASS] All 11 canonical JSON datasets, 48 Way/Spec tables & 17 Backgrounds validated.")
+    cel = load("cel_hildarar.json")
+    assert len(cel["defaultSky"]["constellations"]) == 25
+    assert cel["defaultSky"]["seaStar"]["ra"] == 252
+    assert len(cel["defaultSky"]["galaxies"]) == 3
+    assert len(cel["bgStars"]) >= 2400
+    assert (ROOT / "assets" / "sky_hildarar.webp").exists()
+    assert (ROOT / "assets" / "sky_earth.webp").exists()
+
+    earth = load("earth_sky.json")
+    assert len(earth["stars"]) >= 5000
+    assert len(earth["constellations"]) >= 88
+
+    print("[PASS] All 13 canonical JSON datasets, Cel de Hildarar sky textures, 48 Way/Spec tables & 17 Backgrounds validated.")
 
 
 def test_build_outputs():
@@ -119,9 +131,12 @@ def test_build_outputs():
         "sw.js",
         ".nojekyll",
         "assets/hildarar_map.jpg",
+        "assets/sky_hildarar.webp",
+        "assets/sky_earth.webp",
         "vendor/leaflet/leaflet.js",
         "vendor/leaflet/leaflet.css",
         "standalone/world-atlas.html",
+        "standalone/cel-hildarar.html",
         "standalone/survivor-ledger.html",
         "standalone/gift-tt-desk.html",
         "standalone/naval-combat-v2.html",
@@ -141,7 +156,7 @@ def test_build_outputs():
                 script_part = txt.split("<script>", 1)[1]
                 assert "\nimport " not in script_part, f"Stray import in {rel}"
                 assert "\nexport " not in script_part, f"Stray export in {rel}"
-    print("[PASS] Unified PWA and all 8 Standalone Single-File HTMLs built cleanly.")
+    print("[PASS] Unified PWA and all 10 Standalone Single-File HTMLs built cleanly.")
 
 
 if __name__ == "__main__":

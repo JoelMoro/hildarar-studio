@@ -25,7 +25,7 @@ def strip_esm(source: str) -> str:
     return cleaned.strip()
 
 
-def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path], mount_fn: str, embedded_data: dict, extra_css: str = "", extra_head_js: str = ""):
+def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path], mount_fn: str, embedded_data: dict, extra_css: str = "", extra_head_js: str = "", full_stage: bool = False):
     css = (ROOT / "src" / "ui" / "theme.css").read_text(encoding="utf-8")
     if extra_css:
         css = extra_css + "\n" + css
@@ -38,30 +38,35 @@ def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path],
     data_json = json.dumps(embedded_data, ensure_ascii=False)
     head_script = f"<script>\n{extra_head_js}\n</script>" if extra_head_js else ""
 
+    if full_stage:
+        body_markup = '<main id="app-root" style="height:100vh;height:100dvh;overflow:hidden;"></main>'
+    else:
+        body_markup = f"""  <header class="topbar">
+    <div class="brand">
+      <h1>{title}</h1>
+      <span class="subtitle">{subtitle} · Pre-Release v0.20 Standalone</span>
+    </div>
+    <span class="badge warn">Pre-Release v0.20 · Offline HTML</span>
+  </header>
+  <main class="container" id="app-root"></main>
+  <footer class="footer">
+    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.20 Pre-Release).</span>
+    <span>Works 100% offline from any folder or Drive download.</span>
+  </footer>"""
+
     html = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} — Hildarar Standalone (v0.19 Pre-Release)</title>
+  <title>{title} — Hildarar Standalone (v0.20 Pre-Release)</title>
   <style>
 {css}
   </style>
   {head_script}
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>{title}</h1>
-      <span class="subtitle">{subtitle} · Pre-Release v0.19 Standalone</span>
-    </div>
-    <span class="badge warn">Pre-Release v0.19 · Offline HTML</span>
-  </header>
-  <main class="container" id="app-root"></main>
-  <footer class="footer">
-    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.19 Pre-Release).</span>
-    <span>Works 100% offline from any folder or Drive download.</span>
-  </footer>
+{body_markup}
   <script>
 (function() {{
   const EMBEDDED_DATA = {data_json};
@@ -112,10 +117,16 @@ def main():
     chronicle_timeline = load("chronicle_timeline.json")
     atlas_v1 = load("atlas_v1.json")
     creator_v1 = load("creator_v1.json")
+    cel_hildarar = load("cel_hildarar.json")
+    earth_sky = load("earth_sky.json")
     wash_b64 = base64.b64encode((ROOT / "assets" / "hildarar_map_wash.webp").read_bytes()).decode("ascii")
     ink_b64 = base64.b64encode((ROOT / "assets" / "hildarar_map_ink.webp").read_bytes()).decode("ascii")
+    sky_hild_b64 = base64.b64encode((ROOT / "assets" / "sky_hildarar.webp").read_bytes()).decode("ascii")
+    sky_earth_b64 = base64.b64encode((ROOT / "assets" / "sky_earth.webp").read_bytes()).decode("ascii")
     wash_data_url = f"data:image/webp;base64,{wash_b64}"
     ink_data_url = f"data:image/webp;base64,{ink_b64}"
+    sky_hild_data_url = f"data:image/webp;base64,{sky_hild_b64}"
+    sky_earth_data_url = f"data:image/webp;base64,{sky_earth_b64}"
 
     core_common = [
         ROOT / "src" / "core" / "dice.js",
@@ -210,7 +221,25 @@ def main():
         extra_head_js=leaflet_js,
     )
 
-    print("Build complete! (Unified PWA + 9 Standalone Offline HTMLs)")
+    build_standalone(
+        slug="cel-hildarar",
+        title="Cel de Hildarar — Observatory & Editable Star Atlas",
+        subtitle="WebGL Sky Dome · 25 Elder God Constellations, The Sea Star & Earth 5,044-Star Sky",
+        js_files=core_common + [ROOT / "src" / "tools" / "cel-hildarar.js"],
+        mount_fn="mountCelHildarar",
+        embedded_data={
+            "meta": meta,
+            "celHildarar": cel_hildarar,
+            "earthSky": earth_sky,
+            "sacredDecks": sacred_decks,
+            "chronicleTimeline": chronicle_timeline,
+            "skyHildDataUrl": sky_hild_data_url,
+            "skyEarthDataUrl": sky_earth_data_url,
+        },
+        full_stage=True,
+    )
+
+    print("Build complete! (Unified PWA + 10 Standalone Offline HTMLs)")
 
 
 if __name__ == "__main__":

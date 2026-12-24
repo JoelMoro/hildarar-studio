@@ -1,4 +1,4 @@
-const CACHE = 'hildarar-studio-v0.19';
+const CACHE = 'hildarar-studio-v0.20';
 const ASSETS = [
   './',
   './index.html',
@@ -25,8 +25,11 @@ const ASSETS = [
   './src/tools/name-forge.js',
   './src/tools/chronicle-timeline.js',
   './src/tools/world-atlas.js',
+  './src/tools/cel-hildarar.js',
   './assets/hildarar_map_wash.webp',
   './assets/hildarar_map_ink.webp',
+  './assets/sky_hildarar.webp',
+  './assets/sky_earth.webp',
   './data/meta.json',
   './data/ships_v2.json',
   './data/gift_rules.json',
@@ -38,6 +41,8 @@ const ASSETS = [
   './data/chronicle_timeline.json',
   './data/atlas_v1.json',
   './data/creator_v1.json',
+  './data/cel_hildarar.json',
+  './data/earth_sky.json',
 ];
 
 self.addEventListener('install', (e) => {

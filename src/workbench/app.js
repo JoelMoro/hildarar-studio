@@ -1,15 +1,16 @@
-// Hildarar Studio v0.10 (Pre-Release) — Unified Nocturnal Codex Workbench Shell (All 9 Integrated Modules)
+// Hildarar Studio v0.20 (Pre-Release) — Unified Nocturnal Codex Workbench Shell (All 10 Integrated Modules)
 
-import { createHildararHost } from '../ui/host.js?v=0.19';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.19';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.19';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.19';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.19';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.19';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.19';
-import { mountNameForge } from '../tools/name-forge.js?v=0.19';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.19';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.19';
+import { createHildararHost } from '../ui/host.js?v=0.20';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.20';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.20';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.20';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.20';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.20';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.20';
+import { mountNameForge } from '../tools/name-forge.js?v=0.20';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.20';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.20';
+import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.20';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -19,6 +20,7 @@ async function loadJson(path) {
 
 const STANDALONE_CARDS = [
   { roman: 'I', slug: 'world-atlas', title: 'World & Dream Atlas', tag: 'FLAGSHIP', desc: '2× Illuminated Wash & Restored Ink Leaflet maps, 61 canon-audited places, 3-tier semantic zoom, Era slider, Cartographer drag mode & travel calculator.' },
+  { roman: '✦', slug: 'cel-hildarar', title: 'Cel de Hildarar', tag: 'WEBGL PLANETARIUM', desc: 'Interactive WebGL night-sky simulator & editable star atlas: 25 Elder God constellations, The Sea Star, 3 galaxies, Earth 5,044-star sky, drag/rotate/resize & 3600px chart PNG export.' },
   { roman: 'II', slug: 'chronicle-timeline', title: 'Chronicle of Tales & Eras', tag: 'TAPESTRY + WHEEL', desc: 'Zero-reset dual-scale ribbon (0–3821 ATG), Pol’s restored Session Tapestry with SVG Person & Place threads, 12-Month God-Season Wheel, Campaign Date Tracker & Atlas links.' },
   { roman: 'III', slug: 'name-forge', title: 'Tongues & Name Forge', tag: '86 ROOTS + LAB', desc: 'Pol’s full phonological evolution engine (Old → Mountain → Low West/East & Coarse), Person & Place forge across 7 sub-accents, Live Word Evolver, Silver stop & reversal checker, 86-root compound builder & Roster.' },
   { roman: 'IV', slug: 'survivor-ledger', title: 'Survivors, Creator & Dead Folk', tag: 'LIFEPATH CREATOR', desc: 'Full 6-step TRPG 1.0.0 Guided Character Creator (all 17 Ways/48 Specs, 132 skills, Dec 2026 PLANTILLA CP math) + live Survivor Ledger, .xlsx bridge & Dead Folk.' },
@@ -69,22 +71,23 @@ function renderOfflineDownloads(root, meta) {
 }
 
 async function boot() {
-  const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1] = await Promise.all([
-    loadJson('./data/meta.json?v=0.19'),
-    loadJson('./data/ships_v2.json?v=0.19'),
-    loadJson('./data/gift_rules.json?v=0.19'),
-    loadJson('./data/dead_folk.json?v=0.19'),
-    loadJson('./data/equipment_v1.json?v=0.19'),
-    loadJson('./data/combat_v1.json?v=0.19'),
-    loadJson('./data/sacred_decks.json?v=0.19'),
-    loadJson('./data/tongues_v08.json?v=0.19'),
-    loadJson('./data/chronicle_timeline.json?v=0.19'),
-    loadJson('./data/atlas_v1.json?v=0.19'),
-    loadJson('./data/creator_v1.json?v=0.19'),
+  const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1, celHildarar] = await Promise.all([
+    loadJson('./data/meta.json?v=0.20'),
+    loadJson('./data/ships_v2.json?v=0.20'),
+    loadJson('./data/gift_rules.json?v=0.20'),
+    loadJson('./data/dead_folk.json?v=0.20'),
+    loadJson('./data/equipment_v1.json?v=0.20'),
+    loadJson('./data/combat_v1.json?v=0.20'),
+    loadJson('./data/sacred_decks.json?v=0.20'),
+    loadJson('./data/tongues_v08.json?v=0.20'),
+    loadJson('./data/chronicle_timeline.json?v=0.20'),
+    loadJson('./data/atlas_v1.json?v=0.20'),
+    loadJson('./data/creator_v1.json?v=0.20'),
+    loadJson('./data/cel_hildarar.json?v=0.20'),
   ]);
 
   const host = createHildararHost({
-    meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1,
+    meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1, celHildarar,
   });
 
   const root = document.getElementById('app-root');
@@ -93,6 +96,7 @@ async function boot() {
 
   const routes = {
     atlas: (r, h) => mountWorldAtlas(r, h),
+    sky: (r, h) => mountCelHildarar(r, h),
     survivor: (r, h) => mountSurvivorLedger(r, h),
     gift: (r, h) => mountGiftTTDesk(r, h),
     naval: (r, h) => mountNavalCombat(r, h),
@@ -107,7 +111,7 @@ async function boot() {
   function switchTab(tab) {
     unmount();
     const target = routes[tab] ? tab : 'atlas';
-    document.body.classList.toggle('is-atlas-view', target === 'atlas');
+    document.body.classList.toggle('is-atlas-view', target === 'atlas' || target === 'sky');
     nav.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
     document.getElementById('codex-sidebar')?.classList.remove('open');
     unmount = routes[target](root, host);
