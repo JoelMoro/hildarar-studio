@@ -355,7 +355,7 @@
       "tales": ["An Account of the Peaks (Ch. 3 & Ch. 5)"]
     },
     {
-      "id": "glacatro", "name": "Glacatro", "kind": "capital", "region": "Far North", "x": 502, "y": 480, "founded": 2500,
+      "id": "glacatro", "name": "Glacatro", "kind": "capital", "region": "Far North", "x": 645, "y": 424, "founded": 2500,
       "canonStatus": "Rich Literary Canon",
       "explicit": [
         "Towering northern Pristine city in the Far Mountains, built vertically with blue, white, and orange roofs over geothermal springs (*The Supper*, 3489 ATG; *En el Norte*, 3450 ATG as Glacpatrum).",
@@ -369,7 +369,7 @@
       "tales": ["The Supper (3489 ATG, Long Spires)", "En el Norte (3450 ATG, Compendio I — Glacpatrum)"]
     },
     {
-      "id": "vallberg", "name": "Vallberg", "kind": "capital", "region": "Far North", "x": 637, "y": 418, "founded": 2600,
+      "id": "vallberg", "name": "Vallberg", "kind": "capital", "region": "Far North", "x": 510, "y": 486, "founded": 2600,
       "canonStatus": "Attested in Tales",
       "explicit": [
         "Northern stronghold (`Northern Substrate` naming stratum, *Tongues v0.8*).",
@@ -383,17 +383,186 @@
       "tales": ["Mercenarios (3545 ATG, Compendio I)", "La ciudad (3411 ATG, Compendio I)"]
     },
     {
-      "id": "hallen", "name": "Hallen", "kind": "capital", "region": "Far North", "x": 666, "y": 473, "founded": 2600,
+      "id": "orbisfeld", "name": "Orbisfeld", "kind": "capital", "region": "Far North", "x": 674, "y": 479, "founded": 2600,
       "canonStatus": "Map & Primer Only",
       "explicit": [
-        "Named on `MAP.pptx` and cited in *TRPG 1.0.0* (`Tongues of the Whole World`, L1028) as a linguistic landmark ('Northwards of Lake Blessing and around Hallen, southwards of Sweetale').",
+        "Named on `MAP.pptx` as a northern capital near Glacatro and The Flatlands.",
+        "No narrative Tale set inside Orbisfeld appears yet in the collected corpus."
+      ],
+      "implicit": [
+        "Part of the Far North urban cluster alongside Glacatro and Vallberg."
+      ],
+      "figures": [],
+      "tales": ["MAP.pptx"]
+    },
+    {
+      "id": "hallen", "name": "Hallen", "kind": "city", "region": "MiddleEast", "x": 694, "y": 841, "founded": 2600,
+      "canonStatus": "Map & Primer Only",
+      "explicit": [
+        "Named on `MAP.pptx` north of Lake Blessing and cited in *TRPG 1.0.0* (`Tongues of the Whole World`, L1028) as a linguistic landmark ('Northwards of Lake Blessing and around Hallen, southwards of Sweetale').",
         "No narrative Tale set inside Hallen appears yet in the collected corpus."
       ],
       "implicit": [
-        "Northern regional settlement anchoring the linguistic zone between Lake Blessing and Sweetale."
+        "Regional settlement anchoring the northeastern linguistic zone north of Lake Blessing."
       ],
       "figures": [],
       "tales": ["TRPG 1.0.0 (Tongues of the Whole World)", "MAP.pptx"]
+    },
+    {
+      "id": "monjarah", "name": "Monjarah", "kind": "city", "region": "SouthEast", "x": 671, "y": 958, "founded": 2700,
+      "canonStatus": "Attested in Tales",
+      "explicit": [
+        "Eastern city positioned east of Isjavanar on `MAP.pptx`.",
+        "Referenced in *The Jester* (*Tales From Other Worlds*, 3352 ATG) during King Jaral's reign in the East."
+      ],
+      "implicit": [
+        "Part of the eastern urban network around Isjavanar, Harha, and the Emerald River."
+      ],
+      "figures": [],
+      "tales": ["The Jester (3352 ATG, Tales From Other Worlds)", "MAP.pptx"]
+    },
+    {
+      "id": "vadrum", "name": "Vadrum", "kind": "city", "region": "SouthEast", "x": 621, "y": 896, "founded": 2700,
+      "canonStatus": "Attested in Tales",
+      "explicit": [
+        "Eastern city north of Isjavanar along the Emerald River corridor (*MAP.pptx*).",
+        "Reference point for *The City of Twilight* (3354 ATG, 'Far from north-east Vadrum'), where four mercenaries garrisoned an oily-black desert ruin swallowed by rising obsidian shadow-columns (*Books of Long Spires*)."
+      ],
+      "implicit": [
+        "Frontier eastern city bordering the arid expanses and pre-Fall ruins to its northeast."
+      ],
+      "figures": ["Chief, Burns, Rat & Paleface (NE of Vadrum, 3354 ATG)"],
+      "tales": ["The City of Twilight (3354 ATG, Long Spires)", "MAP.pptx"]
+    },
+    {
+      "id": "harha", "name": "Harha", "kind": "city", "region": "SouthEast", "x": 681, "y": 990, "founded": 2700,
+      "canonStatus": "Rich Literary Canon",
+      "explicit": [
+        "Eastern city southeast of Isjavanar (*MAP.pptx*), governed by the Lords of Harha who employed Gaspar in 3458 ATG (*The Old Woman*, *Books of Long Spires*).",
+        "Home to the Five Points Temple, where elderly monk Pilmar discovered subterranean Pristine memorial halls (Ithar, Alar the Wise) and a wind-blasted abyss of gold-bound tomes before vanishing (*Pilmar's Cane*, ~3402 ATG, *Tales From Other Worlds*)."
+      ],
+      "implicit": [
+        "Built atop deep Pristine foundations and wields regional political authority in the East alongside Isjavanar."
+      ],
+      "figures": ["Monk Pilmar (~3402 ATG)", "Lords of Harha (3458 ATG)"],
+      "tales": ["Pilmar's Cane (~3402 ATG, Tales From Other Worlds)", "The Old Woman (3458 ATG, Long Spires)", "MAP.pptx"]
+    },
+    {
+      "id": "inres", "name": "Inres", "kind": "city", "region": "SouthEast", "x": 705, "y": 916, "founded": 2700,
+      "canonStatus": "Attested in Tales",
+      "explicit": [
+        "Eastern settlement near Lake Blessing and the River of Inres (*MAP.pptx*).",
+        "In *The Old Woman* (*Tales From Other Worlds*, 3458 ATG), scavengers roaming north of the River of Inres spotted a small camp of strange men and were slaughtered at night by shadows."
+      ],
+      "implicit": [
+        "Borderland eastern town facing wild scavenger-roamed territory north of its river."
+      ],
+      "figures": [],
+      "tales": ["The Old Woman (3458 ATG, Tales From Other Worlds)", "MAP.pptx"]
+    },
+    {
+      "id": "naaqus", "name": "Naaqus", "kind": "city", "region": "Blue Desert", "x": 807, "y": 1006, "founded": 2700,
+      "canonStatus": "Rich Literary Canon",
+      "explicit": [
+        "Bell-tower city in the Blue Desert (*MAP.pptx*, *La Campanera*, 3798 ATG, Compendio II).",
+        "Defended nightly by blinded *campaneras* who ring giant bells and sing aquamarine light-waves to repel dark-violet spirit mists, while sworn *custodios* guard their 12-hour sleep with 12 hourly candles under strict non-contact law (*La Campanera*)."
+      ],
+      "implicit": [
+        "A stark, ritually regimented desert bastion surviving on acoustic/esoteric defense against nocturnal eastern mists."
+      ],
+      "figures": ["Arctur (custodio, 3798 ATG)"],
+      "tales": ["La Campanera (3798 ATG, Compendio II)", "MAP.pptx"]
+    },
+    {
+      "id": "high_oak", "name": "High Oak", "kind": "city", "region": "NorthEast", "x": 773, "y": 689, "founded": 2800,
+      "canonStatus": "Map & Primer Only",
+      "explicit": [
+        "Named on `MAP.pptx` in the far northeast and cited in *TRPG 1.0.0* (`Tongues of the Whole World`, L1020) as a northern latitude landmark ('north of the Great Range, west until The Broken Teeth, and at the altitude of High Oak town').",
+        "No narrative Tale set inside High Oak appears yet in the collected corpus."
+      ],
+      "implicit": [
+        "Remote northern/northeastern frontier town."
+      ],
+      "figures": [],
+      "tales": ["TRPG 1.0.0 (Tongues of the Whole World)", "MAP.pptx"]
+    },
+    {
+      "id": "ausimara", "name": "Ausimāra (The Cursed City)", "kind": "ruin", "region": "The Great Range", "x": 522, "y": 1078, "founded": 0, "ruined": 2445,
+      "canonStatus": "Attested in Tales",
+      "explicit": [
+        "Labeled 'Ausimāra / The Cursed City' on `MAP.pptx` at the southern flank of the Great Range.",
+        "Named in *An Account of the Peaks* (Ch. 9, *Columns of Marble*)."
+      ],
+      "implicit": [
+        "Ancient southern Great Range ruin bearing an ominous post-Fall reputation."
+      ],
+      "figures": [],
+      "tales": ["An Account of the Peaks (Ch. 9)", "MAP.pptx"]
+    },
+    {
+      "id": "aldcoros", "name": "ALDCOROS", "kind": "ruin", "region": "MiddleWest", "x": 414, "y": 853, "founded": 0, "ruined": 2445,
+      "canonStatus": "Attested in Tales",
+      "explicit": [
+        "Ancient Pristine capital marked in ALL CAPS on `MAP.pptx` northwest of Hugh Moldhur.",
+        "Mentioned in *An Account of the Peaks* (Ch. 9), where Vassily recounts that Master Pas departed for Aldcoros leaving a letter behind."
+      ],
+      "implicit": [
+        "Major pre-Fall Pristine center linked to northern mountain scholarship."
+      ],
+      "figures": ["Master Pas (*Account of the Peaks*)"],
+      "tales": ["An Account of the Peaks (Ch. 9)", "MAP.pptx"]
+    },
+    {
+      "id": "ruvermar", "name": "Ruvermar", "kind": "city", "region": "SouthWest", "x": 308, "y": 1068, "founded": 2950,
+      "canonStatus": "Rich Literary Canon",
+      "explicit": [
+        "SouthWest city in the Free Plains (*MAP.pptx*); birthplace/home of chronicler Alonso Sigivaldo of Ruvermar (*Travels of the Viridian Dreamer*).",
+        "Endured the brutal Siege of Ruvemar (3416 ATG, Five Markets), where starving besieged families were driven to cannibalism (*Glance*, *Tales From Other Worlds*)."
+      ],
+      "implicit": [
+        "A populous walled market city (Five Markets) caught directly in the mid-3410s SouthWest wars."
+      ],
+      "figures": ["Alonso Sigivaldo of Ruvermar"],
+      "tales": ["Glance (3416 ATG, Tales From Other Worlds)", "Travels of the Viridian Dreamer"]
+    },
+    {
+      "id": "rantho", "name": "Rantho", "kind": "city", "region": "SouthWest", "x": 241, "y": 1056, "founded": 2950,
+      "canonStatus": "Rich Literary Canon",
+      "explicit": [
+        "SouthWest town between Palus and Sinazo (*MAP.pptx*); ancestral home of the noble Sathre family (Gaspar Sathre, *Compendio I* intro).",
+        "Visited by Alonso Sigivaldo in 3406 ATG (*Cursed*, *Travels of the Viridian Dreamer*), where innkeeper Varanir and hunters Brawanir & Rifrick told of nearby villages wiped out overnight and a boiling subterranean cave-ruin."
+      ],
+      "implicit": [
+        "Provincial market town tied to Sinazo's nobility and shadowed by nearby rural disappearances."
+      ],
+      "figures": ["Sathre family (origin)", "Varanir (innkeeper)", "Brawanir & Rifrick"],
+      "tales": ["Travels of the Viridian Dreamer — Cursed (3406 ATG)", "Compendio I (Front Matter)"]
+    },
+    {
+      "id": "ratre_castle", "name": "Ratre Castle", "kind": "landmark", "region": "SouthWest", "x": 322, "y": 1177, "founded": 2950,
+      "canonStatus": "Rich Literary Canon",
+      "explicit": [
+        "Chaotic cliff-bay arcane university near Mara and Castillo de Umbra overlooking the jade ocean (*El castillo*, 3628 ATG, Compendio I).",
+        "Features hanging bridges across a hollow central abyss, finger-snapped black candles, Tuesday–Thursday lectures, unwritten room-specific taboos (stepping only on white tiles), doors with 4 faceless figures and concentric circles, and zero law enforcement (*El castillo*)."
+      ],
+      "implicit": [
+        "One of the SouthWest's most eccentric and dangerous esoteric seats of learning."
+      ],
+      "figures": [],
+      "tales": ["El castillo (3628 ATG, Compendio I)", "MAP.pptx"]
+    },
+    {
+      "id": "escur", "name": "Escur", "kind": "city", "region": "NorthWest", "x": 264, "y": 825, "founded": 2800,
+      "canonStatus": "Map & Primer Only",
+      "explicit": [
+        "Named on `MAP.pptx` in the NorthWest near Iron Woods and The Cold Wastes.",
+        "No narrative Tale set inside Escur appears yet in the collected corpus."
+      ],
+      "implicit": [
+        "Isolated northwestern frontier settlement."
+      ],
+      "figures": [],
+      "tales": ["MAP.pptx"]
     },
     {
       "id": "five_dark_steps", "name": "Five Dark Steps", "kind": "landmark", "region": "West Coast", "x": 98, "y": 913, "founded": 0,
@@ -463,7 +632,10 @@
     { "id": "frontier_north", "name": "Fines Frontier Track", "kind": "road", "points": ["crucis", "fines", "hugh_moldhur"] },
     { "id": "green_trail", "name": "The Green Trail (East-West Pass)", "kind": "pass", "points": ["torea", "ivern", "anara", "isjavanar"] },
     { "id": "darhur_pass", "name": "High Darhur Pass", "kind": "pass", "points": ["floris", "hugh_darhur", "kuranos", "isjavanar"] },
-    { "id": "grotos_lane", "name": "Grotos Southern Route", "kind": "sea", "points": ["pace_island", "anara", "black_island"] }
+    { "id": "grotos_lane", "name": "Grotos Southern Route", "kind": "sea", "points": ["pace_island", "anara", "black_island"] },
+    { "id": "east_emerald", "name": "Emerald River & Lake Blessing Road", "kind": "road", "points": ["isjavanar", "vadrum", "hallen", "high_oak"] },
+    { "id": "east_desert", "name": "Blue Desert Caravan Track", "kind": "pass", "points": ["isjavanar", "monjarah", "harha", "naaqus"] },
+    { "id": "east_inres", "name": "Inres Lake Track", "kind": "road", "points": ["monjarah", "inres", "hallen"] }
   ],
   "dreamPlaces": [
     { "id": "marble_temple", "name": "Marble Temple of the Setting Sun", "x": 180, "y": 180, "zone": "West Horizon", "canonStatus": "Attested in Dream Map & Decks", "landing": "Visited once (-2) / Journal (+1)", "explicit": ["Named on DREAM MAP.pptx and paired with The Dreamer (Card 5 of Rakmond) in the Dreamer/Stargazer Decks."], "implicit": ["Associated with the eternal-sunset horizon of the Body of Dreams (*Onírico*)."], "tales": ["DREAM MAP.pptx", "The Dreamer Deck"] },

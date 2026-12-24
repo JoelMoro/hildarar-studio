@@ -66,8 +66,8 @@ async function boot() {
     loadJson('./data/combat_v1.json'),
     loadJson('./data/sacred_decks.json'),
     loadJson('./data/tongues_v08.json'),
-    loadJson('./data/chronicle_timeline.json?v=0.7'),
-    loadJson('./data/atlas_v1.json?v=0.7'),
+    loadJson('./data/chronicle_timeline.json?v=0.7.1'),
+    loadJson('./data/atlas_v1.json?v=0.7.1'),
   ]);
 
   const host = createHildararHost({
