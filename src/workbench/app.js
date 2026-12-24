@@ -1,15 +1,15 @@
-// Hildarar Studio — Unified Workbench PWA Shell (All 8 Integrated Modules)
+// Hildarar Studio v0.10 (Pre-Release) — Unified Nocturnal Codex Workbench Shell (All 9 Integrated Modules)
 
-import { createHildararHost } from '../ui/host.js?v=0.9';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.9';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.9';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.9';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.9';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.9';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.9';
-import { mountNameForge } from '../tools/name-forge.js?v=0.9';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.9';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.9';
+import { createHildararHost } from '../ui/host.js?v=0.10';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.10';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.10';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.10';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.10';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.10';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.10';
+import { mountNameForge } from '../tools/name-forge.js?v=0.10';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.10';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.10';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -18,39 +18,51 @@ async function loadJson(path) {
 }
 
 const STANDALONE_CARDS = [
-  { slug: 'world-atlas', title: 'Interactive World & Dream Atlas', tag: 'NEW FLAGSHIP', desc: 'Authentic hand-drawn Hildarar continent map + Body of Dreams chart, pan/zoom, Era slider, Beers/Vinos/Whiskeys route planner & custom pins.' },
-  { slug: 'survivor-ledger', title: 'Survivor Ledger & Dead Folk', tag: 'NEW', desc: 'Live HP/FP, The Basket, 1 gp = 5 sp = 25 bp purse, 1-click 3d6 skill rolls, native .xlsx importer & Hall of the Dead Folk.' },
-  { slug: 'gift-tt-desk', title: 'The Gift & TT Live Desk', tag: 'NEW / UPGRADED', desc: '5-question Body of the Gods FP formula, Draw Limit, Anchors, 3d6/Quick Contest, Inverted Reaction, Asymmetric Aiding & Fright Check.' },
-  { slug: 'naval-combat-v2', title: 'Naval Combat V2 Table', tag: 'NEW', desc: 'Interactive 75-shield hex map, all 6 canonical ships, Wind Shift, Sky Rating 0–4, 8-step round tracker, Spur/Ram & Volley resolvers.' },
-  { slug: 'equipment-workshop', title: 'Armour, Bag & Weapon Workshop', tag: 'UPGRADED v1.0.0', desc: 'Unifies Armour Builder (v0.7.3 → v1.0.0), Bag/Burden Slot Workshop & Playtest Weapon Upgrades linked to Survivor ST.' },
-  { slug: 'combat-maneuvers', title: 'Combat Maneuvers & Wounding', tag: 'UPGRADED v1.0.0', desc: 'TRPG 1.0.0 Combat Maneuvers, live 3d6 Hit Location, DR, Blunt Trauma, Wounding Multipliers, Shock & Bleeding.' },
-  { slug: 'sacred-decks', title: 'Sacred Decks & Fortune-Telling', tag: 'UPGRADED (5 ED)', desc: 'All 50 Elder Gods cards across 5 Deck Editions, Circle of Five / Shield Path / Twins spreads & Gods Rolls (6d6).' },
-  { slug: 'name-forge', title: 'Tongues & Name Forge 2.0', tag: 'UPGRADED v0.8', desc: 'All 6 Hildarar Tongues, curated reservoirs, Silver Tongue zero-stop checker & canonical sound-change chain.' },
-  { slug: 'chronicle-timeline', title: 'Chronicle of Tales & Sessions', tag: 'UNIFIED', desc: 'Merges Hildarar Timeline (0–3821 ATG), Calendar/ATG-ATF converter & all 9 Canon Table Sessions (3379–3422 ATG).' },
+  { roman: 'I', slug: 'world-atlas', title: 'World & Dream Atlas', tag: 'FLAGSHIP', desc: '2× Illuminated Wash & Restored Ink Leaflet maps, 61 canon-audited places, 3-tier semantic zoom, Era slider, Cartographer drag mode & travel calculator.' },
+  { roman: 'II', slug: 'chronicle-timeline', title: 'Chronicle of Tales & Eras', tag: '62 ENTRIES', desc: 'Interactive horizontal zoomable timeline spanning 0–3821 ATG (all 44 dated Tales, 11 Undated Tales, 9 Canon Table Sessions) & ATG↔ATF converter.' },
+  { roman: 'III', slug: 'name-forge', title: 'Tongues & Name Forge', tag: 'TONGUES v0.8', desc: 'All 6 Hildarar Tongues, saved NPC roster tray, 1-click copy, Silver Tongue zero-stop checker & canonical sound-change chain.' },
+  { roman: 'IV', slug: 'survivor-ledger', title: 'Survivors & Dead Folk', tag: 'XLSX BRIDGE', desc: 'Live HP/FP wound thresholds, encumbrance tiers, The Basket trauma discharge, 1-click 3d6 rolls, native .xlsx sheet importer & Hall of the Dead Folk.' },
+  { roman: 'V', slug: 'gift-tt-desk', title: 'The Gift & TT Desk', tag: 'GIFT v3.1', desc: 'Live 5-question Ritual Equation Slate, Draw Limit gauge, Smelling the Exchange, 3d6/Contests/Inverted Reaction/Fright Check & TT Quick Screen.' },
+  { roman: 'VI', slug: 'naval-combat-v2', title: 'Naval Combat V2 Table', tag: 'AUDIT REV', desc: 'Midnight Torean Sea 75-shield hex chart, 6 canonical ships, Wind Shift, Sky Rating 0–4, Morale flags, Boarding Rail Frontage, Ram & Volley resolvers.' },
+  { roman: 'VII', slug: 'equipment-workshop', title: 'Armour, Bags & Mods', tag: 'TRPG 1.0.0', desc: 'Interactive SVG DR anatomical figure, TRPG 1.0.0 Armour Builder, visual Burden Slot bag packer & Playtest Weapon Upgrades ♦.' },
+  { roman: 'VIII', slug: 'combat-maneuvers', title: 'Combat & Wounds Desk', tag: 'TRPG 1.0.0', desc: 'Clickable anatomical hit-location selector, DR/Blunt Trauma/Bleeding resolver, 3d6 Critical Hit table roller & full TRPG 1.0.0 Maneuvers index.' },
+  { roman: 'IX', slug: 'sacred-decks', title: 'Sacred Decks & Fate', tag: '50 CARDS', desc: 'Dark-gilt Elder God tarot plates across 5 Deck Editions, Circle of Five / Shield Path / Twins spreads, Markdown reading export & 6d6 Gods Rolls.' },
 ];
 
 function renderOfflineDownloads(root, meta) {
   root.innerHTML = `
-    <div class="card card-hakkak stack">
-      <div class="card-header">
-        <h2>Standalone Offline HTML Downloads (All ${STANDALONE_CARDS.length} Tools)</h2>
-        <span class="badge">${meta.ruleset} · ${meta.navalRules}</span>
+    <div class="stack">
+      <div class="folio-header">
+        <div>
+          <div class="eyebrow">Folio X · Archival Standalone Editions</div>
+          <h2>Offline Folios (Single-File .html)</h2>
+        </div>
+        <span class="badge warn">${meta.releaseStage} · ${meta.ruleset}</span>
       </div>
-      <p>Every tool in Hildarar Studio is compiled into a <strong>zero-dependency single-file <code>.html</code></strong>. Download any file below to double-click offline on any computer, send over WhatsApp, or archive in Google Drive:</p>
+
+      <div class="alert">
+        Every tool in Hildarar Studio is compiled into a <strong>zero-dependency single-file <code>.html</code></strong>. Download any edition below to open offline without internet, share over WhatsApp, or archive locally.
+      </div>
+
       <div class="grid-3">
         ${STANDALONE_CARDS.map((c) => `
-          <div class="card" style="background:var(--bg-parchment);">
-            <div class="row space-between">
+          <div class="card card-hakkak stack" style="justify-content:space-between; gap:0.7rem;">
+            <div class="stack" style="gap:0.4rem;">
+              <div class="row space-between">
+                <span class="eyebrow">Folio ${c.roman}</span>
+                <span class="badge warn">${c.tag}</span>
+              </div>
               <h3 style="margin:0;">${c.title}</h3>
-              <span class="badge ${c.tag.includes('NEW') ? 'ok' : 'warn'}">${c.tag}</span>
+              <p class="muted" style="font-size:0.86rem; line-height:1.48; margin:0;">${c.desc}</p>
             </div>
-            <p class="muted" style="margin:0.45rem 0 0.7rem;">${c.desc}</p>
-            <a class="btn primary" href="./standalone/${c.slug}.html" download="hildarar-${c.slug}.html">Download HTML</a>
+            <a class="btn primary" href="./standalone/${c.slug}.html" download="hildarar-${c.slug}.html">Download Offline .html</a>
           </div>
         `).join('')}
       </div>
-      <div class="alert">
-        <strong>How Sharing Works:</strong> Your Survivors auto-save privately in your browser. Click <strong>Export .hildarar.json</strong> to save to your local machine, then drag-and-drop it into any other browser (or upload fallen Survivors to <code>data/dead_folk.json</code> on GitHub).
+
+      <div class="card stack" style="gap:0.45rem;">
+        <div class="eyebrow">Local-First Sharing Protocol</div>
+        <p style="margin:0; font-size:0.95rem;">Your Survivors, custom Atlas pins, saved names, and Naval battles auto-save privately in your browser’s <code>localStorage</code>. Click <strong>Export .hildarar.json</strong> inside the Survivor Ledger to move sheets between computers, or commit fallen Survivors to <code>data/dead_folk.json</code> on GitHub.</p>
       </div>
     </div>
   `;
@@ -58,16 +70,16 @@ function renderOfflineDownloads(root, meta) {
 
 async function boot() {
   const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1] = await Promise.all([
-    loadJson('./data/meta.json'),
-    loadJson('./data/ships_v2.json'),
-    loadJson('./data/gift_rules.json'),
-    loadJson('./data/dead_folk.json'),
-    loadJson('./data/equipment_v1.json'),
-    loadJson('./data/combat_v1.json'),
-    loadJson('./data/sacred_decks.json'),
-    loadJson('./data/tongues_v08.json'),
-    loadJson('./data/chronicle_timeline.json?v=0.8'),
-    loadJson('./data/atlas_v1.json?v=0.8'),
+    loadJson('./data/meta.json?v=0.10'),
+    loadJson('./data/ships_v2.json?v=0.10'),
+    loadJson('./data/gift_rules.json?v=0.10'),
+    loadJson('./data/dead_folk.json?v=0.10'),
+    loadJson('./data/equipment_v1.json?v=0.10'),
+    loadJson('./data/combat_v1.json?v=0.10'),
+    loadJson('./data/sacred_decks.json?v=0.10'),
+    loadJson('./data/tongues_v08.json?v=0.10'),
+    loadJson('./data/chronicle_timeline.json?v=0.10'),
+    loadJson('./data/atlas_v1.json?v=0.10'),
   ]);
 
   const host = createHildararHost({

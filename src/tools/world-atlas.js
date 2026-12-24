@@ -769,8 +769,8 @@ export function mountWorldAtlas(root, host) {
         ? activeList.filter((p) => `${p.name} ${p.region || p.zone} ${(p.explicit || []).join(' ')} ${(p.implicit || []).join(' ')} ${(p.figures || []).join(' ')}`.toLowerCase().includes(state.search.toLowerCase()))
         : activeList;
       gazEl.innerHTML = filtered.map((p) => `
-        <div class="row space-between" style="padding:0.38rem 0.5rem; border:1px solid ${selected?.id === p.id ? 'var(--itrax)' : 'var(--border)'}; background:${selected?.id === p.id ? 'var(--bg-inset)' : 'transparent'}; border-radius:4px; cursor:pointer; font-size:0.84rem;" data-gaz-id="${p.id}">
-          <span><strong>${esc(p.name)}</strong> <span class="muted" style="font-size:0.75rem;">${esc(p.region || p.zone)}</span></span>
+        <div class="row space-between" style="padding:0.42rem 0.58rem; border:1px solid ${selected?.id === p.id ? 'var(--gold)' : 'var(--hairline)'}; background:${selected?.id === p.id ? 'rgba(184,145,82,0.14)' : 'rgba(12,10,8,0.4)'}; border-radius:1px; cursor:pointer; font-size:0.84rem;" data-gaz-id="${p.id}">
+          <span><strong style="color:${selected?.id === p.id ? 'var(--gold-bright)' : 'var(--text-bone)'};">${esc(p.name)}</strong> <span class="muted" style="font-size:0.74rem;">${esc(p.region || p.zone)}</span></span>
           <span class="badge">${esc(p.kind || 'Dream')}</span>
         </div>
       `).join('');

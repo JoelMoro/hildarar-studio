@@ -1,9 +1,17 @@
-// Tool 4 (v1.1): Unified Armour Builder (v1.0.0), Bag/Burden Workshop & Weapon Mods
+// Tool 4 (v0.10): Unified Armour Builder (Interactive SVG Paper-Doll), Bag/Burden Workshop & Weapon Mods
 
 import { calcEncumbrance, bpToCoins } from '../core/survivor.js';
 
 function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function drFill(dr) {
+  if (dr >= 6) return '#b89152';
+  if (dr >= 4) return '#5c89b5';
+  if (dr >= 2) return '#7c5c39';
+  if (dr >= 1) return '#463b30';
+  return '#1f1a15';
 }
 
 export function mountEquipmentWorkshop(root, host) {
@@ -14,6 +22,7 @@ export function mountEquipmentWorkshop(root, host) {
     subTab: 'armour',
     st: survivors[0]?.attributes?.ST || 10,
     selectedSurvId: survivors[0]?.id || '',
+    activeZone: 'torso',
     loadout: {
       torso: { outer: 'light_mail', inner: 'padded' },
       head: { outer: 'hard_leather', inner: 'none' },
@@ -38,6 +47,7 @@ export function mountEquipmentWorkshop(root, host) {
     let totalCostBp = 0;
     let layeredPenalty = false;
     let reactionPenalty = 0;
+    const byId = {};
     const rows = eq.locations.map((loc) => {
       const pick = state.loadout[loc.id] || { outer: 'none', inner: 'none' };
       const outer = eq.armorTypes.find((a) => a.id === pick.outer) || eq.armorTypes[0];
@@ -48,7 +58,7 @@ export function mountEquipmentWorkshop(root, host) {
       totalCostBp += cost;
       if (outer.id !== 'none' && inner.id !== 'none' && loc.id !== 'head') layeredPenalty = true;
       if (!outer.flexible && loc.reactionRigid) reactionPenalty += loc.reactionRigid;
-      return {
+      const row = {
         loc,
         outer,
         inner,
@@ -56,8 +66,10 @@ export function mountEquipmentWorkshop(root, host) {
         wt: Number(wt.toFixed(2)),
         cost: Number(cost.toFixed(1)),
       };
+      byId[loc.id] = row;
+      return row;
     });
-    return { rows, totalWeight: Number(totalWeight.toFixed(2)), totalCostBp: Math.round(totalCostBp), layeredPenalty, reactionPenalty };
+    return { rows, byId, totalWeight: Number(totalWeight.toFixed(2)), totalCostBp: Math.round(totalCostBp), layeredPenalty, reactionPenalty };
   }
 
   function render() {
@@ -72,13 +84,20 @@ export function mountEquipmentWorkshop(root, host) {
 
     root.innerHTML = `
       <div class="stack">
+        <div class="folio-header">
+          <div>
+            <div class="eyebrow">Folio VII · TRPG 1.0.0 Kit &amp; Quartermaster</div>
+            <h2>Armour, Burden Bags &amp; Weapon Mods</h2>
+          </div>
+          <div class="row">
+            <button class="${state.subTab === 'armour' ? 'primary' : ''}" data-eqtab="armour">Armour Builder</button>
+            <button class="${state.subTab === 'bags' ? 'primary' : ''}" data-eqtab="bags">Burden Bags</button>
+            <button class="${state.subTab === 'weapons' ? 'primary' : ''}" data-eqtab="weapons">Weapon Mods ♦</button>
+          </div>
+        </div>
+
         <div class="card card-hakkak">
           <div class="row space-between">
-            <div class="row">
-              <button class="${state.subTab === 'armour' ? 'primary' : ''}" data-eqtab="armour">Armour Builder (v1.0.0)</button>
-              <button class="${state.subTab === 'bags' ? 'primary' : ''}" data-eqtab="bags">Storage &amp; Burden Workshop</button>
-              <button class="${state.subTab === 'weapons' ? 'primary' : ''}" data-eqtab="weapons">Weapon Upgrades ♦</button>
-            </div>
             <div class="row">
               <label class="row" style="font-size:0.82rem;">Link Survivor:
                 <select id="eq-surv">
@@ -87,8 +106,10 @@ export function mountEquipmentWorkshop(root, host) {
                 </select>
               </label>
               <label class="row" style="font-size:0.82rem;">ST <input id="eq-st" type="number" value="${state.st}" style="width:58px;" /></label>
-              <span class="badge ${enc.level >= 3 ? 'danger' : enc.level >= 1 ? 'warn' : 'ok'}">${totalGearKg} kg · ${enc.name} (Dodge ${enc.dodgeMod})</span>
-              ${state.selectedSurvId ? `<button class="sm accent" id="btn-sync-weight">Sync Weight</button>` : ''}
+            </div>
+            <div class="row">
+              <span class="badge ${enc.level >= 3 ? 'danger' : enc.level >= 1 ? 'warn' : 'ok'}">Total Kit: ${totalGearKg} kg · ${enc.name} (Dodge ${enc.dodgeMod})</span>
+              ${state.selectedSurvId ? `<button class="sm accent" id="btn-sync-weight">Sync Weight to Sheet</button>` : ''}
             </div>
           </div>
         </div>
@@ -100,59 +121,96 @@ export function mountEquipmentWorkshop(root, host) {
     bindEvents(survs, totalGearKg);
   }
 
+  function renderBodyDoll(byId) {
+    const z = (id) => byId[id]?.drTotal ?? 0;
+    const cls = (id) => `body-zone ${state.activeZone === id ? 'is-active' : ''}`;
+    return `
+      <div class="body-svg-wrap">
+        <div class="eyebrow" style="margin-bottom:0.4rem;">Interactive DR Anatomy</div>
+        <svg viewBox="0 0 200 320" width="190" height="304">
+          <!-- Head -->
+          <circle cx="100" cy="36" r="21" class="${cls('head')}" data-zone="head" fill="${drFill(z('head'))}" stroke="#8c7a5b" stroke-width="1.2"/>
+          <text x="100" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#f5efe2" pointer-events="none">${z('head')}</text>
+          <!-- Neck -->
+          <rect x="89" y="59" width="22" height="14" rx="2" class="${cls('neck')}" data-zone="neck" fill="${drFill(z('neck'))}" stroke="#8c7a5b" stroke-width="1.1"/>
+          <text x="100" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#f5efe2" pointer-events="none">${z('neck')}</text>
+          <!-- Torso -->
+          <path d="M68,76 L132,76 L126,166 L74,166 Z" class="${cls('torso')}" data-zone="torso" fill="${drFill(z('torso'))}" stroke="#8c7a5b" stroke-width="1.2"/>
+          <text x="100" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#f5efe2" pointer-events="none">DR ${z('torso')}</text>
+          <!-- Arms -->
+          <rect x="42" y="78" width="22" height="74" rx="5" class="${cls('arms')}" data-zone="arms" fill="${drFill(z('arms'))}" stroke="#8c7a5b" stroke-width="1.1"/>
+          <rect x="136" y="78" width="22" height="74" rx="5" class="${cls('arms')}" data-zone="arms" fill="${drFill(z('arms'))}" stroke="#8c7a5b" stroke-width="1.1"/>
+          <text x="53" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#f5efe2" pointer-events="none">${z('arms')}</text>
+          <text x="147" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#f5efe2" pointer-events="none">${z('arms')}</text>
+          <!-- Hands -->
+          <circle cx="53" cy="166" r="11" class="${cls('hands')}" data-zone="hands" fill="${drFill(z('hands'))}" stroke="#8c7a5b" stroke-width="1.1"/>
+          <circle cx="147" cy="166" r="11" class="${cls('hands')}" data-zone="hands" fill="${drFill(z('hands'))}" stroke="#8c7a5b" stroke-width="1.1"/>
+          <text x="53" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f5efe2" pointer-events="none">${z('hands')}</text>
+          <text x="147" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f5efe2" pointer-events="none">${z('hands')}</text>
+          <!-- Legs -->
+          <rect x="74" y="170" width="23" height="106" rx="4" class="${cls('legs')}" data-zone="legs" fill="${drFill(z('legs'))}" stroke="#8c7a5b" stroke-width="1.2"/>
+          <rect x="103" y="170" width="23" height="106" rx="4" class="${cls('legs')}" data-zone="legs" fill="${drFill(z('legs'))}" stroke="#8c7a5b" stroke-width="1.2"/>
+          <text x="85.5" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#f5efe2" pointer-events="none">${z('legs')}</text>
+          <text x="114.5" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#f5efe2" pointer-events="none">${z('legs')}</text>
+          <!-- Feet -->
+          <rect x="70" y="280" width="27" height="18" rx="3" class="${cls('feet')}" data-zone="feet" fill="${drFill(z('feet'))}" stroke="#8c7a5b" stroke-width="1.1"/>
+          <rect x="103" y="280" width="27" height="18" rx="3" class="${cls('feet')}" data-zone="feet" fill="${drFill(z('feet'))}" stroke="#8c7a5b" stroke-width="1.1"/>
+          <text x="83.5" y="293" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f5efe2" pointer-events="none">${z('feet')}</text>
+          <text x="116.5" y="293" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f5efe2" pointer-events="none">${z('feet')}</text>
+        </svg>
+        <div class="muted" style="font-size:0.72rem; margin-top:0.3rem; text-align:center;">Click a body zone to highlight row</div>
+      </div>
+    `;
+  }
+
   function renderArmour(armour, coins) {
     return `
-      <div class="card card-itrax stack">
-        <div class="card-header">
-          <div>
-            <h2>Hildarar Armour Builder (TRPG 1.0.0)</h2>
-            <div class="muted">Upgraded from WoS v0.7.3. Inner layer must be flexible (*) &amp; concealable; layering adds DR and imposes -1 DX (except head).</div>
-          </div>
-          <div class="row">
-            <span class="badge">Armour: ${armour.totalWeight} kg</span>
-            <span class="badge">${armour.totalCostBp} bp (${coins.gp}g ${coins.sp}s ${coins.bp}b)</span>
-          </div>
-        </div>
+      <div class="grid-sidebar">
+        ${renderBodyDoll(armour.byId)}
 
-        <div class="stat-grid">
-          ${armour.rows.map((r) => `
-            <div class="stat-box">
-              <div class="lbl">${esc(r.loc.name.split(' ')[0])}</div>
-              <div class="val" style="color:${r.drTotal > 0 ? 'var(--ink)' : 'var(--ink-muted)'};">DR ${r.drTotal}</div>
+        <div class="card card-itrax stack">
+          <div class="card-header">
+            <div>
+              <h3>Hildarar Armour Builder (TRPG 1.0.0)</h3>
+              <div class="muted">Inner layer must be flexible (*) &amp; concealable; layering adds DR and imposes −1 DX (except head).</div>
             </div>
-          `).join('')}
-        </div>
+            <div class="row">
+              <span class="badge">Armour: ${armour.totalWeight} kg</span>
+              <span class="badge warn">${armour.totalCostBp} bp (${coins.gp}g ${coins.sp}s ${coins.bp}b)</span>
+            </div>
+          </div>
 
-        <div class="row">
-          ${armour.layeredPenalty ? `<span class="badge warn">Layered Armour: -1 DX</span>` : `<span class="badge ok">No Layering DX Penalty</span>`}
-          ${armour.reactionPenalty < 0 ? `<span class="badge warn">Non-Combat Reaction: ${armour.reactionPenalty} (rigid torso/helm)</span>` : `<span class="badge ok">No Rigid Reaction Penalty</span>`}
-        </div>
+          <div class="row">
+            ${armour.layeredPenalty ? `<span class="badge warn">Layered Armour: −1 DX</span>` : `<span class="badge ok">No Layering DX Penalty</span>`}
+            ${armour.reactionPenalty < 0 ? `<span class="badge warn">Non-Combat Reaction: ${armour.reactionPenalty} (rigid torso/helm)</span>` : `<span class="badge ok">No Rigid Reaction Penalty</span>`}
+          </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Location</th><th>Mult</th><th>Outer Layer</th><th>Inner Layer (Flexible*)</th><th>Total DR</th><th>Wt (kg)</th><th>Cost (bp)</th></tr></thead>
-            <tbody>
-              ${armour.rows.map((r) => `
-                <tr>
-                  <td><strong>${esc(r.loc.name)}</strong></td>
-                  <td class="mono muted">${Math.round(r.loc.mult * 100)}%</td>
-                  <td>
-                    <select data-arm-loc="${r.loc.id}" data-arm-slot="outer">
-                      ${eq.armorTypes.map((a) => `<option value="${a.id}" ${r.outer.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.drSplit || a.dr}, TL${a.tl})</option>`).join('')}
-                    </select>
-                  </td>
-                  <td>
-                    <select data-arm-loc="${r.loc.id}" data-arm-slot="inner">
-                      ${eq.armorTypes.filter((a) => a.flexible).map((a) => `<option value="${a.id}" ${r.inner.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.dr})</option>`).join('')}
-                    </select>
-                  </td>
-                  <td class="mono"><strong>DR ${r.drTotal}</strong></td>
-                  <td class="mono">${r.wt}</td>
-                  <td class="mono">${r.cost}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Location</th><th>Mult</th><th>Outer Layer</th><th>Inner Layer (Flex*)</th><th>DR</th><th>Wt</th><th>bp</th></tr></thead>
+              <tbody>
+                ${armour.rows.map((r) => `
+                  <tr class="${state.activeZone === r.loc.id ? 'is-highlighted' : ''}" data-arm-row="${r.loc.id}">
+                    <td><strong>${esc(r.loc.name)}</strong></td>
+                    <td class="mono muted">${Math.round(r.loc.mult * 100)}%</td>
+                    <td>
+                      <select data-arm-loc="${r.loc.id}" data-arm-slot="outer">
+                        ${eq.armorTypes.map((a) => `<option value="${a.id}" ${r.outer.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.drSplit || a.dr}, TL${a.tl})</option>`).join('')}
+                      </select>
+                    </td>
+                    <td>
+                      <select data-arm-loc="${r.loc.id}" data-arm-slot="inner">
+                        ${eq.armorTypes.filter((a) => a.flexible).map((a) => `<option value="${a.id}" ${r.inner.id === a.id ? 'selected' : ''}>${esc(a.name)} (DR ${a.dr})</option>`).join('')}
+                      </select>
+                    </td>
+                    <td class="mono"><strong style="color:var(--gold-bright);">${r.drTotal}</strong></td>
+                    <td class="mono">${r.wt}</td>
+                    <td class="mono">${r.cost}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     `;
@@ -161,11 +219,12 @@ export function mountEquipmentWorkshop(root, host) {
   function renderBags(bag, usedSlots, bagItemsWeight) {
     const pct = Math.min(100, Math.round((usedSlots / Math.max(1, bag.capacity)) * 100));
     const over = usedSlots > bag.capacity;
+    const palette = ['#b89152', '#5c89b5', '#4d8a5e', '#8a70bd', '#b53d2a'];
     return `
       <div class="grid-2">
         <div class="card card-rakmond stack">
           <div class="card-header">
-            <h2>Storage &amp; Burden Workshop</h2>
+            <h3>Storage &amp; Burden Workshop</h3>
             <span class="badge ${over ? 'danger' : 'ok'}">${usedSlots} / ${bag.capacity} Burden Slots</span>
           </div>
           <label class="field">Premade Container (TRPG 1.0.0)
@@ -174,10 +233,15 @@ export function mountEquipmentWorkshop(root, host) {
             </select>
           </label>
           <div class="muted">${esc(bag.note)} · Ready time: <strong>${bag.readyTurns} turns</strong> · Empty weight: <strong>${bag.weightKg} kg</strong></div>
-          <div class="meter-bar">
-            <div class="meter-fill" style="width:${pct}%; background:${over ? 'var(--itrax)' : 'var(--runsdar)'};"></div>
+
+          <!-- Visual Burden Packing Strip -->
+          <div class="meter-bar" style="height:14px; display:flex;">
+            ${state.bagItems.map((it, idx) => {
+              const w = Math.min(100, (Number(it.slots) / Math.max(1, bag.capacity)) * 100);
+              return `<div title="${esc(it.name)} (${it.slots} slots)" style="width:${w}%; height:100%; background:${over ? 'var(--cinnabar)' : palette[idx % palette.length]}; border-right:1px solid #0c0a08;"></div>`;
+            }).join('')}
           </div>
-          ${over ? `<div class="alert danger">Overstuffed by ${usedSlots - bag.capacity} slots! Choose a larger pack or drop gear.</div>` : ''}
+          ${over ? `<div class="alert danger">Overstuffed by ${usedSlots - bag.capacity} slots! Choose a larger pack or shed weight.</div>` : `<div class="muted" style="font-size:0.78rem;">Packing density: <strong>${pct}%</strong> (${Math.max(0, bag.capacity - usedSlots)} slots free)</div>`}
 
           <div class="row">
             <input id="inp-item-name" placeholder="Item name (e.g. Rope, Torch, Tome)" style="flex:1;" />
@@ -226,21 +290,22 @@ export function mountEquipmentWorkshop(root, host) {
       <div class="card card-itrax stack">
         <div class="card-header">
           <div>
-            <h2>1H Melee &amp; Polearm Upgrades (Playtest Draft ♦)</h2>
+            <h3>1H Melee &amp; Polearm Upgrades (Playtest Draft ♦)</h3>
             <div class="muted">From <code>TRPG Requests.md</code> — every modification carries a grounded drawback so no weapon stacks everything freely.</div>
           </div>
+          <span class="badge warn">${state.selectedMods.length} Fitted</span>
         </div>
         <div class="grid-2">
           ${eq.weaponUpgrades.map((m) => {
             const on = state.selectedMods.includes(m.id);
             return `
-              <div class="card" style="background:${on ? 'var(--warn-bg)' : 'var(--bg-parchment)'}; cursor:pointer;" data-toggle-mod="${m.id}">
+              <div class="inline-panel" style="border-color:${on ? 'var(--gold)' : 'var(--hairline)'}; background:${on ? 'rgba(184,145,82,0.12)' : 'rgba(12,10,8,0.55)'}; cursor:pointer;" data-toggle-mod="${m.id}">
                 <div class="row space-between">
-                  <strong>${esc(m.name)}</strong>
+                  <strong style="color:${on ? 'var(--gold-bright)' : 'var(--text-bone)'};">${esc(m.name)}</strong>
                   <span class="badge ${on ? 'ok' : ''}">${on ? 'Fitted' : 'Click to Fit'}</span>
                 </div>
-                <div style="font-size:0.84rem; margin-top:0.35rem;"><strong style="color:var(--runsdar);">Benefit:</strong> ${esc(m.benefit)}</div>
-                <div style="font-size:0.82rem; margin-top:0.2rem;"><strong style="color:var(--itrax);">Drawback:</strong> ${esc(m.drawback)}</div>
+                <div style="font-size:0.84rem; margin-top:0.4rem;"><strong style="color:#95d3a4;">Benefit:</strong> ${esc(m.benefit)}</div>
+                <div style="font-size:0.82rem; margin-top:0.2rem;"><strong style="color:#f09585;">Drawback:</strong> ${esc(m.drawback)}</div>
               </div>
             `;
           }).join('')}
@@ -268,8 +333,17 @@ export function mountEquipmentWorkshop(root, host) {
       host.toast(`Synced ${totalGearKg} kg to <strong>${esc(s.identity.name)}</strong>.`, 'ok');
     });
 
+    root.querySelectorAll('[data-zone],[data-arm-row]').forEach((el) => {
+      el.addEventListener('click', () => {
+        state.activeZone = el.dataset.zone || el.dataset.armRow;
+        render();
+      });
+    });
+
     root.querySelectorAll('[data-arm-loc]').forEach((sel) => {
-      sel.addEventListener('change', () => {
+      sel.addEventListener('change', (e) => {
+        e.stopPropagation();
+        state.activeZone = sel.dataset.armLoc;
         state.loadout[sel.dataset.armLoc][sel.dataset.armSlot] = sel.value;
         render();
       });

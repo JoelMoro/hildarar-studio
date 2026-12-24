@@ -1,4 +1,4 @@
-// Tool 6 (v1.1): Sacred Decks (All 50 Cards, 6 Editions, SVG Sigils) & Fortune-Telling
+// Tool 6 (v0.10): Sacred Decks (Dark-Gilt Tarot Proportions, 50 Cards, 5+ Editions, Gods Rolls)
 
 import { rollDie } from '../core/dice.js';
 
@@ -6,21 +6,30 @@ function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function godSigilSvg(godId, color) {
+function godSigilSvg(godId, color, size = 48) {
   if (godId === 'hakkak') {
-    return `<svg width="26" height="26" viewBox="0 0 28 28"><line x1="3" y1="21" x2="25" y2="21" stroke="${color}" stroke-width="2"/><path d="M14 21 L14 7 Q14 4 17 4 Q19 4 19 6" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/></svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 28 28"><line x1="3" y1="21" x2="25" y2="21" stroke="${color}" stroke-width="1.8"/><path d="M14 21 L14 7 Q14 4 17 4 Q19 4 19 6" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="21" r="1.6" fill="${color}"/></svg>`;
   }
   if (godId === 'rakmond') {
-    return `<svg width="26" height="26" viewBox="0 0 28 28"><path d="M3 14 Q14 5 25 14 Q14 23 3 14 Z" fill="none" stroke="${color}" stroke-width="2"/><circle cx="14" cy="14" r="3.5" fill="${color}"/></svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 28 28"><path d="M3 14 Q14 5 25 14 Q14 23 3 14 Z" fill="none" stroke="${color}" stroke-width="1.8"/><circle cx="14" cy="14" r="3.6" fill="${color}"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="${color}" stroke-width="0.7" stroke-dasharray="2,2"/></svg>`;
   }
   if (godId === 'itrax') {
-    return `<svg width="26" height="26" viewBox="0 0 28 28"><path d="M14 3 C17 9 20 11 19 18 C18 22 16 24 14 24 C12 24 10 22 9 18 C8 11 11 9 14 3 Z" fill="none" stroke="${color}" stroke-width="2"/><path d="M9 12 C6 15 6 20 10 22 M19 12 C22 15 22 20 18 22" fill="none" stroke="${color}" stroke-width="1.6"/></svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 28 28"><path d="M14 3 C17 9 20 11 19 18 C18 22 16 24 14 24 C12 24 10 22 9 18 C8 11 11 9 14 3 Z" fill="none" stroke="${color}" stroke-width="1.8"/><path d="M9 12 C6 15 6 20 10 22 M19 12 C22 15 22 20 18 22" fill="none" stroke="${color}" stroke-width="1.4"/></svg>`;
   }
   if (godId === 'runsdar') {
-    return `<svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="9" r="3.5" fill="none" stroke="${color}" stroke-width="1.8"/><circle cx="14" cy="19" r="3.5" fill="none" stroke="${color}" stroke-width="1.8"/><circle cx="9" cy="14" r="3.5" fill="none" stroke="${color}" stroke-width="1.8"/><circle cx="19" cy="14" r="3.5" fill="none" stroke="${color}" stroke-width="1.8"/></svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 28 28"><circle cx="14" cy="9" r="3.5" fill="none" stroke="${color}" stroke-width="1.6"/><circle cx="14" cy="19" r="3.5" fill="none" stroke="${color}" stroke-width="1.6"/><circle cx="9" cy="14" r="3.5" fill="none" stroke="${color}" stroke-width="1.6"/><circle cx="19" cy="14" r="3.5" fill="none" stroke="${color}" stroke-width="1.6"/><circle cx="14" cy="14" r="1.6" fill="${color}"/></svg>`;
   }
-  return `<svg width="26" height="26" viewBox="0 0 28 28"><path d="M3 14 Q14 6 25 14 Q14 22 3 14 Z" fill="none" stroke="${color}" stroke-width="1.8"/><path d="M15 10 A4.5 4.5 0 1 0 15 18 A3.2 3.2 0 1 1 15 10 Z" fill="${color}"/></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 28 28"><path d="M3 14 Q14 6 25 14 Q14 22 3 14 Z" fill="none" stroke="${color}" stroke-width="1.6"/><path d="M15 10 A4.5 4.5 0 1 0 15 18 A3.2 3.2 0 1 1 15 10 Z" fill="${color}"/></svg>`;
 }
+
+// Deep obsidian-velvet palette for each God (faithful to Pol's elder-gods-cards_final.html)
+const GOD_DARK_THEME = {
+  itrax: { bg: 'linear-gradient(165deg, #24110e 0%, #110908 100%)', border: '#c44a34', accent: '#e06953' },
+  rakmond: { bg: 'linear-gradient(165deg, #101a26 0%, #090e14 100%)', border: '#5c89b5', accent: '#8cb6e0' },
+  runsdar: { bg: 'linear-gradient(165deg, #101f15 0%, #09110c 100%)', border: '#4d8a5e', accent: '#80c292' },
+  hakkak: { bg: 'linear-gradient(165deg, #241c11 0%, #110d08 100%)', border: '#b89152', accent: '#e0bd7b' },
+  drorn: { bg: 'linear-gradient(165deg, #1a1228 0%, #0c0814 100%)', border: '#8a70bd', accent: '#b79de6' },
+};
 
 export function mountSacredDecks(root, host) {
   const data = host.data.sacredDecks || { editions: [], gods: [], relations: [], spreads: [] };
@@ -63,7 +72,7 @@ export function mountSacredDecks(root, host) {
         id: `${g.id}-god`,
         god: g,
         kind: 'Elder God',
-        title: `10 · ${g.name}`,
+        title: `X · ${g.name}`,
         subtitle: g.sigil,
         omen: `“${g.motto}”`,
         dreamPlace: '',
@@ -90,7 +99,7 @@ export function mountSacredDecks(root, host) {
   }
 
   function rollGodsDice() {
-    const names = [...data.gods.map((g) => ({ id: g.id, name: g.name, color: g.color })), { id: 'wanderer', name: 'The Wanderer', color: '#5c5347' }];
+    const names = [...data.gods.map((g) => ({ id: g.id, name: g.name, color: (GOD_DARK_THEME[g.id]?.accent || g.color) })), { id: 'wanderer', name: 'The Wanderer', color: '#9c8f7a' }];
     const dice = names.map((n) => ({ ...n, val: rollDie(6) }));
     const matchedRelations = [];
     for (const rel of data.relations) {
@@ -109,62 +118,73 @@ export function mountSacredDecks(root, host) {
 
     root.innerHTML = `
       <div class="stack">
+        <div class="folio-header">
+          <div>
+            <div class="eyebrow">Folio IX · Fortune-Telling &amp; The Five Elder Gods</div>
+            <h2>Sacred Decks &amp; Laying of Fate</h2>
+          </div>
+          <div class="row">
+            <select id="sd-edition">
+              ${data.editions.map((e) => `<option value="${e.id}" ${e.id === state.editionId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
+            </select>
+            <select id="sd-spread">
+              ${data.spreads.map((s) => `<option value="${s.id}" ${s.id === state.spreadId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+            </select>
+            <button class="primary" id="btn-draw-spread">Shuffle &amp; Lay Fate</button>
+            ${state.drawn.length ? `<button class="sm accent" id="btn-copy-spread">Copy Reading</button>` : ''}
+          </div>
+        </div>
+
         <div class="card card-drorn stack">
-          <div class="card-header">
-            <div>
-              <h2>Sacred Cards of the Elder Gods &amp; Laying of Fate</h2>
-              <div class="muted">50 Canonical Cards across ${data.editions.length} Deck Editions · ${esc(ed.desc)}</div>
-            </div>
-            <div class="row">
-              <select id="sd-edition">
-                ${data.editions.map((e) => `<option value="${e.id}" ${e.id === state.editionId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
-              </select>
-              <select id="sd-spread">
-                ${data.spreads.map((s) => `<option value="${s.id}" ${s.id === state.spreadId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
-              </select>
-              <button class="primary" id="btn-draw-spread">Shuffle &amp; Lay Fate</button>
-            </div>
+          <div class="row space-between">
+            <span class="muted">${esc(ed.desc)}</span>
+            <span class="badge">50 Canonical Cards · ${data.editions.length} Editions</span>
           </div>
 
           ${state.drawn.length ? `
-            <div class="grid-3">
-              ${state.drawn.map((slot) => `
-                <div class="sacred-card" style="background:${slot.card.god.bg}; color:${slot.card.god.fg}; border:2px solid ${slot.card.god.color};">
-                  <div>
-                    <div class="row space-between" style="font-size:0.72rem; text-transform:uppercase; opacity:0.85;">
-                      <span>${esc(slot.position)}</span>
-                      <span>${slot.reversed ? 'Inverted' : 'Upright'}</span>
+            <div class="sacred-spread-grid">
+              ${state.drawn.map((slot) => {
+                const th = GOD_DARK_THEME[slot.card.god.id] || GOD_DARK_THEME.hakkak;
+                return `
+                  <div class="sacred-card ${slot.reversed ? 'is-reversed' : ''}" style="background:${th.bg}; color:${th.accent}; border:1px solid ${th.border};">
+                    <div style="text-align:center;">
+                      <div class="row space-between" style="font-family:var(--font-display); font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted);">
+                        <span>${esc(slot.position)}</span>
+                        <span style="color:${slot.reversed ? '#f09585' : th.accent};">${slot.reversed ? 'Inverted' : 'Upright'}</span>
+                      </div>
+                      <h3 style="color:${th.accent}; margin:0.55rem 0 0.1rem; font-size:1.25rem; letter-spacing:0.03em;">${esc(slot.card.title)}</h3>
+                      <div style="font-size:0.74rem; color:var(--text-muted); font-style:italic;">${esc(slot.card.subtitle)}</div>
                     </div>
-                    <div class="row space-between" style="margin-top:0.4rem;">
-                      <h3 style="color:${slot.card.god.color}; margin:0;">${esc(slot.card.title)}</h3>
-                      ${godSigilSvg(slot.card.god.id, slot.card.god.color)}
+
+                    <div class="sacred-card-sigil">
+                      ${godSigilSvg(slot.card.god.id, th.accent, 58)}
                     </div>
-                    <div style="font-size:0.78rem; opacity:0.85; margin-top:0.15rem;">${esc(slot.card.subtitle)}</div>
+
+                    <div style="text-align:center;">
+                      <p style="font-family:var(--font-body); font-style:italic; font-size:0.94rem; color:var(--text-bone); margin:0; line-height:1.42;">${esc(slot.card.omen)}</p>
+                      ${slot.card.dreamPlace && (state.editionId === 'dreamer' || state.editionId === 'stargazer') ? `<div style="font-size:0.74rem; margin-top:0.45rem; color:${th.accent};">Dreamland: <strong>${esc(slot.card.dreamPlace)}</strong></div>` : ''}
+                    </div>
                   </div>
-                  <div>
-                    <p style="font-family:var(--serif); font-style:italic; font-size:0.88rem; margin:0.6rem 0 0;">${esc(slot.card.omen)}</p>
-                    ${slot.card.dreamPlace && (state.editionId === 'dreamer' || state.editionId === 'stargazer') ? `<div style="font-size:0.75rem; margin-top:0.35rem; opacity:0.85;">Dreamland: <strong>${esc(slot.card.dreamPlace)}</strong></div>` : ''}
-                  </div>
-                </div>
-              `).join('')}
+                `;
+              }).join('')}
             </div>
-          ` : '<div class="muted">Choose a Deck Edition and Spread, then click <strong>Shuffle &amp; Lay Fate</strong>.</div>'}
+          ` : '<div class="inline-panel muted" style="text-align:center; padding:1.6rem;">Choose a Deck Edition and Spread above, then press <strong>Shuffle &amp; Lay Fate</strong> to draw from the dark cloth.</div>'}
         </div>
 
         <div class="card card-hakkak stack">
           <div class="card-header">
             <div>
               <h3>Gods Rolls (6d6 in Drawn Circle)</h3>
-              <div class="muted">Low (1–2) = active God · High (5–6) = distant · Even = easy / Odd = hard · &lt;3 Yes / &gt;3 No</div>
+              <div class="muted">Low (1–2) = Active God · High (5–6) = Distant · Even = Easy / Odd = Hard · &lt;3 Yes / &gt;3 No</div>
             </div>
             <button class="accent" id="btn-gods-roll">Cast the 6 Dice</button>
           </div>
           ${state.godsRoll ? `
             <div class="stat-grid">
               ${state.godsRoll.dice.map((d) => `
-                <div class="stat-box" style="border-top:3px solid ${d.color};">
+                <div class="stat-box" style="border-top:2px solid ${d.color};">
                   <div class="lbl">${esc(d.name)}</div>
-                  <div class="val">${d.val}</div>
+                  <div class="val" style="color:${d.val <= 2 ? d.color : 'var(--text-bone)'};">${d.val}</div>
                   <div class="muted" style="font-size:0.7rem;">${d.val <= 2 ? 'Active / Yes' : d.val >= 5 ? 'Distant / No' : 'Middle'} · ${d.val % 2 === 0 ? 'Even' : 'Odd'}</div>
                 </div>
               `).join('')}
@@ -175,22 +195,28 @@ export function mountSacredDecks(root, host) {
 
         <div class="card stack">
           <div class="card-header">
-            <h3>Full 50-Card Catalog (${esc(ed.name)})</h3>
+            <h3>Full 50-Card Grimoire (${esc(ed.name)})</h3>
             <div class="row">
               <button class="sm ${state.filterGod === 'all' ? 'primary' : ''}" data-fgod="all">All (50)</button>
-              ${data.gods.map((g) => `<button class="sm ${state.filterGod === g.id ? 'primary' : ''}" data-fgod="${g.id}" style="border-bottom:3px solid ${g.color};">${esc(g.name)}</button>`).join('')}
+              ${data.gods.map((g) => {
+                const th = GOD_DARK_THEME[g.id] || GOD_DARK_THEME.hakkak;
+                return `<button class="sm ${state.filterGod === g.id ? 'primary' : ''}" data-fgod="${g.id}" style="border-bottom:2px solid ${th.border};">${esc(g.name)}</button>`;
+              }).join('')}
             </div>
           </div>
           <div class="grid-3">
-            ${gallery.map((c) => `
-              <div style="padding:0.6rem; border-radius:4px; background:${c.god.bg}; color:${c.god.fg}; border:1px solid ${c.god.color}; font-size:0.82rem;">
-                <div class="row space-between">
-                  <strong style="color:${c.god.color};">${esc(c.title)}</strong>
-                  ${godSigilSvg(c.god.id, c.god.color)}
+            ${gallery.map((c) => {
+              const th = GOD_DARK_THEME[c.god.id] || GOD_DARK_THEME.hakkak;
+              return `
+                <div style="padding:0.72rem; border-radius:1px; background:${th.bg}; color:var(--text-bone); border:1px solid ${th.border}; font-size:0.83rem;">
+                  <div class="row space-between">
+                    <strong style="color:${th.accent}; font-family:var(--font-heading); font-size:1.02rem;">${esc(c.title)}</strong>
+                    ${godSigilSvg(c.god.id, th.accent, 24)}
+                  </div>
+                  <div style="color:var(--text-soft); margin-top:0.3rem; font-family:var(--font-body); font-style:italic;">${esc(c.omen)}</div>
                 </div>
-                <div style="opacity:0.9; margin-top:0.25rem;">${esc(c.omen)}</div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </div>
       </div>
@@ -200,6 +226,11 @@ export function mountSacredDecks(root, host) {
     root.querySelector('#sd-spread')?.addEventListener('change', (e) => { state.spreadId = e.target.value; render(); });
     root.querySelector('#btn-draw-spread')?.addEventListener('click', () => { drawSpread(); render(); });
     root.querySelector('#btn-gods-roll')?.addEventListener('click', () => { rollGodsDice(); render(); });
+    root.querySelector('#btn-copy-spread')?.addEventListener('click', () => {
+      const md = state.drawn.map((s) => `- **${s.position}:** ${s.card.title} (${s.reversed ? 'Inverted' : 'Upright'}) — ${s.card.omen}`).join('\n');
+      navigator.clipboard?.writeText(md).catch(() => {});
+      host.toast('Copied reading as Markdown.', 'ok');
+    });
     root.querySelectorAll('[data-fgod]').forEach((b) => {
       b.addEventListener('click', () => { state.filterGod = b.dataset.fgod; render(); });
     });

@@ -1,4 +1,4 @@
-// Tool 3 (v1.1): Naval Combat V2 Command Table — Interactive Hex Board, Wind Rose, Initiative, Impacts & Volleys
+// Tool 3 (v0.10): Naval Combat V2 Command Table — Midnight Torean Chart, Wind Rose, Morale, Boarding & Volleys
 
 import { roll3d6 } from '../core/dice.js';
 import { calculateNavalGift } from '../core/gift.js';
@@ -56,6 +56,7 @@ export function mountNavalCombat(root, host) {
       crewNeeded: t.crew.needed,
       crewAtOarsOrSails: t.crew.needed,
       soldiers: t.crew.soldiers,
+      initialSoldiers: t.crew.soldiers,
       deckhands: t.crew.deckhands,
       railFrontage: t.crew.railFrontage,
       q,
@@ -99,6 +100,7 @@ export function mountNavalCombat(root, host) {
   if (!state || !Array.isArray(state.ships) || !state.ships.length) {
     state = createDefaultState();
   }
+  state.ships.forEach((s) => { if (s.initialSoldiers == null) s.initialSoldiers = s.soldiers; });
 
   function save() {
     host.saveState(host.keys.navalState, state);
@@ -111,67 +113,86 @@ export function mountNavalCombat(root, host) {
     const selected = state.ships.find((s) => s.id === state.selectedShipId) || state.ships[0];
     const sortedInit = [...state.ships].sort((a, b) => (a.initMos ?? 999) - (b.initMos ?? 999));
 
+    // Midnight Torean Sea Nautical SVG
     let hexSvg = '';
     for (let q = 0; q < COLS; q++) {
       for (let rOff = 0; rOff < ROWS; rOff++) {
         const r = rOff - Math.floor(q / 2);
         const { x, y } = axialToPixel(q, r);
-        hexSvg += `<polygon points="${hexPolygonPoints(x, y, HEX_SIZE - 1)}" fill="#e9f1f3" stroke="#9ab0b8" stroke-width="1" data-hex-q="${q}" data-hex-r="${r}" style="cursor:pointer;" />`;
-        hexSvg += `<text x="${x}" y="${y + HEX_SIZE - 8}" text-anchor="middle" font-size="8" fill="#6f838b" pointer-events="none">${q},${r}</text>`;
+        const isSelHex = selected && selected.q === q && selected.r === r;
+        hexSvg += `<polygon points="${hexPolygonPoints(x, y, HEX_SIZE - 1)}" fill="${isSelHex ? '#1d3242' : '#11202c'}" stroke="${isSelHex ? '#b89152' : '#2a4152'}" stroke-width="${isSelHex ? 1.4 : 0.9}" data-hex-q="${q}" data-hex-r="${r}" style="cursor:pointer;" />`;
+        hexSvg += `<text x="${x}" y="${y + HEX_SIZE - 8}" text-anchor="middle" font-size="7.5" fill="#4f6c80" pointer-events="none">${q},${r}</text>`;
       }
     }
 
-    // Wind Compass Rose in top-right of SVG
+    // Engraved Brass Wind Compass Rose
     hexSvg += `
       <g transform="translate(454, 40)">
-        <circle cx="0" cy="0" r="24" fill="#fcf9f2" fill-opacity="0.9" stroke="#8d7b5e" stroke-width="1.4" />
-        <text x="0" y="-14" text-anchor="middle" font-size="7" font-weight="700" fill="#5c5347">WIND</text>
+        <circle cx="0" cy="0" r="25" fill="#120f0c" fill-opacity="0.92" stroke="#b89152" stroke-width="1.2" />
+        <circle cx="0" cy="0" r="21" fill="none" stroke="#b89152" stroke-opacity="0.3" stroke-width="0.7" stroke-dasharray="2,2" />
+        <text x="0" y="-13" text-anchor="middle" font-size="6.5" font-weight="700" fill="#b89152" letter-spacing="1">WIND</text>
         <g transform="rotate(${wind.angleDeg})">
-          <line x1="-11" y1="0" x2="11" y2="0" stroke="#4a78b0" stroke-width="2.5" />
-          <polygon points="15,0 8,-4.5 8,4.5" fill="#4a78b0" />
+          <line x1="-11" y1="0" x2="10" y2="0" stroke="#7ab0e0" stroke-width="2.2" />
+          <polygon points="15,0 8,-4.5 8,4.5" fill="#7ab0e0" />
         </g>
-        <text x="0" y="20" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1f1b17">${wind.label}</text>
+        <text x="0" y="19" text-anchor="middle" font-size="7.5" font-weight="700" fill="#e3d9c6">${wind.label}</text>
       </g>
     `;
 
     for (const sh of state.ships) {
       const { x, y } = axialToPixel(sh.q, sh.r);
       const dir = HEX_DIRS[sh.facing];
-      const color = sh.side === 'ally' ? '#367a46' : '#b83d28';
+      const color = sh.side === 'ally' ? '#4d9c62' : '#c94934';
       const isSel = selected && sh.id === selected.id;
       hexSvg += `
         <g transform="translate(${x},${y}) rotate(${dir.angleDeg})" data-ship-click="${sh.id}" style="cursor:pointer;">
-          <polygon points="18,0 -12,-10 -8,0 -12,10" fill="${color}" stroke="${isSel ? '#1f1b17' : '#fff'}" stroke-width="${isSel ? 2.8 : 1.2}" />
-          <circle cx="0" cy="0" r="3" fill="#fff" />
+          <polygon points="18,0 -12,-10 -8,0 -12,10" fill="${color}" stroke="${isSel ? '#f0d28c' : '#e3d9c6'}" stroke-width="${isSel ? 2.4 : 1.1}" />
+          <circle cx="0" cy="0" r="2.6" fill="#0c0a08" />
         </g>
-        <text x="${x}" y="${y - 16}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1f1b17" stroke="#e9f1f3" stroke-width="2.6" paint-order="stroke" pointer-events="none">${esc(sh.name.replace(/\s*\([^)]*\)/, '').trim())}</text>
-        ${sh.fireStage > 0 ? `<circle cx="${x + 14}" cy="${y - 11}" r="4.5" fill="#e65100" stroke="#fff" stroke-width="1" />` : ''}
-        ${sh.leaks > 0 ? `<circle cx="${x - 14}" cy="${y - 11}" r="4.5" fill="#1e88e5" stroke="#fff" stroke-width="1" />` : ''}
+        <text x="${x}" y="${y - 16}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#e3d9c6" stroke="#0c151d" stroke-width="2.8" paint-order="stroke" pointer-events="none">${esc(sh.name.replace(/\s*\([^)]*\)/, '').trim())}</text>
+        ${sh.fireStage > 0 ? `<circle cx="${x + 14}" cy="${y - 11}" r="4.5" fill="#e6671a" stroke="#fff3da" stroke-width="1" />` : ''}
+        ${sh.leaks > 0 ? `<circle cx="${x - 14}" cy="${y - 11}" r="4.5" fill="#4aa0e8" stroke="#fff3da" stroke-width="1" />` : ''}
       `;
+    }
+
+    // Check any adjacent/grappled boarding pairs (0 hex distance)
+    const boardingPairs = [];
+    for (let i = 0; i < state.ships.length; i++) {
+      for (let j = i + 1; j < state.ships.length; j++) {
+        if (state.ships[i].side !== state.ships[j].side && hexDistance(state.ships[i], state.ships[j]) === 0) {
+          boardingPairs.push([state.ships[i], state.ships[j]]);
+        }
+      }
     }
 
     root.innerHTML = `
       <div class="stack">
+        <div class="folio-header">
+          <div>
+            <div class="eyebrow">Folio VI · Naval Combat V2 (Audit Revision)</div>
+            <h2>Torean Sea Command Table</h2>
+          </div>
+          <div class="row">
+            <span class="badge warn">Round ${state.round}</span>
+            <button class="sm" id="btn-prev-round">− Round</button>
+            <button class="sm primary" id="btn-next-round">Next Round (+1)</button>
+            <button class="sm" id="btn-reset-naval">Reset Battle</button>
+          </div>
+        </div>
+
         <div class="card card-rakmond stack">
           <div class="row space-between">
             <div class="row">
-              <h2 style="margin:0;">Naval Combat V2</h2>
-              <span class="badge">Round ${state.round}</span>
-              <button class="sm" id="btn-prev-round">− Round</button>
-              <button class="sm primary" id="btn-next-round">Next Round (+1)</button>
-            </div>
-            <div class="row">
-              <label class="row" style="font-size:0.84rem;"><strong>Sky:</strong>
+              <label class="row" style="font-size:0.84rem;"><strong>Sky Rating:</strong>
                 <select id="sel-sky">
                   ${navalData.skyRatings.map((s) => `<option value="${s.rating}" ${state.skyRating === s.rating ? 'selected' : ''}>${s.rating} — ${s.name}</option>`).join('')}
                 </select>
               </label>
               <span class="badge">Wind → ${wind.label}</span>
               <button class="sm accent" id="btn-wind-shift">Roll Wind Shift (3d6 ≥ 15)</button>
-              <button class="sm" id="btn-reset-naval">Reset Battle</button>
             </div>
+            <div class="muted"><strong>Sky ${sky.rating}:</strong> ${esc(sky.notes)} · <em>${esc(state.windNote)}</em></div>
           </div>
-          <div class="muted"><strong>Sky ${sky.rating} (${sky.name}):</strong> ${esc(sky.notes)} · <em>${esc(state.windNote)}</em></div>
 
           <div class="row">
             ${navalData.roundSteps.map((st) => `
@@ -183,10 +204,21 @@ export function mountNavalCombat(root, host) {
           </div>
         </div>
 
+        ${boardingPairs.length ? `
+          <div class="alert warn">
+            <strong>Part VII — Grappling &amp; Rail Frontage Active (0 hex):</strong>
+            ${boardingPairs.map(([a, b]) => {
+              const diff = a.board - b.board;
+              const highNote = diff === 0 ? 'Equal Board height' : diff > 0 ? `${esc(a.name)} +${diff} Board height advantage` : `${esc(b.name)} +${Math.abs(diff)} Board height advantage`;
+              return `<div style="margin-top:0.2rem;"><strong>${esc(a.name)}</strong> (Rail ${a.railFrontage}, Soldiers ${a.soldiers}) ↔ <strong>${esc(b.name)}</strong> (Rail ${b.railFrontage}, Soldiers ${b.soldiers}) · <em>${highNote}</em></div>`;
+            }).join('')}
+          </div>
+        ` : ''}
+
         <div class="grid-2">
           <div class="card stack">
             <div class="card-header">
-              <h3>Sea Hex Map (1 hex = 75 shields)</h3>
+              <h3>Midnight Sea Hex Chart (1 hex = 75 shields)</h3>
               <span class="muted">Click ship to select · Click hex to move</span>
             </div>
             <svg class="hex-svg" viewBox="0 0 495 360">${hexSvg}</svg>
@@ -200,33 +232,36 @@ export function mountNavalCombat(root, host) {
             </div>
             <div class="muted" style="font-size:0.78rem;">Ordered <strong>lowest MoS first</strong> (highest sees all moves and answers last).</div>
 
-            <div class="stack">
+            <div class="stack" style="gap:0.55rem;">
               ${sortedInit.map((sh) => {
                 const eff = computeEffectiveShipStats(sh, state.windDir, state.skyRating);
                 const freeHands = sh.soldiers + sh.deckhands;
                 const dist = selected && selected.id !== sh.id ? hexDistance(selected, sh) : null;
+                const lostPct = sh.initialSoldiers > 0 ? Math.round(((sh.initialSoldiers - sh.soldiers) / sh.initialSoldiers) * 100) : 0;
+                const moraleFlag = lostPct >= 75 ? '75% LOST (Morale -4!)' : lostPct >= 50 ? '50% LOST (Morale -2!)' : lostPct >= 25 ? '25% LOST (Morale Check)' : '';
                 return `
-                  <div class="card" style="padding:0.6rem; background:${selected?.id === sh.id ? 'var(--bg-inset)' : 'var(--bg-parchment)'}; border-left:4px solid ${sh.side === 'ally' ? 'var(--runsdar)' : 'var(--itrax)'}; cursor:pointer;" data-select-ship="${sh.id}">
+                  <div class="inline-panel" style="padding:0.6rem 0.72rem; border-color:${selected?.id === sh.id ? 'var(--gold)' : 'var(--hairline)'}; background:${selected?.id === sh.id ? 'rgba(184,145,82,0.1)' : 'rgba(12,10,8,0.55)'}; border-left:3px solid ${sh.side === 'ally' ? 'var(--moss)' : 'var(--cinnabar-bright)'}; cursor:pointer;" data-select-ship="${sh.id}">
                     <div class="row space-between">
                       <strong>${esc(sh.name)}</strong>
-                      <div class="row">
+                      <div class="row" style="gap:0.3rem;">
                         ${dist !== null ? `<span class="badge">${dist} hex</span>` : ''}
                         ${sh.initMos !== null ? `<span class="badge ok">MoS ${sh.initMos >= 0 ? '+' : ''}${sh.initMos}</span>` : ''}
                         <span class="badge">${sh.posture}</span>
-                        <span class="badge">Move ${eff.move}</span>
+                        <span class="badge warn">Mv ${eff.move}</span>
                       </div>
                     </div>
-                    <div class="muted" style="font-size:0.78rem; margin-top:0.25rem;">
-                      ${sh.drive} · Bow: ${sh.bowType} · Board ${sh.board} · Hull ${sh.hull} · Leaks ${sh.leaks} · Fire Stg ${sh.fireStage} · Free Hands ${freeHands} (Rail ${sh.railFrontage})
-                      ${eff.sinking ? ' · <strong style="color:var(--itrax);">SINKING!</strong>' : ''}
-                      ${eff.rowersSpent ? ' · <strong style="color:var(--hakkak);">ROWERS SPENT!</strong>' : ''}
+                    <div class="muted" style="font-size:0.76rem; margin-top:0.28rem;">
+                      ${sh.drive} · Bow: ${sh.bowType} · Board ${sh.board} · Hull ${sh.hull} · Leaks ${sh.leaks} · Fire ${sh.fireStage} · Soldiers ${sh.soldiers}/${sh.initialSoldiers} (Rail ${sh.railFrontage}, Hands ${freeHands})
+                      ${eff.sinking ? ' · <strong style="color:var(--cinnabar-bright);">SINKING!</strong>' : ''}
+                      ${eff.rowersSpent ? ' · <strong style="color:var(--gold-bright);">ROWERS SPENT!</strong>' : ''}
+                      ${moraleFlag ? ` · <strong style="color:var(--cinnabar-bright);">${moraleFlag}</strong>` : ''}
                     </div>
                   </div>
                 `;
               }).join('')}
             </div>
 
-            <div class="row" style="border-top:1px solid var(--border); padding-top:0.6rem;">
+            <div class="row" style="border-top:1px solid var(--hairline); padding-top:0.65rem;">
               <select id="add-ship-tpl" style="flex:1;">
                 ${templates.map((t) => `<option value="${t.id}">${esc(t.name)} (TL${t.tl} ${t.drive})</option>`).join('')}
               </select>
@@ -270,7 +305,7 @@ export function mountNavalCombat(root, host) {
             </div>
             <div class="row">
               <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="vol-armored" checked /> Armored (12)</label>
-              <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="vol-pavise" /> Pavises (-2)</label>
+              <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="vol-pavise" /> Pavises (−2)</label>
               <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="vol-unarm" /> Unarmored Target</label>
             </div>
             <button class="primary" id="btn-resolve-volley">Roll 3d6 Volley</button>
@@ -297,9 +332,9 @@ export function mountNavalCombat(root, host) {
   function renderSelectedControls(sh, wind) {
     const eff = computeEffectiveShipStats(sh, state.windDir, state.skyRating);
     return `
-      <div class="inline-panel stack">
+      <div class="inline-panel stack" style="gap:0.6rem;">
         <div class="row space-between">
-          <strong>Selected: ${esc(sh.name)}</strong>
+          <strong>${esc(sh.name)}</strong>
           <div class="row">
             <button class="sm" id="btn-turn-l">↺ Turn L</button>
             <button class="sm primary" id="btn-move-fwd">▲ Move Forward</button>
@@ -313,14 +348,21 @@ export function mountNavalCombat(root, host) {
               <option ${sh.posture === 'Maneuver' ? 'selected' : ''}>Maneuver</option>
             </select>
           </label>
-          <label class="field">Seafarer<input id="sel-seafarer" type="number" value="${sh.seafarer}" style="width:58px;" /></label>
-          <label class="field">Leaks<input id="sel-leaks" type="number" min="0" value="${sh.leaks}" style="width:54px;" /></label>
-          <label class="field">Fire (0-3)<input id="sel-fire" type="number" min="0" max="3" value="${sh.fireStage}" style="width:54px;" /></label>
-          ${sh.drive === 'Oars' ? `<label class="field">Sprint (0-8)<input id="sel-sprint" type="number" min="0" max="12" value="${sh.sprintRounds}" style="width:58px;" /></label>` : ''}
-          <label class="field">Soldiers<input id="sel-soldiers" type="number" min="0" value="${sh.soldiers}" style="width:58px;" /></label>
+          <label class="field">Seafarer<input id="sel-seafarer" type="number" value="${sh.seafarer}" style="width:56px;" /></label>
+          <label class="field">Leaks<input id="sel-leaks" type="number" min="0" value="${sh.leaks}" style="width:52px;" /></label>
+          <label class="field">Fire (0-3)<input id="sel-fire" type="number" min="0" max="3" value="${sh.fireStage}" style="width:52px;" /></label>
+          ${sh.drive === 'Oars' ? `<label class="field">Sprint<input id="sel-sprint" type="number" min="0" max="12" value="${sh.sprintRounds}" style="width:52px;" /></label>` : ''}
+          <label class="field">Soldiers<input id="sel-soldiers" type="number" min="0" value="${sh.soldiers}" style="width:56px;" /></label>
           <button class="sm danger" id="btn-remove-ship" style="margin-top:0.9rem;">Remove</button>
         </div>
-        <div class="muted" style="font-size:0.78rem;">Effective: Speed ${eff.speed >= 0 ? '+' : ''}${eff.speed} · Handling ${eff.handling >= 0 ? '+' : ''}${eff.handling} · Move ${eff.move} · Facing ${HEX_DIRS[sh.facing].label} (Wind → ${wind.label})</div>
+        <div class="row space-between">
+          <div class="row" style="gap:0.3rem;">
+            <button class="sm" id="btn-quick-leak">+1 Leak</button>
+            <button class="sm" id="btn-quick-fire">+1 Fire</button>
+            <button class="sm" id="btn-quick-cas">−1 Soldier</button>
+          </div>
+          <div class="muted" style="font-size:0.75rem;">Speed ${eff.speed >= 0 ? '+' : ''}${eff.speed} · Hand ${eff.handling >= 0 ? '+' : ''}${eff.handling} · Move ${eff.move} · Facing ${HEX_DIRS[sh.facing].label} (Wind → ${wind.label})</div>
+        </div>
       </div>
     `;
   }
@@ -378,6 +420,9 @@ export function mountNavalCombat(root, host) {
         if (next.q >= 0 && next.q < COLS) { selected.q = next.q; selected.r = next.r; }
         render();
       });
+      root.querySelector('#btn-quick-leak')?.addEventListener('click', () => { selected.leaks += 1; render(); });
+      root.querySelector('#btn-quick-fire')?.addEventListener('click', () => { selected.fireStage = Math.min(3, selected.fireStage + 1); render(); });
+      root.querySelector('#btn-quick-cas')?.addEventListener('click', () => { selected.soldiers = Math.max(0, selected.soldiers - 1); render(); });
       root.querySelector('#sel-posture')?.addEventListener('change', (e) => { selected.posture = e.target.value; render(); });
       root.querySelector('#sel-seafarer')?.addEventListener('change', (e) => { selected.seafarer = Number(e.target.value) || 10; render(); });
       root.querySelector('#sel-leaks')?.addEventListener('change', (e) => { selected.leaks = Math.max(0, Number(e.target.value) || 0); render(); });
@@ -445,7 +490,7 @@ export function mountNavalCombat(root, host) {
         targetUnarmored: root.querySelector('#vol-unarm').checked,
         rollTotal: r.total,
       });
-      state.volleyResult = `Rolled [${r.dice.join('+')}] = ${r.total} vs <strong>${res.targetNum}</strong> → <strong>${res.casualties} casualties</strong> (${esc(res.note)}). ${res.pcHitWarning ? `<br/><strong style="color:var(--itrax);">${esc(res.pcHitWarning)}</strong>` : ''}`;
+      state.volleyResult = `Rolled [${r.dice.join('+')}] = ${r.total} vs <strong>${res.targetNum}</strong> → <strong>${res.casualties} casualties</strong> (${esc(res.note)}). ${res.pcHitWarning ? `<br/><strong style="color:var(--cinnabar-bright);">${esc(res.pcHitWarning)}</strong>` : ''}`;
       render();
     });
 
