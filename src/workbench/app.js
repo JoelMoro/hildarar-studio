@@ -1,7 +1,7 @@
 // Hildarar Studio v0.10 (Pre-Release) — Unified Nocturnal Codex Workbench Shell (All 9 Integrated Modules)
 
 import { createHildararHost } from '../ui/host.js?v=0.12';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.12';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.12.1';
 import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.12';
 import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.12';
 import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.12';

@@ -255,7 +255,7 @@ export function mountSurvivorLedger(root, host) {
                 </div>
                 <div class="row space-between" style="border-top:1px solid var(--hairline); padding-top:0.45rem;">
                   <label class="row" style="font-size:0.78rem;">Gear kg <input type="number" step="0.5" id="inp-weight" value="${active.gearWeightKg || 0}" style="width:66px; min-height:27px;" /></label>
-                  <span class="badge ${enc.level >= 3 ? 'danger' : enc.level >= 1 ? 'warn' : 'ok'}">${enc.name} (Dodge ${enc.dodgeMod})</span>
+                  <span class="badge ${enc.level >= 3 ? 'danger' : enc.level >= 1 ? 'warn' : 'ok'}">${enc.name} (Mod ${enc.dodgeMod})</span>
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:2px;">
                   ${encTiers.map((t) => `

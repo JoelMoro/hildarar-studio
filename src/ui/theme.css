@@ -438,14 +438,16 @@ label.field {
   color: var(--gold);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  min-width: 0;
 }
 
 input, select, textarea {
   font-family: var(--font-sans);
   font-size: 0.87rem;
   min-height: 33px;
+  max-width: 100%;
   padding: 0.34rem 0.58rem;
   border: 1px solid #354c63;
   border-radius: 2px;
@@ -832,8 +834,8 @@ tr.is-highlighted { background: rgba(200, 170, 110, 0.17) !important; outline: 1
   display: block;
 }
 
-/* Toast Notifications */
-.toast-shelf { position: fixed; bottom: 1.1rem; right: 1.1rem; z-index: 120; display: flex; flex-direction: column; gap: 0.45rem; max-width: 360px; }
+/* Toast Notifications (Top-right, click-through so never blocks bottom buttons) */
+.toast-shelf { position: fixed; top: 1rem; right: 1.1rem; z-index: 120; display: flex; flex-direction: column; gap: 0.45rem; max-width: 360px; pointer-events: none; }
 .toast {
   background: linear-gradient(180deg, #1b2a3b 0%, #131f2d 100%);
   color: var(--text-bone);
