@@ -3,46 +3,69 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hildarar Studio (v0.5 Pre-Release) — Tale Teller &amp; Survivor Workbench</title>
+  <title>Hildarar — Codex &amp; Cartographer’s Desk (v0.6 Pre-Release)</title>
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="./src/ui/theme.css?v=0.5" />
+  <link rel="stylesheet" href="./src/ui/theme.css?v=0.6" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-row">
-        <div class="brand">
-          <h1>Hildarar Studio</h1>
-          <span class="subtitle">Pre-Release v0.5 · TRPG 1.0.0 · Gift v3.1 · Naval Combat V2 · Tongues v0.8</span>
-        </div>
-        <span class="badge" style="background:rgba(176,132,88,0.22); color:#f4efe2; border-color:rgba(176,132,88,0.5);">Pre-Release v0.5 · Offline-First</span>
-      </div>
-      <nav class="nav-tabs" id="main-nav">
-        <button class="nav-tab active" data-tab="atlas">World &amp; Dream Atlas</button>
-        <button class="nav-tab" data-tab="survivor">Survivors &amp; Dead Folk</button>
-        <button class="nav-tab" data-tab="gift">The Gift &amp; TT Desk</button>
-        <button class="nav-tab" data-tab="naval">Naval Combat V2</button>
-        <button class="nav-tab" data-tab="equipment">Armour &amp; Bags</button>
-        <button class="nav-tab" data-tab="combat">Combat &amp; Wounds</button>
-        <button class="nav-tab" data-tab="decks">Sacred Decks</button>
-        <button class="nav-tab" data-tab="names">Name Forge</button>
-        <button class="nav-tab" data-tab="chronicle">Chronicle</button>
-        <button class="nav-tab" data-tab="offline">Offline HTMLs</button>
-      </nav>
+  <div class="codex-layout">
+    <!-- Mobile Top Strip -->
+    <div class="mobile-bar">
+      <button class="sm" id="btn-mobile-menu">☰ Index</button>
+      <span class="mobile-title">HILDARAR</span>
+      <span class="eyebrow">v0.6</span>
     </div>
-  </header>
 
-  <main class="container" id="app-root">
-    <div class="card"><p class="muted">Loading Hildarar Studio...</p></div>
-  </main>
+    <!-- Left Codex Index Sidebar -->
+    <aside class="codex-sidebar" id="codex-sidebar">
+      <div class="codex-brand">
+        <div class="codex-mark">✦</div>
+        <h1>HILDARAR</h1>
+        <div class="codex-sub">Codex &amp; Cartographer’s Desk</div>
+      </div>
 
-  <footer class="footer">
-    <span><strong>Hildarar Studio v0.5 (Pre-Release)</strong> — Unified <em>TRPG 1.0.0</em>, <em>Gift v3.1</em>, <em>Naval V2</em> &amp; <em>Tools of the Trade</em>.</span>
-    <span>100% Local-First · Zero Backend · Export <code>.hildarar.json</code> anytime.</span>
-  </footer>
+      <nav class="codex-nav" id="main-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">The World</div>
+          <button class="nav-item active" data-tab="atlas"><span class="roman">I.</span> World &amp; Dream Atlas</button>
+          <button class="nav-item" data-tab="chronicle"><span class="roman">II.</span> Chronicle &amp; Eras</button>
+          <button class="nav-item" data-tab="names"><span class="roman">III.</span> Tongues &amp; Name Forge</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">At the Table</div>
+          <button class="nav-item" data-tab="survivor"><span class="roman">IV.</span> Survivors &amp; Dead Folk</button>
+          <button class="nav-item" data-tab="gift"><span class="roman">V.</span> The Gift &amp; TT Desk</button>
+          <button class="nav-item" data-tab="naval"><span class="roman">VI.</span> Naval Combat V2</button>
+          <button class="nav-item" data-tab="equipment"><span class="roman">VII.</span> Armour, Bags &amp; Mods</button>
+          <button class="nav-item" data-tab="combat"><span class="roman">VIII.</span> Combat &amp; Wounds</button>
+          <button class="nav-item" data-tab="decks"><span class="roman">IX.</span> Sacred Decks</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Editions</div>
+          <button class="nav-item" data-tab="offline"><span class="roman">X.</span> Offline Folios (.html)</button>
+        </div>
+      </nav>
+
+      <div class="codex-colophon">
+        <div>Pre-Release <strong>v0.6</strong></div>
+        <div>TRPG 1.0.0 · Gift v3.1 · Naval V2</div>
+        <div style="margin-top:0.25rem; opacity:0.7;">100% Local-First · Zero Backend</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="codex-main" id="app-root">
+      <div class="page-sheet"><p class="muted">Opening the Codex...</p></div>
+    </main>
+  </div>
 
   <script src="./vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="./src/workbench/app.js?v=0.5"></script>
+  <script type="module" src="./src/workbench/app.js?v=0.6"></script>
 </body>
 </html>

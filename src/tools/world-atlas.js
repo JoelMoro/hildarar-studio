@@ -32,6 +32,8 @@ export function mountWorldAtlas(root, host) {
     },
     ttMode: false,
     cartographerMode: false,
+    drawerOpen: true,
+    showLayersMenu: false,
     toolMode: 'inspect', // 'inspect' | 'measure' | 'pin'
     eraIndex: 3, // 3422 ATG
     selectedId: 'palus',
@@ -107,92 +109,90 @@ export function mountWorldAtlas(root, host) {
     const isWaking = state.realm === 'waking';
 
     root.innerHTML = `
-      <div class="stack">
-        <!-- ATLAS CONTROL BAR -->
-        <div class="card card-hakkak stack">
-          <div class="row space-between">
-            <div class="row">
-              <button class="${isWaking ? 'primary' : ''}" data-realm="waking">Waking World (Hildarar)</button>
-              <button class="${!isWaking ? 'primary' : ''}" data-realm="dreams">Body of Dreams</button>
-              <span class="badge">${isWaking ? era.label : 'Onirism 1–4 · Dreamlands'}</span>
-            </div>
-            <div class="row">
-              <button class="sm ${state.toolMode === 'inspect' ? 'primary' : ''}" data-mode="inspect">Inspect / Pan</button>
-              ${isWaking ? `<button class="sm ${state.toolMode === 'measure' ? 'accent' : ''}" data-mode="measure">Measure Route (<span id="at-wp-count">${state.routeWaypoints.length}</span>)</button>` : ''}
-              ${isWaking ? `<button class="sm ${state.toolMode === 'pin' ? 'accent' : ''}" data-mode="pin">+ Drop Pin</button>` : ''}
-              ${isWaking ? `<label class="row" style="font-size:0.8rem; margin-left:0.25rem;"><input type="checkbox" id="at-carto" ${state.cartographerMode ? 'checked' : ''} /> <strong>Cartographer Mode</strong></label>` : ''}
-              <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="at-tt-mode" ${state.ttMode ? 'checked' : ''} /> TT Secrets</label>
-            </div>
+      <div class="atlas-stage">
+        <!-- FULL-VIEWPORT LEAFLET CANVAS -->
+        <div id="hildarar-leaflet-map" class="atlas-map-wrap ${isWaking ? '' : 'dream-realm'}"></div>
+
+        <!-- FLOATING TOP HUD -->
+        <div class="atlas-hud-top">
+          <div class="atlas-hud-group">
+            <button class="sm ${isWaking ? 'primary' : ''}" data-realm="waking">Waking World</button>
+            <button class="sm ${!isWaking ? 'primary' : ''}" data-realm="dreams">Body of Dreams</button>
           </div>
 
           ${isWaking ? `
-            <div class="row space-between" style="border-top:1px solid var(--border); padding-top:0.5rem;">
+            <div class="atlas-hud-group">
+              <button class="sm ${state.mapStyle === 'wash' ? 'primary' : ''}" data-style="wash">Wash</button>
+              <button class="sm ${state.mapStyle === 'ink' ? 'primary' : ''}" data-style="ink">Ink</button>
+            </div>
+
+            <div class="atlas-hud-group">
+              <button class="sm ${state.toolMode === 'inspect' ? 'primary' : ''}" data-mode="inspect">Pan</button>
+              <button class="sm ${state.toolMode === 'measure' ? 'accent' : ''}" data-mode="measure">Route (<span id="at-wp-count">${state.routeWaypoints.length}</span>)</button>
+              <button class="sm ${state.toolMode === 'pin' ? 'accent' : ''}" data-mode="pin">+ Pin</button>
+              <button class="sm ${state.showLayersMenu ? 'primary' : ''}" id="btn-toggle-layers">Layers ▾</button>
+              <label class="row" style="font-size:0.76rem; margin-left:0.2rem;"><input type="checkbox" id="at-carto" ${state.cartographerMode ? 'checked' : ''} /> Cartographer</label>
+              <label class="row" style="font-size:0.76rem;"><input type="checkbox" id="at-tt-mode" ${state.ttMode ? 'checked' : ''} /> TT</label>
+            </div>
+          ` : ''}
+
+          ${isWaking && state.showLayersMenu ? `
+            <div class="atlas-hud-group" style="width:100%; max-width:560px;">
+              ${[
+                ['settlements', 'Cities'],
+                ['ruins', 'Pristine Ruins'],
+                ['routes', 'Roads & Sea Lanes'],
+                ['regions', 'Regions & Seas'],
+                ['customPins', 'Custom Pins'],
+              ].map(([k, lbl]) => `<label class="row" style="font-size:0.78rem;"><input type="checkbox" data-layer="${k}" ${state.layers[k] ? 'checked' : ''} /> ${lbl}</label>`).join('')}
+            </div>
+          ` : ''}
+
+          ${isWaking && state.cartographerMode ? `
+            <div class="atlas-hud-group" style="border-left:3px solid var(--ochre);">
+              <span style="font-size:0.78rem;"><strong>Cartographer:</strong> Drag pins to adjust · Click map for (x,y)</span>
+              <button class="sm primary" id="btn-export-atlas">Export JSON</button>
+              <button class="sm" id="btn-reset-coords">Reset</button>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- FLOATING BOTTOM ERA & ROUTE DOCK -->
+        <div class="atlas-hud-bottom">
+          <div id="at-pending-pin-slot" style="display:none;"></div>
+          ${isWaking ? `<div id="at-route-slot" style="display:none;"></div>` : ''}
+          ${isWaking ? `
+            <div class="row space-between">
               <div class="row">
-                <strong style="font-size:0.78rem;">Layers:</strong>
-                ${[
-                  ['settlements', 'Cities'],
-                  ['ruins', 'Pristine Ruins'],
-                  ['routes', 'Roads & Sea Lanes'],
-                  ['regions', 'Regions & Seas'],
-                  ['customPins', 'Custom Pins'],
-                ].map(([k, lbl]) => `<label class="row" style="font-size:0.78rem;"><input type="checkbox" data-layer="${k}" ${state.layers[k] ? 'checked' : ''} /> ${lbl}</label>`).join('')}
+                <span class="eyebrow">Era</span>
+                <input type="range" id="at-era" min="0" max="${atlas.eras.length - 1}" value="${state.eraIndex}" style="width:150px; min-height:auto;" />
+                <span class="mono" id="at-era-year" style="font-size:0.84rem;"><strong>${era.year} ATG</strong></span>
+                <span class="muted" id="at-era-desc" style="font-size:0.78rem; max-width:340px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(era.desc)}</span>
               </div>
               <div class="row">
-                <button class="sm ${state.mapStyle === 'wash' ? 'primary' : ''}" data-style="wash">Illuminated Wash</button>
-                <button class="sm ${state.mapStyle === 'ink' ? 'primary' : ''}" data-style="ink">Restored Ink</button>
-                <span style="opacity:0.35;">|</span>
                 <button class="sm" data-cam="sw">SouthWest</button>
                 <button class="sm" data-cam="range">Great Range</button>
                 <button class="sm" data-cam="east">East</button>
                 <button class="sm" data-cam="north">North</button>
                 <button class="sm" data-cam="full">Full Map</button>
+                <span class="mono muted" id="at-coord-readout" style="font-size:0.74rem;"></span>
               </div>
             </div>
-
-            <div class="row space-between" style="background:var(--bg-inset); padding:0.42rem 0.65rem; border-radius:4px;">
-              <label class="row" style="font-size:0.82rem;">
-                <strong>Era:</strong>
-                <input type="range" id="at-era" min="0" max="${atlas.eras.length - 1}" value="${state.eraIndex}" style="width:170px; min-height:auto;" />
-                <span class="mono" id="at-era-year"><strong>${era.year} ATG</strong></span>
-              </label>
-              <span class="muted" id="at-era-desc" style="font-size:0.8rem;">${esc(era.desc)}</span>
-            </div>
-
-            ${state.cartographerMode ? `
-              <div class="alert warn row space-between">
-                <span><strong>Cartographer Mode Active:</strong> Drag any city/ruin pin on the map to fine-tune its exact position. Click anywhere to inspect pixel <code>(x, y)</code>.</span>
-                <div class="row">
-                  <button class="sm primary" id="btn-export-atlas">Export atlas_v1.json</button>
-                  <button class="sm" id="btn-reset-coords">Reset Coordinates</button>
-                </div>
-              </div>
-            ` : ''}
-          ` : ''}
+          ` : `<div class="row space-between"><span class="eyebrow">Body of Dreams — Onirism 1–4</span><span class="mono muted" id="at-coord-readout"></span></div>`}
         </div>
 
-        <!-- MAIN LEAFLET MAP + SIDEBAR -->
-        <div style="display:grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.85fr); gap:1rem; align-items:start;">
-          <div class="card stack" style="padding:0.65rem;">
-            <div id="hildarar-leaflet-map" class="atlas-map-wrap ${isWaking ? '' : 'dream-realm'}"></div>
-            <div class="row space-between" style="font-size:0.78rem;">
-              <span class="muted">${isWaking ? 'Scroll to zoom · Drag to pan · Zoom in to reveal towns & ruins · Scale: 1 cm = 150 km (1.5 Whiskeys)' : 'Body of Dreams — Smooth Leaflet CRS.Simple constellation chart'}</span>
-              <span class="mono muted" id="at-coord-readout">Zoom ready</span>
+        <!-- RIGHT SLIDE-OVER FOLIO DRAWER -->
+        <aside class="atlas-drawer ${state.drawerOpen ? '' : 'collapsed'}" id="atlas-drawer">
+          <div id="at-dossier-slot"></div>
+          <div style="border-top:1px solid var(--hairline); padding-top:0.85rem;" class="stack">
+            <div class="row space-between">
+              <span class="eyebrow">Gazetteer</span>
+              <input id="at-search" placeholder="Search places..." value="${esc(state.search)}" style="width:165px; min-height:28px; font-size:0.82rem;" />
             </div>
-            <div id="at-pending-pin-slot"></div>
-            ${isWaking ? `<div id="at-route-slot"></div>` : ''}
+            <div id="at-gazetteer-list" class="stack" style="gap:0.35rem;"></div>
           </div>
-
-          <div class="stack">
-            <div id="at-dossier-slot"></div>
-            <div class="card card-rakmond stack">
-              <div class="card-header">
-                <h3>Gazetteer</h3>
-                <input id="at-search" placeholder="Search city, ruin, good..." value="${esc(state.search)}" style="width:175px; min-height:28px;" />
-              </div>
-              <div id="at-gazetteer-list" style="max-height:330px; overflow-y:auto;" class="stack"></div>
-            </div>
-          </div>
-        </div>
+        </aside>
+        <button class="sm atlas-drawer-toggle" id="btn-toggle-drawer">${state.drawerOpen ? 'Hide Folio →' : '← Open Folio'}</button>
       </div>
     `;
 
@@ -436,15 +436,16 @@ export function mountWorldAtlas(root, host) {
   function renderPendingPinPanel() {
     const slot = root.querySelector('#at-pending-pin-slot');
     if (!slot) return;
-    if (!state.pendingPin) { slot.innerHTML = ''; return; }
+    if (!state.pendingPin) { slot.innerHTML = ''; slot.style.display = 'none'; return; }
+    slot.style.display = 'block';
     slot.innerHTML = `
-      <div class="inline-panel row">
+      <div class="row">
         <input id="inp-pin-name" placeholder="Pin label (e.g. Party Camp, Beast Lair)..." style="flex:1;" />
         <select id="inp-pin-color">
-          <option value="#367a46">Green (Party)</option>
-          <option value="#b83d28">Crimson (Danger)</option>
-          <option value="#7458b0">Violet (Mystery)</option>
-          <option value="#b08458">Ochre (Camp/Note)</option>
+          <option value="#336642">Green (Party)</option>
+          <option value="#8f2d1e">Crimson (Danger)</option>
+          <option value="#5d4a8a">Violet (Mystery)</option>
+          <option value="#9a7448">Ochre (Camp/Note)</option>
         </select>
         <button class="sm primary" id="btn-save-pin">Save Pin</button>
         <button class="sm" id="btn-cancel-pin">Cancel</button>
@@ -468,9 +469,15 @@ export function mountWorldAtlas(root, host) {
   function refreshRoutePanel() {
     const slot = root.querySelector('#at-route-slot');
     if (!slot) return;
+    if (state.toolMode !== 'measure' && state.routeWaypoints.length === 0) {
+      slot.style.display = 'none';
+      slot.innerHTML = '';
+      return;
+    }
+    slot.style.display = 'block';
     const metrics = calcRouteMetrics();
     slot.innerHTML = `
-      <div class="inline-panel stack">
+      <div class="stack" style="gap:0.5rem;">
         <div class="row space-between">
           <strong>Beers / Vinos / Whiskeys Route &amp; Travel Calculator</strong>
           <div class="row">
@@ -602,7 +609,21 @@ export function mountWorldAtlas(root, host) {
           if (x.dataset.mode === state.toolMode) x.classList.add(state.toolMode === 'inspect' ? 'primary' : 'accent');
         });
         renderPendingPinPanel();
+        refreshRoutePanel();
       });
+    });
+
+    root.querySelector('#btn-toggle-layers')?.addEventListener('click', () => {
+      state.showLayersMenu = !state.showLayersMenu;
+      renderShell();
+    });
+
+    root.querySelector('#btn-toggle-drawer')?.addEventListener('click', () => {
+      state.drawerOpen = !state.drawerOpen;
+      root.querySelector('#atlas-drawer')?.classList.toggle('collapsed', !state.drawerOpen);
+      const btn = root.querySelector('#btn-toggle-drawer');
+      if (btn) btn.textContent = state.drawerOpen ? 'Hide Folio →' : '← Open Folio';
+      setTimeout(() => map?.invalidateSize(), 240);
     });
 
     root.querySelector('#at-tt-mode')?.addEventListener('change', (e) => { state.ttMode = e.target.checked; refreshSidebar(); });

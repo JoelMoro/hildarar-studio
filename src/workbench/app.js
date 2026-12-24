@@ -94,13 +94,19 @@ async function boot() {
   function switchTab(tab) {
     unmount();
     const target = routes[tab] ? tab : 'atlas';
-    nav.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
+    document.body.classList.toggle('is-atlas-view', target === 'atlas');
+    nav.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
+    document.getElementById('codex-sidebar')?.classList.remove('open');
     unmount = routes[target](root, host);
     window.location.hash = target;
   }
 
-  nav.querySelectorAll('.nav-tab').forEach((btn) => {
+  nav.querySelectorAll('.nav-item').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById('btn-mobile-menu')?.addEventListener('click', () => {
+    document.getElementById('codex-sidebar')?.classList.toggle('open');
   });
 
   const initial = window.location.hash.replace('#', '') || 'atlas';

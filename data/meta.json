@@ -1,7 +1,7 @@
 {
   "name": "Hildarar Studio",
-  "version": "0.5.0-alpha",
-  "releaseStage": "Pre-Release 0.5",
+  "version": "0.6.0-alpha",
+  "releaseStage": "Pre-Release 0.6",
   "ruleset": "TRPG 1.0.0",
   "navalRules": "Naval Combat V2 (Audit Revision)",
   "giftRules": "Gift Chapter v3.1",
