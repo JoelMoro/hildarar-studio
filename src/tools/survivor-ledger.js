@@ -26,6 +26,14 @@ export function mountSurvivorLedger(root, host) {
   let showFallenForm = false;
   let dischargeIdx = -1;
 
+  let pendingCreatorSeed = null;
+  const navTarget = typeof host.consumeNav === 'function' ? host.consumeNav() : null;
+  if (navTarget?.createFromName) {
+    pendingCreatorSeed = { name: navTarget.createFromName, origin: navTarget.origin || '' };
+    subTab = 'creator';
+    host.toast(`Pre-filled Guided Creator with <strong>${esc(navTarget.createFromName)}</strong>.`, 'ok');
+  }
+
   function render() {
     const survivors = host.loadSurvivors();
     if (!survivors.find((s) => s.id === activeId)) {
@@ -372,7 +380,10 @@ export function mountSurvivorLedger(root, host) {
     if (subTab === 'creator') {
       const slot = root.querySelector('#creator-mount-slot');
       if (slot) {
+        const seed = pendingCreatorSeed;
+        pendingCreatorSeed = null;
         renderGuidedCreator(slot, host, {
+          initialSeed: seed,
           onComplete: (newSurv) => {
             activeId = newSurv.id;
             subTab = 'ledger';

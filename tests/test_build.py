@@ -40,6 +40,13 @@ def test_data_spine():
 
     tongues = load("tongues_v08.json")
     assert len(tongues["cultures"]) == 6
+    assert len(tongues["roots"]) == 86
+    assert sum(1 for r in tongues["roots"] if r.get("canon")) == 7
+    assert len(tongues["titles"]) == 15
+    assert len(tongues["mountainSuffixes"]) == 7
+    assert len(tongues["mountainRegisters"]) == 3
+    assert len(tongues["curated"]["silver"]) == 30
+    assert len(tongues["silverSacred"]) == 10
 
     chron = load("chronicle_timeline.json")
     assert len(chron["calendar"]) == 4

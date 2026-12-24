@@ -1,15 +1,15 @@
 // Hildarar Studio v0.10 (Pre-Release) — Unified Nocturnal Codex Workbench Shell (All 9 Integrated Modules)
 
-import { createHildararHost } from '../ui/host.js?v=0.15';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.15';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.15';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.15';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.15';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.15';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.15';
-import { mountNameForge } from '../tools/name-forge.js?v=0.15';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.15';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.15';
+import { createHildararHost } from '../ui/host.js?v=0.16';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.16';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.16';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.16';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.16';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.16';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.16';
+import { mountNameForge } from '../tools/name-forge.js?v=0.16';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.16';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.16';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -20,7 +20,7 @@ async function loadJson(path) {
 const STANDALONE_CARDS = [
   { roman: 'I', slug: 'world-atlas', title: 'World & Dream Atlas', tag: 'FLAGSHIP', desc: '2× Illuminated Wash & Restored Ink Leaflet maps, 61 canon-audited places, 3-tier semantic zoom, Era slider, Cartographer drag mode & travel calculator.' },
   { roman: 'II', slug: 'chronicle-timeline', title: 'Chronicle of Tales & Eras', tag: 'TAPESTRY + WHEEL', desc: 'Zero-reset dual-scale ribbon (0–3821 ATG), Pol’s restored Session Tapestry with SVG Person & Place threads, 12-Month God-Season Wheel, Campaign Date Tracker & Atlas links.' },
-  { roman: 'III', slug: 'name-forge', title: 'Tongues & Name Forge', tag: 'TONGUES v0.8', desc: 'All 6 Hildarar Tongues, saved NPC roster tray, 1-click copy, Silver Tongue zero-stop checker & canonical sound-change chain.' },
+  { roman: 'III', slug: 'name-forge', title: 'Tongues & Name Forge', tag: '86 ROOTS + LAB', desc: 'Pol’s full phonological evolution engine (Old → Mountain → Low West/East & Coarse), Person & Place forge across 7 sub-accents, Live Word Evolver, Silver stop & reversal checker, 86-root compound builder & Roster.' },
   { roman: 'IV', slug: 'survivor-ledger', title: 'Survivors, Creator & Dead Folk', tag: 'LIFEPATH CREATOR', desc: 'Full 6-step TRPG 1.0.0 Guided Character Creator (all 17 Ways/48 Specs, 132 skills, Dec 2026 PLANTILLA CP math) + live Survivor Ledger, .xlsx bridge & Dead Folk.' },
   { roman: 'V', slug: 'gift-tt-desk', title: 'The Gift & TT Desk', tag: 'GIFT v3.1', desc: 'Live 5-question Ritual Equation Slate, Draw Limit gauge, Smelling the Exchange, 3d6/Contests/Inverted Reaction/Fright Check & TT Quick Screen.' },
   { roman: 'VI', slug: 'naval-combat-v2', title: 'Naval Combat V2 Table', tag: 'AUDIT REV', desc: 'Midnight Torean Sea 75-shield hex chart, 6 canonical ships, Wind Shift, Sky Rating 0–4, Morale flags, Boarding Rail Frontage, Ram & Volley resolvers.' },
@@ -70,17 +70,17 @@ function renderOfflineDownloads(root, meta) {
 
 async function boot() {
   const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1] = await Promise.all([
-    loadJson('./data/meta.json?v=0.15'),
-    loadJson('./data/ships_v2.json?v=0.15'),
-    loadJson('./data/gift_rules.json?v=0.15'),
-    loadJson('./data/dead_folk.json?v=0.15'),
-    loadJson('./data/equipment_v1.json?v=0.15'),
-    loadJson('./data/combat_v1.json?v=0.15'),
-    loadJson('./data/sacred_decks.json?v=0.15'),
-    loadJson('./data/tongues_v08.json?v=0.15'),
-    loadJson('./data/chronicle_timeline.json?v=0.15'),
-    loadJson('./data/atlas_v1.json?v=0.15'),
-    loadJson('./data/creator_v1.json?v=0.15'),
+    loadJson('./data/meta.json?v=0.16'),
+    loadJson('./data/ships_v2.json?v=0.16'),
+    loadJson('./data/gift_rules.json?v=0.16'),
+    loadJson('./data/dead_folk.json?v=0.16'),
+    loadJson('./data/equipment_v1.json?v=0.16'),
+    loadJson('./data/combat_v1.json?v=0.16'),
+    loadJson('./data/sacred_decks.json?v=0.16'),
+    loadJson('./data/tongues_v08.json?v=0.16'),
+    loadJson('./data/chronicle_timeline.json?v=0.16'),
+    loadJson('./data/atlas_v1.json?v=0.16'),
+    loadJson('./data/creator_v1.json?v=0.16'),
   ]);
 
   const host = createHildararHost({

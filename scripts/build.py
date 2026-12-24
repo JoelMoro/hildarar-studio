@@ -43,7 +43,7 @@ def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path],
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} — Hildarar Standalone (v0.15 Pre-Release)</title>
+  <title>{title} — Hildarar Standalone (v0.16 Pre-Release)</title>
   <style>
 {css}
   </style>
@@ -53,13 +53,13 @@ def build_standalone(slug: str, title: str, subtitle: str, js_files: list[Path],
   <header class="topbar">
     <div class="brand">
       <h1>{title}</h1>
-      <span class="subtitle">{subtitle} · Pre-Release v0.15 Standalone</span>
+      <span class="subtitle">{subtitle} · Pre-Release v0.16 Standalone</span>
     </div>
-    <span class="badge warn">Pre-Release v0.15 · Offline HTML</span>
+    <span class="badge warn">Pre-Release v0.16 · Offline HTML</span>
   </header>
   <main class="container" id="app-root"></main>
   <footer class="footer">
-    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.15 Pre-Release).</span>
+    <span><strong>{title}</strong> — Compiled from Hildarar Studio (v0.16 Pre-Release).</span>
     <span>Works 100% offline from any folder or Drive download.</span>
   </footer>
   <script>
@@ -182,8 +182,8 @@ def main():
     build_standalone(
         slug="name-forge",
         title="Hildarar — Tongues & Name Forge 2.0",
-        subtitle="Tongues Guideline v0.8 · All 6 Hildarar Tongues",
-        js_files=core_common + [ROOT / "src" / "tools" / "name-forge.js"],
+        subtitle="Tongues Guideline v0.8 · Full Phonological Engine, 86 Roots & Lab",
+        js_files=core_common + [ROOT / "src" / "core" / "tongues.js", ROOT / "src" / "tools" / "name-forge.js"],
         mount_fn="mountNameForge",
         embedded_data={"meta": meta, "tonguesV08": tongues_v08},
     )
@@ -203,7 +203,7 @@ def main():
         slug="world-atlas",
         title="Hildarar — Interactive World & Dream Atlas",
         subtitle="Leaflet CRS.Simple · 2x Illuminated Wash & Restored Ink · Cartographer Mode",
-        js_files=core_common + [ROOT / "src" / "tools" / "world-atlas.js"],
+        js_files=core_common + [ROOT / "src" / "core" / "tongues.js", ROOT / "src" / "tools" / "world-atlas.js"],
         mount_fn="mountWorldAtlas",
         embedded_data={"meta": meta, "atlasV1": atlas_v1, "tonguesV08": tongues_v08, "mapWashDataUrl": wash_data_url, "mapInkDataUrl": ink_data_url},
         extra_css=leaflet_css,

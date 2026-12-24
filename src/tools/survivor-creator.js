@@ -27,7 +27,7 @@ const STEPS = [
   { n: 6, label: '6. Review & Enshrine' },
 ];
 
-export function renderGuidedCreator(container, host, { onComplete }) {
+export function renderGuidedCreator(container, host, { onComplete, initialSeed = null }) {
   const data = host.data.creatorV1 || {
     skills: [], races: [], backgrounds: [], waysSpecs: [], wayDetails: {},
     wealthLevels: [], languageLevels: [], lifeEvents: [], woundsScars: [], curatedTraits: [], nativeRegions: [],
@@ -39,6 +39,11 @@ export function renderGuidedCreator(container, host, { onComplete }) {
   }
   if (!draft.waySteps) draft.waySteps = {};
   if (!draft.bgGrantedSkills) draft.bgGrantedSkills = [];
+  if (initialSeed?.name) {
+    draft.identity.name = initialSeed.name;
+    draft.step = 1;
+    host.saveState(DRAFT_KEY, draft);
+  }
 
   const ui = {
     selectedWayKey: data.waysSpecs[0]?.key || 'Worker – Landmen',

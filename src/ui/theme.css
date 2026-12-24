@@ -1691,4 +1691,158 @@ tr.is-highlighted { background: rgba(200, 170, 110, 0.17) !important; outline: 1
   filter: drop-shadow(0 0 8px rgba(232, 213, 168, 0.45));
 }
 
+/* ==========================================================================
+   Folio III (v0.16 Wave 1): Name Forge Anvil, Phonology Chain & 86-Root Lexicon
+   ========================================================================== */
+.nf-result-card {
+  background:
+    radial-gradient(ellipse 90% 45% at 0% 0%, rgba(200, 170, 110, 0.09) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(22, 35, 50, 0.92) 0%, rgba(15, 24, 35, 0.96) 100%);
+  border: 1px solid var(--slate-border);
+  border-left: 3px solid var(--gold);
+  border-radius: 2px;
+  padding: 0.92rem 1.05rem;
+  gap: 0.55rem;
+  box-shadow: 0 8px 22px rgba(4, 10, 18, 0.36);
+}
+.nf-primary-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+.nf-primary-name:hover {
+  color: #ffffff;
+}
+.nf-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  padding: 0.45rem 0.65rem;
+  background: rgba(13, 21, 31, 0.65);
+  border: 1px solid rgba(126, 162, 194, 0.16);
+  border-radius: 2px;
+}
+
+.nf-chain-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 0.48rem;
+}
+@media (max-width: 960px) {
+  .nf-chain-grid {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  }
+}
+
+.nf-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 0.48rem;
+}
+
+.nf-stage-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.58rem 0.68rem;
+  background: rgba(14, 23, 34, 0.82);
+  border: 1px solid var(--slate-border);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease;
+}
+.nf-stage-box:hover {
+  border-color: var(--teal-bright);
+  background: rgba(29, 166, 189, 0.12);
+  transform: translateY(-1px);
+}
+.nf-stage-box.is-hero {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(40, 56, 74, 0.82) 0%, rgba(18, 29, 42, 0.94) 100%);
+  box-shadow: inset 0 0 18px rgba(200, 170, 110, 0.12);
+}
+.nf-stage-lbl {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.nf-stage-name {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  color: var(--text-bone);
+  line-height: 1.15;
+}
+.nf-stage-box.is-hero .nf-stage-name {
+  color: var(--gold-bright);
+}
+.nf-stage-actions {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+.nf-stage-actions button.sm {
+  min-height: 20px;
+  padding: 0 5px;
+  font-size: 0.68rem;
+  opacity: 0.72;
+}
+.nf-stage-actions button.sm:hover {
+  opacity: 1;
+}
+
+.nf-gloss-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+}
+.nf-root-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.48rem;
+  background: rgba(14, 23, 34, 0.82);
+  border: 1px solid var(--slate-border);
+  border-radius: 2px;
+}
+.nf-root-pill.is-canon {
+  border-color: rgba(77, 184, 126, 0.55);
+  background: rgba(30, 74, 52, 0.25);
+}
+.nf-tier-dot { color: #8be0ad; font-size: 0.76rem; }
+.nf-draft-dot { color: var(--gold); font-size: 0.76rem; }
+
+.nf-stop-bad {
+  background: rgba(201, 75, 54, 0.35);
+  color: #ffb8aa;
+  border-bottom: 2px solid var(--cinnabar-bright);
+  padding: 0 2px;
+  border-radius: 1px;
+  font-weight: 700;
+}
+
+.nf-trace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.8rem;
+}
+.nf-trace-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+
 

@@ -2,7 +2,7 @@
 
 > **Purpose:** Living checklist of canon ratifications, source verifications, creative decisions, and art/data assets that require **Joel & Pol's** input before we build **Wave 2** and **Wave 3** upgrades for each Folio.
 > **Rule:** Zero invention — every Studio update waits on this ledger wherever canon is silent, conflicting, or requires authorial approval.
-> **Last Updated:** `v0.15` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**.
+> **Last Updated:** `v0.16` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**.
 
 ---
 
@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- | :---: |
 | **Folio I** | World & Dream Atlas | Audited | Shipped (`v0.14`) | 10 items |
 | **Folio II** | Chronicle & Eras | Audited | Shipped (`v0.15`) | 7 items |
-| **Folio III** | Tongues & Name Forge | Pending audit | — | — |
+| **Folio III** | Tongues & Name Forge | Audited | Shipped (`v0.16`) | 6 items |
 | **Folio IV** | Survivors, Creator & Dead Folk | Audited (`v0.13`) | Shipped (`v0.13`) | 0 (check later) |
 | **Folio V** | The Gift & TT Desk | Pending audit | — | — |
 | **Folio VI** | Naval Combat V2 Table | Pending audit | — | — |
@@ -67,6 +67,20 @@
 
 ---
 
-## Folio III – Folio IX *(Upcoming Audits)*
+## Folio III — Tongues & Name Forge
+
+*Wave 1 shipped in `v0.16` (Pol's complete `hildarar_name_forge_1126.html` phonological evolution engine in `src/core/tongues.js`, 86-root lexicon & 2-root compound builder, Person & Place forging across all 8 tongues + 7 registers/sub-accents, Live Word Evolver, zero-focus-loss Silver stop & Sacred Reversal checker, Mountain Hard-Rule checker, Atlas sub-accent sync, and Roster → Folio IV Survivor Creator bridge, with every provisional item tagged `◆`). The items below come directly from **Section 9 (Open Questions for Ratification)** of Tongues v0.8 and unlock **Wave 2** canon promotion.*
+
+### Wave 2 — Tongues v0.8 Ratification & Legacy-Name Ledger
+- [ ] **[Pol] The Legacy-Name Ledger (Highest Priority — Guideline §9.17):** Review every existing Tier 2 legacy name (*Hildarar, Moldhur, Darhur, Sinazo, Palus, Floris, Anavis, Torea, Panum, Crucis, Sequor, Caún, Mara, Kirjan, Valar, Apris, Finis, Al-Halmandir, Kuranos, Pharos*) and mark each as **Ratify** (accept framework etymology, e.g. `Sinācius → Sinazo`, `Torēia → Torea`, `Ana-vīs → Anavis`), **Revise**, or **Grandfather** (irregular historical survivor).
+- [ ] **[Pol] Ratify the `Itrax` Anomaly (Guideline §4 & §9.2):** Confirm Option (a) — *`Itrax` is a Mountain Tongue reformation of lost Old Tongue `Itrakh`, adopted as his soldiery cult spread in the standardized era* — or Option (b) — *grandfathered divine irregular*.
+- [ ] **[Pol] Ratify Silver Tongue Full Architecture (Guideline §7 & §9.6):** Confirm the 3 draft pillars (`◆`): (1) Zero-stops phonology (`p, t, k, b, d, g` forbidden), (2) Sacred Reversal Stratum (reversing hated Pristine roots like `mold → Lomune`), and (3) Mother's birth-word replaced at majority by a chosen transparent name with no lineage — plus define the **3 Statue cluster accents** once ready.
+- [ ] **[Pol] Ratify Root Lexicon, Gender Leans & 15 Occupational Titles (Guideline §9.1, §9.13–9.16):** Confirm/trim the 86 roots across 9 semantic fields, PIE head-root gender leans (`m/f/n`), the 7 Mountain place suffixes (`-ūra, -dāra, -vīs, -sāra, -ōria, -ānum, -ella`), the 15 Mountain/West/East occupational cognates, and the hypocorism rule (`Serānus → Seri`).
+- [ ] **[Pol] Confirm Sub-Accents & Coarse Tongue Markers (Guideline §9.5, §9.7–9.12):** Confirm whether the **Coarse Tongue's 3 tell-tale markers** (`-s/-ts` fossil endings, mid-word *stød* glottal catch, `ts/kh/kw`) and **"names withheld from outsiders"** custom are promoted to hard canon, and whether the Forge sub-accents (`Sinazo–Floris` vs `Anavis–Torea`, `Arid/Isjavanar` vs `Blue Lake`, `Archaic/Classical/Late Mountain`) stay active.
+- [ ] **[Pol + Joel] Ratify `Panum` & `Anavis` Special Cases (Guideline §9.8 & §9.12):** Decide whether `Anavis → Ana'fs` enters canon (one town carrying three shapes across tongues) and whether `Panum` is classified as an archaic `-um` survivor or Western exception.
+
+---
+
+## Folio IV – Folio IX *(Upcoming Audits)*
 
 - *(Sections will be appended automatically as each remaining Folio is audited.)*

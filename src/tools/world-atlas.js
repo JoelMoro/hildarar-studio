@@ -4,6 +4,8 @@
 // Right-Click Context Menu · Full Custom Pin Manager + TT Spoiler Mode
 // Canon Sessions Overlay (I-IX) · Tongues Territory Layer · Forge Local Name
 
+import { forgeFromDataset } from '../core/tongues.js';
+
 function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -1043,16 +1045,23 @@ export function mountWorldAtlas(root, host) {
   }
 
   function forgeLocalNpcForPlace(place) {
-    const cultures = host.data.tonguesV08?.cultures || {};
+    const tData = host.data.tonguesV08;
+    if (!tData) return null;
+    const id = (place.id || '').toLowerCase();
     const key = detectPlaceTongue(place);
-    const c = cultures[key] || cultures.low_west;
-    if (!c) return null;
-    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const given = pick([...c.male, ...c.female]);
-    const sur = pick(c.surnames);
-    const occ = pick(c.occupations);
-    const full = key === 'silver' ? given : key === 'coarse' ? `A soul ${sur} (${given})` : key === 'low_east' ? `${given}${sur.startsWith('-') ? sur : ' ' + sur}` : `${given} ${sur}`;
-    return { full, occ, tongue: c.label.split(' (')[0] };
+    let accent = 'loww';
+    if (id === 'anavis' || id === 'torea') accent = 'lowwt';
+    else if (key === 'low_east') accent = 'lowe';
+    else if (key === 'mountain') accent = 'mountain';
+    else if (key === 'northern') accent = 'north';
+    else if (key === 'coarse') accent = 'coarse';
+    else if (key === 'silver') accent = 'silver';
+    const forged = forgeFromDataset(tData, { tongue: accent, kind: 'person', gender: 'any' });
+    return {
+      full: forged.primary,
+      occ: forged.details?.[0] || forged.note || 'Local Soul',
+      tongue: forged.tongueLabel,
+    };
   }
 
   function refreshSidebar() {

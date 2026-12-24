@@ -1,4 +1,4 @@
-const CACHE = 'hildarar-studio-v0.15';
+const CACHE = 'hildarar-studio-v0.16';
 const ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS = [
   './src/core/naval.js',
   './src/core/xlsx-bridge.js',
   './src/core/creator.js',
+  './src/core/tongues.js',
   './src/tools/survivor-creator.js',
   './src/tools/survivor-ledger.js',
   './src/tools/gift-tt-desk.js',
