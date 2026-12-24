@@ -6,7 +6,9 @@ export function calcPer(iq, dx) {
 
 export function calcBasicLift(st) {
   const s = Number(st) || 10;
-  return Number(((s * s) / 10).toFixed(2));
+  const raw = (s * s) / 10;
+  // Matches TRPG 1.0.0 L1428 & Pol's Hoja1 B14: round to nearest integer if >= 5 kg
+  return raw >= 5 ? Math.round(raw) : Number(raw.toFixed(1));
 }
 
 export function calcBasicSpeed(dx, ht) {

@@ -1,4 +1,4 @@
-// Guided 6-Step Hildarar TRPG 1.0.0 Character Creator (Grounded in Pol's Dec 2026 PLANTILLA + TRPG 1.0.0)
+// Guided 6-Step Hildarar TRPG 1.0.0 Character Creator (v0.13 — Forensic Canon Alignment with Pol's Dec 2026 PLANTILLA)
 
 import { roll3d6, rollDie, evaluate3d6 } from '../core/dice.js';
 import {
@@ -8,13 +8,15 @@ import {
   finalizeDraftToSurvivor,
   exportDraftToPlantillaTsv,
   calcStartingCoinage,
+  calcWayEntryTarget,
+  getAgingThresholdLabel,
 } from '../core/creator.js';
 
 function escCr(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-const DRAFT_KEY = 'hildarar_studio_creator_draft_v012';
+const DRAFT_KEY = 'hildarar_studio_creator_draft_v013';
 
 const STEPS = [
   { n: 1, label: '1. Identity & Heritage' },
@@ -35,11 +37,12 @@ export function renderGuidedCreator(container, host, { onComplete }) {
   if (!draft || !draft.identity || !draft.attributes) {
     draft = createBlankDraft(data);
   }
+  if (!draft.waySteps) draft.waySteps = {};
+  if (!draft.bgGrantedSkills) draft.bgGrantedSkills = [];
 
-  // Transient UI state for Step 4 Lifepath term runner & Step 5 search
   const ui = {
     selectedWayKey: data.waysSpecs[0]?.key || 'Worker – Landmen',
-    currentTermStep: 0,
+    eruditeGodOrder: 'Rakmond',
     termLog: null,
     lifeEventRoll: null,
     lifeEventMod: 0,
@@ -61,7 +64,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
   }
 
   function addOrBumpSkill(skillName, addPts = 1) {
-    if (!skillName || skillName === '—' || skillName === '-') return;
+    if (!skillName || skillName === '—' || skillName === '-') return null;
     const meta = findSkillMeta(skillName);
     const existing = draft.skills.find((s) => s.name.toLowerCase() === meta.name.toLowerCase());
     if (existing) {
@@ -70,6 +73,38 @@ export function renderGuidedCreator(container, host, { onComplete }) {
       draft.skills.push({ name: meta.name, att: meta.att, diff: meta.diff, pts: addPts });
     }
     saveDraft();
+    return meta.name;
+  }
+
+  function subtractSkillPts(skillName, subPts) {
+    const idx = draft.skills.findIndex((s) => s.name.toLowerCase() === skillName.toLowerCase());
+    if (idx === -1) return;
+    draft.skills[idx].pts = (Number(draft.skills[idx].pts) || 0) - subPts;
+    if (draft.skills[idx].pts <= 0) draft.skills.splice(idx, 1);
+  }
+
+  // Cleanly strip previous Background package before applying a new one (Fixes Bug #4!)
+  function clearPreviousBackground() {
+    for (const prev of draft.bgGrantedSkills || []) {
+      subtractSkillPts(prev.name, prev.pts);
+    }
+    draft.bgGrantedSkills = [];
+    draft.traits = (draft.traits || []).filter((t) => t.source !== 'background');
+  }
+
+  function getActiveSpecDetails(ws) {
+    const wd = data.wayDetails[ws.way] || { pleaseGods: [], specs: {}, events: {}, survival: {}, rewards: {} };
+    const spDet = wd.specs[ws.spec] || { specSkills: [], steps: [] };
+    if (ws.way === 'Erudite' && ws.spec === 'Erudite of a God' && spDet.orderVariants) {
+      return {
+        wd,
+        spDet: {
+          ...spDet,
+          specSkills: spDet.orderVariants[ui.eruditeGodOrder] || spDet.specSkills,
+        },
+      };
+    }
+    return { wd, spDet };
   }
 
   function render() {
@@ -91,16 +126,15 @@ export function renderGuidedCreator(container, host, { onComplete }) {
             </div>
             <div class="row">
               <span class="badge ${acc.remainingCP < 0 ? 'danger' : 'warn'}">CP: ${acc.spentCP} / ${acc.budget} (${acc.remainingCP >= 0 ? `${acc.remainingCP} left` : `${Math.abs(acc.remainingCP)} over`})</span>
-              <span class="badge ${acc.negPtsLeft < 0 ? 'danger' : ''}">Neg Left: ${acc.negPtsLeft}</span>
+              <span class="badge ${acc.negPtsLeft < 0 ? 'danger' : ''}" title="Racial disadvantages are exempt from the 50% cap">Neg Left: ${acc.negPtsLeft}</span>
               <span class="badge ${acc.traumaNegPts > acc.maxTraumaPts ? 'danger' : ''}">Trauma: ${acc.traumaNegPts}/${acc.maxTraumaPts}</span>
               <button class="sm" id="cr-reset-draft">Reset Draft</button>
             </div>
           </div>
 
-          ${acc.deathReasons.length ? `<div class="alert danger"><strong>DIED DURING CHARACTER CREATION:</strong> ${acc.deathReasons.map(esc).join(' · ')} Adjust attributes/disadvantages or start anew!</div>` : ''}
-          ${acc.warnings.length ? `<div class="alert warn"><strong>TRPG 1.0.0 Checks:</strong> ${acc.warnings.map(esc).join(' · ')}</div>` : ''}
+          ${acc.deathReasons.length ? `<div class="alert danger"><strong>DIED DURING CHARACTER CREATION:</strong> ${acc.deathReasons.map(escCr).join(' · ')} Adjust attributes/disadvantages or start anew!</div>` : ''}
+          ${acc.warnings.length ? `<div class="alert warn"><strong>PLANTILLA / TRPG 1.0.0 Checks:</strong> ${acc.warnings.map(escCr).join(' · ')}</div>` : ''}
 
-          <!-- 6-STEP PROGRESS RIBBON -->
           <div class="row" style="gap:0.35rem;">
             ${STEPS.map((st) => `
               <button class="sm ${draft.step === st.n ? 'primary' : draft.step > st.n ? 'accent' : ''}" data-cr-step="${st.n}">${st.label}</button>
@@ -108,15 +142,13 @@ export function renderGuidedCreator(container, host, { onComplete }) {
           </div>
         </div>
 
-        <!-- ACTIVE STEP BODY -->
-        ${draft.step === 1 ? renderStep1(acc)
+        ${draft.step === 1 ? renderStep1()
           : draft.step === 2 ? renderStep2(acc, d)
           : draft.step === 3 ? renderStep3()
           : draft.step === 4 ? renderStep4(acc, d)
           : draft.step === 5 ? renderStep5(acc, d)
           : renderStep6(acc, d)}
 
-        <!-- BOTTOM STEP NAVIGATION -->
         <div class="row space-between">
           <button id="cr-prev" ${draft.step <= 1 ? 'disabled style="opacity:0.4;"' : ''}>← Previous Step</button>
           <span class="muted">Step ${draft.step} of 6 · Draft auto-saved locally</span>
@@ -131,13 +163,13 @@ export function renderGuidedCreator(container, host, { onComplete }) {
   }
 
   // ---------------- STEP 1: IDENTITY, BUDGET & HERITAGE ----------------
-  function renderStep1(acc) {
+  function renderStep1() {
     return `
       <div class="card card-rakmond stack">
         <div class="card-header">
           <div>
             <h3>Step 1 — Identity, Power Level &amp; Heritage</h3>
-            <div class="muted">Choose campaign CP budget, name your Survivor, and select their Bloodline (racial disadvantages do not count against the 50% cap).</div>
+            <div class="muted">Choose campaign CP budget, name your Survivor, and select their Bloodline (racial disadvantages do not count toward the 50% cap).</div>
           </div>
           <button class="sm accent" id="cr-forge-name">⚄ Forge Hildarar Name</button>
         </div>
@@ -151,7 +183,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
           <label class="field">Custom CP Budget
             <input id="cr-budget-num" type="number" min="25" max="500" value="${draft.budget}" />
           </label>
-          <label class="field">Starting Age
+          <label class="field">Current Age
             <input id="cr-age" type="number" min="16" max="180" value="${draft.identity.age}" />
           </label>
         </div>
@@ -208,7 +240,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
         <div class="card-header">
           <div>
             <h3>Step 2 — How I Came To This World (Attributes)</h3>
-            <div class="muted">Hildarar rules: <code>Per = (IQ+DX)/2</code> · <code>Will = ±4 CP/lvl</code> · <code>Basic Lift = ST²/10</code> · Any base stat &lt; 7 kills the Survivor!</div>
+            <div class="muted">Exact <code>PLANTILLA</code> rules: <code>Per = (IQ+DX)/2</code> · <code>Will = (Will−10)×4</code> · <code>BL = round(ST²/10)</code> · Base stat &lt; 7 = DEAD!</div>
           </div>
           <span class="badge warn">Attributes Cost: ${acc.breakdown.attributes} CP</span>
         </div>
@@ -238,7 +270,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
             <div class="eyebrow">Secondary Characteristics</div>
             ${[
               ['hpBought', `HP (Base ${a.ST}, ±2 CP)`, d.HP, a.hpBought * 2],
-              ['perBought', `Per (Base ${((a.IQ + a.DX) / 2).toFixed(1)}, ±5 CP)`, d.Per, a.perBought * 5],
+              ['perBought', `Per (Base ${Math.floor((a.IQ + a.DX) / 2)}, ±5 CP)`, d.Per, a.perBought * 5],
               ['Will', `Will (±4 CP/lvl — Hildarar Rule)`, d.Will, (d.Will - 10) * 4],
               ['fpBought', `FP (Base ${a.HT}, ±3 CP)`, d.FP, a.fpBought * 3],
               ['speedBought', `Basic Speed (±5 CP / 0.25)`, d.basicSpeed, a.speedBought * 5],
@@ -269,7 +301,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
           <table>
             <thead><tr><th>Encumbrance</th><th>Max Weight (kg)</th><th>Combat Move</th><th>Dodge</th></tr></thead>
             <tbody>
-              ${encTiers.map((t) => `<tr><td><strong>${t.name}</strong></td><td class="mono">≤ ${Number(t.w.toFixed(1))} kg</td><td class="mono">${t.mv} sd/s</td><td class="mono">${t.ddg}</td></tr>`).join('')}
+              ${encTiers.map((t) => `<tr><td><strong>${t.name}</strong></td><td class="mono">≤ ${t.w} kg</td><td class="mono">${t.mv} sd/s</td><td class="mono">${t.ddg}</td></tr>`).join('')}
             </tbody>
           </table>
         </div>
@@ -277,17 +309,18 @@ export function renderGuidedCreator(container, host, { onComplete }) {
     `;
   }
 
-  // ---------------- STEP 3: YOUNG DAYS (AGE 0–16, 15 CP PACKAGES) ----------------
+  // ---------------- STEP 3: YOUNG DAYS (AGE 0–16, ALL 17 BACKGROUNDS) ----------------
   function renderStep3() {
     const bg = data.backgrounds.find((b) => b.name === draft.identity.background) || data.backgrounds[0];
+    const unresolvedCount = bg.choices.filter((_, idx) => !draft.backgroundChoices[`${bg.name}|${idx}`]).length;
     return `
       <div class="card card-runsdar stack">
         <div class="card-header">
           <div>
             <h3>Step 3 — Young Days (Age 0–16 · 15 CP Package)</h3>
-            <div class="muted">All 17 canonical backgrounds from Pol’s December 2026 <code>PLANTILLA</code>. Resolve choices below, then apply the package to your sheet.</div>
+            <div class="muted">All 17 canonical backgrounds from Pol’s Dec 2026 <code>PLANTILLA</code>. Switching &amp; re-applying cleanly replaces your previous background without duplicating CP.</div>
           </div>
-          <button class="primary" id="cr-apply-bg">${draft.backgroundApplied ? 'Re-Apply Background Package' : '✦ Apply Background Package'}</button>
+          <button class="primary" id="cr-apply-bg">${draft.backgroundApplied ? 'Replace / Re-Apply Background' : '✦ Apply Background Package'}</button>
         </div>
 
         <label class="field">Choose Young Days Background
@@ -302,7 +335,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
             ${bg.skills.length ? `
               <div><strong>Skills:</strong></div>
               <div class="row">${bg.skills.map((s) => `<span class="badge ok">${escCr(s.name)} [${s.pts} CP]</span>`).join('')}</div>
-            ` : '<div class="muted">No fixed skills — see Choices panel.</div>'}
+            ` : '<div class="muted">No fixed skills — resolve Choices on the right.</div>'}
             ${bg.traits.length ? `
               <div style="margin-top:0.35rem;"><strong>Traits:</strong></div>
               <div class="row">${bg.traits.map((t) => `<span class="badge warn">${escCr(t.name)} [${t.pts} CP]</span>`).join('')}</div>
@@ -310,7 +343,10 @@ export function renderGuidedCreator(container, host, { onComplete }) {
           </div>
 
           <div class="inline-panel stack" style="gap:0.55rem;">
-            <div class="eyebrow">Background Choices (Resolve Before Applying)</div>
+            <div class="row space-between">
+              <span class="eyebrow">Background Choices (${bg.choices.length})</span>
+              ${unresolvedCount > 0 ? `<span class="badge warn">${unresolvedCount} to pick</span>` : '<span class="badge ok">All resolved</span>'}
+            </div>
             ${bg.choices.length ? bg.choices.map((ch, idx) => {
               const key = `${bg.name}|${idx}`;
               const val = draft.backgroundChoices[key] || '';
@@ -325,11 +361,11 @@ export function renderGuidedCreator(container, host, { onComplete }) {
                     : `<input data-bg-choice="${escCr(key)}" placeholder="Enter chosen trait / detail..." value="${escCr(val)}" />`}
                 </label>
               `;
-            }).join('') : '<div class="muted">This background has no extra choices — ready to apply!</div>'}
+            }).join('') : '<div class="muted">No extra choices required — ready to apply!</div>'}
           </div>
         </div>
 
-        ${draft.backgroundApplied ? `<div class="alert ok"><strong>Background Applied:</strong> ${escCr(bg.name)} skills and traits have been added to your draft (you can inspect or adjust them in Step 5).</div>` : ''}
+        ${draft.backgroundApplied ? `<div class="alert ok"><strong>Background Applied:</strong> ${escCr(bg.name)} skills and traits are active on your Survivor (previous background cleared cleanly).</div>` : ''}
       </div>
     `;
   }
@@ -337,11 +373,12 @@ export function renderGuidedCreator(container, host, { onComplete }) {
   // ---------------- STEP 4: ACCOUNTS SURVIVED (3-YEAR LIFEPATH ENGINE) ----------------
   function renderStep4(acc, d) {
     const ws = data.waysSpecs.find((w) => w.key === ui.selectedWayKey) || data.waysSpecs[0];
-    const wd = data.wayDetails[ws.way] || { pleaseGods: [], specs: {}, events: {}, survival: {}, rewards: {} };
-    const spDet = wd.specs[ws.spec] || Object.values(wd.specs)[0] || { specSkills: [], steps: [] };
+    const { wd, spDet } = getActiveSpecDetails(ws);
+    const curStep = Number(draft.waySteps[ws.key]) || 0;
+    const entryInfo = calcWayEntryTarget(ws, draft, d);
 
     const attrTarget = (attr, mod) => {
-      if (!attr || attr === '—' || attr === '-') return 'Auto / Special';
+      if (!attr || attr === '—' || attr === '-') return 'None / N/A';
       const base = d[attr] ?? 10;
       return `${attr}${mod >= 0 ? '+' : ''}${mod} (${base + mod})`;
     };
@@ -352,35 +389,43 @@ export function renderGuidedCreator(container, host, { onComplete }) {
           <div class="card-header">
             <div>
               <h3>Step 4 — Accounts Survived (3-Year Lifepath Terms)</h3>
-              <div class="muted">Play out as many 3-year terms as you dare across all <strong>17 Ways / 48 Specializations</strong> (each term adds +3 years).</div>
+              <div class="muted">Play out 3-year terms across all <strong>17 Ways / 48 Specializations</strong> — includes Scutier → Pawn +2 bonus, Lord Status entry, and Aging checks.</div>
             </div>
             <span class="badge warn">Terms Survived: ${draft.lifepath.length} · Age ${draft.identity.age}</span>
           </div>
 
           <div class="grid-2">
-            <label class="field">Select Way &amp; Specialization (48 Canonical Paths)
-              <select id="cr-way-select">
-                ${data.waysSpecs.map((w) => `<option value="${escCr(w.key)}" ${w.key === ws.key ? 'selected' : ''}>${escCr(w.key)}</option>`).join('')}
-              </select>
-            </label>
-            <div class="row" style="align-items:flex-end;">
-              <label class="field">Current Step (0–6)
-                <input id="cr-term-step" type="number" min="0" max="6" value="${ui.currentTermStep}" style="width:66px;" />
+            <div class="stack" style="gap:0.5rem;">
+              <label class="field">Select Way &amp; Specialization (48 Canonical Paths)
+                <select id="cr-way-select">
+                  ${data.waysSpecs.map((w) => `<option value="${escCr(w.key)}" ${w.key === ws.key ? 'selected' : ''}>${escCr(w.key)}</option>`).join('')}
+                </select>
               </label>
-              <button class="primary" id="cr-run-term">⚄ Roll Full 3-Year Term</button>
-              <button class="accent" id="cr-grant-term1" title="Term 1 in a Way grants all 6 Specification skills at 1 CP">Grant Term 1 Spec Skills (6×1 CP)</button>
+              ${ws.way === 'Erudite' && ws.spec === 'Erudite of a God' ? `
+                <label class="field">Erudite Order Patron
+                  <select id="cr-erudite-order">
+                    ${['Itrax', 'Rakmond', 'Runsdar', 'Hakkak'].map((o) => `<option ${ui.eruditeGodOrder === o ? 'selected' : ''}>${o}</option>`).join('')}
+                  </select>
+                </label>
+              ` : ''}
+            </div>
+            <div class="row" style="align-items:flex-end;">
+              <label class="field">Step in Way (0–6)
+                <input id="cr-term-step" type="number" min="0" max="6" value="${curStep}" style="width:66px;" />
+              </label>
+              <button class="primary" id="cr-run-term" ${entryInfo.mode === 'blocked' ? 'disabled style="opacity:0.45;"' : ''}>⚄ Roll Full 3-Year Term</button>
+              <button class="accent" id="cr-grant-term1" title="Term 1 in a Way grants all 6 Specification skills at 1 CP">Grant Term 1 Spec Skills</button>
             </div>
           </div>
 
           <div class="stat-grid">
-            <div class="stat-box"><div class="lbl">Entering In</div><div class="val" style="font-size:0.95rem;">${escCr(attrTarget(ws.enterAttr, ws.enterMod))}</div></div>
-            <div class="stat-box"><div class="lbl">Survival</div><div class="val" style="font-size:0.95rem;">${escCr(attrTarget(ws.survAttr, ws.survMod))}</div></div>
-            <div class="stat-box"><div class="lbl">Better Chances</div><div class="val" style="font-size:0.95rem;">${escCr(attrTarget(ws.bcAttr, ws.bcMod - ui.currentTermStep))}</div></div>
-            <div class="stat-box"><div class="lbl">Next Step</div><div class="val" style="font-size:0.86rem;">${escCr(spDet.steps[ui.currentTermStep]?.title || 'Peak Step')}</div></div>
+            <div class="stat-box"><div class="lbl">Entering In</div><div class="val" style="font-size:0.86rem; color:${entryInfo.mode === 'blocked' ? 'var(--cinnabar-bright)' : 'var(--text-bone)'};">${escCr(entryInfo.label)}</div></div>
+            <div class="stat-box"><div class="lbl">${ws.way === 'Scutier' ? 'How It Fared' : 'Survival'}</div><div class="val" style="font-size:0.9rem;">${escCr(attrTarget(ws.survAttr, ws.survMod))}</div></div>
+            <div class="stat-box"><div class="lbl">Better Chances</div><div class="val" style="font-size:0.9rem;">${escCr(attrTarget(ws.bcAttr, ws.bcMod - curStep))}</div></div>
+            <div class="stat-box"><div class="lbl">Next Step</div><div class="val" style="font-size:0.84rem;">${escCr(spDet.steps[curStep]?.title || 'Peak Step')}</div></div>
           </div>
-          ${ws.notes ? `<div class="muted" style="font-size:0.8rem;"><strong>Way Note:</strong> ${escCr(ws.notes)}</div>` : ''}
+          ${entryInfo.note ? `<div class="muted" style="font-size:0.8rem;"><strong>Way Rule:</strong> ${escCr(entryInfo.note)}</div>` : ''}
 
-          <!-- INTERACTIVE SKILL TRAINING TABLES FOR THIS WAY -->
           <div class="grid-2">
             <div class="inline-panel stack" style="gap:0.4rem;">
               <div class="row space-between">
@@ -405,23 +450,31 @@ export function renderGuidedCreator(container, host, { onComplete }) {
 
           <!-- ACTIVE TERM ROLL RESULT -->
           ${ui.termLog ? `
-            <div class="alert ${ui.termLog.survived ? 'ok' : 'danger'} stack" style="gap:0.45rem;">
+            <div class="alert ${!ui.termLog.entered ? 'warn' : ui.termLog.survived ? 'ok' : 'danger'} stack" style="gap:0.45rem;">
               <div class="row space-between">
                 <strong>Term Result: ${escCr(ui.termLog.way)} (Age ${draft.identity.age}–${draft.identity.age + 3})</strong>
-                <button class="sm primary" id="cr-commit-term">✓ Commit +3 Years to Chronicle</button>
+                <div class="row">
+                  ${!ui.termLog.entered
+                    ? `<button class="sm accent" id="cr-fallback-wanderer">Switch to Wanderer – Outcast</button>`
+                    : `<button class="sm primary" id="cr-commit-term">✓ Commit +3 Years to Chronicle</button>`}
+                </div>
               </div>
               <div style="font-size:0.85rem;">
                 <div><strong>1. Enter:</strong> ${escCr(ui.termLog.enterText)}</div>
-                <div><strong>2. Survival:</strong> ${escCr(ui.termLog.survText)}</div>
-                <div><strong>3. ${ui.termLog.survived ? 'Event (2d6)' : 'Survival Mishap (1d6)'}:</strong> ${escCr(ui.termLog.eventText)}</div>
-                ${ui.termLog.bcText ? `<div><strong>4. Better Chances:</strong> ${escCr(ui.termLog.bcText)}</div>` : ''}
-                ${ui.termLog.rewardText ? `<div><strong>5. Reward (1d6):</strong> ${escCr(ui.termLog.rewardText)}</div>` : ''}
+                ${!ui.termLog.entered
+                  ? `<div><strong>Outcome:</strong> Failed to enter <em>${escCr(ui.termLog.way)}</em>. Per <code>TRPG 1.0.0</code>, take <strong>Wanderer</strong> for this 3-year term (or roll another Way).</div>`
+                  : `
+                    <div><strong>2. ${ui.termLog.isScutier ? 'How It Fared' : 'Survival'}:</strong> ${escCr(ui.termLog.survText)}</div>
+                    <div><strong>3. ${ui.termLog.survived ? 'Event (2d6)' : (ui.termLog.isScutier ? 'How It Fared Mishap (1d6)' : 'Survival Mishap (1d6)')}:</strong> ${escCr(ui.termLog.eventText)}</div>
+                    ${!ui.termLog.survived && !ui.termLog.isScutier ? `<div style="margin-top:0.2rem;"><em>Per TRPG L2376:</em> Failed Survival also triggers a <strong>Life Events (3d6)</strong> roll below (no Reward for this term).</div>` : ''}
+                    ${ui.termLog.bcText ? `<div><strong>4. Better Chances:</strong> ${escCr(ui.termLog.bcText)} ${ui.termLog.climbedSkill && ui.termLog.climbedSkill !== '—' && ui.termLog.climbedSkill !== '-' ? `<button class="sm accent" data-quick-skill="${escCr(ui.termLog.climbedSkill)}" style="margin-left:0.4rem;">+1 CP ${escCr(ui.termLog.climbedSkill)}</button>` : ''}</div>` : ''}
+                    ${ui.termLog.rewardText ? `<div><strong>5. Reward (1d6):</strong> ${escCr(ui.termLog.rewardText)}</div>` : ''}
+                  `}
               </div>
             </div>
           ` : ''}
         </div>
 
-        <!-- LIFE EVENTS & WOUNDS/SCARS STANDALONE ROLLERS -->
         <div class="grid-2">
           <div class="card card-drorn stack">
             <div class="card-header">
@@ -446,15 +499,14 @@ export function renderGuidedCreator(container, host, { onComplete }) {
             </div>
             ${ui.woundRoll
               ? `<div class="alert danger"><strong>Rolled ${ui.woundRoll.total} (band ${escCr(ui.woundRoll.range)}):</strong> ${escCr(ui.woundRoll.effect)}</div>`
-              : '<div class="muted">Positive modifiers (+5/+10) are harsher; negative (−5/−10) are softer. Apply resulting wounds in Step 2 or Step 5.</div>'}
+              : '<div class="muted">Positive modifiers (+5/+10) are harsher; negative (−5/−10) are softer. Apply wounds in Step 2 or Step 5.</div>'}
           </div>
         </div>
 
-        <!-- COMMITTED LIFEPATH CHRONICLE -->
         <div class="card stack">
           <div class="card-header">
             <h3>Committed Lifepath Chronicle (${draft.lifepath.length} Terms)</h3>
-            <span class="muted">Recorded directly to your Survivor’s biography &amp; PLANTILLA export</span>
+            <span class="muted">Aging thresholds (${d.aging.join('/')}) flagged automatically per Hoja1</span>
           </div>
           ${draft.lifepath.length ? `
             <div class="table-wrap">
@@ -463,7 +515,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
                 <tbody>
                   ${draft.lifepath.map((lp, idx) => `
                     <tr>
-                      <td class="mono"><strong>${escCr(lp.age)}</strong></td>
+                      <td class="mono"><strong>${escCr(lp.age)}</strong>${lp.agingStage ? `<div class="badge danger" style="font-size:0.62rem; margin-top:2px;">${escCr(lp.agingStage)}</div>` : ''}</td>
                       <td><strong>${escCr(lp.way)}</strong></td>
                       <td>${escCr(lp.rank)}</td>
                       <td><span class="badge ${lp.surv === 'Survived' ? 'ok' : 'danger'}">${escCr(lp.surv)}</span></td>
@@ -474,7 +526,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
                 </tbody>
               </table>
             </div>
-          ` : '<div class="muted">No 3-year terms committed yet. Roll a term above (or skip straight to Step 5 for a 16-year-old novice).</div>'}
+          ` : '<div class="muted">No 3-year terms committed yet. Roll a term above (or skip to Step 5 for a 16-year-old novice).</div>'}
         </div>
       </div>
     `;
@@ -490,7 +542,6 @@ export function renderGuidedCreator(container, host, { onComplete }) {
 
     return `
       <div class="stack">
-        <!-- SOCIAL STANDING & LANGUAGES -->
         <div class="grid-2">
           <div class="card card-hakkak stack">
             <div class="card-header">
@@ -498,10 +549,10 @@ export function renderGuidedCreator(container, host, { onComplete }) {
               <span class="badge warn">${acc.breakdown.social} CP</span>
             </div>
             <div class="grid-2">
-              <label class="field">Social Status (−2 to +8 · 5 CP/lvl)
+              <label class="field">Social Status (−2 to +8 · bg: ${d.bgStatusLevels})
                 <input id="cr-status" type="number" min="-2" max="8" value="${draft.social.status}" />
               </label>
-              <label class="field">Wealth Level (TL3 Start: ${coins.gp}g ${coins.sp}s ${coins.bp}b)
+              <label class="field">Wealth (TL3 Start: ${coins.gp}g ${coins.sp}s ${coins.bp}b)
                 <select id="cr-wealth">
                   ${data.wealthLevels.map((w) => `<option value="${escCr(w.name)}" ${w.name === draft.social.wealth ? 'selected' : ''}>${escCr(w.name)} (${w.pts >= 0 ? '+' : ''}${w.pts} CP)</option>`).join('')}
                 </select>
@@ -531,22 +582,22 @@ export function renderGuidedCreator(container, host, { onComplete }) {
               </label>
             </div>
             <div class="row">
-              <input id="cr-new-lang" placeholder="Extra Tongue (e.g. Mountain Tongue, Low East)..." style="flex:1;" />
-              <select id="cr-new-lang-lvl">${data.languageLevels.filter((l) => l.name !== 'None').map((l) => `<option value="${escCr(l.name)}">${escCr(l.name)} (${l.pts})</option>`).join('')}</select>
-              <label class="row" style="font-size:0.74rem;"><input type="checkbox" id="cr-new-lang-acc" /> Accent?</label>
+              <input id="cr-new-lang" placeholder="Extra Tongue (e.g. Mountain, Low East)..." style="flex:1; min-width:140px;" />
+              <select id="cr-new-lang-lvl" title="Spoken">${data.languageLevels.filter((l) => l.name !== 'None').map((l) => `<option value="${escCr(l.name)}">Spk: ${escCr(l.name)} (${l.pts})</option>`).join('')}</select>
+              <select id="cr-new-lang-wr" title="Written">${data.languageLevels.map((l) => `<option value="${escCr(l.name)}">Wrt: ${escCr(l.name)} (${l.pts})</option>`).join('')}</select>
+              <label class="row" style="font-size:0.74rem;" title="Accents of native tongue default 1 level lower free (Accented = 0 CP, Native = 2 CP)"><input type="checkbox" id="cr-new-lang-acc" /> Accent?</label>
               <button class="sm primary" id="cr-add-lang">+ Add</button>
             </div>
             ${(draft.languages.extra || []).length ? `
               <div class="row">
                 ${draft.languages.extra.map((lg, i) => `
-                  <span class="badge">${escCr(lg.name)} (${escCr(lg.spoken)}${lg.accentOfNative ? ', Accent' : ''}) <button class="sm" data-del-lang="${i}" style="min-height:16px; padding:0 4px; border:none; background:transparent;">✕</button></span>
+                  <span class="badge">${escCr(lg.name)} (Spk:${escCr(lg.spoken)} · Wrt:${escCr(lg.written || 'None')}${lg.accentOfNative ? ' · Accent' : ''}) <button class="sm" data-del-lang="${i}" style="min-height:16px; padding:0 4px; border:none; background:transparent;">✕</button></span>
                 `).join('')}
               </div>
-            ` : '<div class="muted" style="font-size:0.8rem;">Accented written literacy requires Writing+0; Native requires Writing+1.</div>'}
+            ` : '<div class="muted" style="font-size:0.8rem;">Accents of native get Accented free (−3 CP). Written literacy checks Writing+0 / +1 automatically.</div>'}
           </div>
         </div>
 
-        <!-- TRAITS, ORDER VOWS & WOUNDS -->
         <div class="card card-drorn stack">
           <div class="card-header">
             <h3>Traits, Order Vows &amp; Disadvantages</h3>
@@ -558,7 +609,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
           </div>
 
           <div class="row" style="gap:0.38rem;">
-            ${shownTraits.map((t, idx) => `
+            ${shownTraits.map((t) => `
               <button class="sm" data-add-curated-trait="${escCr(t.name)}" title="${escCr(t.note)}">
                 ${escCr(t.name)} <span class="mono" style="color:${t.pts < 0 ? '#f8a99b' : '#9ee3b9'};">[${t.pts >= 0 ? '+' : ''}${t.pts}]</span>
               </button>
@@ -581,7 +632,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
                 <tbody>
                   ${draft.traits.map((t, i) => `
                     <tr>
-                      <td><strong>${escCr(t.name)}</strong></td>
+                      <td><strong>${escCr(t.name)}</strong> ${t.source === 'background' ? '<span class="badge">Young Days</span>' : ''}</td>
                       <td><span class="badge ${['Wound', 'Illness', 'Mental'].includes(t.cat) ? 'danger' : ''}">${escCr(t.cat || 'Trait')}</span></td>
                       <td class="mono"><strong>${t.pts >= 0 ? '+' : ''}${t.pts}</strong></td>
                       <td><button class="sm" data-del-trait="${i}">✕</button></td>
@@ -590,10 +641,9 @@ export function renderGuidedCreator(container, host, { onComplete }) {
                 </tbody>
               </table>
             </div>
-          ` : '<div class="muted">No traits selected yet beyond Heritage traits.</div>'}
+          ` : '<div class="muted">No traits selected yet beyond Heritage &amp; Cultural Familiarity traits.</div>'}
         </div>
 
-        <!-- FULL 132-SKILL CATALOG & POINT-BUY -->
         <div class="card card-itrax stack">
           <div class="card-header">
             <h3>Skills Point-Buy (All 132 Canonical Skills · Max 15 CP/Skill)</h3>
@@ -627,7 +677,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
                 </tbody>
               </table>
             </div>
-          ` : '<div class="muted">No skills added yet. Apply your Step 3 Background, run Step 4 Lifepath, or pick from the 132 canonical skills below.</div>'}
+          ` : '<div class="muted">No skills added yet. Apply Step 3 Background, run Step 4 Lifepath, or pick from the 132 canonical skills below.</div>'}
 
           <div class="inline-panel stack" style="gap:0.55rem;">
             <div class="row space-between">
@@ -698,8 +748,9 @@ export function renderGuidedCreator(container, host, { onComplete }) {
               <div class="muted" style="font-size:0.84rem;">
                 Attributes: <strong>${acc.breakdown.attributes}</strong> · Heritage: <strong>${acc.breakdown.race}</strong> · Traits/Vows: <strong>${acc.breakdown.traits}</strong> · Social: <strong>${acc.breakdown.social}</strong> · Languages: <strong>${acc.breakdown.languages}</strong> · Skills: <strong>${acc.breakdown.skills}</strong>
               </div>
-              <div class="eyebrow" style="margin-top:0.4rem;">Traits (${(race?.traits?.length || 0) + draft.traits.length})</div>
+              <div class="eyebrow" style="margin-top:0.4rem;">Traits (${(race?.traits?.length || 0) + draft.traits.length + 2})</div>
               <div class="row" style="gap:0.3rem;">
+                <span class="badge">Cultural Familiarity: ${escCr(draft.identity.nativeTo)} [0]</span>
                 ${(race?.traits || []).map((t) => `<span class="badge">${escCr(t.name)} [${t.pts}]</span>`).join('')}
                 ${draft.traits.map((t) => `<span class="badge ${t.pts < 0 ? 'danger' : 'ok'}">${escCr(t.name)} [${t.pts}]</span>`).join('')}
               </div>
@@ -761,7 +812,6 @@ export function renderGuidedCreator(container, host, { onComplete }) {
         const nextRace = el.dataset.pickRace;
         const prevObj = data.races.find((r) => r.name === draft.identity.race);
         const nextObj = data.races.find((r) => r.name === nextRace);
-        // Remove previous racial stat bump & apply new one cleanly
         if (prevObj?.statMods?.IQ) draft.attributes.IQ -= prevObj.statMods.IQ;
         if (prevObj?.statMods?.ST) draft.attributes.ST -= prevObj.statMods.ST;
         if (nextObj?.statMods?.IQ) draft.attributes.IQ += nextObj.statMods.IQ;
@@ -777,9 +827,6 @@ export function renderGuidedCreator(container, host, { onComplete }) {
         const k = b.dataset.crAttr;
         const delta = Number(b.dataset.delta);
         draft.attributes[k] = Math.max(4, Math.min(20, (draft.attributes[k] || 10) + delta));
-        if (k === 'IQ' && draft.attributes.Will === draft.attributes.IQ - delta) {
-          draft.attributes.Will = draft.attributes.IQ;
-        }
         render();
       });
     });
@@ -792,52 +839,68 @@ export function renderGuidedCreator(container, host, { onComplete }) {
       });
     });
 
-    // Step 3
+    // Step 3 (Clean replacement — zero CP duplication!)
     container.querySelector('#cr-bg-select')?.addEventListener('change', (e) => {
       draft.identity.background = e.target.value;
       draft.backgroundApplied = false;
       render();
     });
     container.querySelectorAll('[data-bg-choice]').forEach((el) => {
-      el.addEventListener('change', (e) => { draft.backgroundChoices[el.dataset.bgChoice] = e.target.value; saveDraft(); });
+      el.addEventListener('change', (e) => { draft.backgroundChoices[el.dataset.bgChoice] = e.target.value; render(); });
     });
     container.querySelector('#cr-apply-bg')?.addEventListener('click', () => {
       const bg = data.backgrounds.find((b) => b.name === draft.identity.background);
       if (!bg) return;
-      for (const s of bg.skills) addOrBumpSkill(s.name, s.pts);
+      clearPreviousBackground();
+      const granted = [];
+      for (const s of bg.skills) {
+        const added = addOrBumpSkill(s.name, s.pts);
+        if (added) granted.push({ name: added, pts: s.pts });
+      }
       for (const t of bg.traits) {
-        if (!draft.traits.some((x) => x.name === t.name)) {
-          draft.traits.push({ name: t.name, pts: t.pts, cat: t.pts < 0 ? 'Disadvantage' : 'Advantage', source: 'background' });
+        draft.traits.push({ name: t.name, pts: t.pts, cat: t.pts < 0 ? 'Disadvantage' : 'Advantage', source: 'background' });
+        // Auto-sync Social Status if background grants Social Status (e.g. Noble Son)
+        if (/social status/i.test(t.name) && t.pts > 0) {
+          draft.social.status = Math.max(draft.social.status, Math.round(t.pts / 5));
         }
       }
       bg.choices.forEach((ch, idx) => {
         const val = draft.backgroundChoices[`${bg.name}|${idx}`];
         if (!val) return;
-        if (ch.type === 'Skill') addOrBumpSkill(val, ch.pts);
-        else draft.traits.push({ name: val, pts: ch.pts, cat: ch.pts < 0 ? 'Disadvantage' : 'Advantage', source: 'background' });
+        if (ch.type === 'Skill') {
+          const added = addOrBumpSkill(val, ch.pts);
+          if (added) granted.push({ name: added, pts: ch.pts });
+        } else {
+          draft.traits.push({ name: val, pts: ch.pts, cat: ch.pts < 0 ? 'Disadvantage' : 'Advantage', source: 'background' });
+        }
       });
+      draft.bgGrantedSkills = granted;
       draft.backgroundApplied = true;
-      host.toast(`Applied ${escCr(bg.name)} Young Days package.`, 'ok');
+      host.toast(`Applied ${escCr(bg.name)} Young Days package cleanly.`, 'ok');
       render();
     });
 
     // Step 4
     container.querySelector('#cr-way-select')?.addEventListener('change', (e) => { ui.selectedWayKey = e.target.value; ui.termLog = null; render(); });
-    container.querySelector('#cr-term-step')?.addEventListener('change', (e) => { ui.currentTermStep = Math.max(0, Math.min(6, Number(e.target.value) || 0)); render(); });
+    container.querySelector('#cr-erudite-order')?.addEventListener('change', (e) => { ui.eruditeGodOrder = e.target.value; render(); });
+    container.querySelector('#cr-term-step')?.addEventListener('change', (e) => {
+      const ws = data.waysSpecs.find((w) => w.key === ui.selectedWayKey);
+      if (ws) draft.waySteps[ws.key] = Math.max(0, Math.min(6, Number(e.target.value) || 0));
+      render();
+    });
 
     container.querySelector('#cr-grant-term1')?.addEventListener('click', () => {
       const ws = data.waysSpecs.find((w) => w.key === ui.selectedWayKey);
-      const wd = data.wayDetails[ws?.way];
-      const sp = wd?.specs[ws?.spec] || Object.values(wd?.specs || {})[0];
-      if (!sp?.specSkills?.length) return;
+      const { spDet } = getActiveSpecDetails(ws);
+      if (!spDet?.specSkills?.length) return;
       let count = 0;
-      for (const sk of sp.specSkills) {
+      for (const sk of spDet.specSkills) {
         if (sk && !sk.toLowerCase().includes('any ') && sk !== 'Skill 1' && sk !== 'Skill 2') {
           addOrBumpSkill(sk, 1);
           count += 1;
         }
       }
-      host.toast(`Added ${count} fixed Term 1 skills for ${escCr(ws.spec)} (+1 CP each). Pick any "Any..." wildcards in Step 5.`, 'ok');
+      host.toast(`Added ${count} fixed Term 1 skills for ${escCr(ws.spec)} (+1 CP each).`, 'ok');
       render();
     });
 
@@ -848,67 +911,91 @@ export function renderGuidedCreator(container, host, { onComplete }) {
       const r = rollDie(pg.length);
       const sk = pg[r - 1];
       addOrBumpSkill(sk, 1);
-      host.toast(`Please the Gods [1d6 = ${r}]: gained +1 CP in <strong>${escCr(sk)}</strong>!`, 'ok');
+      host.toast(`Please the Gods [1d6 = ${r}]: +1 CP → <strong>${escCr(sk)}</strong>!`, 'ok');
       render();
     });
 
     container.querySelector('#cr-roll-sp')?.addEventListener('click', () => {
       const ws = data.waysSpecs.find((w) => w.key === ui.selectedWayKey);
-      const wd = data.wayDetails[ws?.way];
-      const sp = wd?.specs[ws?.spec] || Object.values(wd?.specs || {})[0];
-      const arr = sp?.specSkills || [];
+      const { spDet } = getActiveSpecDetails(ws);
+      const arr = spDet?.specSkills || [];
       if (!arr.length) return;
       const r = rollDie(arr.length);
       const sk = arr[r - 1];
       addOrBumpSkill(sk, 1);
-      host.toast(`${escCr(ws.spec)} Skill [1d6 = ${r}]: gained +1 CP in <strong>${escCr(sk)}</strong>!`, 'ok');
+      host.toast(`${escCr(ws.spec)} Skill [1d6 = ${r}]: +1 CP → <strong>${escCr(sk)}</strong>!`, 'ok');
       render();
     });
 
     container.querySelector('#cr-run-term')?.addEventListener('click', () => {
       const ws = data.waysSpecs.find((w) => w.key === ui.selectedWayKey);
-      const wd = data.wayDetails[ws?.way] || {};
-      const sp = wd.specs?.[ws?.spec] || Object.values(wd.specs || {})[0] || { steps: [] };
+      const { wd, spDet } = getActiveSpecDetails(ws);
+      const curStep = Number(draft.waySteps[ws.key]) || 0;
+      const entryInfo = calcWayEntryTarget(ws, draft, d);
+      if (entryInfo.mode === 'blocked') return;
 
-      const rEnt = roll3d6();
-      const entTarget = (d[ws.enterAttr] ?? 10) + (ws.enterMod || 0);
-      const entEv = ws.enterAttr && d[ws.enterAttr] ? evaluate3d6(entTarget, rEnt.total) : { success: true, label: 'Auto/Special' };
+      let entered = true;
+      let enterText = entryInfo.label;
+      if (entryInfo.mode === 'roll') {
+        const rEnt = roll3d6();
+        const entEv = evaluate3d6(entryInfo.target, rEnt.total);
+        entered = entEv.success;
+        enterText = `[${rEnt.total} vs ${entryInfo.target}] ${entEv.label}`;
+      }
 
+      if (!entered) {
+        ui.termLog = { way: ws.key, entered: false, survived: false, enterText };
+        render();
+        return;
+      }
+
+      const isScutier = ws.way === 'Scutier';
       const rSurv = roll3d6();
       const survTarget = (d[ws.survAttr] ?? 10) + (ws.survMod || 0);
-      const survEv = ws.survAttr && d[ws.survAttr] ? evaluate3d6(survTarget, rSurv.total) : { success: true, label: 'Auto/Special' };
+      const survEv = ws.survAttr && d[ws.survAttr] ? evaluate3d6(survTarget, rSurv.total) : { success: true, label: 'Auto' };
 
       let eventText = '';
       let bcText = '';
       let rewardText = '';
-      let nextStep = ui.currentTermStep;
+      let nextStep = curStep;
+      let climbedSkill = '';
 
       if (survEv.success) {
         const rEv = rollDie(6) + rollDie(6);
-        eventText = `[2d6 = ${rEv}] ${wd.events?.[String(rEv)] || 'Quiet 3-year term on the road.'}`;
-        const rBc = roll3d6();
-        const bcTarget = (d[ws.bcAttr] ?? 10) + (ws.bcMod || 0) - ui.currentTermStep;
-        const bcEv = ws.bcAttr && d[ws.bcAttr] ? evaluate3d6(bcTarget, rBc.total) : { success: false, label: 'N/A' };
-        if (bcEv.success) {
-          nextStep = Math.min(6, ui.currentTermStep + 1);
-          const stepInfo = sp.steps?.[nextStep - 1];
-          bcText = `[${rBc.total} vs ${bcTarget}] Climbed to Step ${nextStep}${stepInfo ? ` (${stepInfo.title}; bonus skill: ${stepInfo.skill})` : ''}!`;
-        } else {
-          bcText = `[${rBc.total} vs ${bcTarget}] Held at Step ${ui.currentTermStep}.`;
+        eventText = `[2d6 = ${rEv}] ${wd.events?.[String(rEv)] || 'Quiet 3-year term.'}`;
+        if (!isScutier && ws.bcAttr && d[ws.bcAttr]) {
+          const rBc = roll3d6();
+          const bcTarget = (d[ws.bcAttr] ?? 10) + (ws.bcMod || 0) - curStep;
+          const bcEv = evaluate3d6(bcTarget, rBc.total);
+          if (bcEv.success) {
+            nextStep = Math.min(6, curStep + 1);
+            const stepInfo = spDet.steps?.[nextStep - 1];
+            climbedSkill = stepInfo?.skill || '';
+            bcText = `[${rBc.total} vs ${bcTarget}] Climbed to Step ${nextStep}${stepInfo ? ` (${stepInfo.title}; bonus: ${stepInfo.skill})` : ''}!`;
+          } else {
+            bcText = `[${rBc.total} vs ${bcTarget}] Held at Step ${curStep}.`;
+          }
+        } else if (isScutier) {
+          bcText = 'Completed Scutier cleanly — grants +2 to enter Pawn of a God next term!';
         }
-        const rRew = rollDie(6);
-        rewardText = `[1d6 = ${rRew}] ${wd.rewards?.[String(rRew)] || 'Standard subsistence.'}`;
+        if (!isScutier && wd.rewards && Object.keys(wd.rewards).length) {
+          const rRew = rollDie(6);
+          rewardText = `[1d6 = ${rRew}] ${wd.rewards[String(rRew)] || 'Standard subsistence.'}`;
+        }
       } else {
         const rMis = rollDie(6);
-        eventText = `[1d6 = ${rMis}] ${wd.survival?.[String(rMis)] || 'Forced out of the Way — roll Life Events / Wounds & Scars.'}`;
+        eventText = `[1d6 = ${rMis}] ${wd.survival?.[String(rMis)] || 'Forced out of the Way — roll Life Events & Wounds/Scars.'}`;
       }
 
       ui.termLog = {
         way: ws.key,
+        isScutier,
+        entered: true,
         survived: survEv.success,
         nextStep,
-        stepTitle: sp.steps?.[Math.max(0, nextStep - 1)]?.title || `Step ${nextStep}`,
-        enterText: `[${rEnt.total} vs ${entTarget}] ${entEv.label}`,
+        climbedSkill,
+        stepTitle: spDet.steps?.[Math.max(0, nextStep - 1)]?.title || `Step ${nextStep}`,
+        enterText,
         survText: `[${rSurv.total} vs ${survTarget}] ${survEv.label}`,
         eventText,
         bcText,
@@ -917,17 +1004,27 @@ export function renderGuidedCreator(container, host, { onComplete }) {
       render();
     });
 
+    container.querySelector('#cr-fallback-wanderer')?.addEventListener('click', () => {
+      const wand = data.waysSpecs.find((w) => w.key === 'Wanderer – Outcast') || data.waysSpecs.find((w) => w.way === 'Wanderer');
+      if (wand) ui.selectedWayKey = wand.key;
+      ui.termLog = null;
+      host.toast('Switched to Wanderer – Outcast (no entry roll required).', 'ok');
+      render();
+    });
+
     container.querySelector('#cr-commit-term')?.addEventListener('click', () => {
-      if (!ui.termLog) return;
+      if (!ui.termLog || !ui.termLog.entered) return;
       const startAge = draft.identity.age;
       const endAge = startAge + 3;
       draft.identity.age = endAge;
-      ui.currentTermStep = ui.termLog.nextStep;
+      draft.waySteps[ui.termLog.way] = ui.termLog.nextStep;
+      const agingStage = getAgingThresholdLabel(endAge, d.aging);
       draft.lifepath.push({
         age: `${startAge}-${endAge}`,
         way: ui.termLog.way,
         rank: ui.termLog.stepTitle,
         surv: ui.termLog.survived ? 'Survived' : 'Mishap',
+        agingStage,
         description: `${ui.termLog.eventText} ${ui.termLog.bcText} ${ui.termLog.rewardText}`.trim(),
       });
       ui.termLog = null;
@@ -971,9 +1068,10 @@ export function renderGuidedCreator(container, host, { onComplete }) {
     container.querySelector('#cr-add-lang')?.addEventListener('click', () => {
       const name = container.querySelector('#cr-new-lang')?.value.trim();
       const spoken = container.querySelector('#cr-new-lang-lvl')?.value || 'Broken';
+      const written = container.querySelector('#cr-new-lang-wr')?.value || 'None';
       const accentOfNative = Boolean(container.querySelector('#cr-new-lang-acc')?.checked);
       if (!name) return;
-      draft.languages.extra.push({ name, spoken, written: 'None', accentOfNative });
+      draft.languages.extra.push({ name, spoken, written, accentOfNative });
       render();
     });
     container.querySelectorAll('[data-del-lang]').forEach((b) => {
@@ -1045,7 +1143,7 @@ export function renderGuidedCreator(container, host, { onComplete }) {
     const finishHandler = () => {
       const surv = finalizeDraftToSurvivor(draft, data);
       host.upsertSurvivor(surv);
-      host.toast(`Enshrined <strong>${escCr(surv.identity.name)}</strong> (${surv.skills.length} skills, ${surv.lifepath.length} lifepath terms) into Living Survivors!`, 'ok');
+      host.toast(`Enshrined <strong>${escCr(surv.identity.name)}</strong> (${surv.skills.length} skills, ${surv.lifepath.length} terms) into Living Survivors!`, 'ok');
       if (typeof onComplete === 'function') onComplete(surv);
     };
     container.querySelector('#cr-finish-main')?.addEventListener('click', finishHandler);

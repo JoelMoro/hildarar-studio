@@ -1,27 +1,25 @@
-// Hildarar TRPG 1.0.0 — Pure Character Creation, CP Accounting & PLANTILLA_DEC2026 Validation Engine
+// Hildarar TRPG 1.0.0 — Pure Character Creation, CP Accounting & PLANTILLA_DEC2026 Validation Engine (v0.13)
 
 import { calcPer, calcBasicLift, calcBasicSpeed, calcEncumbrance, bpToCoins } from './survivor.js';
 
 // Official GURPS/Hildarar Skill Relative Level from CP spent & Difficulty (E/A/H/VH)
+// Verified 1:1 against Pol's PLANTILLA_DEC2026 ATT SKILLS I2:M15 matrix
 export function calcSkillRelativeLevel(pts, diff) {
   const p = Math.max(0, Number(pts) || 0);
   const d = (diff || 'A').toUpperCase();
   const baseOffset = d === 'E' ? 0 : d === 'A' ? -1 : d === 'H' ? -2 : -3;
-  if (p <= 0) return baseOffset - 4; // default
+  if (p <= 0) return baseOffset - 4;
   if (p === 1) return baseOffset;
-  if (p === 2) return baseOffset + 1;
   if (p < 4) return baseOffset + 1;
   return baseOffset + 1 + Math.floor(p / 4);
 }
 
-// Compute exact Effective Skill from Survivor attributes + skill record
 export function calcSkillEffective(skill, attrs) {
   const rel = calcSkillRelativeLevel(skill.pts, skill.diff);
   const attVal = Number(attrs[skill.att]) || 10;
   return { rel, eff: attVal + rel };
 }
 
-// Lookup Thrust / Swing from PLANTILLA ATT SKILLS damageTable
 export function lookupThrustSwing(st, damageTable = []) {
   const s = Math.max(1, Math.round(Number(st) || 10));
   let best = { st: 10, thr: '1d-2', sw: '1d' };
@@ -32,7 +30,6 @@ export function lookupThrustSwing(st, damageTable = []) {
   return { thr: best.thr, sw: best.sw };
 }
 
-// Wealth multiplier for TL3 Starting Silver (25 sp = 125 bp baseline)
 export function calcStartingCoinage(wealthName) {
   const mults = {
     'Dead Broke': 0,
@@ -45,19 +42,79 @@ export function calcStartingCoinage(wealthName) {
     'Filthy Rich': 100,
   };
   const m = mults[wealthName] ?? 1;
-  const totalBp = Math.round(125 * m);
-  return bpToCoins(totalBp);
+  return bpToCoins(Math.round(125 * m));
 }
 
-// Compute full CP Accounting, ALIVE/DEAD survival status & CC Limits matching Pol's Hoja1 formulas!
+// Compute Aging Threshold Stage (1st / 2nd / 3rd threshold) for an age given race aging bands
+export function getAgingThresholdLabel(age, aging = [50, 70, 90]) {
+  const a = Number(age) || 16;
+  if (a >= aging[2]) return '3rd threshold';
+  if (a >= aging[1]) return '2nd threshold';
+  if (a >= aging[0]) return '1st threshold';
+  return '';
+}
+
+// Exact Special Way Entry Calculation matching Pol's Hoja1 P26:P43 + Ways Notes + TRPG 1.0.0
+export function calcWayEntryTarget(ws, draft, derivedAttrs) {
+  if (!ws) return { mode: 'auto', target: null, label: 'Auto', note: '' };
+
+  // 1) Lord – Lord: requires Social Status >= 2, enters without roll
+  if (ws.way === 'Lord') {
+    const st = Number(draft.social?.status) || 0;
+    return st >= 2
+      ? { mode: 'auto', target: null, label: `Auto (Status ${st} ≥ 2)`, note: 'Enters Lord without rolling.' }
+      : { mode: 'blocked', target: null, label: `Blocked (Needs Status ≥ 2; current ${st})`, note: 'Raise Social Status to 2+ in Step 5 or via Noble Son.' };
+  }
+
+  // 2) Wanderer / Prisoner: No entry roll
+  if (ws.enterAttr === '—' || ws.enterAttr === '-' || !ws.enterAttr) {
+    return {
+      mode: 'auto',
+      target: null,
+      label: ws.way === 'Prisoner' ? 'Event-Gated (No Roll)' : 'Auto (No Entry Roll)',
+      note: ws.notes || '',
+    };
+  }
+
+  // 3) Scutier: Only before Age 20 (16–19 term), Enter = IQ + 1 + Status (+2 if Religious Order background)
+  if (ws.way === 'Scutier') {
+    const age = Number(draft.identity?.age) || 16;
+    if (age >= 20) {
+      return { mode: 'blocked', target: null, label: `Blocked (Age ${age} ≥ 20)`, note: 'Scutier is only available before age 20 (16–19 term).' };
+    }
+    const status = Number(draft.social?.status) || 0;
+    const orderBonus = (draft.identity?.background || '').startsWith('Religious Order') ? 2 : 0;
+    const target = (derivedAttrs.IQ || 10) + 1 + status + orderBonus;
+    return {
+      mode: 'roll',
+      target,
+      label: `IQ+1${status ? (status > 0 ? `+${status}` : status) : ''}${orderBonus ? '+2(Order)' : ''} (${target})`,
+      note: 'Success in How It Fared grants +2 to enter Pawn of a God next term.',
+    };
+  }
+
+  // 4) Standard Ways (plus Hoja1 P27:P43 Scutier -> Pawn of a God +2 bonus!)
+  const prevTerm = (draft.lifepath || [])[draft.lifepath.length - 1];
+  const scutierBonus = (ws.way === 'Pawn of a God' && prevTerm && prevTerm.way?.startsWith('Scutier') && prevTerm.surv === 'Survived') ? 2 : 0;
+  const baseVal = derivedAttrs[ws.enterAttr] ?? 10;
+  const totalMod = (Number(ws.enterMod) || 0) + scutierBonus;
+  const target = baseVal + totalMod;
+  return {
+    mode: 'roll',
+    target,
+    label: `${ws.enterAttr}${totalMod >= 0 ? `+${totalMod}` : totalMod} (${target})${scutierBonus ? ' ★Scutier +2' : ''}`,
+    note: ws.notes || '',
+  };
+}
+
+// Compute full CP Accounting, ALIVE/DEAD survival status & ALL Hoja1 O10:O13 / U10:U13 / I1 / A1 formulas!
 export function evaluateDraftAccounting(draft, creatorData) {
   const budget = Number(draft.budget) || 95;
   const a = draft.attributes;
   const race = (creatorData.races || []).find((r) => r.name === draft.identity.race) || creatorData.races?.[0];
-  const raceStMod = race?.statMods?.ST || 0;
-  const raceIqMod = race?.statMods?.IQ || 0;
+  const raceAging = race?.aging || [50, 70, 90];
 
-  // Base attributes cost (racial ST+1 / IQ+1 is paid in race template, or included cleanly via base offset)
+  // Primary & Secondary Attributes (Hoja1 C10:C16, J10:J13)
   const stCost = (a.ST - 10) * 10;
   const dxCost = (a.DX - 10) * 20;
   const iqCost = (a.IQ - 10) * 20;
@@ -66,19 +123,19 @@ export function evaluateDraftAccounting(draft, creatorData) {
   const hpBought = Number(a.hpBought) || 0;
   const perBought = Number(a.perBought) || 0;
   const fpBought = Number(a.fpBought) || 0;
-  const speedBought = Number(a.speedBought) || 0; // in 0.25 steps
+  const speedBought = Number(a.speedBought) || 0;
   const moveBought = Number(a.moveBought) || 0;
 
   const HP = a.ST + hpBought;
   const Per = calcPer(a.IQ, a.DX) + perBought;
-  const Will = Number(a.Will) || a.IQ;
+  const Will = Number(a.Will) || 10;
   const FP = a.HT + fpBought;
   const basicSpeed = Number((calcBasicSpeed(a.DX, a.HT) + speedBought * 0.25).toFixed(2));
   const basicMove = Math.max(1, Math.floor(basicSpeed) + moveBought);
 
   const hpCost = hpBought * 2;
   const perCost = perBought * 5;
-  const willCost = (Will - 10) * 4; // Hildarar custom rule: Will ±4 pts/lvl (Hoja1 J12)
+  const willCost = (Will - 10) * 4; // Exact Hoja1 J12: (Will - 10) * 4
   const fpCost = fpBought * 3;
   const speedCost = speedBought * 5;
   const moveCost = moveBought * 5;
@@ -86,38 +143,51 @@ export function evaluateDraftAccounting(draft, creatorData) {
   const attrCosts = [stCost, dxCost, iqCost, htCost, hpCost, perCost, willCost, fpCost, speedCost, moveCost];
   const attrTotal = attrCosts.reduce((s, n) => s + n, 0);
 
-  // Social Standing (Hoja1 L10:N13)
+  // Background Social Status deduplication (Exact Hoja1 M14 & N10: (Status - bgStatus) * 5)
+  const bgStatusPts = (draft.traits || [])
+    .filter((t) => t.source === 'background' && /social status/i.test(t.name))
+    .reduce((s, t) => s + (Number(t.pts) || 0), 0);
+  const bgStatusLevels = Math.round(bgStatusPts / 5);
+
   const wealthRec = (creatorData.wealthLevels || []).find((w) => w.name === draft.social.wealth) || { name: 'Average', level: 0, pts: 0 };
-  const statusCost = (Number(draft.social.status) || 0) * 5;
+  const statusVal = Number(draft.social.status) || 0;
+  const rankVal = Number(draft.social.rank) || 0;
+  const statusCost = (statusVal - bgStatusLevels) * 5;
   const wealthCost = Number(wealthRec.pts) || 0;
-  const rankCost = (Number(draft.social.rank) || 0) * 5;
+  const rankCost = rankVal * 5;
   const socialTotal = statusCost + wealthCost + rankCost;
 
-  // Languages (Hoja1 P10:T13)
+  // Languages & Writing Literacy Checks (Exact Hoja1 T10:U13)
   const langPtsMap = Object.fromEntries((creatorData.languageLevels || []).map((l) => [l.name, l.pts]));
   const writingSkill = (draft.skills || []).find((s) => s.name.toLowerCase() === 'writing');
   const writingRel = writingSkill ? calcSkillRelativeLevel(writingSkill.pts, writingSkill.diff) : null;
   let langTotal = 0;
   const langChecks = [];
 
-  // Native written literacy
-  const nativeWrittenCost = langPtsMap[draft.languages.nativeWritten] || 0;
-  langTotal += nativeWrittenCost;
-  if (draft.languages.nativeWritten === 'Accented' && (writingRel === null || writingRel < 0)) {
-    langChecks.push('Accented written literacy requires Writing at IQ+0 or better.');
+  function checkWritten(writtenLvl, label) {
+    if (!writtenLvl || writtenLvl === 'None') return;
+    if (writingRel === null) {
+      langChecks.push(`${label} written (${writtenLvl}) requires the Writing skill.`);
+    } else if (writtenLvl === 'Accented' && writingRel < 0) {
+      langChecks.push(`${label} Accented written requires Writing at IQ+0 or better (currently IQ${writingRel}).`);
+    } else if (writtenLvl === 'Native' && writingRel < 1) {
+      langChecks.push(`${label} Native written requires Writing at IQ+1 or better (currently IQ${writingRel >= 0 ? '+' : ''}${writingRel}).`);
+    }
   }
-  if (draft.languages.nativeWritten === 'Native' && (writingRel === null || writingRel < 1)) {
-    langChecks.push('Native written literacy requires Writing at IQ+1 or better.');
-  }
+
+  langTotal += langPtsMap[draft.languages.nativeWritten] || 0;
+  checkWritten(draft.languages.nativeWritten, 'Native');
 
   for (const lg of draft.languages.extra || []) {
     let spPts = langPtsMap[lg.spoken] || 0;
-    if (lg.accentOfNative && spPts > 0) spPts = Math.max(0, spPts - 2);
-    const wrPts = langPtsMap[lg.written] || 0;
+    // Exact Hoja1 T11: Accent of Native defaults 1 level below Native Spoken (= Accented = 3 CP free!)
+    if (lg.accentOfNative && spPts > 0) spPts = Math.max(0, spPts - 3);
+    const wrPts = langPtsMap[lg.written || 'None'] || 0;
     langTotal += spPts + wrPts;
+    checkWritten(lg.written, lg.name);
   }
 
-  // Traits & Racial traits (Note: racial disadvantages do NOT count toward the 50% disadvantage cap per TRPG L2014!)
+  // Traits & Racial traits (Racial disadvantages are exempt from 50% cap per TRPG L2014 & Hoja1 I1)
   const raceTraitsCost = (race?.traits || []).reduce((s, t) => s + (Number(t.pts) || 0), 0);
   const customTraits = draft.traits || [];
   const customTraitsTotal = customTraits.reduce((s, t) => s + (Number(t.pts) || 0), 0);
@@ -128,7 +198,7 @@ export function evaluateDraftAccounting(draft, creatorData) {
   const spentCP = attrTotal + socialTotal + langTotal + raceTraitsCost + customTraitsTotal + skillsTotal;
   const remainingCP = budget - spentCP;
 
-  // Negative points & Trauma cap (Hoja1 A1 & I1 formulas!)
+  // Negative points & Trauma cap (Hoja1 A1 & I1)
   const negAttrs = attrCosts.filter((n) => n < 0).reduce((s, n) => s + Math.abs(n), 0);
   const negSocial = [statusCost, wealthCost, rankCost].filter((n) => n < 0).reduce((s, n) => s + Math.abs(n), 0);
   const negCustomTraits = customTraits.filter((t) => (Number(t.pts) || 0) < 0).reduce((s, t) => s + Math.abs(Number(t.pts) || 0), 0);
@@ -141,7 +211,6 @@ export function evaluateDraftAccounting(draft, creatorData) {
     .reduce((s, t) => s + Math.abs(Number(t.pts) || 0), 0);
   const maxTraumaPts = Number((budget * 0.35).toFixed(1));
 
-  // Post-16 positive traits cap (30% of budget, Hoja1 L17:N17)
   const post16PosPts = customTraits
     .filter((t) => t.source === 'lifepath' && (Number(t.pts) || 0) > 0)
     .reduce((s, t) => s + (Number(t.pts) || 0), 0);
@@ -149,21 +218,32 @@ export function evaluateDraftAccounting(draft, creatorData) {
 
   const skillsOver15 = (draft.skills || []).filter((s) => (Number(s.pts) || 0) > 15).map((s) => s.name);
 
-  // ALIVE / DEAD check (exact Hoja1 A1 formula!)
+  // ALIVE / DEAD check (exact Hoja1 A1)
   const deathReasons = [];
   if (Math.min(a.ST, a.DX, a.IQ, a.HT) < 7) deathReasons.push('A base attribute (ST/DX/IQ/HT) fell below 7!');
   if (totalNegPts > maxNegPts) deathReasons.push(`Total negative points (${totalNegPts}) exceed 50% cap (${maxNegPts})!`);
   if (traumaNegPts > maxTraumaPts) deathReasons.push(`Wound/Illness/Mental disadvantages (${traumaNegPts}) exceed 35% cap (${maxTraumaPts})!`);
 
+  // Hoja1 O10:O13 & CC Limits warnings
   const warnings = [...langChecks];
-  if (draft.social.status > 2 && wealthRec.level < draft.social.status / 2) {
-    warnings.push(`Social Status ${draft.social.status} requires Wealth level ≥ ${draft.social.status / 2}.`);
+  const wasLord = (draft.lifepath || []).some((lp) => lp.way === 'Lord – Lord');
+  if (!wasLord && statusVal - bgStatusLevels > Math.floor(rankVal / 2)) {
+    warnings.push(`Social Status +${statusVal - bgStatusLevels} above Background exceeds +1 per 2 Rank levels (non-Lords).`);
   }
-  if (draft.social.rank > 6) warnings.push('Max combined Rank from lifepath is 6.');
+  if (statusVal > 2 && wealthRec.level < statusVal / 2) {
+    warnings.push(`Social Status ${statusVal} requires Wealth level ≥ ${statusVal / 2}.`);
+  }
+  if (rankVal > 6) warnings.push('Max total Rank from lifepath is 6.');
+  else if (rankVal === 6) warnings.push('Rank 6 is only possible by mixing separate organisation ranks.');
+  else if (rankVal > 3) warnings.push('Rank above 3 is only gained through lifepath events.');
+  if (draft.social.rankType === 'Religious' || draft.social.rankType === 'Military') {
+    warnings.push(`${draft.social.rankType} Rank is exclusive — no other organisation ranks permitted.`);
+  }
   if (skillsOver15.length) warnings.push(`Skills over 15 CP cap: ${skillsOver15.join(', ')}.`);
   if (post16PosPts > maxPost16Pos) warnings.push(`Post-16 positive traits (${post16PosPts} CP) exceed 30% limit (${maxPost16Pos} CP).`);
-  if (race && draft.identity.age >= (race.aging?.[0] || 50)) {
-    warnings.push(`Age ${draft.identity.age} reached aging threshold (${race.aging.join('/')}) — roll Aging HT checks!`);
+  const ageStage = getAgingThresholdLabel(draft.identity.age, raceAging);
+  if (ageStage) {
+    warnings.push(`Age ${draft.identity.age} reached Aging ${ageStage} (${raceAging.join('/')}) — roll Aging HT checks!`);
   }
 
   const bl = calcBasicLift(a.ST);
@@ -185,8 +265,8 @@ export function evaluateDraftAccounting(draft, creatorData) {
     dodge: Math.floor(basicSpeed) + 3,
     thrust: dmg.thr,
     swing: dmg.sw,
-    raceStMod,
-    raceIqMod,
+    bgStatusLevels,
+    aging: raceAging,
   };
 
   return {
@@ -254,6 +334,8 @@ export function createBlankDraft(creatorData) {
     },
     backgroundChoices: {},
     backgroundApplied: false,
+    bgGrantedSkills: [],
+    waySteps: {},
     traits: [],
     skills: [],
     lifepath: [],
@@ -261,7 +343,6 @@ export function createBlankDraft(creatorData) {
   };
 }
 
-// Convert finished Creator Draft into a full Living Survivor compatible with Survivor Ledger + JSON/MD/TSV exports
 export function finalizeDraftToSurvivor(draft, creatorData) {
   const acc = evaluateDraftAccounting(draft, creatorData);
   const d = acc.derivedAttrs;
@@ -280,7 +361,21 @@ export function finalizeDraftToSurvivor(draft, creatorData) {
     };
   });
 
+  // Automatically include Hoja1 R24-R25 Native Language & Cultural Familiarity traits [0]
+  const nativeTrait = {
+    name: `(${draft.identity.nativeTo}) Spoken/Native Written/${draft.languages.nativeWritten || 'None'}`,
+    pts: 0,
+    cat: 'Language',
+  };
+  const cfTrait = {
+    name: `Cultural Familiarity: ${draft.identity.nativeTo}`,
+    pts: 0,
+    cat: 'Culture',
+  };
+
   const allTraits = [
+    nativeTrait,
+    cfTrait,
     ...(race?.traits || []).map((t) => ({ name: t.name, pts: t.pts, cat: 'Racial' })),
     ...(draft.traits || []).map((t) => ({ name: t.name, pts: t.pts, cat: t.cat || 'Trait' })),
   ];
@@ -329,10 +424,10 @@ export function finalizeDraftToSurvivor(draft, creatorData) {
   };
 }
 
-// Generate Tab-Separated Values matching Pol's Hoja1 layout for easy paste into Google Sheets / Excel
 export function exportDraftToPlantillaTsv(draft, creatorData) {
   const acc = evaluateDraftAccounting(draft, creatorData);
   const d = acc.derivedAttrs;
+  const race = (creatorData.races || []).find((r) => r.name === draft.identity.race);
   const lines = [
     `Status\t${acc.status}\tBudget CP\t${draft.budget}\tSpent CP\t${acc.spentCP}\tNeg Left\t${acc.negPtsLeft}`,
     `Name\t${draft.identity.name}\tAge\t${draft.identity.age}\tRace\t${draft.identity.race}\tBackground\t${draft.identity.background}`,
@@ -349,10 +444,13 @@ export function exportDraftToPlantillaTsv(draft, creatorData) {
     }),
     '',
     'TRAIT\tPTS\tCATEGORY',
+    `(${draft.identity.nativeTo}) Spoken/Native Written/${draft.languages.nativeWritten}\t0\tLanguage`,
+    `Cultural Familiarity: ${draft.identity.nativeTo}\t0\tCulture`,
+    ...(race?.traits || []).map((t) => `${t.name}\t${t.pts}\tRacial`),
     ...(draft.traits || []).map((t) => `${t.name}\t${t.pts}\t${t.cat || 'Trait'}`),
     '',
-    'AGE\tWAY & SPEC\tSTEP\tSURVIVAL\tEVENT & OUTCOME',
-    ...(draft.lifepath || []).map((lp) => `${lp.age}\t${lp.way}\t${lp.rank}\t${lp.surv}\t${lp.description}`),
+    'AGE\tWAY & SPEC\tSTEP\tSURVIVAL\tAGING\tEVENT & OUTCOME',
+    ...(draft.lifepath || []).map((lp) => `${lp.age}\t${lp.way}\t${lp.rank}\t${lp.surv}\t${lp.agingStage || ''}\t${lp.description}`),
   ];
   return lines.join('\n');
 }

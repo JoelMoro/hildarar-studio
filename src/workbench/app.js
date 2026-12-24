@@ -1,15 +1,15 @@
 // Hildarar Studio v0.10 (Pre-Release) — Unified Nocturnal Codex Workbench Shell (All 9 Integrated Modules)
 
-import { createHildararHost } from '../ui/host.js?v=0.12';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.12.1';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.12';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.12';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.12';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.12';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.12';
-import { mountNameForge } from '../tools/name-forge.js?v=0.12';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.12';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.12';
+import { createHildararHost } from '../ui/host.js?v=0.13';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.13';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.13';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.13';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.13';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.13';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.13';
+import { mountNameForge } from '../tools/name-forge.js?v=0.13';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.13';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.13';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -70,17 +70,17 @@ function renderOfflineDownloads(root, meta) {
 
 async function boot() {
   const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1] = await Promise.all([
-    loadJson('./data/meta.json?v=0.12'),
-    loadJson('./data/ships_v2.json?v=0.12'),
-    loadJson('./data/gift_rules.json?v=0.12'),
-    loadJson('./data/dead_folk.json?v=0.12'),
-    loadJson('./data/equipment_v1.json?v=0.12'),
-    loadJson('./data/combat_v1.json?v=0.12'),
-    loadJson('./data/sacred_decks.json?v=0.12'),
-    loadJson('./data/tongues_v08.json?v=0.12'),
-    loadJson('./data/chronicle_timeline.json?v=0.12'),
-    loadJson('./data/atlas_v1.json?v=0.12'),
-    loadJson('./data/creator_v1.json?v=0.12'),
+    loadJson('./data/meta.json?v=0.13'),
+    loadJson('./data/ships_v2.json?v=0.13'),
+    loadJson('./data/gift_rules.json?v=0.13'),
+    loadJson('./data/dead_folk.json?v=0.13'),
+    loadJson('./data/equipment_v1.json?v=0.13'),
+    loadJson('./data/combat_v1.json?v=0.13'),
+    loadJson('./data/sacred_decks.json?v=0.13'),
+    loadJson('./data/tongues_v08.json?v=0.13'),
+    loadJson('./data/chronicle_timeline.json?v=0.13'),
+    loadJson('./data/atlas_v1.json?v=0.13'),
+    loadJson('./data/creator_v1.json?v=0.13'),
   ]);
 
   const host = createHildararHost({

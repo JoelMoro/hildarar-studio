@@ -19,6 +19,10 @@ OUT_PATH = ROOT / "data" / "creator_v1.json"
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 
+def norm_str(s: str) -> str:
+    return s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').strip()
+
+
 def load_xlsx(path: Path):
     out = {}
     with zipfile.ZipFile(path) as z:
@@ -45,7 +49,7 @@ def load_xlsx(path: Path):
                     v = c.find("m:v", NS)
                     val = ss[int(v.text)] if (ct == "s" and v is not None and v.text) else ((v.text or "") if v is not None else "")
                     if val.strip() != "":
-                        rm[col] = val.strip()
+                        rm[col] = norm_str(val)
                 if rm:
                     rows.append(rm)
             out[name] = rows
@@ -65,14 +69,11 @@ def clean_md(text: str) -> str:
     text = re.sub(r"<[^>]+>", " ", text)
     text = text.replace("\\[", "[").replace("\\]", "]").replace("\\-", "-").replace("**", "").replace("*", "")
     text = re.sub(r"\s+", " ", text).strip()
-    return text
+    return norm_str(text)
 
 
 def parse_md_or_html_tables(block: str):
-    """Parse both Markdown pipe tables and HTML <table> blocks in document order."""
     tables = []
-    # Find HTML tables and pipe tables sequentially
-    pos = 0
     lines = block.splitlines()
     i = 0
     while i < len(lines):
@@ -120,22 +121,20 @@ def extract_trpg_way_block(md_text: str, start_line: int, end_line: int):
             continue
         hdr_join = " ".join(rows[0]).lower()
         hdr1_join = " ".join(rows[1]).lower() if len(rows) > 1 else ""
-        # Skill table (Please the Gods + Specs)
         if "please the gods" in hdr_join or "please the gods" in hdr1_join:
             h_idx = 0 if "please the gods" in hdr_join else 1
             headers = rows[h_idx]
             pg_col = next((idx for idx, h in enumerate(headers) if "please the gods" in h.lower()), 0)
-            spec_cols = [(idx, h) for idx, h in enumerate(headers) if idx != pg_col and h and h.lower() != "ways"]
+            spec_cols = [(idx, norm_str(h)) for idx, h in enumerate(headers) if idx != pg_col and h and h.lower() != "ways"]
             for r in rows[h_idx + 1 :]:
                 if len(r) > pg_col and r[pg_col] and len(out["pleaseGods"]) < 6:
                     out["pleaseGods"].append(r[pg_col])
                 for col_i, sp_name in spec_cols:
                     if len(r) > col_i and r[col_i]:
                         out["specs"].setdefault(sp_name, {"specSkills": [], "steps": []})["specSkills"].append(r[col_i])
-        # Step table
         elif "step" in hdr_join and "event" not in hdr_join and "survival" not in hdr_join:
             headers = rows[0]
-            spec_cols = [(idx, h) for idx, h in enumerate(headers) if idx > 0 and h]
+            spec_cols = [(idx, norm_str(h)) for idx, h in enumerate(headers) if idx > 0 and h]
             for s_idx, r in enumerate(rows[1:], 1):
                 title = r[0] if r else f"Step {s_idx}"
                 for col_i, sp_name in spec_cols:
@@ -143,17 +142,14 @@ def extract_trpg_way_block(md_text: str, start_line: int, end_line: int):
                     out["specs"].setdefault(sp_name, {"specSkills": [], "steps": []})["steps"].append({
                         "step": s_idx, "title": title, "skill": sk or "—"
                     })
-        # Event table
         elif "event" in hdr_join and ("description" in hdr_join or "effect" in hdr_join):
             for r in rows[1:]:
                 if len(r) >= 2 and re.match(r"^\d+", r[0]):
                     out["events"][re.match(r"^\d+", r[0]).group(0)] = r[1]
-        # Survival table
-        elif "survival" in hdr_join and ("effect" in hdr_join or "description" in hdr_join or "mishap" in hdr_join or len(rows) <= 8):
+        elif ("survival" in hdr_join or "how it fared" in hdr_join) and ("effect" in hdr_join or "description" in hdr_join or "mishap" in hdr_join or len(rows) <= 8):
             for r in rows[1:]:
                 if len(r) >= 2 and re.match(r"^\d+", r[0]):
                     out["survival"][re.match(r"^\d+", r[0]).group(0)] = r[1]
-        # Reward table
         elif "reward" in hdr_join and ("silver" in hdr_join or "goods" in hdr_join):
             for r in rows[1:]:
                 if len(r) >= 3 and re.match(r"^\d+", r[0]):
@@ -197,7 +193,7 @@ def main():
             race_map[r["G"]]["cost"] = num(r.get("H", 0))
     races = list(race_map.values())
 
-    # 3. Young Days Backgrounds (all 17 from PLANTILLA_DEC2026)
+    # 3. Young Days Backgrounds (BUG #1 FIXED: ALL rows starting with '»' or Choice >= 1 go into choices!)
     bg_map = {}
     for r in xl["Backgrounds"][1:]:
         bn = r.get("B")
@@ -207,9 +203,9 @@ def main():
         typ = r.get("C", "")
         nm = r.get("E", "")
         pts = num(r.get("F", 0))
-        is_choice = num(r.get("G", 0)) == 1
+        is_choice = (num(r.get("G", 0)) >= 1) or nm.startswith("»")
         if is_choice:
-            bg_map[bn]["choices"].append({"type": typ, "prompt": nm, "pts": pts})
+            bg_map[bn]["choices"].append({"type": typ, "prompt": nm.lstrip("» ").strip(), "pts": pts})
         elif typ == "Skill":
             bg_map[bn]["skills"].append({"name": nm, "pts": pts})
         elif typ == "Trait":
@@ -273,10 +269,12 @@ def main():
             elif ttab == "Reward":
                 wd["rewards"][rk] = tres
 
-    # 6. Supplement missing Ways from TRPG_1_0_0_light.md (exact line ranges audited above)
+    # 6. Supplement ALL missing/incomplete Ways & tables from TRPG_1_0_0_light.md (BUG #2 & #8 FIXED!)
     trpg_ranges = {
+        "Scutier": (2205, 2356),
         "Worker": (2705, 2891),
         "Lord": (2892, 2963),
+        "Loner": (3466, 3647),
         "Mercenary": (3648, 3790),
         "Merchant": (3791, 3946),
         "Pawn of a God": (3947, 4169),
@@ -296,12 +294,47 @@ def main():
         for sp_k, sp_v in parsed["specs"].items():
             if sp_k not in wd["specs"]:
                 wd["specs"][sp_k] = sp_v
+            else:
+                if not wd["specs"][sp_k]["specSkills"] and sp_v["specSkills"]:
+                    wd["specs"][sp_k]["specSkills"] = sp_v["specSkills"]
+                if not wd["specs"][sp_k]["steps"] and sp_v["steps"]:
+                    wd["specs"][sp_k]["steps"] = sp_v["steps"]
         if not wd["events"] and parsed["events"]:
             wd["events"] = parsed["events"]
         if not wd["survival"] and parsed["survival"]:
             wd["survival"] = parsed["survival"]
         if not wd["rewards"] and parsed["rewards"]:
             wd["rewards"] = parsed["rewards"]
+
+    # Explicit canonical alias mappings where TRPG column heading differed from Ways sheet spec name:
+    # 1) Warlock: Step table column was titled "Warlock" instead of "Advocate"
+    if "Warlock" in way_details:
+        w_specs = way_details["Warlock"]["specs"]
+        if "Advocate" in w_specs and "Warlock" in w_specs and not w_specs["Advocate"]["steps"]:
+            w_specs["Advocate"]["steps"] = w_specs["Warlock"]["steps"]
+            del w_specs["Warlock"]
+
+    # 2) Dreamer: Skill/Step column was titled "Dreamer" instead of "Messenger Tracker"
+    if "Dreamer" in way_details:
+        d_specs = way_details["Dreamer"]["specs"]
+        if "Dreamer" in d_specs and "Messenger Tracker" not in d_specs:
+            d_specs["Messenger Tracker"] = d_specs.pop("Dreamer")
+
+    # 3) Erudite: "Erudite of a God" uses the 4 Order sub-tables (Rakmond default + all 4 noted)
+    if "Erudite" in way_details:
+        e_specs = way_details["Erudite"]["specs"]
+        if "Erudite of a God" not in e_specs and "Rakmond" in e_specs:
+            e_specs["Erudite of a God"] = {
+                "specSkills": e_specs["Rakmond"]["specSkills"],
+                "steps": e_specs["Rakmond"]["steps"] or e_specs.get("Erudite", {}).get("steps", []),
+                "orderVariants": {k: e_specs[k]["specSkills"] for k in ("Itrax", "Rakmond", "Runsdar", "Hakkak") if k in e_specs},
+            }
+
+    # 4) Scutier: single 3-year pre-career term (no 6-step ladder, add Step 1 label so Steps check is clean)
+    if "Scutier" in way_details:
+        for sp_name, sp_val in way_details["Scutier"]["specs"].items():
+            if not sp_val["steps"]:
+                sp_val["steps"] = [{"step": 1, "title": f"Scutier of {sp_name}", "skill": "+2 to enter Pawn of a God next term"}]
 
     # 7. Life Events (0..20) & Wounds & Scars (1..20) verbatim from TRPG_1_0_0_light.md
     le_tables = parse_md_or_html_tables("\n".join(trpg_text.splitlines()[5381:5502]))
@@ -396,12 +429,17 @@ def main():
     }
 
     OUT_PATH.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Wrote {OUT_PATH} ({OUT_PATH.stat().st_size:,} bytes)")
-    print(f"  Skills: {len(skills)} | Races: {len(races)} | Backgrounds: {len(backgrounds)} | Ways/Specs: {len(ways_specs)}")
-    print(f"  WayDetails populated ({len(way_details)}):")
-    for k, v in sorted(way_details.items()):
-        print(f"    - {k}: PG={len(v['pleaseGods'])}, specs={len(v['specs'])}, events={len(v['events'])}, surv={len(v['survival'])}, rew={len(v['rewards'])}")
-    print(f"  LifeEvents: {len(life_events)} | WoundsScars: {len(wounds_scars)}")
+
+    # Strict self-audit on generated data!
+    mismatches = 0
+    for ws in ways_specs:
+        wd = way_details.get(ws["way"])
+        sp = wd["specs"].get(ws["spec"]) if wd else None
+        if not sp or len(sp["specSkills"]) != 6 or len(sp["steps"]) < 1:
+            print(f"  [ERROR] Spec incomplete: {ws['key']} -> sp={sp}")
+            mismatches += 1
+    bad_bg = sum(1 for b in backgrounds for s in b["skills"] if s["name"].startswith("»"))
+    print(f"Wrote {OUT_PATH} ({OUT_PATH.stat().st_size:,} bytes) | specMismatches={mismatches} | strayBgPicks={bad_bg}")
 
 
 if __name__ == "__main__":

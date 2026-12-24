@@ -59,8 +59,21 @@ def test_data_spine():
     assert len(creator["wayDetails"]) == 17
     assert len(creator["lifeEvents"]) == 21
     assert len(creator["woundsScars"]) == 9
+    # Forensic invariants: zero stray '»' choice prompts inside fixed skills, 48/48 exact spec matches!
+    for bg in creator["backgrounds"]:
+        for sk in bg["skills"]:
+            assert not sk["name"].startswith("»"), f"Stray choice prompt in fixed skills: {bg['name']} -> {sk['name']}"
+    for ws in creator["waysSpecs"]:
+        wd = creator["wayDetails"].get(ws["way"])
+        assert wd, f"Missing wayDetails for {ws['way']}"
+        sp = wd["specs"].get(ws["spec"])
+        assert sp and len(sp["specSkills"]) == 6 and len(sp["steps"]) >= 1, f"Spec mismatch/incomplete: {ws['key']}"
+        assert len(wd["events"]) == 11, f"Events != 11 on {ws['way']}"
+        assert len(wd["survival"]) == 6, f"Survival != 6 on {ws['way']}"
+        if ws["way"] != "Scutier":
+            assert len(wd["rewards"]) == 6, f"Rewards != 6 on {ws['way']}"
 
-    print("[PASS] All 11 canonical JSON datasets & base map validated.")
+    print("[PASS] All 11 canonical JSON datasets, 48 Way/Spec tables & 17 Backgrounds validated.")
 
 
 def test_build_outputs():

@@ -1130,27 +1130,11 @@
       "name": "Apprentice of Artisan",
       "skills": [
         {
-          "name": "» pick a 2nd Artisan craft",
-          "pts": 3
-        },
-        {
           "name": "Merchant",
           "pts": 2
         },
         {
           "name": "Diplomacy",
-          "pts": 1
-        },
-        {
-          "name": "» pick any non-combat skill",
-          "pts": 1
-        },
-        {
-          "name": "» pick any non-combat skill",
-          "pts": 1
-        },
-        {
-          "name": "» pick any non-combat skill",
           "pts": 1
         }
       ],
@@ -1163,8 +1147,28 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick an Artisan craft",
+          "prompt": "pick an Artisan craft",
           "pts": 3
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick a 2nd Artisan craft",
+          "pts": 3
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick any non-combat skill",
+          "pts": 1
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick any non-combat skill",
+          "pts": 1
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick any non-combat skill",
+          "pts": 1
         }
       ]
     },
@@ -1176,19 +1180,11 @@
           "pts": 2
         },
         {
-          "name": "» pick the other of Farming / Animal Handling",
-          "pts": 2
-        },
-        {
           "name": "Fishing",
           "pts": 1
         },
         {
           "name": "Hiking",
-          "pts": 1
-        },
-        {
-          "name": "» pick any Weapon skill",
           "pts": 1
         },
         {
@@ -1204,8 +1200,18 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick Farming or Animal Handling",
+          "prompt": "pick Farming or Animal Handling",
           "pts": 6
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick the other of Farming / Animal Handling",
+          "pts": 2
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick any Weapon skill",
+          "pts": 1
         }
       ]
     },
@@ -1241,10 +1247,6 @@
           "pts": 2
         },
         {
-          "name": "» pick a 2nd Weapon skill",
-          "pts": 1
-        },
-        {
           "name": "Hiking",
           "pts": 1
         },
@@ -1273,8 +1275,13 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick any Weapon skill",
+          "prompt": "pick any Weapon skill",
           "pts": 6
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick a 2nd Weapon skill",
+          "pts": 1
         }
       ]
     },
@@ -1298,14 +1305,6 @@
           "pts": 1
         },
         {
-          "name": "» pick an Artisan craft",
-          "pts": 1
-        },
-        {
-          "name": "» pick an Artist field",
-          "pts": 1
-        },
-        {
           "name": "Social Tact (Religious Orders)",
           "pts": 1
         }
@@ -1319,8 +1318,18 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick another Sciences specialty",
+          "prompt": "pick another Sciences specialty",
           "pts": 2
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick an Artisan craft",
+          "pts": 1
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick an Artist field",
+          "pts": 1
         }
       ]
     },
@@ -1411,7 +1420,7 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick an Artisan craft",
+          "prompt": "pick an Artisan craft",
           "pts": 1
         }
       ]
@@ -1422,10 +1431,6 @@
         {
           "name": "Shield",
           "pts": 4
-        },
-        {
-          "name": "» pick a 2nd Weapon skill",
-          "pts": 2
         },
         {
           "name": "Fast Talk",
@@ -1477,8 +1482,13 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick any Weapon skill",
+          "prompt": "pick any Weapon skill",
           "pts": 4
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick a 2nd Weapon skill",
+          "pts": 2
         }
       ]
     },
@@ -1625,7 +1635,7 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick Traps or Animal Handling",
+          "prompt": "pick Traps or Animal Handling",
           "pts": 2
         }
       ]
@@ -1634,23 +1644,11 @@
       "name": "Son of a Persecuted Cult",
       "skills": [
         {
-          "name": "» pick a Sciences specialty",
-          "pts": 4
-        },
-        {
-          "name": "» pick any Weapon skill",
-          "pts": 2
-        },
-        {
           "name": "Disguise",
           "pts": 4
         },
         {
           "name": "Camouflage",
-          "pts": 2
-        },
-        {
-          "name": "» pick Orbit Rituals or Dreaming",
           "pts": 2
         },
         {
@@ -1699,7 +1697,22 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick a Hidden Lore specialty",
+          "prompt": "pick a Hidden Lore specialty",
+          "pts": 2
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick a Sciences specialty",
+          "pts": 4
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick any Weapon skill",
+          "pts": 2
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick Orbit Rituals or Dreaming",
           "pts": 2
         }
       ]
@@ -1707,10 +1720,6 @@
     {
       "name": "Bandit",
       "skills": [
-        {
-          "name": "» pick a 2nd Weapon skill",
-          "pts": 4
-        },
         {
           "name": "Survival",
           "pts": 2
@@ -1765,7 +1774,12 @@
       "choices": [
         {
           "type": "Skill",
-          "prompt": "» pick any Weapon skill",
+          "prompt": "pick any Weapon skill",
+          "pts": 4
+        },
+        {
+          "type": "Skill",
+          "prompt": "pick a 2nd Weapon skill",
           "pts": 4
         }
       ]
@@ -3170,7 +3184,14 @@
         "5": "Lost three years: lose a Reward, [-5] mental disadvantage.",
         "6": "Severely injured: roll Wounds & Scars twice, take worse; must leave."
       },
-      "rewards": {}
+      "rewards": {
+        "1": "Silver: 1d pieces of silver | Goods: Jewelry",
+        "2": "Silver: - | Goods: Weapon",
+        "3": "Silver: - | Goods: Animal",
+        "4": "Silver: - | Goods: Clothes",
+        "5": "Silver: - | Goods: Bag",
+        "6": "Silver: - | Goods: Bag"
+      }
     },
     "Scutier": {
       "pleaseGods": [
@@ -3364,7 +3385,14 @@
         "11": "Excel at a minor task: gain any Easy skill.",
         "12": "Your Pawn dies in your service: Mental Disadvantage [-5] and a Weapon, Armor or Animal reward."
       },
-      "survival": {},
+      "survival": {
+        "1": "Roll on the Wounds & Scars table with a -3.",
+        "2": "You get yourself a bad reputation. Get a -2 if you try to join the Pawn of a God Way in the following two terms.",
+        "3": "A long voyage with your Pawn turns horribly wrong, and you are left stranded on unknown lands. For the next three years you are forced to take the Wanderer path as you return home.",
+        "4": "On one of your missions you witness something beyond your capabilities. Gain a Hidden Lore and a Mental Disadvantage [-5].",
+        "5": "You are deemed as an imbecile by the order. You cannot join any Pawn of a God Way in the following two terms.",
+        "6": "Your actions are responsible for a major catastrophic event. Get a Reputation [-5]"
+      },
       "rewards": {}
     },
     "Worker": {
@@ -3461,7 +3489,7 @@
             }
           ]
         },
-        "Noble’s Hand": {
+        "Noble's Hand": {
           "specSkills": [
             "Carousing",
             "Fast-Talk",
@@ -3586,7 +3614,7 @@
         "Streetwise"
       ],
       "specs": {
-        "Mercenary’s Company": {
+        "Mercenary's Company": {
           "specSkills": [
             "Armskeeping",
             "Unarmed Combat",
@@ -3628,7 +3656,7 @@
             }
           ]
         },
-        "Trader’s Guard": {
+        "Trader's Guard": {
           "specSkills": [
             "Search",
             "Hiking",
@@ -3714,7 +3742,7 @@
         }
       },
       "events": {
-        "2": "You display heroism in battle in the service of a Lord. Gain Social Status [5] and the possibility to join the Lord’s Retinue Way of Surviving, or instantly get promoted.",
+        "2": "You display heroism in battle in the service of a Lord. Gain Social Status [5] and the possibility to join the Lord's Retinue Way of Surviving, or instantly get promoted.",
         "3": "You commander takes interest in your work. Gain a +7 to the next Better Chances roll.",
         "4": "Surrounded and outnumbered, you hold out until reinforcements arrive. Gain a +3 to the next Better Chances roll or an extra Reward.",
         "5": "You are given advanced training. Roll for IQ. If successful, improve one skill you already have.",
@@ -3837,7 +3865,7 @@
             }
           ]
         },
-        "Farland’s Trader": {
+        "Farland's Trader": {
           "specSkills": [
             "Merchant",
             "Hiking",
@@ -4171,7 +4199,7 @@
         "Survival"
       ],
       "specs": {
-        "City’s Guard": {
+        "City's Guard": {
           "specSkills": [
             "Search",
             "Smuggling",
@@ -4255,7 +4283,7 @@
             }
           ]
         },
-        "Lord’s Retinue": {
+        "Lord's Retinue": {
           "specSkills": [
             "Social Tact",
             "Athletics",
@@ -4380,7 +4408,7 @@
         "Writing"
       ],
       "specs": {
-        "For the Lord’s Pleasures": {
+        "For the Lord's Pleasures": {
           "specSkills": [
             "Diplomacy",
             "Carousing",
@@ -4422,7 +4450,7 @@
             }
           ]
         },
-        "For the Poorman’s Vices": {
+        "For the Poorman's Vices": {
           "specSkills": [
             "Carousing",
             "Artist",
@@ -4509,11 +4537,11 @@
       },
       "events": {
         "2": "A particularly good performance or work leaves your audience speechless. Gain Reputation [3] and get a +2 to your next Better Chances roll.",
-        "3": "Lord’s Pleasures: roll for Artist. If you succeed, gain a +6 to the next Better Chances roll and an extra Reward. Poorman’s Vices: Roll for Artist or Carousing. If successful, gain a Reputation [5]. Gods Whispers: roll for Fortune-Telling. If successful, gain the Oracle trait.",
-        "4": "You find yourself amidst plague, war or pillage. Lord’s Pleasures: roll for Diplomacy or Fast Talk to maintain your earnings. If you fail, lose a Step. People is spending money elsewhere! If you succeed, your work inspire those around you, and gain a Patron. Poorman’s Vices: Disaster plagues on but you keep your performance steady. Roll for HT. If you succeed, gain a Reputation [3] and a Favor. If you fail, roll on the Wounds&Scars table. Gods Whispers: roll for Fortune-Telling and interpret the results. The TT then rolls against a 10 with a modifier equal to your roll and a possible bonus for good roleplay. If successful, gain two extra Rewards, as you invest on what you saw would win. If you fail, gain the Debt trait!",
+        "3": "Lord's Pleasures: roll for Artist. If you succeed, gain a +6 to the next Better Chances roll and an extra Reward. Poorman's Vices: Roll for Artist or Carousing. If successful, gain a Reputation [5]. Gods Whispers: roll for Fortune-Telling. If successful, gain the Oracle trait.",
+        "4": "You find yourself amidst plague, war or pillage. Lord's Pleasures: roll for Diplomacy or Fast Talk to maintain your earnings. If you fail, lose a Step. People is spending money elsewhere! If you succeed, your work inspire those around you, and gain a Patron. Poorman's Vices: Disaster plagues on but you keep your performance steady. Roll for HT. If you succeed, gain a Reputation [3] and a Favor. If you fail, roll on the Wounds&Scars table. Gods Whispers: roll for Fortune-Telling and interpret the results. The TT then rolls against a 10 with a modifier equal to your roll and a possible bonus for good roleplay. If successful, gain two extra Rewards, as you invest on what you saw would win. If you fail, gain the Debt trait!",
         "5": "You have the opportunity to criticize one of your colleagues work. If you do so, roll for Diplomacy, Fast Talk, or Psychology. With a success, gain an Enemy but get an automatic promotion. With a failure, improve the skill used and get a -5 to the next Better Chances roll!",
         "6": "Roll for Life Event -2",
-        "7": "Life goes on. Roll for Artisan or Fortune-Telling Lord’s Pleasures: With a success, one of your works is displayed to the Lords, which praise your technique. Gain a level of Wealth, Reputation [5] or Patron [5]. Fail the roll and such poor display of technique forces you to roll on the Survival table, but you are not expelled from this Way. Poorman’s Vices: Roll for Carousing or Sex Appeal. If you succeed, a warm encounter with a person of faraway lands grants you Cultural Familiarity or Language [2]. With a failure, things have gone out of hand; treat it as a 12 in the Life Events roll table. Gods Whispers: If you succeed, a caravanner comes to thank you for your help. Gain an Ally [5] or an extra Reward. With a failure, their expedition is doomed and you have sent them to their death. Get a mental disadvantage worth 5 points.",
+        "7": "Life goes on. Roll for Artisan or Fortune-Telling Lord's Pleasures: With a success, one of your works is displayed to the Lords, which praise your technique. Gain a level of Wealth, Reputation [5] or Patron [5]. Fail the roll and such poor display of technique forces you to roll on the Survival table, but you are not expelled from this Way. Poorman's Vices: Roll for Carousing or Sex Appeal. If you succeed, a warm encounter with a person of faraway lands grants you Cultural Familiarity or Language [2]. With a failure, things have gone out of hand; treat it as a 12 in the Life Events roll table. Gods Whispers: If you succeed, a caravanner comes to thank you for your help. Gain an Ally [5] or an extra Reward. With a failure, their expedition is doomed and you have sent them to their death. Get a mental disadvantage worth 5 points.",
         "8": "Roll for Life Event +3",
         "9": "A new contract from a powerful Patron comes in. Roll for Social Tact or Diplomacy-2. If you succeed, you may take the Social Status [5] trait.",
         "10": "You go to the lower levels of society to find inspiration. Roll for Streetwise or Fast Talk. If successful, improve Artist or Fortune-Telling, depending on your Way. If you fail, roll for HT and succeed or roll on the Wound&Scars table.",
@@ -4961,6 +4989,82 @@
               "skill": "Writing"
             }
           ]
+        },
+        "Erudite of a God": {
+          "specSkills": [
+            "Knowledge",
+            "Knowledge",
+            "Science",
+            "Hidden Lore",
+            "Science",
+            "Social Tact"
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "title": "Scriptor",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Initiate",
+              "skill": "Knowledge"
+            },
+            {
+              "step": 3,
+              "title": "Seeker of Books",
+              "skill": "-"
+            },
+            {
+              "step": 4,
+              "title": "Apprentice",
+              "skill": "Science"
+            },
+            {
+              "step": 5,
+              "title": "Tester",
+              "skill": "-"
+            },
+            {
+              "step": 6,
+              "title": "Student",
+              "skill": "Hidden Lore"
+            }
+          ],
+          "orderVariants": {
+            "Itrax": [
+              "Knowledge",
+              "Knowledge",
+              "Melee Weapon",
+              "Beast Lore",
+              "Social Tact",
+              "Hidden Lore"
+            ],
+            "Rakmond": [
+              "Knowledge",
+              "Knowledge",
+              "Science",
+              "Hidden Lore",
+              "Science",
+              "Social Tact"
+            ],
+            "Runsdar": [
+              "Knowledge",
+              "Science",
+              "Social Tact",
+              "Medicine",
+              "Herbalism",
+              "Alchemy"
+            ],
+            "Hakkak": [
+              "Knowledge",
+              "Science",
+              "Hiking",
+              "Navigation",
+              "Linguistics",
+              "Survival"
+            ]
+          }
         }
       },
       "events": {
@@ -5012,7 +5116,38 @@
             "Law",
             "Psychology"
           ],
-          "steps": []
+          "steps": [
+            {
+              "step": 1,
+              "title": "Initiate",
+              "skill": "-"
+            },
+            {
+              "step": 2,
+              "title": "Priest",
+              "skill": "Orbit Ritual"
+            },
+            {
+              "step": 3,
+              "title": "Teeth Keeper",
+              "skill": "Orbit Ritual"
+            },
+            {
+              "step": 4,
+              "title": "Bone Caster",
+              "skill": "Diplomacy"
+            },
+            {
+              "step": 5,
+              "title": "Lawyer",
+              "skill": "Psychology"
+            },
+            {
+              "step": 6,
+              "title": "Deadman",
+              "skill": "-"
+            }
+          ]
         },
         "Keeper of Pacts": {
           "specSkills": [
@@ -5053,41 +5188,6 @@
               "step": 6,
               "title": "Deadman",
               "skill": "Orbit Ritual"
-            }
-          ]
-        },
-        "Warlock": {
-          "specSkills": [],
-          "steps": [
-            {
-              "step": 1,
-              "title": "Initiate",
-              "skill": "-"
-            },
-            {
-              "step": 2,
-              "title": "Priest",
-              "skill": "Orbit Ritual"
-            },
-            {
-              "step": 3,
-              "title": "Teeth Keeper",
-              "skill": "Orbit Ritual"
-            },
-            {
-              "step": 4,
-              "title": "Bone Caster",
-              "skill": "Diplomacy"
-            },
-            {
-              "step": 5,
-              "title": "Lawyer",
-              "skill": "Psychology"
-            },
-            {
-              "step": 6,
-              "title": "Deadman",
-              "skill": "-"
             }
           ]
         }
@@ -5132,7 +5232,7 @@
         "Melee Weapon"
       ],
       "specs": {
-        "Dreamer": {
+        "Messenger Tracker": {
           "specSkills": [
             "Dreaming",
             "Cartography",
@@ -5309,7 +5409,7 @@
     },
     {
       "roll": 10,
-      "effect": "The character is forced to leave his Way of Surviving and join the Army’s Pawn for three years. After that, he is expelled, and is able to immediately return to his Way of Surviving, but loses one step. If he was already in the Army’s Pawn way, he gets a +5 to the next ladder roll."
+      "effect": "The character is forced to leave his Way of Surviving and join the Army's Pawn for three years. After that, he is expelled, and is able to immediately return to his Way of Surviving, but loses one step. If he was already in the Army's Pawn way, he gets a +5 to the next ladder roll."
     },
     {
       "roll": 11,
