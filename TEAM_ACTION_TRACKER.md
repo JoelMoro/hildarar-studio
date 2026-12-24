@@ -2,7 +2,7 @@
 
 > **Purpose:** Living checklist of canon ratifications, source verifications, creative decisions, and art/data assets that require **Joel & Pol's** input before we build **Wave 2** and **Wave 3** upgrades for each Folio.
 > **Rule:** Zero invention — every Studio update waits on this ledger wherever canon is silent, conflicting, or requires authorial approval.
-> **Last Updated:** `v0.19` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**, **Folio VI (Naval Combat V2)**, **Folio VII (Armour, Bags & Mods)**.
+> **Last Updated:** `v0.21` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio ✦ (Cel de Hildarar)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**, **Folio VI (Naval Combat V2)**, **Folio VII (Armour, Bags & Mods)**.
 
 ---
 
@@ -11,6 +11,7 @@
 | Folio | Module | Audit Status | Wave 1 (Code/Canon Ready) | Team Items Open |
 | :--- | :--- | :--- | :--- | :---: |
 | **Folio I** | World & Dream Atlas | Audited | Shipped (`v0.14`) | 10 items |
+| **Folio ✦** | Cel de Hildarar (Observatory) | Audited | Shipped (`v0.20–v0.21`) | 4 items |
 | **Folio II** | Chronicle & Eras | Audited | Shipped (`v0.15`) | 7 items |
 | **Folio III** | Tongues & Name Forge | Audited | Shipped (`v0.16`) | 6 items |
 | **Folio IV** | Survivors, Creator & Dead Folk | Audited (`v0.13`) | Shipped (`v0.13`) | 0 (check later) |
@@ -117,6 +118,18 @@
 - [ ] **[Pol] Reconcile `WoS v0.7.3` vs `TRPG 1.0.0` Armour TLs:** Confirm minor TL shifts between `hildarar-armour-builder (1).html` (`WoS v0.7.3`) and `TRPG 1.0.0` (e.g., *Fine Mail* listed as TL2 in builder vs TL3 in TRPG 1.0.0).
 - [ ] **[Pol] Ratify `◆` Inferred Burden Sizes in Equipment Codex:** Review the ~35 melee weapons/shields/armors marked `◆` in Pol's `hildarar-bag-builder_deff.html` Equipment Codex.
 - [ ] **[Pol + Joel] Regional Herbs & Alchemy Quartermaster (Optional Wave 2 Tab):** Decide whether to add a 5th tab in Folio VII covering all 6 regional Herb tables, Preservation shelf life (`Cloth +1m / Paper +3m / Jar +6m`), and the Alchemy (`IQ/VH`, 4 hrs/herb) formulation calculator.
+
+---
+
+## Folio ✦ — Cel de Hildarar (Observatory & Editable Star Atlas)
+
+*Integrated in `v0.20` (12.5× asset optimization via WebP q=98 + lazy Earth catalog, zero feature loss) and audited/upgraded in `v0.21` (fixed Earth bgStars toggle, antipode `toLocal()` blow-up, off-horizon label wrap, and Southern-latitude Sea Star math; added Undo/Redo, Line Editor, Add/Delete Star, Star B-V color, Sea Star ephemeris & Rise/Transit/Set jump, 1-to-1 Sacred Decks & 12-Month Calendar lore bridge, Latitude Reference Presets `◆`, 12-Month Sky Clock `◆`, House Isolation, Smooth Fly-To, Live Az/Alt/RA/Dec HUD, Night-Vision Red mode, Vista/Carta PNG export & `.json` file I/O). The items below unlock **Wave 2** canon ratification.*
+
+### Wave 2 — Astronomical Canon Ratification
+- [ ] **[Pol] Ratify `The Torn` Double Entry in `galaxies`:** `Cel_de_Hildarar.html` lists **two** galaxies both named `"The Torn"` (`RA 106.96°, Dec −18.23°` inside Itrax's House, and `RA 6.9°, Dec +60.89°` north of Rakmond). Confirm whether both halves of a galactic rift intentionally share the name *The Torn* or if the northern one should carry a distinct name.
+- [ ] **[Pol] Reconcile `The Burnt` vs `The Burned`:** Itrax's 5th Warden & Constellation use **`The Burnt`**, whereas `chronicle_timeline.json` Month VIII uses **`The Burned`**. Confirm the canonical spelling so Observatory, Chronicle, and Sacred Decks match 100%.
+- [ ] **[Pol + Joel] Ratify Hildarar Planetary Latitudes & Seasonal Equinox Zero-Point (`◆`):** Confirm baseline latitudes for key regions (*Glacpatrum, Sinazo/Palus, Crucis, Caún, Isjavanar* — currently provisional `◆` presets `60°/45°/32°/18°/0°`) and ratify the seasonal sidereal alignment (currently Month I–XII culminates each month's namesake constellation at midnight `◆`).
+- [ ] **[Pol] Authorial Lore Blurbs for `The Sea Star`, `The Eye of Rakmond` & `The Torn`:** Provide short 1–2 sentence canon notes (especially Southwest maritime navigation rules for *The Sea Star* in the Torean Sea / Naval V2, and cosmogonic flavor for *The Eye of Rakmond* and *The Torn*).
 
 ---
 

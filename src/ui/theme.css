@@ -2136,6 +2136,220 @@ tr.is-highlighted { background: rgba(200, 170, 110, 0.17) !important; outline: 1
   }
 }
 
+/* Cel de Hildarar v0.21 — Observatory Telemetry HUD, Night Vision, Lore Bridge & Editor Controls */
+.cel-app.cel-night-vision {
+  filter: sepia(1) hue-rotate(-52deg) saturate(2.8) brightness(0.84);
+}
+.cel-hud-bottom {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 4;
+}
+.cel-telemetry {
+  pointer-events: auto;
+  background: rgba(8, 11, 17, 0.8);
+  border: 1px solid rgba(110, 128, 154, 0.28);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font: 12px/1.35 var(--font-mono);
+  color: #b7c0cc;
+  backdrop-filter: blur(5px);
+}
+.cel-hud-actions {
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+}
+.cel-pill-btn {
+  background: rgba(10, 13, 20, 0.82);
+  border: 1px solid #3d3a33;
+  border-radius: 5px;
+  padding: 5px 10px;
+  min-height: 30px;
+  color: var(--cel-ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+}
+.cel-pill-btn:hover { border-color: var(--cel-acc); color: #fff; }
+.cel-pill-btn.on { background: #7a231c; border-color: #d95b4b; color: #ffece8; }
+
+.cel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #141c28;
+  border: 1px solid #2e3b4e;
+  border-radius: 4px;
+  padding: 3px 8px;
+  min-height: 26px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--cel-ink);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.cel-chip:hover { border-color: #7c735b; color: #fff; }
+.cel-chip.on { background: #263346; border-color: var(--cel-acc); color: var(--cel-acc); }
+.cel-chip-danger { border-color: #6b302a; color: #f0aba2; }
+.cel-chip-danger:hover { border-color: #c8442e; color: #fff; }
+.cel-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.cel-clock-box {
+  margin: 9px 0 8px;
+  padding: 8px 10px;
+  background: rgba(8, 12, 18, 0.72);
+  border: 1px solid var(--cel-line);
+  border-radius: 6px;
+}
+.cel-clock-head {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cel-acc);
+  margin-bottom: 6px;
+}
+.cel-prov { color: var(--gold); cursor: help; }
+.cel-clock-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 6px;
+}
+.cel-clock-grid select, .cel-mini-sel {
+  background: #0d141f;
+  color: var(--cel-ink);
+  border: 1px solid #313d4f;
+  border-radius: 4px;
+  padding: 4px 6px;
+  min-height: 30px;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.cel-mini-sel { min-height: 36px; }
+
+.cel-lore-card {
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: rgba(18, 25, 37, 0.85);
+  border: 1px solid #29364a;
+  border-left: 3px solid var(--cel-acc);
+  border-radius: 4px;
+}
+.cel-lore-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--cel-acc);
+}
+.cel-lore-omen {
+  margin: 5px 0 4px;
+  font-style: italic;
+  font-size: 13.5px;
+  color: #eee5cf;
+}
+.cel-lore-dream {
+  font-size: 12.5px;
+  color: var(--cel-dim);
+}
+.cel-link-btn {
+  margin-top: 7px;
+  background: rgba(200, 170, 110, 0.14);
+  border: 1px solid rgba(200, 170, 110, 0.4);
+  border-radius: 4px;
+  padding: 4px 8px;
+  min-height: 28px;
+  color: var(--cel-acc);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+.cel-link-btn:hover { background: rgba(200, 170, 110, 0.25); color: #fff; }
+
+.cel-star-box {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cel-line);
+}
+.cel-con {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cel-con-nm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cel-mtag {
+  font-family: var(--font-display);
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(200, 170, 110, 0.14);
+  border: 1px solid rgba(200, 170, 110, 0.35);
+  color: var(--cel-acc);
+}
+.cel-mtag-lg {
+  font-family: var(--font-display);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(79, 209, 227, 0.14);
+  border: 1px solid rgba(79, 209, 227, 0.35);
+  color: #9be8f3;
+}
+.cel-alt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.cel-alt.up { color: #8ad3a2; }
+.cel-alt.down { color: #596370; }
+.cel-search {
+  width: 100%;
+  background: #0a0f17;
+  border: 1px solid var(--cel-line);
+  border-radius: 5px;
+  padding: 5px 9px;
+  min-height: 32px;
+  color: var(--cel-ink);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  margin-bottom: 6px;
+}
+.cel-btn-danger { border-color: #6b302a; color: #f0aba2; }
+.cel-btn-danger:hover { border-color: #c8442e; color: #fff; }
+.cel-seg button:disabled { opacity: 0.38; cursor: not-allowed; }
+.cel-help-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--cel-ink);
+}
+
+
 
 
 
