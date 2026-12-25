@@ -289,55 +289,52 @@ export function mountNameForge(root, host) {
 
     stage.innerHTML = `
       <div class="stack">
-        <div class="card card-hakkak stack">
-          <!-- TONGUE GROUP SELECTOR -->
-          <div class="stack" style="gap:0.45rem;">
-            <div class="eyebrow">1. Choose Tongue / Branch</div>
-            <div class="row" style="gap:0.35rem;">
-              ${TONGUE_GROUPS.map((g) => `
-                <button class="sm ${g.id === state.groupId ? 'primary' : ''}" data-grp="${g.id}">${esc(g.label)}</button>
-              `).join('')}
+        <div class="card card-hakkak stack" style="gap:0.7rem;">
+          <div class="row space-between" style="gap:0.6rem; flex-wrap:wrap; align-items:flex-end;">
+            <div class="row" style="gap:0.55rem; flex-wrap:wrap; flex:1;">
+              <label class="field" style="min-width:170px; flex:1;">Tongue / Branch
+                <select id="nf-grp-sel">
+                  ${TONGUE_GROUPS.map((g) => `<option value="${g.id}" ${g.id === state.groupId ? 'selected' : ''}>${esc(g.label)}</option>`).join('')}
+                </select>
+              </label>
+
+              ${grp.accents ? `
+                <label class="field" style="min-width:160px;">${esc(grp.accentLabel)}
+                  <select id="nf-acc-sel">
+                    ${grp.accents.map((a) => `<option value="${a.t}" ${a.t === state.tongue ? 'selected' : ''}>${esc(a.label)}</option>`).join('')}
+                  </select>
+                </label>
+              ` : ''}
+
+              <label class="field">Kind
+                <select id="nf-kind-sel">
+                  <option value="person" ${state.kind === 'person' ? 'selected' : ''}>Person</option>
+                  <option value="place" ${state.kind === 'place' ? 'selected' : ''}>Place</option>
+                </select>
+              </label>
+
+              <label class="field" style="opacity:${state.kind === 'person' ? '1' : '0.45'};">Gender
+                <select id="nf-gender-sel" ${state.kind !== 'person' ? 'disabled' : ''}>
+                  <option value="any" ${state.gender === 'any' ? 'selected' : ''}>Either</option>
+                  <option value="m" ${state.gender === 'm' ? 'selected' : ''}>Masculine</option>
+                  <option value="f" ${state.gender === 'f' ? 'selected' : ''}>Feminine</option>
+                </select>
+              </label>
+
+              <label class="field">Batch
+                <select id="nf-batch-sel">
+                  <option value="1" ${state.batchSize === 1 ? 'selected' : ''}>1 Deep</option>
+                  <option value="4" ${state.batchSize === 4 ? 'selected' : ''}>4 Cards</option>
+                  <option value="6" ${state.batchSize === 6 ? 'selected' : ''}>6 Cards</option>
+                </select>
+              </label>
             </div>
+
+            <button class="primary" id="btn-forge-now">Forge ${state.batchSize > 1 ? state.batchSize + ' ' : ''}${state.kind === 'place' ? 'Place' : 'Name'}${state.batchSize > 1 ? 's' : ''}</button>
           </div>
 
-          ${grp.accents ? `
-            <div class="row" style="gap:0.35rem; padding-top:0.2rem; border-top:1px solid var(--slate-border);">
-              <span class="eyebrow" style="margin-right:0.25rem;">${esc(grp.accentLabel)}:</span>
-              ${grp.accents.map((a) => `
-                <button class="sm ${a.t === state.tongue ? 'accent' : ''}" data-accent="${a.t}">${esc(a.label)}</button>
-              `).join('')}
-            </div>
-          ` : ''}
-
-          <div class="alert" style="font-size:0.86rem; padding:0.55rem 0.78rem;">
+          <div class="muted" style="font-size:0.84rem; border-top:1px solid var(--hairline); padding-top:0.5rem;">
             ${esc(grp.desc)}
-          </div>
-
-          <!-- KIND, GENDER & FORGE CONTROLS -->
-          <div class="row space-between" style="gap:0.6rem; flex-wrap:wrap;">
-            <div class="row" style="gap:0.45rem; flex-wrap:wrap;">
-              <div class="row" style="gap:0.25rem;">
-                <span class="eyebrow">Kind:</span>
-                <button class="sm ${state.kind === 'person' ? 'primary' : ''}" data-kind="person">Person</button>
-                <button class="sm ${state.kind === 'place' ? 'primary' : ''}" data-kind="place">Place</button>
-              </div>
-
-              <div class="row" style="gap:0.25rem; opacity:${state.kind === 'person' ? '1' : '0.45'};">
-                <span class="eyebrow">Gender:</span>
-                <button class="sm ${state.gender === 'any' ? 'primary' : ''}" data-gender="any" ${state.kind !== 'person' ? 'disabled' : ''}>Either</button>
-                <button class="sm ${state.gender === 'm' ? 'primary' : ''}" data-gender="m" ${state.kind !== 'person' ? 'disabled' : ''}>Masculine</button>
-                <button class="sm ${state.gender === 'f' ? 'primary' : ''}" data-gender="f" ${state.kind !== 'person' ? 'disabled' : ''}>Feminine</button>
-              </div>
-
-              <div class="row" style="gap:0.25rem;">
-                <span class="eyebrow">Batch:</span>
-                <button class="sm ${state.batchSize === 1 ? 'primary' : ''}" data-batch="1">1 Deep</button>
-                <button class="sm ${state.batchSize === 4 ? 'primary' : ''}" data-batch="4">4 Cards</button>
-                <button class="sm ${state.batchSize === 6 ? 'primary' : ''}" data-batch="6">6 Cards</button>
-              </div>
-            </div>
-
-            <button class="primary" id="btn-forge-now">⚒ Forge ${state.batchSize > 1 ? state.batchSize + ' ' : ''}${state.kind === 'place' ? 'Place' : 'Name'}${state.batchSize > 1 ? 's' : ''}</button>
           </div>
         </div>
 
@@ -357,47 +354,37 @@ export function mountNameForge(root, host) {
 
     renderAnvilResults();
 
-    stage.querySelectorAll('[data-grp]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const next = TONGUE_GROUPS.find((g) => g.id === b.dataset.grp);
-        if (!next) return;
-        state.groupId = next.id;
-        state.tongue = next.defaultT;
-        forgeNow();
-        renderAnvilView(stage);
-      });
+    stage.querySelector('#nf-grp-sel')?.addEventListener('change', (e) => {
+      const next = TONGUE_GROUPS.find((g) => g.id === e.target.value);
+      if (!next) return;
+      state.groupId = next.id;
+      state.tongue = next.defaultT;
+      forgeNow();
+      renderAnvilView(stage);
     });
 
-    stage.querySelectorAll('[data-accent]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.tongue = b.dataset.accent;
-        forgeNow();
-        renderAnvilView(stage);
-      });
+    stage.querySelector('#nf-acc-sel')?.addEventListener('change', (e) => {
+      state.tongue = e.target.value;
+      forgeNow();
+      renderAnvilView(stage);
     });
 
-    stage.querySelectorAll('[data-kind]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.kind = b.dataset.kind;
-        forgeNow();
-        renderAnvilView(stage);
-      });
+    stage.querySelector('#nf-kind-sel')?.addEventListener('change', (e) => {
+      state.kind = e.target.value;
+      forgeNow();
+      renderAnvilView(stage);
     });
 
-    stage.querySelectorAll('[data-gender]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.gender = b.dataset.gender;
-        forgeNow();
-        renderAnvilView(stage);
-      });
+    stage.querySelector('#nf-gender-sel')?.addEventListener('change', (e) => {
+      state.gender = e.target.value;
+      forgeNow();
+      renderAnvilView(stage);
     });
 
-    stage.querySelectorAll('[data-batch]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.batchSize = Number(b.dataset.batch) || 4;
-        forgeNow();
-        renderAnvilView(stage);
-      });
+    stage.querySelector('#nf-batch-sel')?.addEventListener('change', (e) => {
+      state.batchSize = Number(e.target.value) || 4;
+      forgeNow();
+      renderAnvilView(stage);
     });
 
     stage.querySelector('#btn-forge-now')?.addEventListener('click', () => {

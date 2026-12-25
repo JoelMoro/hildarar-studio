@@ -333,25 +333,31 @@ export function mountGiftTTDesk(root, host) {
           <!-- RIGHT COLUMN: 21 CANONICAL ANCHORS + SMELLING + EFFECTS + CROSS THE MARK -->
           <div class="stack">
             <!-- ALL 21 CANONICAL ANCHORS -->
-            <div class="card card-hakkak stack">
+            <div class="card card-hakkak stack" style="gap:0.55rem;">
               <div class="card-header">
                 <div>
-                  <h3>21 Canonical Derived Anchors</h3>
-                  <div class="muted">Click any anchor to load its exact TRPG 1.0.0 preset into the Equation Slate.</div>
+                  <h3>Canonical Derived Anchors</h3>
+                  <div class="muted">Select any of the 21 TRPG 1.0.0 presets to load its exact exchange equation.</div>
                 </div>
-                <div class="row" style="gap:0.25rem;">
-                  <button class="sm ${state.anchorTier === 'all' ? 'primary' : ''}" data-atier="all">All (21)</button>
-                  <button class="sm ${state.anchorTier === 'low' ? 'primary' : ''}" data-atier="low">≤7</button>
-                  <button class="sm ${state.anchorTier === 'mid' ? 'primary' : ''}" data-atier="mid">10</button>
-                  <button class="sm ${state.anchorTier === 'high' ? 'primary' : ''}" data-atier="high">13–16</button>
-                </div>
+                <span class="badge">21 Presets</span>
               </div>
-              <div class="row" style="gap:0.32rem;">
-                ${shownAnchors.map((anc) => {
-                  const realIdx = allAnchors.indexOf(anc);
-                  return `<button class="sm" data-anchor="${realIdx}" title="${esc(anc.note)}">${esc(anc.name)} <span class="muted">(${anc.fp} FP · Eff ${anc.minEff})</span></button>`;
-                }).join('')}
-              </div>
+              <label class="field">Load Anchor Preset
+                <select id="g-anchor-sel">
+                  <option value="">— Choose a canonical working —</option>
+                  ${[
+                    ['low', 'Low Tier · Eff ≤ 7'],
+                    ['mid', 'Mid Tier · Eff 10'],
+                    ['high', 'High Tier · Eff 13–16'],
+                  ].map(([tier, lbl]) => {
+                    const items = allAnchors.map((a, idx) => ({ ...a, idx })).filter((a) => a.tier === tier);
+                    if (!items.length) return '';
+                    return `<optgroup label="${lbl}">${items.map((a) => `<option value="${a.idx}" ${state.selectedAnchorIdx === a.idx ? 'selected' : ''}>${esc(a.name)} — ${a.fp} FP (Eff ${a.minEff})</option>`).join('')}</optgroup>`;
+                  }).join('')}
+                </select>
+              </label>
+              ${typeof state.selectedAnchorIdx === 'number' && allAnchors[state.selectedAnchorIdx] ? `
+                <div class="muted" style="font-size:0.8rem; font-style:italic;">${esc(allAnchors[state.selectedAnchorIdx].note)}</div>
+              ` : ''}
             </div>
 
             <!-- SMELLING THE EXCHANGE (Progressive Disclosure Fold) -->
@@ -490,17 +496,16 @@ export function mountGiftTTDesk(root, host) {
     stage.querySelector('#g-spark')?.addEventListener('change', (e) => { state.isFireIgnition = e.target.checked; renderGiftView(stage); });
     stage.querySelector('#g-hide')?.addEventListener('change', (e) => { state.hideSmell = e.target.checked; renderGiftView(stage); });
 
-    stage.querySelectorAll('[data-atier]').forEach((b) => {
-      b.addEventListener('click', () => { state.anchorTier = b.dataset.atier; renderGiftView(stage); });
-    });
-    stage.querySelectorAll('[data-anchor]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const anc = allAnchors[Number(b.dataset.anchor)];
-        if (anc?.preset) Object.assign(state, anc.preset);
-        state.depthSd = 3;
-        host.toast(`Loaded Anchor: <strong>${esc(anc.name)}</strong> (${anc.fp} FP)`, 'ok');
-        renderGiftView(stage);
-      });
+    stage.querySelector('#g-anchor-sel')?.addEventListener('change', (e) => {
+      if (e.target.value === '') return;
+      const idx = Number(e.target.value);
+      const anc = allAnchors[idx];
+      if (!anc) return;
+      state.selectedAnchorIdx = idx;
+      if (anc.preset) Object.assign(state, anc.preset);
+      state.depthSd = 3;
+      host.toast(`Loaded Anchor: <strong>${esc(anc.name)}</strong> (${anc.fp} FP)`, 'ok');
+      renderGiftView(stage);
     });
 
     stage.querySelector('#btn-roll-gift')?.addEventListener('click', () => {

@@ -3,94 +3,94 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hildarar — Codex &amp; Cartographer’s Desk (v0.24 Pre-Release)</title>
+  <title>Hildarar — Codex &amp; Cartographer’s Desk (v0.25 Pre-Release)</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="./src/ui/theme.css?v=0.24.2" />
+  <link rel="stylesheet" href="./src/ui/theme.css?v=0.25" />
 </head>
 <body>
   <div class="codex-layout" id="codex-layout">
     <!-- Mobile Top Strip -->
     <div class="mobile-bar">
-      <button class="sm" id="btn-mobile-menu">☰ Menu</button>
+      <button class="sm" id="btn-mobile-menu">Menu</button>
       <span class="mobile-title">HILDARAR</span>
-      <button class="sm" id="btn-mobile-search">⌕</button>
+      <button class="sm" id="btn-mobile-search">Search</button>
     </div>
 
-    <!-- Collapsible Left Codex Index Sidebar -->
+    <!-- Quiet Collapsible Left Codex Index (Auto-hidden on Home Desk) -->
     <aside class="codex-sidebar" id="codex-sidebar">
       <div class="codex-brand">
         <div class="codex-brand-row">
-          <div class="codex-brand-text">
-            <div class="codex-mark">✦ ✦ ✦</div>
-            <h1>HILDARAR</h1>
-            <div class="codex-sub">Cartographer’s Desk</div>
-          </div>
-          <button type="button" class="rail-toggle" id="btn-rail-toggle" title="Collapse / expand sidebar">«</button>
+          <button type="button" class="codex-brand-link" id="brand-go-home" title="Return to Home Desk">
+            <div class="codex-brand-text">
+              <h1>HILDARAR</h1>
+              <div class="codex-sub">Cartographer’s Desk</div>
+            </div>
+          </button>
+          <button type="button" class="rail-toggle" id="btn-rail-toggle" title="Collapse or expand sidebar">«</button>
         </div>
       </div>
 
       <nav class="codex-nav" id="main-nav">
         <div class="nav-group">
-          <button class="nav-item active" data-tab="home" title="Home — The Cartographer’s Desk"><span class="nav-ico">❖</span><span class="nav-lbl">Home Desk</span></button>
+          <button class="nav-item active" data-tab="home" title="Home Desk"><span class="nav-ico">◈</span><span class="nav-lbl">Home</span></button>
         </div>
 
         <div class="nav-group">
           <div class="nav-group-label">The World</div>
-          <button class="nav-item" data-tab="atlas" title="Folio I · World &amp; Dream Atlas"><span class="nav-ico">🗺</span><span class="nav-lbl">World Atlas</span></button>
-          <button class="nav-item" data-tab="sky" title="Folio ✦ · Cel de Hildarar"><span class="nav-ico">✦</span><span class="nav-lbl">Cel de Hildarar</span></button>
-          <button class="nav-item" data-tab="chronicle" title="Folio II · Chronicle &amp; Eras"><span class="nav-ico">⏳</span><span class="nav-lbl">Chronicle</span></button>
-          <button class="nav-item" data-tab="names" title="Folio III · Tongues &amp; Name Forge"><span class="nav-ico">⚒</span><span class="nav-lbl">Name Forge</span></button>
+          <button class="nav-item" data-tab="atlas" title="Folio I · World &amp; Dream Atlas"><span class="nav-ico">I</span><span class="nav-lbl">World Atlas</span></button>
+          <button class="nav-item" data-tab="sky" title="Cel de Hildarar"><span class="nav-ico">✦</span><span class="nav-lbl">Cel de Hildarar</span></button>
+          <button class="nav-item" data-tab="chronicle" title="Folio II · Chronicle &amp; Eras"><span class="nav-ico">II</span><span class="nav-lbl">Chronicle</span></button>
+          <button class="nav-item" data-tab="names" title="Folio III · Tongues &amp; Name Forge"><span class="nav-ico">III</span><span class="nav-lbl">Name Forge</span></button>
         </div>
 
         <div class="nav-group">
           <div class="nav-group-label">At the Table</div>
-          <button class="nav-item" data-tab="survivor" title="Folio IV · Survivors &amp; Dead Folk"><span class="nav-ico">👤</span><span class="nav-lbl">Survivors</span></button>
-          <button class="nav-item" data-tab="gift" title="Folio V · The Gift &amp; TT Desk"><span class="nav-ico">🔥</span><span class="nav-lbl">The Gift &amp; TT</span></button>
-          <button class="nav-item" data-tab="naval" title="Folio VI · Naval Combat V2"><span class="nav-ico">⛵</span><span class="nav-lbl">Naval V2</span></button>
-          <button class="nav-item" data-tab="equipment" title="Folio VII · Armour, Bags &amp; Mods"><span class="nav-ico">🛡</span><span class="nav-lbl">Armour &amp; Bags</span></button>
-          <button class="nav-item" data-tab="combat" title="Folio VIII · Combat &amp; Wounds"><span class="nav-ico">⚔</span><span class="nav-lbl">Combat</span></button>
-          <button class="nav-item" data-tab="decks" title="Folio IX · Sacred Decks"><span class="nav-ico">🃏</span><span class="nav-lbl">Sacred Decks</span></button>
+          <button class="nav-item" data-tab="survivor" title="Folio IV · Survivors &amp; Dead Folk"><span class="nav-ico">IV</span><span class="nav-lbl">Survivors</span></button>
+          <button class="nav-item" data-tab="gift" title="Folio V · The Gift &amp; TT Desk"><span class="nav-ico">V</span><span class="nav-lbl">The Gift &amp; TT</span></button>
+          <button class="nav-item" data-tab="naval" title="Folio VI · Naval Combat V2"><span class="nav-ico">VI</span><span class="nav-lbl">Naval V2</span></button>
+          <button class="nav-item" data-tab="equipment" title="Folio VII · Armour, Bags &amp; Mods"><span class="nav-ico">VII</span><span class="nav-lbl">Armour &amp; Bags</span></button>
+          <button class="nav-item" data-tab="combat" title="Folio VIII · Combat &amp; Wounds"><span class="nav-ico">VIII</span><span class="nav-lbl">Combat</span></button>
+          <button class="nav-item" data-tab="decks" title="Folio IX · Sacred Decks"><span class="nav-ico">IX</span><span class="nav-lbl">Sacred Decks</span></button>
         </div>
 
         <div class="nav-group">
-          <div class="nav-group-label">Editions</div>
-          <button class="nav-item" data-tab="offline" title="Offline Standalone .html Editions"><span class="nav-ico">⬇</span><span class="nav-lbl">Offline .html</span></button>
+          <div class="nav-group-label">Archive</div>
+          <button class="nav-item" data-tab="offline" title="Offline Standalone .html Editions"><span class="nav-ico">↓</span><span class="nav-lbl">Offline .html</span></button>
         </div>
       </nav>
 
       <div class="codex-colophon">
-        <div>Pre-Release <strong>v0.24</strong></div>
-        <div class="colophon-extra">TRPG 1.0.0 · Local-First</div>
+        <div>Pre-Release <strong>v0.25</strong></div>
+        <div class="colophon-extra">Local-First · TRPG 1.0.0</div>
       </div>
     </aside>
 
-    <!-- Right Workspace Column (Slim Top Strip + Main Stage) -->
+    <!-- Main Workspace Column -->
     <div class="codex-workspace">
       <header class="wb-bar" id="wb-bar">
         <div class="wb-crumb">
-          <button type="button" class="wb-home-btn" id="wb-go-home" title="Back to Home Desk">❖</button>
-          <span class="wb-sep">›</span>
-          <span class="wb-title" id="wb-title">Home Desk</span>
+          <button type="button" class="wb-home-btn" id="wb-go-home" title="Back to Home">Hildarar</button>
+          <span class="wb-sep" id="wb-sep">/</span>
+          <span class="wb-title" id="wb-title">Home</span>
         </div>
 
-        <button type="button" class="wb-search-btn" id="wb-search-btn" title="Quick search across everything (Ctrl+K)">
-          <span>⌕</span>
-          <span class="wb-search-ph">Search places, stars, maneuvers, gear…</span>
+        <button type="button" class="wb-search-btn" id="wb-search-btn" title="Quick search across Hildarar (Ctrl+K)">
+          <span class="wb-search-ph">Search places, stars, rules, cards…</span>
           <kbd>Ctrl K</kbd>
         </button>
 
         <div class="wb-actions">
-          <button type="button" class="sm" id="wb-dice-btn" title="Quick 3d6 Roller &amp; Roll Log">🎲 3d6</button>
-          <button type="button" class="sm accent" id="wb-guide-btn" title="30-second contextual guide for this Folio">📖 Guide</button>
+          <button type="button" class="wb-ghost" id="wb-dice-btn" title="Quick 3d6 Roller &amp; Roll Log">3d6</button>
+          <button type="button" class="wb-ghost" id="wb-guide-btn" title="30-second guide for this tool">Guide</button>
         </div>
       </header>
 
       <main class="codex-main" id="app-root">
-        <div class="card"><p class="muted">Unsealing the Codex...</p></div>
+        <div class="card"><p class="muted">Opening the Codex…</p></div>
       </main>
     </div>
   </div>
@@ -98,15 +98,15 @@
   <!-- Quick 3d6 Dice Popover -->
   <div class="wb-popover" id="wb-dice-pop" hidden>
     <div class="wb-pop-head">
-      <strong>Quick 3d6 Roller</strong>
-      <button type="button" class="sm" id="wb-dice-close">✕</button>
+      <strong>Quick 3d6</strong>
+      <button type="button" class="wb-ghost" id="wb-dice-close">✕</button>
     </div>
-    <div class="row" style="gap:0.45rem; margin:0.5rem 0;">
-      <label class="field" style="width:78px;">Target<input id="wb-dice-target" type="number" min="3" max="20" value="12" /></label>
+    <div class="row" style="gap:0.45rem; margin:0.55rem 0;">
+      <label class="field" style="width:74px;">Target<input id="wb-dice-target" type="number" min="3" max="20" value="12" /></label>
       <button type="button" class="primary" id="wb-dice-roll" style="flex:1; margin-top:0.85rem;">Roll 3d6</button>
     </div>
     <div id="wb-dice-out" class="muted" style="font-size:0.82rem; min-height:22px;"></div>
-    <div class="eyebrow" style="margin-top:0.7rem; margin-bottom:0.35rem;">Recent Rolls</div>
+    <div class="eyebrow" style="margin-top:0.7rem; margin-bottom:0.35rem;">Recent</div>
     <div id="wb-dice-log" class="wb-roll-list"></div>
   </div>
 
@@ -114,15 +114,15 @@
   <aside class="wb-guide-drawer" id="wb-guide-drawer" hidden>
     <div class="wb-guide-head">
       <div>
-        <div class="eyebrow">30-Second Quick Guide</div>
-        <h3 id="wb-guide-title" style="margin:0.1rem 0 0;">How to use this Folio</h3>
+        <div class="eyebrow">Quick Guide</div>
+        <h3 id="wb-guide-title" style="margin:0.12rem 0 0;">How to use</h3>
       </div>
-      <button type="button" class="sm" id="wb-guide-close">✕</button>
+      <button type="button" class="wb-ghost" id="wb-guide-close">✕</button>
     </div>
     <div class="wb-guide-body" id="wb-guide-body"></div>
   </aside>
 
   <script src="./vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="./src/workbench/app.js?v=0.24.2"></script>
+  <script type="module" src="./src/workbench/app.js?v=0.25"></script>
 </body>
 </html>

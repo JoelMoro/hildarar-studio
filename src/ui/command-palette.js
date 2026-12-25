@@ -1,5 +1,4 @@
-// Hildarar Studio v0.24 — Global Command Palette (Ctrl+K / ⌘K)
-// Instant fuzzy search across all 10 Folios, 61 Atlas places, 25 Constellations, 50 Sacred Cards, 13 Maneuvers, 21 Gift Anchors & 6 Ships.
+// Hildarar Studio v0.25 — Quiet Global Command Palette (Ctrl+K / ⌘K, Zero Emojis)
 
 function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -8,30 +7,28 @@ function esc(str) {
 export function initCommandPalette(host, switchTab) {
   const index = [];
 
-  // 1. All Folios
   const folios = [
-    ['home', '❖', 'Home — The Cartographer’s Desk', 'Frontispiece, overview, quick launch'],
-    ['atlas', '🗺', 'Folio I · World & Dream Atlas', 'Map, cities, travel, dreamlands, pins'],
-    ['sky', '✦', 'Folio ✦ · Cel de Hildarar', 'Stars, constellations, WebGL planetarium, Sea Star, galaxies'],
-    ['chronicle', '⏳', 'Folio II · Chronicle & Eras', 'Timeline, ATG, ATF, 12 months, sessions, tales'],
-    ['names', '⚒', 'Folio III · Tongues & Name Forge', 'Names, Old Tongue, Mountain, Low West, Low East, Silver, Coarse, 86 roots'],
-    ['survivor', '👤', 'Folio IV · Survivors & Dead Folk', 'Character creator, lifepath, sheets, xlsx, dead folk'],
-    ['gift', '🔥', 'Folio V · The Gift & TT Desk', 'Magic, Four Bodies, Dreams, Orbit Rituals, Corruption, 3d6, Fright, Basket'],
-    ['naval', '⛵', 'Folio VI · Naval Combat V2', 'Ships, hex map, ram, spur, volley, boarding, wind'],
-    ['equipment', '🛡', 'Folio VII · Armour, Bags & Mods', 'Armor DR, helmets, bag crafter, 144 items, weapon upgrades'],
-    ['combat', '⚔', 'Folio VIII · Combat & Wounds', 'Hit locations, crits, defenses, slam, maneuvers, turn tracker'],
-    ['decks', '🃏', 'Folio IX · Sacred Decks & Fate', 'Tarot cards, 5 Elder Gods, Gods Rolls 6d6, Circle of Five, Twins'],
-    ['offline', '⬇', 'Offline Editions (.html)', 'Download standalone zero-dependency HTML tools'],
+    ['home', '◈', 'Home — The Cartographer’s Desk', 'Frontispiece and overview'],
+    ['atlas', 'I', 'World & Dream Atlas', 'Map, 61 places, Dreamlands, travel'],
+    ['sky', '✦', 'Cel de Hildarar', 'Night sky, 25 constellations, Sea Star, galaxies'],
+    ['chronicle', 'II', 'Chronicle & Eras', 'Timeline, ATG/ATF, 12 months, sessions, tales'],
+    ['names', 'III', 'Tongues & Name Forge', '8 tongues, 86 roots, phonology lab'],
+    ['survivor', 'IV', 'Survivors & Dead Folk', 'Guided creator, sheets, .xlsx, dead folk'],
+    ['gift', 'V', 'The Gift & TT Desk', 'Four Bodies, Dreams, Orbit, Corruption, 3d6, Fright'],
+    ['naval', 'VI', 'Naval Combat V2', 'Ships, hex sea, ram, spur, volley, boarding'],
+    ['equipment', 'VII', 'Armour, Bags & Mods', 'Armour DR, helmets, bag crafter, 144 items'],
+    ['combat', 'VIII', 'Combat & Wounds', 'Hit locations, crits, defenses, maneuvers, tracker'],
+    ['decks', 'IX', 'Sacred Decks & Fate', '50 cards, 5 editions, 6d6 circle, Circle of Five'],
+    ['offline', '↓', 'Offline Editions (.html)', 'Standalone zero-dependency HTML downloads'],
   ];
   folios.forEach(([tab, icon, title, sub]) => {
     index.push({ kind: 'Folio', icon, title, sub, tab, payload: null, search: `${title} ${sub}`.toLowerCase() });
   });
 
-  // 2. Atlas Places (World & Dream)
   (host.data.atlasV1?.places || []).forEach((p) => {
     index.push({
       kind: 'Place',
-      icon: '📍',
+      icon: '·',
       title: p.name,
       sub: `${p.region || 'Hildarar'} · ${p.type || 'Location'}`,
       tab: 'atlas',
@@ -42,7 +39,7 @@ export function initCommandPalette(host, switchTab) {
   (host.data.atlasV1?.dreamPlaces || []).forEach((p) => {
     index.push({
       kind: 'Dreamland',
-      icon: '🌙',
+      icon: '☽',
       title: p.name,
       sub: 'Body of Dreams · Atlas',
       tab: 'atlas',
@@ -50,11 +47,9 @@ export function initCommandPalette(host, switchTab) {
       search: `${p.name} dream`.toLowerCase(),
     });
   });
-
-  // 3. Constellations (Cel de Hildarar)
   (host.data.celHildarar?.defaultSky?.constellations || []).forEach((c) => {
     index.push({
-      kind: 'Constellation',
+      kind: 'Star',
       icon: '✦',
       title: c.name,
       sub: `House of ${c.god} · Cel de Hildarar`,
@@ -63,13 +58,11 @@ export function initCommandPalette(host, switchTab) {
       search: `${c.name} ${c.god} star constellation`.toLowerCase(),
     });
   });
-
-  // 4. Sacred Deck Wardens & Elder Gods
   (host.data.sacredDecks?.gods || []).forEach((g) => {
     index.push({
-      kind: 'Elder God',
-      icon: '🃏',
-      title: `X · ${g.name}`,
+      kind: 'God',
+      icon: 'X',
+      title: g.name,
       sub: `${g.season} · ${g.domain}`,
       tab: 'decks',
       payload: { god: g.name },
@@ -77,8 +70,8 @@ export function initCommandPalette(host, switchTab) {
     });
     (g.wardens || []).forEach((w) => {
       index.push({
-        kind: 'Sacred Card',
-        icon: '🃏',
+        kind: 'Card',
+        icon: '♦',
         title: `${w.name} (${g.name})`,
         sub: `${w.story || ''} · ${w.dreamPlace || ''}`.replace(/^ · | · $/g, '') || `Warden of ${g.name}`,
         tab: 'decks',
@@ -87,38 +80,32 @@ export function initCommandPalette(host, switchTab) {
       });
     });
   });
-
-  // 5. Combat Maneuvers
   (host.data.combatV1?.maneuvers || []).forEach((m) => {
     index.push({
       kind: 'Maneuver',
-      icon: '⚔',
+      icon: '›',
       title: m.name,
-      sub: `${m.category} · Move: ${m.move} · Def: ${m.defense}`,
+      sub: `${m.category} · Move: ${m.move}`,
       tab: 'combat',
       payload: null,
       search: `${m.name} ${m.category} ${m.effect}`.toLowerCase(),
     });
   });
-
-  // 6. Gift Anchors
   (host.data.giftRules?.anchors || []).forEach((a) => {
     index.push({
-      kind: 'Gift Anchor',
-      icon: '🔥',
+      kind: 'Gift',
+      icon: '›',
       title: a.name,
-      sub: `${a.knowledge} · ${a.fp} FP · Eff ${a.effSkill}+`,
+      sub: `${a.knowledge} · ${a.fp} FP`,
       tab: 'gift',
       payload: null,
       search: `${a.name} ${a.knowledge} gift`.toLowerCase(),
     });
   });
-
-  // 7. Naval Ships
   (host.data.shipsV2?.ships || []).forEach((s) => {
     index.push({
-      kind: 'Warship',
-      icon: '⛵',
+      kind: 'Ship',
+      icon: '›',
       title: s.name,
       sub: `${s.drive} · Hull ${s.hull} · Speed ${s.speed}`,
       tab: 'naval',
@@ -127,22 +114,20 @@ export function initCommandPalette(host, switchTab) {
     });
   });
 
-  // Create modal DOM once
   const overlay = document.createElement('div');
   overlay.className = 'cmd-backdrop';
   overlay.hidden = true;
   overlay.innerHTML = `
     <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Search">
       <div class="cmd-input-row">
-        <span class="cmd-ico">⌕</span>
-        <input type="text" id="cmd-input" placeholder="Jump to any Folio, city, constellation, card, maneuver, ship…" autocomplete="off" />
+        <input type="text" id="cmd-input" placeholder="Type a city, constellation, card, maneuver, or Folio…" autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-results" id="cmd-results"></div>
       <div class="cmd-foot">
-        <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> move</span>
         <span><kbd>Enter</kbd> open</span>
-        <span><kbd>Ctrl K</kbd> toggle</span>
+        <span><kbd>Ctrl K</kbd> search</span>
       </div>
     </div>
   `;
@@ -159,14 +144,12 @@ export function initCommandPalette(host, switchTab) {
       filtered = index.filter((item) => item.kind === 'Folio');
     } else {
       const tokens = q.split(/\s+/);
-      filtered = index
-        .filter((item) => tokens.every((t) => item.search.includes(t)))
-        .slice(0, 14);
+      filtered = index.filter((item) => tokens.every((t) => item.search.includes(t))).slice(0, 12);
     }
     if (activeIdx >= filtered.length) activeIdx = 0;
 
     if (!filtered.length) {
-      resultsEl.innerHTML = `<div class="cmd-empty">No matches for “${esc(input.value)}”. Try a city (Sinazo), constellation (The Pilgrim), or rule (All-Out Attack).</div>`;
+      resultsEl.innerHTML = `<div class="cmd-empty">No matches for “${esc(input.value)}”.</div>`;
       return;
     }
 
@@ -207,22 +190,14 @@ export function initCommandPalette(host, switchTab) {
     overlay.hidden = true;
   }
 
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) close();
-  });
-
-  input.addEventListener('input', () => {
-    activeIdx = 0;
-    renderResults();
-  });
-
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  input.addEventListener('input', () => { activeIdx = 0; renderResults(); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(filtered.length - 1, activeIdx + 1); renderResults(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); renderResults(); }
     else if (e.key === 'Enter') { e.preventDefault(); choose(activeIdx); }
   });
-
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -230,7 +205,6 @@ export function initCommandPalette(host, switchTab) {
       else close();
     }
   });
-
   window.addEventListener('hildarar:open-palette', open);
   return { open, close };
 }

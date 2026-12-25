@@ -50,16 +50,19 @@ export function mountSurvivorLedger(root, host) {
             <div class="eyebrow">Folio IV · TRPG 1.0.0 Roster</div>
             <h2>Survivors &amp; Hall of the Dead Folk</h2>
           </div>
-          <div class="row">
-            <button class="${subTab === 'ledger' ? 'primary' : ''}" data-subtab="ledger">Living Survivors (${survivors.length})</button>
-            <button class="${subTab === 'creator' ? 'primary' : 'accent'}" data-subtab="creator">✦ Create Survivor (Lifepath)</button>
-            <button class="${subTab === 'deadfolk' ? 'primary' : ''}" data-subtab="deadfolk">Dead Folk (${deadFolk.length})</button>
+          <div class="row" style="gap:0.45rem;">
             <button class="sm" id="btn-new-survivor">+ Quick Blank</button>
             <label class="btn sm" style="cursor:pointer;">
               Import .xlsx / .json
               <input type="file" id="file-import" accept=".xlsx,.json" style="display:none;" />
             </label>
           </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab ${subTab === 'ledger' ? 'active' : ''}" data-subtab="ledger">Living Survivors (${survivors.length})</button>
+          <button class="tab ${subTab === 'creator' ? 'active' : ''}" data-subtab="creator">Guided Creator (Lifepath)</button>
+          <button class="tab ${subTab === 'deadfolk' ? 'active' : ''}" data-subtab="deadfolk">Dead Folk (${deadFolk.length})</button>
         </div>
 
         ${subTab !== 'creator' ? `

@@ -2980,6 +2980,187 @@ details.codex-fold > .codex-fold-body {
   .home-world-grid, .home-table-grid { grid-template-columns: 1fr; }
 }
 
+/* ==========================================================================
+   v0.25 Quiet Human-Crafted Atelier Overrides
+   Eliminates "AI button soup", neon gradients, duplicate Home nav & visual noise
+   Matches the calm, tactile restraint of Pol's Cel_de_Hildarar.html
+   ========================================================================== */
+
+/* Hide left sidebar on Home Desk so there is zero duplicate navigation */
+body.is-home-view .codex-layout {
+  grid-template-columns: 1fr !important;
+}
+body.is-home-view .codex-sidebar {
+  display: none !important;
+}
+body.is-home-view #wb-sep,
+body.is-home-view #wb-title {
+  display: none;
+}
+
+/* Quiet Sidebar & Brand Link */
+.codex-sidebar {
+  background: #0d141d;
+  border-right: 1px solid rgba(226, 218, 200, 0.08);
+  box-shadow: none;
+}
+.codex-brand-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  flex: 1;
+}
+.codex-brand-link:hover { background: transparent; box-shadow: none; border-color: transparent; }
+.nav-ico {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: rgba(212, 188, 136, 0.72);
+}
+.nav-item {
+  border-radius: 4px;
+  border-left: 0;
+  color: #b4afa3;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #f0e6d2;
+}
+.nav-item.active {
+  background: rgba(226, 212, 174, 0.12);
+  color: #efe2c0;
+  font-weight: 600;
+}
+.nav-item.active .nav-ico { color: #efe2c0; }
+
+/* Whisper-Quiet Ghost Topbar Actions */
+.wb-bar {
+  background: rgba(13, 20, 29, 0.86);
+  border-bottom: 1px solid rgba(226, 218, 200, 0.08);
+}
+.wb-home-btn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e4d6b4;
+  padding: 0.2rem 0.35rem;
+}
+.wb-ghost {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #a9a497 !important;
+  font-weight: 500;
+  padding: 0.25rem 0.6rem;
+  min-height: 28px;
+  box-shadow: none !important;
+}
+.wb-ghost:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #f0e6d2 !important;
+  border-color: rgba(226, 218, 200, 0.14) !important;
+}
+
+/* Calm Human Button Hierarchy (1 Primary Warm Brass, Quiet Flat Secondary) */
+button, .btn {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(226, 218, 200, 0.14);
+  border-radius: 5px;
+  color: #d6cfc0;
+  font-weight: 500;
+  box-shadow: none;
+}
+button:hover, .btn:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(226, 212, 174, 0.38);
+  color: #f7f0df;
+  box-shadow: none;
+}
+button.primary, .btn.primary {
+  background: #e4d6b4;
+  border-color: #e4d6b4;
+  color: #131820;
+  font-weight: 600;
+  box-shadow: none;
+}
+button.primary:hover, .btn.primary:hover {
+  background: #efe3c6;
+  border-color: #efe3c6;
+  color: #0c1016;
+  box-shadow: 0 2px 12px rgba(228, 214, 180, 0.22);
+}
+button.accent, .btn.accent {
+  background: rgba(228, 214, 180, 0.09);
+  border-color: rgba(228, 214, 180, 0.34);
+  color: #e8dab6;
+}
+button.accent:hover, .btn.accent:hover {
+  background: rgba(228, 214, 180, 0.17);
+  border-color: rgba(228, 214, 180, 0.6);
+  color: #fff8e8;
+}
+button.danger, .btn.danger {
+  background: rgba(196, 68, 48, 0.18);
+  border-color: rgba(224, 98, 76, 0.5);
+  color: #f8beb3;
+}
+button.danger:hover, .btn.danger:hover {
+  background: rgba(196, 68, 48, 0.32);
+  border-color: #ea6f59;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Soften Cards, Headers & Remove Noisy Diamond Ornaments */
+.card {
+  background: rgba(18, 26, 37, 0.78);
+  border: 1px solid rgba(226, 218, 200, 0.09);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(4, 8, 14, 0.22);
+}
+.card-itrax, .card-rakmond, .card-runsdar, .card-hakkak, .card-drorn {
+  border-top-width: 1px;
+  border-top-color: rgba(226, 218, 200, 0.16);
+}
+.folio-header {
+  border-bottom: 1px solid rgba(226, 218, 200, 0.11);
+  border-image: none;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+.folio-header::before, .folio-header::after { display: none; }
+
+.badge {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(226, 218, 200, 0.12);
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* Home Hero Bar (Single Search + Optional Continue) */
+.home-hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+  max-width: 680px;
+}
+.home-hero-bar .home-search-trigger {
+  flex: 1 1 320px;
+}
+.home-tile-compact {
+  border-top: 1px solid rgba(226, 218, 200, 0.12);
+}
+.home-tile-roman {
+  color: #cbb686;
+}
+
+
 
 
 

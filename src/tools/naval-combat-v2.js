@@ -378,15 +378,19 @@ export function mountNavalCombat(root, host) {
             <div class="muted" style="font-size:0.8rem;"><strong>Sky ${sky.rating}:</strong> ${esc(sky.notes)} · <em>${esc(state.windNote)}</em></div>
           </div>
 
-          <div class="row" style="gap:0.32rem;">
-            ${navalData.roundSteps.map((st) => `
-              <button class="sm ${state.step === st.step ? 'primary' : ''}" data-step="${st.step}" title="${esc(st.desc)}">${st.step}. ${esc(st.title)}</button>
-            `).join('')}
+          <div class="row space-between" style="gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--hairline); padding-top:0.55rem;">
+            <div class="row" style="gap:0.35rem;">
+              <button class="sm" id="nv-step-prev" ${state.step <= 1 ? 'disabled' : ''} title="Previous Round Step">‹</button>
+              <select id="nv-step-sel" aria-label="Round Step">
+                ${navalData.roundSteps.map((st) => `<option value="${st.step}" ${state.step === st.step ? 'selected' : ''}>Step ${st.step}/8 · ${esc(st.title)}</option>`).join('')}
+              </select>
+              <button class="sm" id="nv-step-next" ${state.step >= 8 ? 'disabled' : ''} title="Next Round Step">›</button>
+            </div>
+            <details class="codex-fold" style="flex:1; min-width:240px;">
+              <summary>Step ${state.step} Rules — ${esc(navalData.roundSteps[state.step - 1]?.title)}</summary>
+              <div class="codex-fold-body" style="font-size:0.84rem;">${esc(navalData.roundSteps[state.step - 1]?.desc)}</div>
+            </details>
           </div>
-          <details class="codex-fold">
-            <summary>Step ${state.step} — ${esc(navalData.roundSteps[state.step - 1]?.title)} (Rules)</summary>
-            <div class="codex-fold-body" style="font-size:0.84rem;">${esc(navalData.roundSteps[state.step - 1]?.desc)}</div>
-          </details>
         </div>
 
         <div class="grid-2" style="align-items:start;">
@@ -397,16 +401,16 @@ export function mountNavalCombat(root, host) {
                 <h3>Midnight Sea Hex Chart (1 hex = 75 sd)</h3>
                 <div class="muted">${state.paintMode === 'move' ? 'Click ship to select · Click hex to move' : `Painting terrain: ${esc(state.paintMode)} — click any hex`}</div>
               </div>
-              <div class="row" style="gap:0.25rem;">
+              <select id="nv-paint-sel" aria-label="Hex Chart Tool">
                 ${[
-                  ['move', 'Move Ship'],
-                  ['sandbank', 'Sandbank'],
-                  ['beach', 'Beach'],
-                  ['reef', 'Reef'],
-                  ['cliff', 'Cliff'],
-                  ['clear', 'Clear'],
-                ].map(([m, lbl]) => `<button class="sm ${state.paintMode === m ? 'primary' : ''}" data-paint="${m}">${lbl}</button>`).join('')}
-              </div>
+                  ['move', 'Tool: Move Ship'],
+                  ['sandbank', 'Paint: Sandbank'],
+                  ['beach', 'Paint: Beach'],
+                  ['reef', 'Paint: Reef'],
+                  ['cliff', 'Paint: Cliff'],
+                  ['clear', 'Erase Hazard'],
+                ].map(([m, lbl]) => `<option value="${m}" ${state.paintMode === m ? 'selected' : ''}>${lbl}</option>`).join('')}
+              </select>
             </div>
 
             <svg class="hex-svg" viewBox="0 0 495 360">${hexSvg}</svg>
@@ -496,8 +500,10 @@ export function mountNavalCombat(root, host) {
       }
       render();
     });
-    stage.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { state.step = Number(b.dataset.step); render(); }));
-    stage.querySelectorAll('[data-paint]').forEach((b) => b.addEventListener('click', () => { state.paintMode = b.dataset.paint; render(); }));
+    stage.querySelector('#nv-step-sel')?.addEventListener('change', (e) => { state.step = Number(e.target.value); render(); });
+    stage.querySelector('#nv-step-prev')?.addEventListener('click', () => { if (state.step > 1) { state.step -= 1; render(); } });
+    stage.querySelector('#nv-step-next')?.addEventListener('click', () => { if (state.step < 8) { state.step += 1; render(); } });
+    stage.querySelector('#nv-paint-sel')?.addEventListener('change', (e) => { state.paintMode = e.target.value; render(); });
     stage.querySelectorAll('[data-ship-click],[data-select-ship]').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.stopPropagation();

@@ -930,7 +930,10 @@ export function mountEquipmentWorkshop(root, host) {
         </div>
 
         <div class="row" style="gap:0.45rem; flex-wrap:wrap;">
-          <input id="cx-search" value="${esc(state.codexSearch)}" placeholder="Search weapon, lantern, rope, herb, kit, artifact..." style="flex:1; min-width:220px;" />
+          <input id="cx-search" value="${esc(state.codexSearch)}" placeholder="Search weapon, lantern, rope, herb, kit, artifact..." style="flex:1; min-width:210px;" />
+          <select id="cx-cat" aria-label="Filter by Category">
+            ${cats.map((c) => `<option value="${esc(c)}" ${state.codexCat === c ? 'selected' : ''}>${c === 'All' ? 'All Categories' : esc(c)}</option>`).join('')}
+          </select>
           <select id="cx-size">
             <option value="All" ${state.codexSize === 'All' ? 'selected' : ''}>Size: All</option>
             ${['T', 'S', 'M', 'L', 'H'].map((z) => `<option value="${z}" ${state.codexSize === z ? 'selected' : ''}>Size: ${z} (${TINY_EQ[z]})</option>`).join('')}
@@ -942,10 +945,6 @@ export function mountEquipmentWorkshop(root, host) {
             <option value="size" ${state.codexSort === 'size' ? 'selected' : ''}>Sort: Size</option>
             <option value="tl" ${state.codexSort === 'tl' ? 'selected' : ''}>Sort: TL</option>
           </select>
-        </div>
-
-        <div class="row" style="gap:0.3rem;">
-          ${cats.map((c) => `<button class="sm ${state.codexCat === c ? 'primary' : ''}" data-cx-cat="${esc(c)}">${esc(c)}</button>`).join('')}
         </div>
 
         <div class="table-wrap">
@@ -960,15 +959,9 @@ export function mountEquipmentWorkshop(root, host) {
     renderCodexRows();
 
     stage.querySelector('#cx-search')?.addEventListener('input', (e) => { state.codexSearch = e.target.value; renderCodexRows(); });
+    stage.querySelector('#cx-cat')?.addEventListener('change', (e) => { state.codexCat = e.target.value; renderCodexRows(); });
     stage.querySelector('#cx-size')?.addEventListener('change', (e) => { state.codexSize = e.target.value; renderCodexRows(); });
     stage.querySelector('#cx-sort')?.addEventListener('change', (e) => { state.codexSort = e.target.value; renderCodexRows(); });
-    stage.querySelectorAll('[data-cx-cat]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.codexCat = b.dataset.cxCat;
-        stage.querySelectorAll('[data-cx-cat]').forEach((x) => x.classList.toggle('primary', x.dataset.cxCat === state.codexCat));
-        renderCodexRows();
-      });
-    });
   }
 
   // =========================================================================
@@ -1072,7 +1065,7 @@ export function mountEquipmentWorkshop(root, host) {
   // =========================================================================
   function renderView() {
     root.querySelectorAll('[data-eqtab]').forEach((b) => {
-      b.classList.toggle('primary', b.dataset.eqtab === state.subTab);
+      b.classList.toggle('active', b.dataset.eqtab === state.subTab);
     });
     const stage = root.querySelector('#eq-stage');
     if (!stage) return;
@@ -1113,14 +1106,11 @@ export function mountEquipmentWorkshop(root, host) {
           </div>
         </div>
 
-        <div class="row space-between ct-subnav">
-          <div class="row" style="gap:0.38rem;">
-            <button class="sm ${state.subTab === 'armour' ? 'primary' : ''}" data-eqtab="armour">I. Armour &amp; Headgear (31)</button>
-            <button class="sm ${state.subTab === 'bags' ? 'primary' : ''}" data-eqtab="bags">II. Custom Bag &amp; Pack (<span id="eq-pack-count">0</span>)</button>
-            <button class="sm ${state.subTab === 'codex' ? 'primary' : ''}" data-eqtab="codex">III. Equipment Codex (144)</button>
-            <button class="sm ${state.subTab === 'weapons' ? 'primary' : ''}" data-eqtab="weapons">IV. Weapon Smithy ♦</button>
-          </div>
-          <span class="muted" style="font-size:0.78rem;">Auto-saved locally · 1 gp = 5 sp = 25 bp</span>
+        <div class="tabs">
+          <button class="tab ${state.subTab === 'armour' ? 'active' : ''}" data-eqtab="armour">I. Armour &amp; Headgear (31)</button>
+          <button class="tab ${state.subTab === 'bags' ? 'active' : ''}" data-eqtab="bags">II. Custom Bag &amp; Pack (<span id="eq-pack-count">0</span>)</button>
+          <button class="tab ${state.subTab === 'codex' ? 'active' : ''}" data-eqtab="codex">III. Equipment Codex (144)</button>
+          <button class="tab ${state.subTab === 'weapons' ? 'active' : ''}" data-eqtab="weapons">IV. Weapon Smithy ♦</button>
         </div>
 
         <div id="eq-stage"></div>

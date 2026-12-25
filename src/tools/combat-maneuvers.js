@@ -278,6 +278,7 @@ export function mountCombatManeuvers(root, host) {
           <rect x="93" y="250" width="23" height="15" rx="3" class="${cls('foot')}" data-hit-zone="foot" fill="${fill('foot')}" stroke="#8c7a5b" stroke-width="1"/>
         </svg>
         <div class="badge warn" style="margin-top:0.25rem;">${esc(state.locId.toUpperCase())}</div>
+        <button class="sm" id="btn-roll-loc" style="margin-top:0.45rem; width:100%;">Roll 3d6 Location</button>
       </div>
     `;
   }
@@ -579,12 +580,12 @@ export function mountCombatManeuvers(root, host) {
         <div class="card card-hakkak stack">
           <div class="card-header">
             <h3>Combat Maneuvers — Pol’s Complete Reference (13 Maneuvers)</h3>
-            <div class="row">
-              <input id="cm-msearch" type="search" placeholder="Search maneuvers…" value="${esc(state.mQuery)}" style="width:190px;" />
+            <div class="row" style="gap:0.45rem;">
+              <select id="cm-mcat-sel" aria-label="Filter Maneuver Category">
+                ${cats.map((cat) => `<option value="${cat}" ${state.mFilter === cat ? 'selected' : ''}>${cat === 'All' ? 'All Categories' : cat}</option>`).join('')}
+              </select>
+              <input id="cm-msearch" type="search" placeholder="Search maneuvers…" value="${esc(state.mQuery)}" style="width:185px;" />
             </div>
-          </div>
-          <div class="row" style="gap:0.35rem;">
-            ${cats.map((cat) => `<button class="sm ${state.mFilter === cat ? 'primary' : ''}" data-mcat="${cat}">${cat}</button>`).join('')}
           </div>
           <div class="table-wrap">
             <table>
@@ -770,11 +771,6 @@ export function mountCombatManeuvers(root, host) {
             <div class="eyebrow">Folio VIII · To Earn the Scars (TRPG 1.0.0)</div>
             <h2>Combat Maneuvers, Wounding &amp; Trauma Desk</h2>
           </div>
-          <div class="row">
-            <button class="sm accent" id="btn-roll-loc">Roll 3d6 Hit Location</button>
-            <button class="sm danger" id="btn-roll-crit">Roll 3d6 Critical Hit</button>
-            <button class="sm warn" id="btn-roll-miss-top">Roll 3d6 Critical Miss</button>
-          </div>
         </div>
 
         <div class="tabs">
@@ -949,8 +945,9 @@ export function mountCombatManeuvers(root, host) {
     bindSel('#ex-mat', 'expMat', true);
 
     // Tab 3 bindings
-    root.querySelectorAll('[data-mcat]').forEach((b) => {
-      b.addEventListener('click', () => { state.mFilter = b.dataset.mcat; render(); });
+    root.querySelector('#cm-mcat-sel')?.addEventListener('change', (e) => {
+      state.mFilter = e.target.value;
+      render();
     });
     const mSearch = root.querySelector('#cm-msearch');
     if (mSearch) {

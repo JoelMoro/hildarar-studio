@@ -1,19 +1,19 @@
-// Hildarar Studio v0.24 (Pre-Release) — Illustrated Desk Shell, Collapsible Rail, Ctrl+K Palette, Quick Dice & Contextual Guide
+// Hildarar Studio v0.25 (Pre-Release) — Quiet Human-Crafted Atelier Shell
 
-import { createHildararHost } from '../ui/host.js?v=0.24.2';
-import { initCommandPalette } from '../ui/command-palette.js?v=0.24.2';
-import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.24.2';
-import { mountStudioHome } from '../tools/studio-home.js?v=0.24.2';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.24.2';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.24.2';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.24.2';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.24.2';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.24.2';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.24.2';
-import { mountNameForge } from '../tools/name-forge.js?v=0.24.2';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.24.2';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.24.2';
-import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.24.2';
+import { createHildararHost } from '../ui/host.js?v=0.25';
+import { initCommandPalette } from '../ui/command-palette.js?v=0.25';
+import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.25';
+import { mountStudioHome } from '../tools/studio-home.js?v=0.25';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.25';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.25';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.25';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.25';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.25';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.25';
+import { mountNameForge } from '../tools/name-forge.js?v=0.25';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.25';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.25';
+import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.25';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -163,18 +163,18 @@ function renderOfflineDownloads(root, meta) {
 
 async function boot() {
   const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1, celHildarar] = await Promise.all([
-    loadJson('./data/meta.json?v=0.24.2'),
-    loadJson('./data/ships_v2.json?v=0.24.2'),
-    loadJson('./data/gift_rules.json?v=0.24.2'),
-    loadJson('./data/dead_folk.json?v=0.24.2'),
-    loadJson('./data/equipment_v1.json?v=0.24.2'),
-    loadJson('./data/combat_v1.json?v=0.24.2'),
-    loadJson('./data/sacred_decks.json?v=0.24.2'),
-    loadJson('./data/tongues_v08.json?v=0.24.2'),
-    loadJson('./data/chronicle_timeline.json?v=0.24.2'),
-    loadJson('./data/atlas_v1.json?v=0.24.2'),
-    loadJson('./data/creator_v1.json?v=0.24.2'),
-    loadJson('./data/cel_hildarar.json?v=0.24.2'),
+    loadJson('./data/meta.json?v=0.25'),
+    loadJson('./data/ships_v2.json?v=0.25'),
+    loadJson('./data/gift_rules.json?v=0.25'),
+    loadJson('./data/dead_folk.json?v=0.25'),
+    loadJson('./data/equipment_v1.json?v=0.25'),
+    loadJson('./data/combat_v1.json?v=0.25'),
+    loadJson('./data/sacred_decks.json?v=0.25'),
+    loadJson('./data/tongues_v08.json?v=0.25'),
+    loadJson('./data/chronicle_timeline.json?v=0.25'),
+    loadJson('./data/atlas_v1.json?v=0.25'),
+    loadJson('./data/creator_v1.json?v=0.25'),
+    loadJson('./data/cel_hildarar.json?v=0.25'),
   ]);
 
   const host = createHildararHost({
@@ -261,6 +261,7 @@ async function boot() {
   // Topbar controls: Home, Search Palette, Guide Drawer, Quick 3d6 Roller
   const palette = initCommandPalette(host, switchTab);
   document.getElementById('wb-go-home')?.addEventListener('click', () => switchTab('home'));
+  document.getElementById('brand-go-home')?.addEventListener('click', () => switchTab('home'));
   document.getElementById('wb-search-btn')?.addEventListener('click', () => palette.open());
   document.getElementById('btn-mobile-search')?.addEventListener('click', () => palette.open());
 
@@ -292,7 +293,7 @@ async function boot() {
   document.getElementById('wb-dice-roll')?.addEventListener('click', () => {
     const tgt = Number(document.getElementById('wb-dice-target')?.value) || 12;
     const r = roll3d6();
-    const ev = evaluate3d6(r.total, tgt);
+    const ev = evaluate3d6(tgt, r.total);
     const out = document.getElementById('wb-dice-out');
     if (out) {
       out.innerHTML = `[${r.dice.join('+')}] = <strong>${r.total}</strong> vs ${tgt} → <strong style="color:${ev.success ? '#8ad3a2' : '#f09585'};">${ev.label}</strong>`;

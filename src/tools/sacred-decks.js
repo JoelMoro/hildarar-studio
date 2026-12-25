@@ -607,13 +607,15 @@ export function mountSacredDecks(root, host) {
         <div class="card stack">
           <div class="card-header">
             <h3>Full 50-Card Grimoire (${esc(ed.name)})</h3>
-            <div class="row">
-              ${['all', 'Minor', 'Warden', 'Elder God'].map((k) => `<button class="sm ${state.filterKind === k ? 'accent' : ''}" data-fkind="${k}">${k === 'all' ? 'All Types' : k}</button>`).join('')}
+            <div class="row" style="gap:0.45rem;">
+              <select id="sd-fgod-sel" aria-label="Filter by Elder God">
+                <option value="all" ${state.filterGod === 'all' ? 'selected' : ''}>All Gods (50)</option>
+                ${data.gods.map((g) => `<option value="${g.id}" ${state.filterGod === g.id ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}
+              </select>
+              <select id="sd-fkind-sel" aria-label="Filter by Card Type">
+                ${['all', 'Minor', 'Warden', 'Elder God'].map((k) => `<option value="${k}" ${state.filterKind === k ? 'selected' : ''}>${k === 'all' ? 'All Card Types' : k}</option>`).join('')}
+              </select>
             </div>
-          </div>
-          <div class="row">
-            <button class="sm ${state.filterGod === 'all' ? 'primary' : ''}" data-fgod="all">All Gods (50)</button>
-            ${data.gods.map((g) => `<button class="sm ${state.filterGod === g.id ? 'primary' : ''}" data-fgod="${g.id}" style="border-bottom:2px solid ${g.color};">${esc(g.name)}</button>`).join('')}
           </div>
           <div class="grid-3">
             ${gallery.map((c) => renderCardPlate(c, false)).join('')}
@@ -733,12 +735,8 @@ export function mountSacredDecks(root, host) {
     });
 
     root.querySelector('#btn-close-insp')?.addEventListener('click', () => { state.selectedCardId = null; render(); });
-    root.querySelectorAll('[data-fgod]').forEach((b) => {
-      b.addEventListener('click', () => { state.filterGod = b.dataset.fgod; render(); });
-    });
-    root.querySelectorAll('[data-fkind]').forEach((b) => {
-      b.addEventListener('click', () => { state.filterKind = b.dataset.fkind; render(); });
-    });
+    root.querySelector('#sd-fgod-sel')?.addEventListener('change', (e) => { state.filterGod = e.target.value; render(); });
+    root.querySelector('#sd-fkind-sel')?.addEventListener('change', (e) => { state.filterKind = e.target.value; render(); });
 
     const fullDeck = buildFullDeck(ed);
     const sel = fullDeck.find((c) => c.id === state.selectedCardId);

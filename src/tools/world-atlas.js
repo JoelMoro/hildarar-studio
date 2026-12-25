@@ -484,10 +484,10 @@ export function mountWorldAtlas(root, host) {
     menu.style.top = `${y}px`;
     menu.innerHTML = `
       <div class="atlas-ctx-hdr">Map Point (${mapPt.x}, ${mapPt.y})</div>
-      <button class="atlas-ctx-item" data-ctx="route">🧭 Add Route Waypoint Here</button>
+      <button class="atlas-ctx-item" data-ctx="route">+ Add Route Waypoint Here</button>
       <button class="atlas-ctx-item" data-ctx="party">⚑ Move Party Position Here</button>
-      <button class="atlas-ctx-item" data-ctx="pin">📌 Drop Custom Pin Here</button>
-      <button class="atlas-ctx-item" data-ctx="coords">📋 Copy Coordinates</button>
+      <button class="atlas-ctx-item" data-ctx="pin">◆ Drop Custom Pin Here</button>
+      <button class="atlas-ctx-item" data-ctx="coords">§ Copy Coordinates</button>
     `;
     menu.querySelector('[data-ctx="route"]')?.addEventListener('click', () => {
       state.routeWaypoints.push({ name: `(${mapPt.x}, ${mapPt.y})`, x: mapPt.x, y: mapPt.y });
@@ -807,7 +807,7 @@ export function mountWorldAtlas(root, host) {
           className: 'hl-marker',
           html: `<div class="hl-pin-wrap ${isSel ? 'is-selected' : ''}">
             <div class="hl-glyph">${customPinSvg(pin.category || 'camp', pin.color)}</div>
-            <div class="hl-custom-lbl">${pin.secret ? '🔒 ' : ''}${esc(pin.name)}</div>
+            <div class="hl-custom-lbl">${pin.secret ? '· ' : ''}${esc(pin.name)}</div>
           </div>`,
           iconSize: [0, 0],
         });
@@ -1111,7 +1111,7 @@ export function mountWorldAtlas(root, host) {
               <div style="border-bottom:1px solid var(--hairline-strong); padding-bottom:0.6rem;">
                 <div class="row space-between">
                   <span class="eyebrow">Custom Campaign Pin</span>
-                  <span class="badge ${pin.secret ? 'danger' : 'ok'}">${pin.secret ? '🔒 TT Secret' : 'Visible to Players'}</span>
+                  <span class="badge ${pin.secret ? 'danger' : 'ok'}">${pin.secret ? 'TT Secret' : 'Visible to Players'}</span>
                 </div>
                 <h2 style="margin:0.25rem 0 0.2rem; font-size:1.5rem;">${esc(pin.name)}</h2>
                 <div class="mono muted" style="font-size:0.75rem;">Coords (${pin.x}, ${pin.y})</div>
