@@ -1,19 +1,19 @@
 // Hildarar Studio v0.24 (Pre-Release) — Illustrated Desk Shell, Collapsible Rail, Ctrl+K Palette, Quick Dice & Contextual Guide
 
-import { createHildararHost } from '../ui/host.js?v=0.24.1';
-import { initCommandPalette } from '../ui/command-palette.js?v=0.24.1';
-import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.24.1';
-import { mountStudioHome } from '../tools/studio-home.js?v=0.24.1';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.24.1';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.24.1';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.24.1';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.24.1';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.24.1';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.24.1';
-import { mountNameForge } from '../tools/name-forge.js?v=0.24.1';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.24.1';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.24.1';
-import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.24.1';
+import { createHildararHost } from '../ui/host.js?v=0.24.2';
+import { initCommandPalette } from '../ui/command-palette.js?v=0.24.2';
+import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.24.2';
+import { mountStudioHome } from '../tools/studio-home.js?v=0.24.2';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.24.2';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.24.2';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.24.2';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.24.2';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.24.2';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.24.2';
+import { mountNameForge } from '../tools/name-forge.js?v=0.24.2';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.24.2';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.24.2';
+import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.24.2';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -163,18 +163,18 @@ function renderOfflineDownloads(root, meta) {
 
 async function boot() {
   const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1, celHildarar] = await Promise.all([
-    loadJson('./data/meta.json?v=0.24.1'),
-    loadJson('./data/ships_v2.json?v=0.24.1'),
-    loadJson('./data/gift_rules.json?v=0.24.1'),
-    loadJson('./data/dead_folk.json?v=0.24.1'),
-    loadJson('./data/equipment_v1.json?v=0.24.1'),
-    loadJson('./data/combat_v1.json?v=0.24.1'),
-    loadJson('./data/sacred_decks.json?v=0.24.1'),
-    loadJson('./data/tongues_v08.json?v=0.24.1'),
-    loadJson('./data/chronicle_timeline.json?v=0.24.1'),
-    loadJson('./data/atlas_v1.json?v=0.24.1'),
-    loadJson('./data/creator_v1.json?v=0.24.1'),
-    loadJson('./data/cel_hildarar.json?v=0.24.1'),
+    loadJson('./data/meta.json?v=0.24.2'),
+    loadJson('./data/ships_v2.json?v=0.24.2'),
+    loadJson('./data/gift_rules.json?v=0.24.2'),
+    loadJson('./data/dead_folk.json?v=0.24.2'),
+    loadJson('./data/equipment_v1.json?v=0.24.2'),
+    loadJson('./data/combat_v1.json?v=0.24.2'),
+    loadJson('./data/sacred_decks.json?v=0.24.2'),
+    loadJson('./data/tongues_v08.json?v=0.24.2'),
+    loadJson('./data/chronicle_timeline.json?v=0.24.2'),
+    loadJson('./data/atlas_v1.json?v=0.24.2'),
+    loadJson('./data/creator_v1.json?v=0.24.2'),
+    loadJson('./data/cel_hildarar.json?v=0.24.2'),
   ]);
 
   const host = createHildararHost({

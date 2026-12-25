@@ -185,30 +185,31 @@ export function mountCelHildarar(root, host) {
         <canvas data-cel="gl"></canvas>
         <canvas data-cel="ov"></canvas>
 
-        <div class="cel-top">
-          <h1>Cel de Hildarar</h1>
-          <div class="cel-seg" role="group" aria-label="Vista">
-            <button type="button" data-cel="mSky" class="on">Des de terra</button>
-            <button type="button" data-cel="mChart">Carta</button>
+        <div class="cel-top-wrap">
+          <div class="cel-top">
+            <h1>Cel de Hildarar</h1>
+            <div class="cel-seg" role="group" aria-label="Vista">
+              <button type="button" data-cel="mSky" class="on">Des de terra</button>
+              <button type="button" data-cel="mChart">Carta</button>
+            </div>
+            <div class="cel-seg" role="group" aria-label="Cel">
+              <button type="button" data-cel="kH" class="on">Hildarar</button>
+              <button type="button" data-cel="kE">Terra</button>
+            </div>
+            <div class="cel-seg" role="group" aria-label="Edició" data-cel="eSeg">
+              <button type="button" data-cel="eCon" class="on" title="Arrossegar mou la constel·lació sencera">Constel·lació</button>
+              <button type="button" data-cel="eStar" title="Arrossegar mou una sola estrella (o Alt/Shift+arrossegar)">Estrella</button>
+              <button type="button" data-cel="eLine" title="Clica dues estrelles de la mateixa constel·lació per connectar o desconnectar una línia">Línies</button>
+            </div>
+            <div class="cel-seg" role="group" aria-label="Historial" data-cel="uSeg">
+              <button type="button" data-cel="bUndo" title="Desfer (Ctrl+Z)" disabled>↶</button>
+              <button type="button" data-cel="bRedo" title="Refer (Ctrl+Y)" disabled>↷</button>
+            </div>
+            <button type="button" class="cel-btn cel-btn-glass" data-cel="bSnap" title="Captura PNG exacta de la vista actual">Vista PNG</button>
+            <button type="button" class="cel-btn cel-btn-glass" data-cel="bDl" title="Descarrega carta celeste equirectangular completa (3600×2000)">Carta PNG</button>
           </div>
-          <div class="cel-seg" role="group" aria-label="Cel">
-            <button type="button" data-cel="kH" class="on">Hildarar</button>
-            <button type="button" data-cel="kE">Terra</button>
-          </div>
-          <div class="cel-seg" role="group" aria-label="Edició" data-cel="eSeg">
-            <button type="button" data-cel="eCon" class="on" title="Arrossegar mou la constel·lació sencera">Constel·lació</button>
-            <button type="button" data-cel="eStar" title="Arrossegar mou una sola estrella (o Alt/Shift+arrossegar)">Estrella</button>
-            <button type="button" data-cel="eLine" title="Clica dues estrelles de la mateixa constel·lació per connectar o desconnectar una línia">Línies</button>
-          </div>
-          <div class="cel-seg" role="group" aria-label="Historial" data-cel="uSeg">
-            <button type="button" data-cel="bUndo" title="Desfer (Ctrl+Z)" disabled>↶</button>
-            <button type="button" data-cel="bRedo" title="Refer (Ctrl+Y)" disabled>↷</button>
-          </div>
-          <button type="button" class="cel-btn cel-btn-glass" data-cel="bSnap" title="Captura PNG exacta de la vista actual">Vista PNG</button>
-          <button type="button" class="cel-btn cel-btn-glass" data-cel="bDl" title="Descarrega carta celeste equirectangular completa (3600×2000)">Carta PNG</button>
+          <div class="cel-hint" data-cel="hint">Arrossega el cel per girar la mirada · roda o pessic per fer zoom · arrossega una estrella per moure la seva constel·lació</div>
         </div>
-
-        <div class="cel-hint" data-cel="hint">Arrossega el cel per girar la mirada · roda o pessic per fer zoom · arrossega una estrella per moure la seva constel·lació</div>
 
         <div class="cel-hud-bottom">
           <div class="cel-telemetry" data-cel="telemetry">Passa el cursor pel cel per veure coordenades…</div>
