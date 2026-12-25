@@ -383,9 +383,10 @@ export function mountNavalCombat(root, host) {
               <button class="sm ${state.step === st.step ? 'primary' : ''}" data-step="${st.step}" title="${esc(st.desc)}">${st.step}. ${esc(st.title)}</button>
             `).join('')}
           </div>
-          <div class="alert" style="font-size:0.86rem;">
-            <strong>Step ${state.step} — ${esc(navalData.roundSteps[state.step - 1]?.title)}:</strong> ${esc(navalData.roundSteps[state.step - 1]?.desc)}
-          </div>
+          <details class="codex-fold">
+            <summary>Step ${state.step} — ${esc(navalData.roundSteps[state.step - 1]?.title)} (Rules)</summary>
+            <div class="codex-fold-body" style="font-size:0.84rem;">${esc(navalData.roundSteps[state.step - 1]?.desc)}</div>
+          </details>
         </div>
 
         <div class="grid-2" style="align-items:start;">

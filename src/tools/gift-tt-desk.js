@@ -354,59 +354,53 @@ export function mountGiftTTDesk(root, host) {
               </div>
             </div>
 
-            <!-- SMELLING THE EXCHANGE -->
-            <div class="card card-itrax stack">
-              <div class="card-header">
-                <div>
-                  <h3>Smelling the Exchange</h3>
-                  <div class="muted">Success: detects recent use · MoS &gt;2: elements · MoS &gt;4: techniques</div>
+            <!-- SMELLING THE EXCHANGE (Progressive Disclosure Fold) -->
+            <details class="codex-fold" ${state.smellResult ? 'open' : ''}>
+              <summary>Smelling the Exchange <span class="badge ok">Target: ${smell.target}</span></summary>
+              <div class="codex-fold-body stack" style="gap:0.55rem;">
+                <div class="muted" style="font-size:0.78rem;">Success: detects recent use · MoS &gt;2: elements · MoS &gt;4: techniques</div>
+                <div class="row" style="gap:0.38rem;">
+                  <label class="field">Skill<input id="sm-skill" type="number" value="${state.smellSkill}" style="width:54px;" /></label>
+                  <label class="field">Dist (sd)<input id="sm-dist" type="number" value="${state.smellDist}" style="width:54px;" /></label>
+                  <label class="field">Hrs Ago<input id="sm-hrs" type="number" value="${state.smellHours}" style="width:52px;" /></label>
+                  <label class="field">FP Used<input id="sm-fp" type="number" value="${state.smellFp}" style="width:52px;" /></label>
+                  <label class="field">Hotspot<input id="sm-hot" type="number" min="0" max="4" value="${state.smellHotspot}" style="width:52px;" /></label>
                 </div>
-                <span class="badge ok">Target: ${smell.target}</span>
+                <div class="row" style="gap:0.65rem; flex-wrap:wrap;">
+                  <label class="row" style="font-size:0.78rem;"><input type="checkbox" id="sm-same" ${state.smellSame ? 'checked' : ''} /> Same Element</label>
+                  <label class="row" style="font-size:0.78rem;"><input type="checkbox" id="sm-search" ${state.smellSearching ? 'checked' : ''} /> Active Search (+2)</label>
+                  <label class="row" style="font-size:0.78rem;"><input type="checkbox" id="sm-purger" ${state.smellPurger ? 'checked' : ''} /> The Purger (+2)</label>
+                  <label class="row" style="font-size:0.78rem;"><input type="checkbox" id="sm-pcal" ${state.smellPurgerCal ? 'checked' : ''} /> Calibrated</label>
+                </div>
+                <div class="row space-between">
+                  <button class="sm primary" id="btn-roll-smell">Roll 3d6 Smell (Target ${smell.target})</button>
+                  <span class="mono" style="font-size:0.8rem;">${state.smellResult || '<span class="muted">Ready.</span>'}</span>
+                </div>
               </div>
-              <div class="row" style="gap:0.38rem;">
-                <label class="field">Skill<input id="sm-skill" type="number" value="${state.smellSkill}" style="width:54px;" /></label>
-                <label class="field">Dist (sd)<input id="sm-dist" type="number" value="${state.smellDist}" style="width:54px;" /></label>
-                <label class="field">Hrs Ago<input id="sm-hrs" type="number" value="${state.smellHours}" style="width:52px;" /></label>
-                <label class="field">FP Used<input id="sm-fp" type="number" value="${state.smellFp}" style="width:52px;" /></label>
-                <label class="field">Hotspot<input id="sm-hot" type="number" min="0" max="4" value="${state.smellHotspot}" style="width:52px;" /></label>
-              </div>
-              <div class="row" style="gap:0.65rem; flex-wrap:wrap;">
-                <label class="row" style="font-size:0.78rem;"><input type="checkbox" id="sm-same" ${state.smellSame ? 'checked' : ''} /> Same Element</label>
-                <label class="row" style="font-size:0.78rem;"><input type="checkbox" id="sm-search" ${state.smellSearching ? 'checked' : ''} /> Active Search (+2)</label>
-                <label class="row" style="font-size:0.78rem;"><input type="checkbox" id="sm-purger" ${state.smellPurger ? 'checked' : ''} /> The Purger (+2 &amp; Conscious)</label>
-                <label class="row" style="font-size:0.78rem;"><input type="checkbox" id="sm-pcal" ${state.smellPurgerCal ? 'checked' : ''} /> Purger Calibrated (No Hotspot −)</label>
-              </div>
-              <div class="row space-between">
-                <button class="sm primary" id="btn-roll-smell">Roll 3d6 Smell (Target ${smell.target})</button>
-                <span class="mono" style="font-size:0.8rem;">${state.smellResult || '<span class="muted">Ready to pierce the Body of the Gods.</span>'}</span>
-              </div>
-            </div>
+            </details>
 
-            <!-- CROSS THE MARK -->
-            <div class="card card-drorn stack">
-              <div class="card-header">
-                <div>
-                  <h3>To Cross the Mark (Enter Body of the Gods)</h3>
-                  <div class="muted">1 sd inside = 10 sd waking travel · 5 FP · 1d bells · +1 companion per 2 MoS</div>
+            <!-- CROSS THE MARK (Progressive Disclosure Fold) -->
+            <details class="codex-fold" ${state.markResult ? 'open' : ''}>
+              <summary>To Cross the Mark (Enter Body of the Gods) <span class="badge warn">Enter ${mark.enterTarget}</span></summary>
+              <div class="codex-fold-body stack" style="gap:0.5rem;">
+                <div class="muted" style="font-size:0.78rem;">1 sd inside = 10 sd waking travel · 5 FP · 1d bells · +1 companion per 2 MoS</div>
+                <div class="row" style="gap:0.45rem;">
+                  <label class="field">Knowledge<input id="mk-skill" type="number" value="${state.markSkill}" style="width:62px;" /></label>
+                  <label class="field">Days Inside<input id="mk-days" type="number" min="0" value="${state.markDays}" style="width:62px;" /></label>
+                  <label class="field">Hotspot Lvl<input id="mk-hot" type="number" min="0" max="4" value="${state.markHotspot}" style="width:62px;" /></label>
+                  <button class="sm primary" id="btn-mark-enter" style="margin-top:0.9rem;">Roll Enter (${mark.enterTarget})</button>
+                  <button class="sm accent" id="btn-mark-leave" style="margin-top:0.9rem;">Roll Leave (${mark.leaveTarget})</button>
                 </div>
-                <span class="badge warn">Enter ${mark.enterTarget} · Leave ${mark.leaveTarget}</span>
+                <div class="muted" style="font-size:0.78rem;">Daily Hotspot hazard: <strong>${mark.dailyHotspotPenalty}</strong> · ${state.markResult || 'Leave mod: +4 (−1/day inside, min −4).'}</div>
               </div>
-              <div class="row" style="gap:0.45rem;">
-                <label class="field">Knowledge<input id="mk-skill" type="number" value="${state.markSkill}" style="width:62px;" /></label>
-                <label class="field">Days Inside<input id="mk-days" type="number" min="0" value="${state.markDays}" style="width:62px;" /></label>
-                <label class="field">Hotspot Lvl<input id="mk-hot" type="number" min="0" max="4" value="${state.markHotspot}" style="width:62px;" /></label>
-                <button class="sm primary" id="btn-mark-enter" style="margin-top:0.9rem;">Roll Enter (${mark.enterTarget})</button>
-                <button class="sm accent" id="btn-mark-leave" style="margin-top:0.9rem;">Roll Leave (${mark.leaveTarget})</button>
-              </div>
-              <div class="muted" style="font-size:0.78rem;">Daily Hotspot hazard: <strong>${mark.dailyHotspotPenalty}</strong> · ${state.markResult || 'Leave mod: +4 (−1/day inside, min −4).'}</div>
-            </div>
+            </details>
           </div>
         </div>
 
-        <!-- EFFECTS OTHER THAN DAMAGE (OBSCUREMENT, FOOTING, WALLS) -->
-        <div class="card stack">
-          <div class="eyebrow">Gift Chapter v3.1 · Effects Other Than Damage (Auto-Derived From Volume)</div>
-          <div class="grid-3">
+        <!-- EFFECTS OTHER THAN DAMAGE (Progressive Disclosure Fold) -->
+        <details class="codex-fold">
+          <summary>Effects Other Than Damage — Obscurement, Footing &amp; Brought Walls</summary>
+          <div class="codex-fold-body grid-3">
             <div class="inline-panel stack" style="gap:0.45rem;">
               <div class="row space-between">
                 <strong>Obscurement &amp; Choking</strong>
@@ -455,7 +449,7 @@ export function mountGiftTTDesk(root, host) {
               <div class="muted" style="font-size:0.78rem;">${esc(wall?.note || '')} · Reverts in <strong>${esc(wall?.residence || '1d bells')}</strong>.</div>
             </div>
           </div>
-        </div>
+        </details>
       </div>
     `;
 

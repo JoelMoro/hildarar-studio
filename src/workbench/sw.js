@@ -1,4 +1,4 @@
-const CACHE = 'hildarar-studio-v0.23';
+const CACHE = 'hildarar-studio-v0.24';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,9 @@ const ASSETS = [
   './vendor/leaflet/leaflet.js',
   './src/ui/theme.css',
   './src/ui/host.js',
+  './src/ui/command-palette.js',
   './src/workbench/app.js',
+  './src/tools/studio-home.js',
   './src/core/dice.js',
   './src/core/survivor.js',
   './src/core/gift.js',

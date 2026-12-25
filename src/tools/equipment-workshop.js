@@ -744,18 +744,20 @@ export function mountEquipmentWorkshop(root, host) {
               </div>
             </div>
 
-            <div class="card stack">
-              <h3>Getting at Your Gear (Ready Maneuvers)</h3>
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>Source</th><th>Ready Turns</th></tr></thead>
-                  <tbody>
-                    ${(eq.readyManeuvers || []).map((rm) => `<tr><td>${esc(rm.source)}</td><td class="mono"><strong>${esc(rm.ready)}</strong></td></tr>`).join('')}
-                  </tbody>
-                </table>
+            <details class="codex-fold">
+              <summary>Getting at Your Gear (Ready Maneuvers Reference)</summary>
+              <div class="codex-fold-body stack" style="gap:0.5rem;">
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Source</th><th>Ready Turns</th></tr></thead>
+                    <tbody>
+                      ${(eq.readyManeuvers || []).map((rm) => `<tr><td>${esc(rm.source)}</td><td class="mono"><strong>${esc(rm.ready)}</strong></td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+                <div class="muted" style="font-size:0.76rem;">Fast-Draw reduces a weapon, arrow, or single small item by 1 (min 1; Crit = free). Never for items packed inside a bag.</div>
               </div>
-              <div class="muted" style="font-size:0.76rem;">Fast-Draw reduces a weapon, arrow, or single small item by 1 (min 1; Crit = free). Never for items packed inside a bag.</div>
-            </div>
+            </details>
           </div>
         </div>
       </div>

@@ -442,12 +442,13 @@ export function mountSacredDecks(root, host) {
         </div>
 
         ${state.journal.length ? `
-          <div class="card stack">
-            <div class="card-header">
-              <h3>Saved Readings Journal (${state.journal.length})</h3>
-              <button class="sm" id="btn-clear-journal">Clear Journal</button>
-            </div>
-            <div class="stack" style="gap:0.45rem;">
+          <details class="codex-fold">
+            <summary>Saved Readings Journal (${state.journal.length})</summary>
+            <div class="codex-fold-body stack" style="gap:0.45rem;">
+              <div class="row space-between">
+                <span class="muted">Stored privately in your browser</span>
+                <button class="sm" id="btn-clear-journal">Clear Journal</button>
+              </div>
               ${state.journal.slice(0, 6).map((j) => `
                 <div class="inline-panel" style="font-size:0.82rem;">
                   <div class="row space-between">
@@ -458,7 +459,7 @@ export function mountSacredDecks(root, host) {
                 </div>
               `).join('')}
             </div>
-          </div>
+          </details>
         ` : ''}
       </div>
     `;
@@ -537,18 +538,21 @@ export function mountSacredDecks(root, host) {
             </div>
           ` : '<div class="muted">Cast the 6 dice to evaluate spatial clusters, Dream/Prayer triples, 4+ Divine Scales, and all 10 God relations.</div>'}
 
-          <div class="table-wrap" style="margin-top:0.5rem;">
-            <table>
-              <thead><tr><th>Elder God Pair (All 10 Canon)</th><th>Divination Meaning</th></tr></thead>
-              <tbody>
-                ${data.relations.map((r) => {
-                  const g1 = data.gods.find((g) => g.id === r.pair[0])?.name;
-                  const g2 = data.gods.find((g) => g.id === r.pair[1])?.name;
-                  return `<tr><td><strong>${esc(g1)} × ${esc(g2)}</strong></td><td style="font-size:0.8rem;">${esc(r.meaning)}</td></tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
+          <details class="codex-fold" style="margin-top:0.4rem;">
+            <summary>All 10 Canonical Elder God Pair Relations</summary>
+            <div class="codex-fold-body table-wrap">
+              <table>
+                <thead><tr><th>Elder God Pair</th><th>Divination Meaning</th></tr></thead>
+                <tbody>
+                  ${data.relations.map((r) => {
+                    const g1 = data.gods.find((g) => g.id === r.pair[0])?.name;
+                    const g2 = data.gods.find((g) => g.id === r.pair[1])?.name;
+                    return `<tr><td><strong>${esc(g1)} × ${esc(g2)}</strong></td><td style="font-size:0.8rem;">${esc(r.meaning)}</td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </div>
     `;

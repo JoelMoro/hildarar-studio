@@ -373,41 +373,26 @@ export function mountCombatManeuvers(root, host) {
             <button class="sm" id="btn-crit-def">Crit Defense (Fake-Out)</button>
           </div>
 
-          <div class="inline-panel stack" style="gap:0.3rem; font-size:0.82rem;">
-            <div class="eyebrow">When Criticals Trigger</div>
-            <div><strong>Critical Hit (no defense!):</strong> Natural <code>3–4</code> always · <code>5</code> at eff. skill 15+ · <code>6</code> at eff. skill 16+.</div>
-            <div><strong>Critical Miss:</strong> Natural <code>18</code> always · <code>17</code> at eff. skill ≤15 · Melee/Defense failure by <code>10+</code>.</div>
-            <div><strong>Dodge / Block Crit Miss:</strong> Dodge → fall prone · Block → lose shield grip (1 Ready to recover).</div>
-          </div>
-
-          <div class="inline-panel stack" style="gap:0.25rem; font-size:0.8rem;">
-            <div class="eyebrow">Critical Hit Table (3d6 · Target HT ${state.targetHt})</div>
-            <div class="muted">
-              <code>3 / 18</code> ×3 dmg · <code>4 / 17</code> ½ DR (after divisor) · <code>5 / 16</code> ×2 dmg · <code>6 / 15</code> Max dmg ·
-              <code>7 / 13–14</code> Major Wound · <code>8</code> Double Shock (−8) + limb crippled <strong>${Math.max(2, 16 - Number(state.targetHt || 10))}s</strong> ·
-              <code>9–11</code> Normal dmg · <code>12</code> Drop held item.
+          <details class="codex-fold">
+            <summary>Critical Trigger Rules &amp; Full 3d6 Reference Tables</summary>
+            <div class="codex-fold-body stack" style="gap:0.55rem; font-size:0.81rem;">
+              <div><strong>Critical Hit (no defense!):</strong> Natural <code>3–4</code> always · <code>5</code> at eff. skill 15+ · <code>6</code> at eff. skill 16+.</div>
+              <div><strong>Critical Miss:</strong> Natural <code>18</code> always · <code>17</code> at eff. skill ≤15 · Melee/Defense failure by <code>10+</code>. Dodge → prone · Block → lose shield grip.</div>
+              <div class="muted"><strong>Critical Hit (HT ${state.targetHt}):</strong> <code>3/18</code> ×3 · <code>4/17</code> ½ DR · <code>5/16</code> ×2 · <code>6/15</code> Max · <code>7/13–14</code> Major Wound · <code>8</code> Double Shock (−8) + limb crippled <strong>${Math.max(2, 16 - Number(state.targetHt || 10))}s</strong> · <code>12</code> Drop item.</div>
+              <div class="muted"><strong>Critical Miss:</strong> <code>3–4/17–18</code> Breaks · <code>5/6</code> Hit self (full/½) · <code>7/13</code> Lose balance (−2 def) · <code>8/12</code> Weapon turns · <code>9–11</code> Drop (Cheap breaks) · <code>14</code> Flies 1d yd · <code>15</code> Shoulder 30m · <code>16</code> Fall prone.</div>
             </div>
-          </div>
+          </details>
 
-          <div class="inline-panel stack" style="gap:0.25rem; font-size:0.8rem;">
-            <div class="eyebrow">Critical Miss Table (3d6)</div>
-            <div class="muted">
-              <code>3–4 / 17–18</code> Weapon breaks (resistant re-rolls) · <code>5 / 6</code> Hit self arm/leg (full / ½ dmg; imp/pi/ranged re-roll) ·
-              <code>7 / 13</code> Lose balance (−2 def) · <code>8 / 12</code> Weapon turns (Ready) · <code>9–11</code> Drop (Cheap breaks!) ·
-              <code>14</code> Swing flies 1d yd · <code>15</code> Strain shoulder (crippled 30m) · <code>16</code> Fall prone.
-            </div>
-          </div>
-
-          <div class="inline-panel stack" style="gap:0.3rem; font-size:0.82rem;">
-            <div class="eyebrow">Injury &amp; Fatigue Thresholds (HP ${state.targetHp})</div>
-            <div class="muted">
+          <details class="codex-fold">
+            <summary>Injury &amp; Combat Fatigue Thresholds (HP ${state.targetHp})</summary>
+            <div class="codex-fold-body muted" style="font-size:0.82rem;">
               <strong>&lt; ⅓ HP (${Math.ceil(state.targetHp / 3) - 1}):</strong> Half Speed/Move/Dodge ·
               <strong>≤ 0 HP:</strong> HT/turn or unconscious ·
               <strong>−${state.targetHp} / −${state.targetHp * 2} / −${state.targetHp * 3} / −${state.targetHp * 4}:</strong> Death HT roll ·
               <strong>−${state.targetHp * 5}:</strong> Auto-death.<br/>
               <strong>Combat Fatigue (&gt;10s):</strong> 1 FP/min (None) → 5 FP/min (Extra-Heavy); +1 hot (+2 heavy).
             </div>
-          </div>
+          </details>
         </div>
       </div>
     `;
@@ -741,46 +726,30 @@ export function mountCombatManeuvers(root, host) {
           </div>
         </div>
 
-        <!-- HEALING, POISONS & AFFLICTIONS -->
-        <div class="grid-2">
-          <div class="card card-runsdar stack">
-            <h3>Field Medicine, Surgery &amp; Hazards (L15090–15644)</h3>
-            <div class="stack" style="gap:0.42rem; font-size:0.84rem;">
-              <div class="inline-panel">
-                <strong>First Aid &amp; Bleeding:</strong> Stops external bleeding (Crit +1 HP, Crit Fail 1 dmg; −3 no supplies, +1/+3 field kit; <em>Bloodvine oil +6</em>). Internal bleeding: FA−4 pauses 1d hrs only — requires <strong>Surgery</strong> (2d×10 min, −8 no kit, Crit Fail = death).
+        <details class="codex-fold">
+          <summary>Field Medicine, Poisons &amp; Afflictions Reference (TRPG 1.0.0 L15090–15644)</summary>
+          <div class="codex-fold-body grid-2">
+            <div class="stack" style="gap:0.45rem; font-size:0.83rem;">
+              <div class="inline-panel"><strong>First Aid &amp; Surgery:</strong> Stops external bleeding (−3 no supplies, +1/+3 kit, <em>Bloodvine +6</em>). Internal bleed: FA−4 pauses 1d h; requires <strong>Surgery</strong> (2d×10m, −8 no kit).</div>
+              <div class="inline-panel"><strong>Natural Healing &amp; Crippling:</strong> Daily HT (−4 trail to +4 bed): +1 HP (+2 crit). Medicine every 3d. Crippled limb: 1d months (Medicine cuts 1d weeks).</div>
+              <div class="inline-panel"><strong>Infection, Hemorrhage &amp; Hazards:</strong> Infection: daily HT or −1 HP. Brain Hemorrhage: unconscious 1d h → HT (−3 DX/IQ 1d d; fail 5+ = death). Cold/Heat: HT every 30m or −1 FP.</div>
+            </div>
+            <div class="stack" style="gap:0.55rem;">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Poison</th><th>Resist</th><th>Effect</th></tr></thead>
+                  <tbody>${c.poisons.map((p) => `<tr><td><strong>${esc(p.name)}</strong></td><td class="mono">${esc(p.resist)}</td><td>${esc(p.effect)}</td></tr>`).join('')}</tbody>
+                </table>
               </div>
-              <div class="inline-panel">
-                <strong>Natural Healing &amp; Crippled Limbs:</strong> Daily HT (−4 rough trail to +4 bed/fire/food): Success +1 HP, Crit +2 HP, Crit Fail −1 HP. Medicine (TL−4) grants extra roll every 3 days. Crippled limb: 1d months (Medicine within 1 wk cuts 1d weeks, min 2).
-              </div>
-              <div class="inline-panel">
-                <strong>Infection &amp; Brain Hemorrhage:</strong> Dirty wounds/swamp → daily HT or −1 HP until success or death. Gift Brain Hemorrhage: unconscious 1d hrs → HT (−3 DX/IQ 1d days; fail by 5+ = death).
-              </div>
-              <div class="inline-panel">
-                <strong>Cold / Heat / Starvation / Fire:</strong> Cold (&lt;0°C) or Heat (&gt;32°C): HT/Survival every 30m (10–15m wind) or −1 FP. Fire: ≥3 burn ignites part (1d−4/s, −2 DX), ≥10 ignites all (1d−1/s, −3 DX). Suffocation: −1 FP/s, death at 4 min.
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Tier</th><th>Condition</th><th>Effect</th></tr></thead>
+                  <tbody>${c.afflictions.map((a) => `<tr><td><span class="badge ${a.tier === 'Mortal' ? 'danger' : (a.tier === 'Incapacitating' ? 'warn' : '')}">${esc(a.tier)}</span></td><td><strong>${esc(a.name)}</strong></td><td style="font-size:0.79rem;">${esc(a.effect)}</td></tr>`).join('')}</tbody>
+                </table>
               </div>
             </div>
           </div>
-
-          <div class="card card-drorn stack">
-            <h3>Canonical Poisons &amp; Afflictions</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Poison</th><th>Vector</th><th>Resist</th><th>Effect</th></tr></thead>
-                <tbody>
-                  ${c.poisons.map((p) => `<tr><td><strong>${esc(p.name)}</strong> <span class="muted">(${p.tl}, ${p.cost})</span></td><td>${esc(p.vector)}</td><td class="mono">${esc(p.resist)}</td><td>${esc(p.effect)}</td></tr>`).join('')}
-                </tbody>
-              </table>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Tier</th><th>Condition</th><th>Effect</th></tr></thead>
-                <tbody>
-                  ${c.afflictions.map((a) => `<tr><td><span class="badge ${a.tier === 'Mortal' ? 'danger' : (a.tier === 'Incapacitating' ? 'warn' : '')}">${esc(a.tier)}</span></td><td><strong>${esc(a.name)}</strong></td><td style="font-size:0.81rem;">${esc(a.effect)}</td></tr>`).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+        </details>
       </div>
     `;
   }
