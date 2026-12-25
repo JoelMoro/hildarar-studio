@@ -191,21 +191,18 @@ export function mountGiftTTDesk(root, host) {
               <span class="badge ${calc.exceedsDrawLimit ? 'danger' : 'ok'}">Eff ${calc.effectiveSkill} · Limit ${calc.drawLimit} FP</span>
             </div>
 
-            <div class="row space-between" style="flex-wrap:wrap; gap:0.4rem;">
-              <label class="row" style="font-size:0.82rem;"><strong>Link Erudite:</strong>
+            <div class="row space-between" style="flex-wrap:wrap; gap:0.45rem;">
+              <label class="row" style="font-size:0.82rem;"><strong>Erudite:</strong>
                 <select id="g-erudite">
                   <option value="">— Standalone —</option>
                   ${survivors.map((s) => `<option value="${s.id}" ${state.eruditeId === s.id ? 'selected' : ''}>${esc(s.identity.name)} (FP ${s.attributes.currentFP}/${s.attributes.FP})</option>`).join('')}
                 </select>
               </label>
-              <div class="row" style="gap:0.55rem;">
-                <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="g-spark" ${state.isFireIgnition ? 'checked' : ''} /> 1 FP Fire Spark</label>
-                <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="g-hide" ${state.hideSmell ? 'checked' : ''} /> Hide Smell (−1)</label>
-              </div>
+              <span class="muted" style="font-size:0.78rem;">FP ${state.currentFP}/${state.maxFP} · HT ${state.eruditeHT}</span>
             </div>
 
             <!-- Live Equation Display -->
-            <div class="inline-panel" style="text-align:center; border-left:3px solid var(--gold);">
+            <div class="inline-panel" style="text-align:center; border-left:2px solid var(--gold);">
               <div class="eyebrow" style="margin-bottom:0.2rem;">Ritual Exchange Equation</div>
               <div class="mono" style="font-size:0.86rem; color:var(--text-bone);">
                 ${state.isFireIgnition
@@ -225,21 +222,11 @@ export function mountGiftTTDesk(root, host) {
                   <option value="return" ${state.verb === 'return' ? 'selected' : ''}>To Return (loose only)</option>
                 </select>
               </label>
-              <label class="field">Precision Ladder
+              <label class="field">Precision
                 <select id="g-prec">
                   ${(giftData.precisionLadder || []).map((p) => `<option value="${p.mod}" ${state.precisionMod === p.mod ? 'selected' : ''}>${esc(p.label)} (${p.mod >= 0 ? '+' : ''}${p.mod})</option>`).join('')}
                 </select>
               </label>
-            </div>
-
-            <div class="row" style="gap:0.4rem;">
-              <label class="field">Base Skill<input id="g-skill" type="number" value="${state.baseSkill}" style="width:62px;" /></label>
-              <label class="field">The Gift<input id="g-trait" type="number" value="${state.giftLevel}" style="width:54px;" /></label>
-              <label class="field">Expertise<input id="g-exp" type="number" min="0" value="${state.knowledgeExpertise}" style="width:54px;" /></label>
-              <label class="field">Dist (sd)<input id="g-dist" type="number" min="0" value="${state.distanceSd}" style="width:58px;" /></label>
-              <label class="field">Work #<input id="g-stack" type="number" min="1" value="${state.workingNumber}" style="width:52px;" /></label>
-              <label class="field">Hotspot<input id="g-hot" type="number" min="-4" max="4" value="${state.hotspotMod}" style="width:54px;" /></label>
-              <label class="field">Distract<input id="g-distmod" type="number" max="0" value="${state.distractionMod}" style="width:56px;" /></label>
             </div>
 
             <div class="grid-2">
@@ -265,19 +252,17 @@ export function mountGiftTTDesk(root, host) {
                   <option value="64" ${state.forceMult === 64 ? 'selected' : ''}>Burst (×64 — shatter/upgrade)</option>
                 </select>
               </label>
-              <div class="row">
-                <label class="field">Vol (m³)<input id="g-vol" type="number" step="0.01" min="0.01" value="${state.volumeM3}" /></label>
-                <label class="field">Depth (sd)<input id="g-depth" type="number" min="1" value="${state.depthSd}" /></label>
-              </div>
+              <label class="field">Volume (m³)<input id="g-vol" type="number" step="0.01" min="0.01" value="${state.volumeM3}" style="width:100%;" /></label>
             </div>
 
-            <div class="row" style="gap:0.45rem;">
-              <label class="field">Cur FP<input id="g-curfp" type="number" value="${state.currentFP}" style="width:62px;" /></label>
-              <label class="field">Max FP<input id="g-maxfp" type="number" value="${state.maxFP}" style="width:62px;" /></label>
-              <label class="field">HT<input id="g-ht" type="number" value="${state.eruditeHT}" style="width:54px;" /></label>
-              <div style="flex:1; min-width:140px;">
+            <div class="row" style="gap:0.5rem;">
+              <label class="field">Base Skill<input id="g-skill" type="number" value="${state.baseSkill}" style="width:66px;" /></label>
+              <label class="field">The Gift<input id="g-trait" type="number" value="${state.giftLevel}" style="width:60px;" /></label>
+              <label class="field">Dist (sd)<input id="g-dist" type="number" min="0" value="${state.distanceSd}" style="width:64px;" /></label>
+              <label class="field">Cur FP<input id="g-curfp" type="number" value="${state.currentFP}" style="width:64px;" /></label>
+              <div style="flex:1; min-width:130px;">
                 <div class="row space-between" style="font-size:0.74rem; margin-bottom:0.25rem;">
-                  <span class="muted">Draw Limit Gauge (vs Raw FP)</span>
+                  <span class="muted">Draw Limit</span>
                   <span class="mono"><strong>${calc.rawFp}</strong> / ${calc.drawLimit} FP</span>
                 </div>
                 <div class="meter-bar">
@@ -285,6 +270,25 @@ export function mountGiftTTDesk(root, host) {
                 </div>
               </div>
             </div>
+
+            <details class="codex-fold" ${state.isFireIgnition || state.hideSmell || state.workingNumber > 1 || state.hotspotMod !== 0 || state.distractionMod !== 0 || state.depthSd > 3 ? 'open' : ''}>
+              <summary>Situational &amp; Character Modifiers <span class="badge">Exp +${state.knowledgeExpertise} · Work #${state.workingNumber} · Depth ${state.depthSd} sd</span></summary>
+              <div class="codex-fold-body stack" style="gap:0.55rem;">
+                <div class="row" style="gap:0.45rem;">
+                  <label class="field">Expertise<input id="g-exp" type="number" min="0" value="${state.knowledgeExpertise}" style="width:58px;" /></label>
+                  <label class="field">Work #<input id="g-stack" type="number" min="1" value="${state.workingNumber}" style="width:56px;" /></label>
+                  <label class="field">Hotspot<input id="g-hot" type="number" min="-4" max="4" value="${state.hotspotMod}" style="width:58px;" /></label>
+                  <label class="field">Distract<input id="g-distmod" type="number" max="0" value="${state.distractionMod}" style="width:58px;" /></label>
+                  <label class="field">Depth (sd)<input id="g-depth" type="number" min="1" value="${state.depthSd}" style="width:58px;" /></label>
+                  <label class="field">Max FP<input id="g-maxfp" type="number" value="${state.maxFP}" style="width:58px;" /></label>
+                  <label class="field">HT<input id="g-ht" type="number" value="${state.eruditeHT}" style="width:54px;" /></label>
+                </div>
+                <div class="row" style="gap:0.85rem;">
+                  <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="g-spark" ${state.isFireIgnition ? 'checked' : ''} /> 1 FP Fire Spark</label>
+                  <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="g-hide" ${state.hideSmell ? 'checked' : ''} /> Hide Smell (−1)</label>
+                </div>
+              </div>
+            </details>
 
             <div class="stat-grid">
               <div class="stat-box"><div class="lbl">Eff Skill</div><div class="val">${calc.effectiveSkill}</div></div>
@@ -1244,7 +1248,7 @@ export function mountGiftTTDesk(root, host) {
   // =========================================================================
   function renderView() {
     root.querySelectorAll('[data-gt-view]').forEach((b) => {
-      b.classList.toggle('primary', b.dataset.gtView === state.view);
+      b.classList.toggle('active', b.dataset.gtView === state.view);
     });
     const stage = root.querySelector('#gt-stage');
     if (!stage) return;
@@ -1265,14 +1269,11 @@ export function mountGiftTTDesk(root, host) {
           <span class="badge warn">21 Anchors · Onirism · Orbit Rituals · 3d6 Desk</span>
         </div>
 
-        <div class="row space-between ct-subnav">
-          <div class="row" style="gap:0.4rem;">
-            <button class="sm ${state.view === 'gift' ? 'primary' : ''}" data-gt-view="gift">I. The Gift (Body of Gods)</button>
-            <button class="sm ${state.view === 'esoteric' ? 'primary' : ''}" data-gt-view="esoteric">II. Dreams, Dead &amp; Corruption</button>
-            <button class="sm ${state.view === 'desk' ? 'primary' : ''}" data-gt-view="desk">III. TT 3d6 Desk &amp; Roll Feed</button>
-            <button class="sm ${state.view === 'screen' ? 'primary' : ''}" data-gt-view="screen">IV. TT Quick Screen</button>
-          </div>
-          <span class="muted" style="font-size:0.78rem;">Aligned verbatim with TRPG 1.0.0 (L13213–14690)</span>
+        <div class="tabs">
+          <button class="tab ${state.view === 'gift' ? 'active' : ''}" data-gt-view="gift">I. The Gift (Body of Gods)</button>
+          <button class="tab ${state.view === 'esoteric' ? 'active' : ''}" data-gt-view="esoteric">II. Dreams, Dead &amp; Corruption</button>
+          <button class="tab ${state.view === 'desk' ? 'active' : ''}" data-gt-view="desk">III. TT 3d6 Desk &amp; Roll Feed</button>
+          <button class="tab ${state.view === 'screen' ? 'active' : ''}" data-gt-view="screen">IV. TT Quick Screen</button>
         </div>
 
         <div id="gt-stage"></div>

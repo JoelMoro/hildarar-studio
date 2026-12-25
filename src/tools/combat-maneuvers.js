@@ -309,16 +309,8 @@ export function mountCombatManeuvers(root, host) {
             ${renderHitFigure()}
             <div class="stack" style="gap:0.6rem;">
               <div class="grid-2" style="gap:0.5rem;">
-                <label class="field">Basic Dmg<input id="cm-dmg" type="number" min="0" value="${state.rawDmg}" /></label>
-                <label class="field">Armor DR<input id="cm-dr" type="number" min="0" value="${state.dr}" /></label>
-                <label class="field">Max HP<input id="cm-hp" type="number" min="1" value="${state.targetHp}" /></label>
-                <label class="field">Current HP<input id="cm-curhp" type="number" value="${state.targetCurHp}" /></label>
-                <label class="field">Target ST<input id="cm-st" type="number" min="1" value="${state.targetSt}" /></label>
-                <label class="field">DR Divisor
-                  <select id="cm-div">
-                    ${[0.1, 0.2, 0.5, 1, 2, 3, 5, 10].map((d) => `<option value="${d}" ${Number(state.divisor) === d ? 'selected' : ''}>(${d})</option>`).join('')}
-                  </select>
-                </label>
+                <label class="field">Basic Dmg<input id="cm-dmg" type="number" min="0" value="${state.rawDmg}" style="width:100%;" /></label>
+                <label class="field">Armor DR<input id="cm-dr" type="number" min="0" value="${state.dr}" style="width:100%;" /></label>
               </div>
               <label class="field">Damage Type
                 <select id="cm-type">${c.damageTypes.map((d) => `<option value="${d.id}" ${state.dmgType === d.id ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}</select>
@@ -326,10 +318,25 @@ export function mountCombatManeuvers(root, host) {
               <label class="field">Hit Location
                 <select id="cm-loc">${c.hitLocations.map((l) => `<option value="${l.id}" ${state.locId === l.id ? 'selected' : ''}>${esc(l.name)} (${l.pen})</option>`).join('')}</select>
               </label>
-              <div class="row" style="font-size:0.82rem; gap:0.9rem;">
-                <label class="row" style="gap:0.35rem;"><input type="checkbox" id="cm-flex" ${state.flexible ? 'checked' : ''} /> Flexible (*) Blunt Trauma</label>
-                <label class="row" style="gap:0.35rem;"><input type="checkbox" id="cm-male" ${state.targetMale ? 'checked' : ''} /> Male (Groin cr ×2 shock)</label>
-              </div>
+              <details class="codex-fold" ${state.flexible || Number(state.divisor) !== 1 ? 'open' : ''}>
+                <summary>Target &amp; Armor Modifiers <span class="badge">HP ${state.targetCurHp}/${state.targetHp} · ST ${state.targetSt} · Div (${state.divisor})</span></summary>
+                <div class="codex-fold-body stack" style="gap:0.5rem;">
+                  <div class="grid-2" style="gap:0.45rem;">
+                    <label class="field">Max HP<input id="cm-hp" type="number" min="1" value="${state.targetHp}" style="width:100%;" /></label>
+                    <label class="field">Current HP<input id="cm-curhp" type="number" value="${state.targetCurHp}" style="width:100%;" /></label>
+                    <label class="field">Target ST<input id="cm-st" type="number" min="1" value="${state.targetSt}" style="width:100%;" /></label>
+                    <label class="field">DR Divisor
+                      <select id="cm-div">
+                        ${[0.1, 0.2, 0.5, 1, 2, 3, 5, 10].map((d) => `<option value="${d}" ${Number(state.divisor) === d ? 'selected' : ''}>(${d})</option>`).join('')}
+                      </select>
+                    </label>
+                  </div>
+                  <div class="row" style="font-size:0.8rem; gap:0.85rem;">
+                    <label class="row" style="gap:0.35rem;"><input type="checkbox" id="cm-flex" ${state.flexible ? 'checked' : ''} /> Flexible (*) Blunt Trauma</label>
+                    <label class="row" style="gap:0.35rem;"><input type="checkbox" id="cm-male" ${state.targetMale ? 'checked' : ''} /> Male (Groin ×2 shock)</label>
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -449,31 +456,38 @@ export function mountCombatManeuvers(root, host) {
                 <option value="back" ${state.defFacing === 'back' ? 'selected' : ''}>Back Hex (NO DEFENSE!)</option>
               </select>
             </label>
-            <label class="field">Height Difference
-              <select id="def-height">
-                <option value="0" ${state.defHeightAdv === 0 ? 'selected' : ''}>Level Ground (0)</option>
-                <option value="1" ${state.defHeightAdv === 1 ? 'selected' : ''}>Higher (+${state.defHeightMode === 'trpg' ? 3 : 1})</option>
-                <option value="2" ${state.defHeightAdv === 2 ? 'selected' : ''}>Much Higher (+3)</option>
-                <option value="-1" ${state.defHeightAdv === -1 ? 'selected' : ''}>Lower (−${state.defHeightMode === 'trpg' ? 3 : 1})</option>
-                <option value="-2" ${state.defHeightAdv === -2 ? 'selected' : ''}>Much Lower (−3)</option>
-              </select>
-            </label>
-            <label class="field">Height Rule
-              <select id="def-hmode">
-                <option value="trpg" ${state.defHeightMode === 'trpg' ? 'selected' : ''}>TRPG 1.0.0 (±3 flat)</option>
-                <option value="naval" ${state.defHeightMode === 'naval' ? 'selected' : ''}>Naval V2 §7.2 ♦ (±1/±3)</option>
-              </select>
-            </label>
           </div>
 
-          <div class="row" style="font-size:0.81rem; gap:0.75rem;">
-            <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-ret" ${state.defRetreat ? 'checked' : ''} /> Retreat (+3 D / +1 P·B)</label>
-            <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-fenc" ${state.defFencing ? 'checked' : ''} /> Fencing/Brawling</label>
-            <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-stun" ${state.defStunned ? 'checked' : ''} /> Stunned (−4)</label>
-            <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-lowhp" ${state.defLowHp ? 'checked' : ''} /> &lt;⅓ HP (½ Speed)</label>
-            <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-aod" ${state.defAodInc ? 'checked' : ''} /> AoD Increased (+2)</label>
-            <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-off" ${state.defOffHand ? 'checked' : ''} /> Off-Hand Parry (−2)</label>
-          </div>
+          <details class="codex-fold" ${state.defRetreat || state.defFencing || state.defStunned || state.defLowHp || state.defAodInc || state.defOffHand || state.defHeightAdv !== 0 ? 'open' : ''}>
+            <summary>Situational Defense Modifiers <span class="badge">${[state.defRetreat, state.defFencing, state.defStunned, state.defLowHp, state.defAodInc, state.defOffHand, state.defHeightAdv !== 0].filter(Boolean).length} active</span></summary>
+            <div class="codex-fold-body stack" style="gap:0.55rem;">
+              <div class="grid-2" style="gap:0.5rem;">
+                <label class="field">Height Difference
+                  <select id="def-height">
+                    <option value="0" ${state.defHeightAdv === 0 ? 'selected' : ''}>Level Ground (0)</option>
+                    <option value="1" ${state.defHeightAdv === 1 ? 'selected' : ''}>Higher (+${state.defHeightMode === 'trpg' ? 3 : 1})</option>
+                    <option value="2" ${state.defHeightAdv === 2 ? 'selected' : ''}>Much Higher (+3)</option>
+                    <option value="-1" ${state.defHeightAdv === -1 ? 'selected' : ''}>Lower (−${state.defHeightMode === 'trpg' ? 3 : 1})</option>
+                    <option value="-2" ${state.defHeightAdv === -2 ? 'selected' : ''}>Much Lower (−3)</option>
+                  </select>
+                </label>
+                <label class="field">Height Rule
+                  <select id="def-hmode">
+                    <option value="trpg" ${state.defHeightMode === 'trpg' ? 'selected' : ''}>TRPG 1.0.0 (±3 flat)</option>
+                    <option value="naval" ${state.defHeightMode === 'naval' ? 'selected' : ''}>Naval V2 §7.2 ♦ (±1/±3)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="row" style="font-size:0.81rem; gap:0.75rem;">
+                <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-ret" ${state.defRetreat ? 'checked' : ''} /> Retreat (+3 D / +1 P·B)</label>
+                <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-fenc" ${state.defFencing ? 'checked' : ''} /> Fencing/Brawling</label>
+                <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-stun" ${state.defStunned ? 'checked' : ''} /> Stunned (−4)</label>
+                <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-lowhp" ${state.defLowHp ? 'checked' : ''} /> &lt;⅓ HP (½ Speed)</label>
+                <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-aod" ${state.defAodInc ? 'checked' : ''} /> AoD Increased (+2)</label>
+                <label class="row" style="gap:0.3rem;"><input type="checkbox" id="def-off" ${state.defOffHand ? 'checked' : ''} /> Off-Hand Parry (−2)</label>
+              </div>
+            </div>
+          </details>
 
           <div class="stat-grid">
             <div class="stat-box"><div class="lbl">Eff Dodge</div><div class="val">${d.effDodge || '—'}</div></div>

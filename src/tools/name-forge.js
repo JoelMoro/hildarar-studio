@@ -964,7 +964,7 @@ export function mountNameForge(root, host) {
   // =========================================================================
   function renderView() {
     root.querySelectorAll('[data-nf-view]').forEach((b) => {
-      b.classList.toggle('primary', b.dataset.nfView === state.view);
+      b.classList.toggle('active', b.dataset.nfView === state.view);
     });
     const stage = root.querySelector('#nf-stage');
     if (!stage) return;
@@ -985,14 +985,11 @@ export function mountNameForge(root, host) {
           <span class="badge warn">86 Roots · 8 Tongues · 7 Sub-Accents</span>
         </div>
 
-        <div class="row space-between ct-subnav">
-          <div class="row" style="gap:0.4rem;">
-            <button class="sm ${state.view === 'anvil' ? 'primary' : ''}" data-nf-view="anvil">I. The Anvil (Forge)</button>
-            <button class="sm ${state.view === 'lab' ? 'primary' : ''}" data-nf-view="lab">II. Live Phonology Lab &amp; Checkers</button>
-            <button class="sm ${state.view === 'lexicon' ? 'primary' : ''}" data-nf-view="lexicon">III. 86-Root Lexicon &amp; Compounder</button>
-            <button class="sm ${state.view === 'roster' ? 'primary' : ''}" data-nf-view="roster">IV. Saved Roster (<span id="nf-roster-tab-count">${state.saved.length}</span>)</button>
-          </div>
-          <span class="muted" style="font-size:0.78rem;">Names drawn through the chain of tongues — from harsh Old roots to the worn speech of the South.</span>
+        <div class="tabs">
+          <button class="tab ${state.view === 'anvil' ? 'active' : ''}" data-nf-view="anvil">I. The Anvil</button>
+          <button class="tab ${state.view === 'lab' ? 'active' : ''}" data-nf-view="lab">II. Phonology Lab &amp; Checkers</button>
+          <button class="tab ${state.view === 'lexicon' ? 'active' : ''}" data-nf-view="lexicon">III. 86-Root Lexicon</button>
+          <button class="tab ${state.view === 'roster' ? 'active' : ''}" data-nf-view="roster">IV. Saved Roster (<span id="nf-roster-tab-count">${state.saved.length}</span>)</button>
         </div>
 
         <div id="nf-stage"></div>

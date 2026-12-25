@@ -239,14 +239,14 @@ export function mountNavalCombat(root, host) {
         </div>
 
         <!-- SUB-VIEW TABS -->
-        <div class="row space-between ct-subnav">
-          <div class="row" style="gap:0.38rem;">
-            <button class="sm ${state.view === 'chart' ? 'primary' : ''}" data-nv-view="chart">I. Hex Chart &amp; Fleet</button>
-            <button class="sm ${state.view === 'combat' ? 'primary' : ''}" data-nv-view="combat">II. Impacts, Volleys, Weapons &amp; Gift</button>
-            <button class="sm ${state.view === 'boarding' ? 'primary' : ''}" data-nv-view="boarding">III. Boarding, Damage Control &amp; Morale</button>
-            <button class="sm ${state.view === 'ref' ? 'primary' : ''}" data-nv-view="ref">IV. Ship &amp; Station Reference</button>
+        <div class="row space-between" style="align-items:flex-end; gap:0.6rem; border-bottom:1px solid var(--line-subtle);">
+          <div class="tabs" style="border-bottom:0; margin-bottom:0;">
+            <button class="tab ${state.view === 'chart' ? 'active' : ''}" data-nv-view="chart">I. Hex Chart &amp; Fleet</button>
+            <button class="tab ${state.view === 'combat' ? 'active' : ''}" data-nv-view="combat">II. Impacts, Volleys &amp; Gift</button>
+            <button class="tab ${state.view === 'boarding' ? 'active' : ''}" data-nv-view="boarding">III. Boarding &amp; Morale</button>
+            <button class="tab ${state.view === 'ref' ? 'active' : ''}" data-nv-view="ref">IV. Ship Reference</button>
           </div>
-          <div class="row" style="gap:0.45rem;">
+          <div class="row" style="gap:0.4rem; padding-bottom:0.45rem;">
             <span class="badge">Sky ${sky.rating} (${esc(sky.name)})</span>
             <span class="badge">Wind → ${wind.label}</span>
             ${state.deadCalm ? `<span class="badge warn">Dead Calm</span>` : ''}

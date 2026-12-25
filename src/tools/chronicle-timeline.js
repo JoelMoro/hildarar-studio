@@ -1388,7 +1388,7 @@ export function mountChronicleTimeline(root, host) {
 
   function renderView() {
     root.querySelectorAll('[data-ct-view]').forEach((b) => {
-      b.classList.toggle('primary', b.dataset.ctView === state.view);
+      b.classList.toggle('active', b.dataset.ctView === state.view);
     });
     const stage = root.querySelector('#ct-stage');
     if (!stage) return;
@@ -1418,13 +1418,10 @@ export function mountChronicleTimeline(root, host) {
         </div>
 
         <!-- SUB-VIEW TAB BAR -->
-        <div class="row space-between ct-subnav">
-          <div class="row" style="gap:0.4rem;">
-            <button class="sm ${state.view === 'ribbon' ? 'primary' : ''}" data-ct-view="ribbon">I. Linear Ribbon &amp; Archive</button>
-            <button class="sm ${state.view === 'tapestry' ? 'primary' : ''}" data-ct-view="tapestry">II. Session Tapestry (Threads)</button>
-            <button class="sm ${state.view === 'calendar' ? 'primary' : ''}" data-ct-view="calendar">III. 12-Month Calendar &amp; Era Desk</button>
-          </div>
-          <span class="badge">Present: ${data.presentYear} ATG · ${(data.events || []).length} Dated + ${(data.undatedTales || []).length} Undated</span>
+        <div class="tabs">
+          <button class="tab ${state.view === 'ribbon' ? 'active' : ''}" data-ct-view="ribbon">I. Linear Ribbon &amp; Archive</button>
+          <button class="tab ${state.view === 'tapestry' ? 'active' : ''}" data-ct-view="tapestry">II. Session Tapestry</button>
+          <button class="tab ${state.view === 'calendar' ? 'active' : ''}" data-ct-view="calendar">III. 12-Month Calendar &amp; Era Desk</button>
         </div>
 
         <div id="ct-stage"></div>
