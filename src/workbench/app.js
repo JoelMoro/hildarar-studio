@@ -1,19 +1,19 @@
-// Hildarar Studio v0.30 (Pre-Release) — The Open Codex Architecture
+// Hildarar Studio v0.31 (Pre-Release) — Smoked Vellum & Oxidized Bronze
 
-import { createHildararHost } from '../ui/host.js?v=0.30';
-import { initCommandPalette } from '../ui/command-palette.js?v=0.30';
-import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.30';
-import { mountStudioHome } from '../tools/studio-home.js?v=0.30';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.30';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.30';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.30';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.30';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.30';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.30';
-import { mountNameForge } from '../tools/name-forge.js?v=0.30';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.30';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.30';
-import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.30';
+import { createHildararHost } from '../ui/host.js?v=0.31';
+import { initCommandPalette } from '../ui/command-palette.js?v=0.31';
+import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.31';
+import { mountStudioHome } from '../tools/studio-home.js?v=0.31';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.31';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.31';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.31';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.31';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.31';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.31';
+import { mountNameForge } from '../tools/name-forge.js?v=0.31';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.31';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.31';
+import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.31';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -163,18 +163,18 @@ function renderOfflineDownloads(root, meta) {
 
 async function boot() {
   const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1, celHildarar] = await Promise.all([
-    loadJson('./data/meta.json?v=0.30'),
-    loadJson('./data/ships_v2.json?v=0.30'),
-    loadJson('./data/gift_rules.json?v=0.30'),
-    loadJson('./data/dead_folk.json?v=0.30'),
-    loadJson('./data/equipment_v1.json?v=0.30'),
-    loadJson('./data/combat_v1.json?v=0.30'),
-    loadJson('./data/sacred_decks.json?v=0.30'),
-    loadJson('./data/tongues_v08.json?v=0.30'),
-    loadJson('./data/chronicle_timeline.json?v=0.30'),
-    loadJson('./data/atlas_v1.json?v=0.30'),
-    loadJson('./data/creator_v1.json?v=0.30'),
-    loadJson('./data/cel_hildarar.json?v=0.30'),
+    loadJson('./data/meta.json?v=0.31'),
+    loadJson('./data/ships_v2.json?v=0.31'),
+    loadJson('./data/gift_rules.json?v=0.31'),
+    loadJson('./data/dead_folk.json?v=0.31'),
+    loadJson('./data/equipment_v1.json?v=0.31'),
+    loadJson('./data/combat_v1.json?v=0.31'),
+    loadJson('./data/sacred_decks.json?v=0.31'),
+    loadJson('./data/tongues_v08.json?v=0.31'),
+    loadJson('./data/chronicle_timeline.json?v=0.31'),
+    loadJson('./data/atlas_v1.json?v=0.31'),
+    loadJson('./data/creator_v1.json?v=0.31'),
+    loadJson('./data/cel_hildarar.json?v=0.31'),
   ]);
 
   const verEl = document.getElementById('wb-version');
@@ -292,6 +292,12 @@ async function boot() {
   });
   document.getElementById('wb-dice-close')?.addEventListener('click', () => {
     if (dicePop) dicePop.hidden = true;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (dicePop && !dicePop.hidden) dicePop.hidden = true;
+      if (guideDrawer && !guideDrawer.hidden) guideDrawer.hidden = true;
+    }
   });
   document.getElementById('wb-dice-roll')?.addEventListener('click', () => {
     const tgt = Number(document.getElementById('wb-dice-target')?.value) || 12;

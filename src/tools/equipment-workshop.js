@@ -14,11 +14,11 @@ const SIZE_ORD = { T: 0, S: 1, M: 2, L: 3, H: 4 };
 const TINY_EQ = { T: 1, S: 4, M: 16, L: 64, H: 256 };
 
 function drFill(dr) {
-  if (dr >= 6) return '#c8aa6e';
-  if (dr >= 4) return '#2f82a6';
-  if (dr >= 2) return '#7c6648';
-  if (dr >= 1) return '#43586e';
-  return '#243547';
+  if (dr >= 6) return '#d9be8a';
+  if (dr >= 4) return '#6c96a4';
+  if (dr >= 2) return '#8d734f';
+  if (dr >= 1) return '#4b443b';
+  return '#27231e';
 }
 
 function round05(x) {

@@ -48,19 +48,19 @@ Hildarar Studio sits at a rare intersection: it is **half literary museum / cart
   - **Left-align text**, **right-align numeric columns** (`tabular-nums`).
   - Subtle header typography (small caps / muted label) instead of heavy dark header slabs.
 
-### Pillar 5 — Dark-Mode Surface Craft & Desaturated Color (*Apple HIG · Material · Linear*)
-- **Never use pure `#000000` backgrounds or pure `#FFFFFF` body text** (prevents halation and eye fatigue during long sessions).
-- **Elevation via Luminance + `1px` Hairlines** (shadows vanish on dark ground):
-  - Level 0 (Canvas / Abyss): `#0c131c`
-  - Level 1 (Primary Surface / Folio Sheet): `#131d29`
-  - Level 2 (Raised Panel / Controls): `#1a2636`
-  - Level 3 (Overlay / Popover / Palette): `#202f42`
-  - Separators: `1px solid rgba(226, 218, 200, 0.09)` (hairline) → `0.18` (active/hover).
-- **60–30–10 Color Discipline:**
-  - **60%** deep twilight slate surfaces.
-  - **30%** warm parchment inks (`#e8e0cf` primary, `#aba395` secondary, `#7c766c` muted — all WCAG AA ≥ 4.5:1 for readable text).
-  - **10%** desaturated semantic accents: Antique Brass (`#e4d6b4`) for the single primary action, muted Cinnabar (`#c95645`) strictly for lethal danger/wounds, muted Moss (`#5b9a6f`) for success, muted Sea-Teal (`#5ea8b8`) only for esoteric/Dream/focus links.
-- **Zero optical vibration:** Never use saturated neon colors on dark slate.
+### Pillar 5 — Smoked Vellum & Oxidized Bronze Palette (*Apple HIG · Material · Rijksmuseum*)
+- **Never use pure `#000000` backgrounds, pure `#FFFFFF` body text, or cold tech-blue SaaS dark mode.**
+- **Elevation via Warm Charcoal-Umber Luminance + `1px` Aged-Bronze Hairlines:**
+  - Level 0 (Canvas / Smoked Vellum): `#11100e`
+  - Level 1 (Aged Walnut-Vellum): `#181613`
+  - Level 2 (Raised Ledger Slate): `#211e1a`
+  - Level 3 (Overlay / Popover / Palette): `#2b2722`
+  - Separators: `1px solid rgba(217, 190, 138, 0.085)` (hairline) → `0.16` (mid) → `0.38` (active).
+- **60–30–10 Color Discipline (TL3 Natural Mineral Pigments):**
+  - **60%** warm charcoal-umber smoked vellum surfaces (`#11100e` → `#211e1a`).
+  - **30%** archival bone & weathered linen inks (`#ede6d6` primary 13.4:1, `#b8afa0` secondary 7.5:1, `#8a8275` muted 4.7:1 WCAG AA).
+  - **10%** desaturated historical pigments: Burnished Bronze (`#d9be8a`) for the single primary CTA pill, Venetian Terracotta (`#c45c4b`) for wounds/danger, Botanical Sage (`#6e9975`) for vitality/success, Oxidized Verdigris (`#6c96a4`) for esoteric/water notes, and Muted Mulberry Ash (`#9a86b8`) for Dreams.
+- **Zero optical vibration:** Never use saturated neon cyan, violet, or pure RGB reds on dark ground.
 
 ### Pillar 6 — Cognitive Load, Hick's Law & Progressive Disclosure (*Nielsen Norman Group*)
 - **Hick's Law:** Decision time grows logarithmically with visible choices. Never present a wall of 6–25 equal-weight buttons.

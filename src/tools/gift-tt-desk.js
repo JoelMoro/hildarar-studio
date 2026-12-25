@@ -394,7 +394,7 @@ export function mountGiftTTDesk(root, host) {
 
             <!-- CROSS THE MARK (Progressive Disclosure Fold) -->
             <details class="codex-fold" ${state.markResult ? 'open' : ''}>
-              <summary>To Cross the Mark (Enter Body of the Gods) <span class="badge warn">Enter ${mark.enterTarget}</span></summary>
+              <summary>To Cross the Mark <span class="badge warn">Enter ${mark.enterTarget}</span></summary>
               <div class="codex-fold-body stack" style="gap:0.5rem;">
                 <div class="muted" style="font-size:0.78rem;">1 sd inside = 10 sd waking travel · 5 FP · 1d bells · +1 companion per 2 MoS</div>
                 <div class="row" style="gap:0.45rem;">

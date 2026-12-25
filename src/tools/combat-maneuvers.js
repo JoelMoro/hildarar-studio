@@ -255,7 +255,7 @@ export function mountCombatManeuvers(root, host) {
   }
 
   function renderHitFigure() {
-    const fill = (id) => (state.locId === id ? '#c94b36' : '#26384b');
+    const fill = (id) => (state.locId === id ? '#c45c4b' : '#27231e');
     const cls = (id) => `body-zone ${state.locId === id ? 'is-active' : ''}`;
     return `
       <div class="body-svg-wrap" style="padding:0.55rem;">

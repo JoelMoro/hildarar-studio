@@ -1,57 +1,55 @@
 /* ==========================================================================
-   Hildarar Studio v0.11 (Pre-Release) — Torean Twilight & Burnished Gold
-   Inspired by Runeterra's atmospheric dark-fantasy depth:
-   Deep coastal blue-slate surfaces (never pitch-black or flat), luminous
-   moonlit mist gradients, burnished champagne-gold filigree, cerulean-teal
-   interactive highlights, diamond-capped dividers, warm parchment typography.
+   Hildarar Studio v0.31 — Smoked Vellum & Oxidized Bronze
+   Warm Charcoal-Umber Surfaces · Bone Parchment Ink · Burnished Bronze
+   & Natural TL3 Mineral Pigments (Terracotta, Sage Moss, Oxidized Verdigris)
    ========================================================================== */
 :root {
-  /* Layered Twilight Slate & Coastal Navy Surfaces (Breathable, Chromatic, Dimensional) */
-  --bg-abyss: #111b27;        /* Main atmospheric twilight backdrop (not flat black!) */
-  --bg-desk: #14202e;         /* Sidebar & heavy cartographer frame */
-  --bg-surface: #1a2736;      /* Primary elevated slate card */
-  --bg-elevated: #223244;     /* Secondary panels, tabs & hover fills */
-  --bg-input: #111c28;        /* Recessed slate inkwell */
-  --bg-hover: #293c52;        /* Crisp interactive slate lift */
+  /* 60% — Smoked Vellum & Aged Walnut-Umber Surfaces (Zero Cold Tech-Blue) */
+  --bg-abyss: #11100e;        /* Level 0: Smoked Vellum / Volcanic Soot */
+  --bg-desk: #151310;         /* Sidebar & frame */
+  --bg-surface: #181613;      /* Level 1: Aged Walnut-Vellum */
+  --bg-elevated: #211e1a;     /* Level 2: Raised Ledger Slate */
+  --bg-input: #14120f;        /* Recessed inkwell */
+  --bg-hover: #2b2722;        /* Level 3: Warm tactile lift */
 
-  /* Warm Parchment & Stone Typography (High Legibility, Zero Glare) */
-  --text-bone: #f0e6d2;       /* Primary parchment cream (Runeterra Minion Cream) */
-  --text-soft: #cac2b2;       /* Warm literary stone-cream */
-  --text-muted: #93a0ad;      /* Cool misty slate-stone metadata */
+  /* 30% — Archival Bone & Weathered Linen Inks (WCAG AA >= 4.5:1) */
+  --text-bone: #ede6d6;       /* Primary bone parchment (13.4:1 contrast) */
+  --text-soft: #b8afa0;       /* Weathered linen secondary (7.5:1) */
+  --text-muted: #8a8275;      /* Graphite-ash metadata (4.7:1 WCAG AA) */
 
-  /* Forged Slate Borders & Specular Gold Hairlines */
-  --hairline: rgba(126, 162, 194, 0.22);
-  --hairline-strong: rgba(200, 170, 110, 0.42);
-  --hairline-bright: rgba(235, 214, 167, 0.72);
-  --slate-border: #2c4054;
+  /* Warm Hairlines & Aged Bronze Strokes */
+  --hairline: rgba(217, 190, 138, 0.14);
+  --hairline-strong: rgba(217, 190, 138, 0.34);
+  --hairline-bright: rgba(235, 214, 167, 0.65);
+  --slate-border: #302b25;
 
-  /* Burnished Gold & Arcane Cerulean Accents */
-  --gold: #c8aa6e;            /* Signature Rune Gold */
-  --gold-bright: #e8d5a8;     /* Specular Champagne Gold */
-  --gold-deep: #785a28;       /* Burnished Antique Bronze */
-  --teal: #1da6bd;            /* Mysterious Torean/Arcane Cerulean */
-  --teal-bright: #4fd1e3;     /* Luminous Hover Sheen */
-  --teal-deep: #0e4a5e;
+  /* 10% — Burnished Bronze & Natural Mineral Pigments (Desaturated) */
+  --gold: #c9ad79;            /* Aged Brass */
+  --gold-bright: #d9be8a;     /* Signature Burnished Bronze */
+  --gold-deep: #7a633b;       /* Deep Patina Bronze */
+  --teal: #6c96a4;            /* Oxidized Verdigris / Storm Slate */
+  --teal-bright: #8fb4bf;     /* Soft Verdigris Sheen */
+  --teal-deep: #2a3c42;
 
-  /* Five Elder Gods Chromatic Jewels */
-  --cinnabar: #c94b36;        /* Itrax — Ember Crimson */
-  --cinnabar-bright: #ea6f59;
-  --slate: #39a0c4;           /* Rakmond — Cerulean Sky */
-  --moss: #43a36d;            /* Runsdar — Verdant Jade */
-  --dusk: #9b7ee0;            /* Drornruk'ja — Twilight Amethyst */
+  /* Five Elder Gods — Natural TL3 Mineral Pigments */
+  --cinnabar: #c45c4b;        /* Itrax — Venetian Terracotta */
+  --cinnabar-bright: #d97867;
+  --slate: #6c96a4;           /* Rakmond — Oxidized Verdigris */
+  --moss: #6e9975;            /* Runsdar — Botanical Sage Moss */
+  --dusk: #9a86b8;            /* Drornruk'ja — Muted Mulberry Ash */
 
-  /* Semantic Atmospheric Tints */
-  --danger-bg: rgba(201, 75, 54, 0.18);
-  --ok-bg: rgba(67, 163, 109, 0.17);
-  --warn-bg: rgba(200, 170, 110, 0.16);
-  --info-bg: rgba(29, 166, 189, 0.16);
+  /* Semantic Atmospheric Tints (Restrained, Zero Vibration) */
+  --danger-bg: rgba(196, 92, 75, 0.14);
+  --ok-bg: rgba(110, 153, 117, 0.14);
+  --warn-bg: rgba(217, 190, 138, 0.12);
+  --info-bg: rgba(108, 150, 164, 0.13);
 
   /* Backward-compatible Token Aliases */
   --paper: var(--bg-abyss);
   --paper-surface: var(--bg-surface);
   --paper-tinted: var(--bg-elevated);
   --bg-parchment: var(--bg-elevated);
-  --bg-inset: #243548;
+  --bg-inset: #24211c;
   --border: var(--hairline);
   --ink: var(--text-bone);
   --ink-soft: var(--text-soft);
@@ -64,34 +62,31 @@
   --drorn: var(--dusk);
 
   /* Typography */
-  --font-display: "Cinzel", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-heading: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
-  --font-body: "EB Garamond", Georgia, "Palatino Linotype", serif;
-  --serif: var(--font-body);
-  --font-ui: "EB Garamond", Georgia, serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--font-heading);
+  --font-ui: var(--font-body);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
 
-/* Atmospheric Slate & Gold Scrollbars */
+/* Smoked Vellum & Aged Bronze Scrollbars */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #0f1822; }
-::-webkit-scrollbar-thumb { background: rgba(200, 170, 110, 0.34); border-radius: 1px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(232, 213, 168, 0.6); }
+::-webkit-scrollbar-track { background: #12110f; }
+::-webkit-scrollbar-thumb { background: rgba(217, 190, 138, 0.28); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(217, 190, 138, 0.52); }
 
 html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
   background-color: var(--bg-abyss);
-  /* Layered moonlit twilight atmosphere — rich cerulean mist + warm distant lantern glow */
   background-image:
-    radial-gradient(ellipse 75% 55% at 18% 8%, rgba(45, 118, 152, 0.22) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 50% at 86% 12%, rgba(184, 138, 68, 0.14) 0%, transparent 62%),
-    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(28, 52, 82, 0.32) 0%, transparent 70%),
-    linear-gradient(180deg, #13202e 0%, #101a26 55%, #0d1621 100%);
+    radial-gradient(ellipse 80% 42% at 50% -6%, rgba(217, 190, 138, 0.085) 0%, transparent 66%),
+    radial-gradient(ellipse 55% 45% at 88% 96%, rgba(108, 150, 164, 0.045) 0%, transparent 70%);
   background-attachment: fixed;
   color: var(--text-bone);
   font-family: var(--font-sans);
@@ -4023,6 +4018,215 @@ table td.mono {
   border-bottom: 1px solid var(--brass-line-soft);
   text-align: center;
 }
+
+/* ==========================================================================
+   v0.31 — SMOKED VELLUM & OXIDIZED BRONZE PALETTE HARMONIZATION
+   Purges every leftover cold tech-blue surface across chrome, overlays,
+   atlas HUD, timeline, dropdowns, meters & home frontispiece.
+   ========================================================================== */
+
+:root {
+  --surface-0: #11100e;
+  --surface-1: #181613;
+  --surface-2: #211e1a;
+  --surface-3: #2b2722;
+  --vellum-0: #11100e;
+  --vellum-1: #181613;
+  --vellum-2: #211e1a;
+  --brass: #d9be8a;
+  --brass-soft: #baa070;
+  --brass-line: rgba(217, 190, 138, 0.14);
+  --brass-line-soft: rgba(217, 190, 138, 0.085);
+  --brass-line-strong: rgba(217, 190, 138, 0.38);
+  --line-subtle: rgba(217, 190, 138, 0.085);
+  --line-mid: rgba(217, 190, 138, 0.16);
+  --line-active: rgba(217, 190, 138, 0.44);
+}
+
+/* Canvas & Atmospheric Candlelit Vellum */
+body {
+  background-color: #11100e;
+  background-image:
+    radial-gradient(ellipse 82% 44% at 50% -8%, rgba(217, 190, 138, 0.09) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 42% at 88% 96%, rgba(108, 150, 164, 0.045) 0%, transparent 72%);
+  color: #ede6d6;
+}
+
+/* Warm Smoked-Umber Chrome (Sidebar, Topbar, Mobile Bar) */
+.codex-sidebar {
+  background: #14120f;
+  border-right: 1px solid rgba(217, 190, 138, 0.09);
+}
+.wb-bar, .mobile-bar {
+  background: rgba(17, 16, 14, 0.88);
+  border-bottom: 1px solid rgba(217, 190, 138, 0.09);
+}
+.wb-home-btn { color: #d9be8a; }
+.nav-item { color: #a89f90; }
+.nav-item:hover { background: rgba(217, 190, 138, 0.05); color: #f2ead8; }
+.nav-item.active {
+  background: rgba(217, 190, 138, 0.12);
+  color: #f3e6c8;
+}
+.nav-item.active .nav-ico { color: #d9be8a; }
+.nav-ico { color: rgba(217, 190, 138, 0.65); }
+
+/* Warm Overlays (Command Palette, Quick 3d6 Popover, Guide Drawer, Toast) */
+.cmd-backdrop { background: rgba(10, 9, 8, 0.76); }
+.cmd-modal {
+  background: #1c1916;
+  border: 1px solid rgba(217, 190, 138, 0.34);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+.cmd-input-row { border-bottom-color: rgba(217, 190, 138, 0.14); }
+.cmd-row:hover, .cmd-row.is-active {
+  background: rgba(217, 190, 138, 0.11);
+  border-color: rgba(217, 190, 138, 0.32);
+}
+.cmd-foot {
+  background: #161411;
+  border-top-color: rgba(217, 190, 138, 0.12);
+}
+.wb-popover {
+  background: #1c1916;
+  border: 1px solid rgba(217, 190, 138, 0.36);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
+}
+.wb-roll-row { background: rgba(17, 16, 14, 0.72); }
+.wb-guide-drawer {
+  background: linear-gradient(180deg, #1b1815 0%, #14120f 100%);
+  border-left: 1px solid rgba(217, 190, 138, 0.32);
+}
+.wb-guide-head { border-bottom-color: rgba(217, 190, 138, 0.14); }
+.wb-guide-kbd {
+  background: rgba(17, 16, 14, 0.7);
+  border-color: rgba(217, 190, 138, 0.14);
+}
+select option {
+  background: #1c1916;
+  color: #ede6d6;
+}
+kbd {
+  background: rgba(217, 190, 138, 0.08);
+  border: 1px solid rgba(217, 190, 138, 0.22);
+  color: #cbb68e;
+}
+
+/* Home Frontispiece & Archival Plates in Warm Smoked Vellum */
+.home-hero-scrim {
+  background: linear-gradient(180deg, rgba(17, 16, 14, 0.34) 0%, rgba(17, 16, 14, 0.72) 60%, #11100e 100%);
+}
+.home-tile.home-tile-visual {
+  background: #171512;
+  border-color: rgba(217, 190, 138, 0.16);
+}
+.home-tile-scrim {
+  background: linear-gradient(180deg, rgba(17, 16, 14, 0.12) 0%, rgba(17, 16, 14, 0.54) 56%, rgba(17, 16, 14, 0.92) 100%);
+}
+.home-tile-bg-grad {
+  background: radial-gradient(circle at 80% 20%, rgba(217, 190, 138, 0.14) 0%, transparent 65%);
+}
+.home-sub { color: #c9b58e; }
+
+/* Burnished Bronze Primary Pill & Natural Mineral Semantic Tones */
+button.primary, .btn.primary {
+  background: #d9be8a;
+  border-color: #d9be8a;
+  color: #161411;
+}
+button.primary:hover, .btn.primary:hover {
+  background: #e7cfa0;
+  border-color: #e7cfa0;
+  color: #11100e;
+  box-shadow: 0 4px 18px rgba(217, 190, 138, 0.22);
+}
+button.danger, .btn.danger {
+  background: rgba(196, 92, 75, 0.16);
+  border-color: rgba(196, 92, 75, 0.45);
+  color: #ecc0b7;
+}
+button.danger:hover, .btn.danger:hover {
+  background: rgba(196, 92, 75, 0.3);
+  border-color: #d97867;
+  color: #fff6f4;
+}
+
+/* Quiet Editorial Callouts (Mineral Pigments) */
+.alert {
+  border-left-color: #6c96a4;
+  background: rgba(108, 150, 164, 0.075);
+  color: #dbd4c6;
+}
+.alert.ok {
+  border-left-color: #6e9975;
+  background: rgba(110, 153, 117, 0.09);
+  color: #d2e3d4;
+}
+.alert.warn {
+  border-left-color: #d9be8a;
+  background: rgba(217, 190, 138, 0.08);
+  color: #ede0c6;
+}
+.alert.danger {
+  border-left-color: #c45c4b;
+  background: rgba(196, 92, 75, 0.11);
+  color: #f0cbc4;
+}
+
+/* Meters, Wound Track, Anatomical Frame & Timeline Canvas */
+.meter-bar {
+  background: #1a1815;
+  border-color: rgba(217, 190, 138, 0.18);
+  border-radius: 999px;
+}
+.wound-stage {
+  background: #171512;
+  border-color: rgba(217, 190, 138, 0.14);
+  color: #8a8275;
+  border-radius: 3px;
+}
+.wound-stage.active-ok { border-color: #6e9975; background: rgba(110, 153, 117, 0.15); color: #b9d9be; }
+.wound-stage.active-warn { border-color: #d9be8a; background: rgba(217, 190, 138, 0.14); color: #edd8ad; }
+.wound-stage.active-danger { border-color: #c45c4b; background: rgba(196, 92, 75, 0.18); color: #f0c0b8; }
+
+.body-svg-wrap {
+  background: radial-gradient(circle at 50% 44%, rgba(217, 190, 138, 0.06) 0%, rgba(17, 16, 14, 0.55) 75%);
+  border: 1px solid rgba(217, 190, 138, 0.12);
+}
+
+/* Atlas HUD, Drawer & Leaflet Controls Harmonized to Smoked Vellum */
+.atlas-hud-group,
+.atlas-hud-bottom > * {
+  background: rgba(22, 20, 17, 0.9) !important;
+  border-color: rgba(217, 190, 138, 0.34) !important;
+}
+.atlas-drawer {
+  background: linear-gradient(180deg, rgba(24, 22, 19, 0.97) 0%, rgba(17, 16, 14, 0.98) 100%) !important;
+  border-left-color: rgba(217, 190, 138, 0.32) !important;
+}
+.atlas-drawer-toggle,
+.leaflet-bar a {
+  background-color: rgba(22, 20, 17, 0.92) !important;
+  color: #d9be8a !important;
+  border-color: rgba(217, 190, 138, 0.32) !important;
+}
+.leaflet-bar a:hover {
+  background-color: #2b2722 !important;
+  color: #faf3e4 !important;
+}
+.atlas-ctx-menu {
+  background: #1c1916 !important;
+  border-color: rgba(217, 190, 138, 0.36) !important;
+}
+
+/* Timeline Ribbon & Hex Sea Stage Harmonization */
+.timeline-scroll {
+  background: rgba(17, 16, 14, 0.65);
+  border-color: rgba(217, 190, 138, 0.14);
+}
+input[type="checkbox"] { accent-color: #d9be8a; }
+input[type="range"] { accent-color: #d9be8a; }
+
 
 
 
