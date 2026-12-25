@@ -1743,6 +1743,18 @@ export function mountCelHildarar(root, host) {
   syncUndoBtns();
   resize();
 
+  // Consume cross-folio navigation (e.g. from Folio IX Sacred Decks -> Warden Constellation)
+  const navPayload = typeof host.consumeNav === 'function' ? host.consumeNav() : null;
+  if (navPayload?.warden) {
+    const target = data.constellations.find((c) => c.name.toLowerCase() === String(navPayload.warden).toLowerCase());
+    if (target) {
+      select(target.id, null, false);
+      const targetLst = target.ra / 15;
+      flyTo({ lst: targetLst, az0: st.lat >= target.dec ? 180 : 0 });
+      msg(`Centrant ${target.name} (${target.god}) al meridià (${fmtHours(targetLst)}).`);
+    }
+  }
+
   return () => {
     disposed = true;
     st.play = false;

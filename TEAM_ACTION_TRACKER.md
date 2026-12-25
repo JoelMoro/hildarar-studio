@@ -2,7 +2,7 @@
 
 > **Purpose:** Living checklist of canon ratifications, source verifications, creative decisions, and art/data assets that require **Joel & Pol's** input before we build **Wave 2** and **Wave 3** upgrades for each Folio.
 > **Rule:** Zero invention — every Studio update waits on this ledger wherever canon is silent, conflicting, or requires authorial approval.
-> **Last Updated:** `v0.22` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio ✦ (Cel de Hildarar)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**, **Folio VI (Naval Combat V2)**, **Folio VII (Armour, Bags & Mods)**, **Folio VIII (Combat & Wounds)**.
+> **Last Updated:** `v0.23` (Pre-Release) — **ALL 10/10 FOLIOS AUDITED & WAVE 1 COMPLETE!** (**Folio I Atlas**, **Folio ✦ Cel de Hildarar**, **Folio II Chronicle**, **Folio III Tongues**, **Folio IV Survivors**, **Folio V Gift & TT**, **Folio VI Naval V2**, **Folio VII Armour/Bags**, **Folio VIII Combat**, **Folio IX Sacred Decks**).
 
 ---
 
@@ -19,7 +19,7 @@
 | **Folio VI** | Naval Combat V2 Table | Audited | Shipped (`v0.18`) | 3 items |
 | **Folio VII** | Armour, Bags & Mods | Audited | Shipped (`v0.19`) | 4 items |
 | **Folio VIII** | Combat & Wounds Desk | Audited | Shipped (`v0.22`) | 4 items |
-| **Folio IX** | Sacred Decks & Fate | Pending audit | — | — |
+| **Folio IX** | Sacred Decks & Fate | Audited | Shipped (`v0.23`) | 4 items |
 
 ---
 
@@ -145,6 +145,14 @@
 
 ---
 
-## Folio IX *(Upcoming Final Audit)*
+## Folio IX — Sacred Decks & Fate
+
+*Wave 1 shipped in `v0.23` (corrected all 29 canonical Dreamlands locations against Pol's `The Dreamer / Stargazer Deck`, imported all 30 Gaspar Sathre Tale pairings + 40 verbatim Sun/Dream quotes, restored all 10 canonical God-pair relations, embedded Pol's exact Oct 2026 `SIGIL_SPEC` SVG vector paths and Runsdar's canonical Ivory Light Deck palette; added Circle / Shield 3·6·9 / Twins T-shape spreads with live canonical Divination Analyzer, Fortune-Telling + Psychology Aiding roller, saved Readings Journal, interactive 6d6 Chalk Casting Circle detecting spatial touches/triples/4+ Divine Scales, and two-way cross-folio links with `✦ Cel de Hildarar`, `Folio II Chronicle` & `Folio I Dream Atlas`). The items below unlock **Wave 2** canon completion.*
+
+### Wave 2 — Sacred Decks Canon Completion
+- [ ] **[Pol] Assign Dreamlands Location for Itrax Card VI (*The Branded*):** In Pol's original `The Dreamer Deck.html` and `The Stargazer Deck.html`, Itrax #6 is explicitly marked `6: "", // NEEDS A LOCATION`. Provide the 30th Dreamland place to complete the set.
+- [ ] **[Pol] Confirm 5 vs 6 Deck Editions:** `DECKS/` contains 5 complete editions (`Standard`, `Gaspar Sathre`, `Ink on Skin`, `The Dreamer Deck`, `The Stargazer Deck`). Confirm whether a 6th edition (e.g., *Body of the Gods*) is planned or if the canonical count is 5.
+- [ ] **[Pol] Reference Phrases (`PHRASES`) for Remaining 49 Cards:** Currently only *Drornruk'ja V (The First)* carries a ritual phrase (`"The blind dance to the songs of flutes"`). Confirm whether to keep it unique or author phrases for additional cards in Wave 2.
+- [ ] **[Pol] Confirm Minor Suit Label in `The Stargazer Deck` (`Sun I–IV` vs `Moon I–IV` vs `Star I–IV`):** `The Stargazer Deck.html` currently prints `Sun I–IV` (while `Ink on Skin.html` overrides to `Moon I–IV`). Confirm intended minor suit naming for Stargazer.
 
 - *(Sections will be appended automatically as each remaining Folio is audited.)*

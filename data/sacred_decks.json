@@ -1,86 +1,276 @@
 {
-  "version": "Canonical Oct 2026 — All 6 Deck Editions (50 Cards)",
+  "version": "Canonical Oct 2026 — All 5 Deck Editions (50 Cards) + TRPG 1.0.0 Fortune-Telling",
   "editions": [
-    { "id": "standard", "name": "Standard Deck", "minorSuit": "Sun", "desc": "Canonical Oct 2026 Elder Gods sigils & palettes (Runsdar on ivory light card)." },
-    { "id": "gaspar", "name": "Gaspar Sathre (Gilt & Black)", "minorSuit": "Sun", "desc": "Pairs all 30 Warden & God cards with canonical Hildarar Tales & 20 Sun quotes." },
-    { "id": "ink", "name": "Ink on Skin (Body of the Dead)", "minorSuit": "Moon", "desc": "Replaces Suns I–IV with Moons I–IV; necromantic tattoo-ink iconography." },
-    { "id": "dreamer", "name": "The Dreamer Deck", "minorSuit": "Sun", "desc": "Links cards to Body of Dreams cities (Enechlon, Irshan, Mléd, Basar, Hash)." },
-    { "id": "stargazer", "name": "The Stargazer Deck", "minorSuit": "Moon", "desc": "Astral & Dreamland omens paired with celestial alignments." }
+    {
+      "id": "standard",
+      "name": "Standard Deck",
+      "minorSuit": "Sun",
+      "desc": "Canonical Oct 2026 Elder Gods sigils & palettes (Runsdar on ivory Light Deck; Drornruk'ja V carries the ritual phrase)."
+    },
+    {
+      "id": "gaspar",
+      "name": "Gaspar Sathre (Gilt & Black)",
+      "minorSuit": "Sun",
+      "desc": "Pairs all 30 Warden & Elder God cards with canonical Hildarar Tales + 20 verbatim Sun quotes from the compendiums."
+    },
+    {
+      "id": "ink",
+      "name": "Ink on Skin (Body of the Dead)",
+      "minorSuit": "Moon",
+      "desc": "Replaces Suns I–IV with Moons I–IV; Body of the Dead tattoo-ink aesthetic."
+    },
+    {
+      "id": "dreamer",
+      "name": "The Dreamer Deck",
+      "minorSuit": "Sun",
+      "desc": "Pairs all Warden & God cards with canonical Lands of Dream locations + 20 verbatim Dream quotes."
+    },
+    {
+      "id": "stargazer",
+      "name": "The Stargazer Deck",
+      "minorSuit": "Sun",
+      "desc": "Astral & Dreamland edition linking all 25 Wardens directly to the 25 constellations in Cel de Hildarar."
+    }
   ],
   "gods": [
     {
-      "id": "hakkak", "name": "Hakkak", "season": "Autumn", "domain": "Roads, Seas, Horizon, Void",
-      "motto": "To wander for the endless skies", "sigil": "Cane on the Horizon",
-      "color": "#B08458", "bg": "#241d17", "fg": "#f4efe2",
+      "id": "hakkak",
+      "name": "Hakkak",
+      "season": "Autumn",
+      "domain": "Roads, Seas, Horizon, Void",
+      "motto": "To wander for the endless skies",
+      "sigil": "Cane on the Horizon",
+      "sigilKey": "horizon",
+      "traits": "Void, great spaces, contemplation, solitude, vastness, endurance, vows, perseverance.",
+      "senses": "The smell of grass and sea airs, the sight of the horizon.",
+      "color": "#B08458",
+      "light": "#E6CAA6",
+      "bg": "#4A3420",
+      "fg": "#F6E8D2",
+      "isLightDeck": false,
+      "godStory": "Singing Monks",
+      "godDreamPlace": "The Verdigris Sea",
+      "sunQuotes": [
+        { "lines": ["The winds howled through the cyclopean peaks,"], "src": "Cold Ruins" },
+        { "lines": ["Strong winds whistle down long halls"], "src": "Ruins of Snow" },
+        { "lines": ["for the roads are long and not fond of heavy weights."], "src": "Singing Monks" },
+        { "lines": ["A cold, dead city."], "src": "Cold Ruins" }
+      ],
+      "dreamQuotes": [
+        { "lines": ["From east to west a flat field of tallgrass ran horizon to horizon"], "src": "The Pillar of Begotten Times" },
+        { "lines": ["Not a land that the caravans of Sinazo reach."], "src": "The Viridian Dreamer" },
+        { "lines": ["In the horizon sharp cliffs and wild lands were revealed, where no man had trodden nor probed in dreams"], "src": "Yawn" },
+        { "lines": ["And left to deep forests and sandy coasts", "My eyes peered into seas where dark space is sewn."], "src": "Al-Halmandir" }
+      ],
       "wardens": [
-        { "num": 5, "name": "The Pilgrim", "dreamPlace": "Emerald Hills", "omen": "Departure, road ahead, leaving shelter behind." },
-        { "num": 6, "name": "The Climber", "dreamPlace": "Peaks of Settleton", "omen": "Hard ascent, ambition, steep cost." },
-        { "num": 7, "name": "The Silent", "dreamPlace": "Crying Maze", "omen": "Withheld truth, quiet endurance, solitude." },
-        { "num": 8, "name": "The Shepherd of Dust", "dreamPlace": "Verdigris Fields", "omen": "Leading the lost, barren harvest, survival." },
-        { "num": 9, "name": "The Watcher at the Edge", "dreamPlace": "Docks of Always Dusk", "omen": "Threshold, vigilance at the border of the known." }
+        { "num": 5, "name": "The Pilgrim", "story": "Pilmar’s Cane", "dreamPlace": "The Marble Temple of the Setting Sun", "omen": "Departure, road ahead, leaving shelter behind." },
+        { "num": 6, "name": "The Climber", "story": "CR · On The Trail", "dreamPlace": "Enechlon", "omen": "Hard ascent, ambition, steep cost." },
+        { "num": 7, "name": "The Silent", "story": "Ruins of Snow", "dreamPlace": "Pyrenees", "omen": "Withheld truth, quiet endurance, solitude." },
+        { "num": 8, "name": "The Shepherd of Dust", "story": "The Broken", "dreamPlace": "The Emerald Hills", "omen": "Leading the lost, barren harvest, survival." },
+        { "num": 9, "name": "The Watcher at the Edge", "story": "The Green Guards", "dreamPlace": "The Scarped Coast", "omen": "Threshold, vigilance at the border of the known." }
       ]
     },
     {
-      "id": "rakmond", "name": "Rakmond", "season": "Winter", "domain": "Knowledge, Law, History, Order",
-      "motto": "To keep what the world lets die", "sigil": "Black Eye of the Sky",
-      "color": "#5E8EC8", "bg": "#182230", "fg": "#eef4fb",
+      "id": "rakmond",
+      "name": "Rakmond",
+      "season": "Winter",
+      "domain": "Knowledge, Law, History, Order",
+      "motto": "To keep what the world lets die",
+      "sigil": "Black Eye of the Sky",
+      "sigilKey": "psychedelic",
+      "traits": "Knowledge, prayer, wisdom, preparation, future, building, calculation, dreams, cowardice, disarray.",
+      "senses": "The smell of candles and wet stone, line upon line on the book of life.",
+      "color": "#5E8EC8",
+      "light": "#B4D0F2",
+      "bg": "#22406C",
+      "fg": "#E2EEFC",
+      "isLightDeck": false,
+      "godStory": "The Pillar of Begotten Times",
+      "godDreamPlace": "Irshan",
+      "sunQuotes": [
+        { "lines": ["Whisper me, Rakmond,", "Tell me by candles, flowers"], "src": "Prayer to Rakmond" },
+        { "lines": ["For there were islands to the thousands", "Drifting to the sun as a sailless fleet"], "src": "An Account of the Peaks" },
+        { "lines": ["He had dwelved many a times unto the land of dreams"], "src": "The Pillar of Begotten Times" },
+        { "lines": ["What it is that you hide to us,", "What you do not wish us to know."], "src": "Prayer to Rakmond" }
+      ],
+      "dreamQuotes": [
+        { "lines": ["Dreams are but a poor and scattered play", "To the fools and fever ridden."], "src": "Al-Halmandir" },
+        { "lines": ["But those who are with their minds even", "Vast knowledge grasp they may."], "src": "Al-Halmandir" },
+        { "lines": ["For it was at night that Gaspar dreamed, and dreamed like very few men."], "src": "The Pillar of Begotten Times" },
+        { "lines": ["How? That is not to be asked on the Body of Dreams."], "src": "The Viridian Dreamer" }
+      ],
       "wardens": [
-        { "num": 5, "name": "The Dreamer", "dreamPlace": "Marble Temple of Setting Sun", "omen": "Vision beyond waking sight, ungrounded hope." },
-        { "num": 6, "name": "The Amazed", "dreamPlace": "Azure Tower", "omen": "Discovery, sudden wonder, fragile awe." },
-        { "num": 7, "name": "The Unknown", "dreamPlace": "Pillar of Enechlon", "omen": "Hidden variables, mystery not yet named." },
-        { "num": 8, "name": "The Alchemist", "dreamPlace": "City of Hash", "omen": "Transformation, calculation, dangerous craft." },
-        { "num": 9, "name": "The Writer of Lore", "dreamPlace": "Basar (Silver Terrace)", "omen": "Memory preserved, judgment of history." }
+        { "num": 5, "name": "The Dreamer", "story": "The Viridian Dreamer", "dreamPlace": "The Ship that Traverses the Firmament", "omen": "Vision beyond waking sight, ungrounded hope." },
+        { "num": 6, "name": "The Amazed", "story": "The Ruins of Ixen’Mohr", "dreamPlace": "Hissan", "omen": "Discovery, sudden wonder, fragile awe." },
+        { "num": 7, "name": "The Unknown", "story": "The Grey Island", "dreamPlace": "Mléd", "omen": "Hidden variables, mystery not yet named." },
+        { "num": 8, "name": "The Alchemist", "story": "AAP · The Body of the Gods", "dreamPlace": "The Glowing Lakes", "omen": "Transformation, calculation, dangerous craft." },
+        { "num": 9, "name": "The Writer of Lore", "story": "CR · Of Forgotten Times", "dreamPlace": "Darhan", "omen": "Memory preserved, judgment of history." }
       ]
     },
     {
-      "id": "itrax", "name": "Itrax", "season": "Summer", "domain": "Sun, Sacrifice, Combat, Order",
-      "motto": "To live through sacrifice", "sigil": "Three-Tongued Flame",
-      "color": "#C8442E", "bg": "#2b1613", "fg": "#fdf3ef",
+      "id": "itrax",
+      "name": "Itrax",
+      "season": "Summer",
+      "domain": "Sun, Sacrifice, Combat, Order",
+      "motto": "To live through sacrifice",
+      "sigil": "Three-Tongued Flame",
+      "sigilKey": "ember",
+      "traits": "Fight, fury, blood, strength, heat, perseverance, honor, duty, weariness, burden, lack of recognition, wounds, mistakes.",
+      "senses": "The smell of leather and burnt timber, the sight of movement between foliage.",
+      "color": "#C8442E",
+      "light": "#F49E88",
+      "bg": "#5E1A10",
+      "fg": "#FAD2C6",
+      "isLightDeck": false,
+      "godStory": "Verdigris Fields",
+      "godDreamPlace": "The Eldritch Coast",
+      "sunQuotes": [
+        { "lines": ["Fiercer than a bear, undoubtedly."], "src": "Itrax Pawns" },
+        { "lines": ["Above all other pleasures he wanted to sleep."], "src": "The Siege of Gentle Cliff" },
+        { "lines": ["Swords lay cast, bathed in crimson tones,", "Their ends to their owners’ tombs, drenched in blood"], "src": "An Account of the Peaks" },
+        { "lines": ["The Gods know we had committed a most sinister column of mistakes, and this one was not even the beginning."], "src": "Verdigris Fields" }
+      ],
+      "dreamQuotes": [
+        { "lines": ["Fire, and sparks, and an ether that spilled through streets powerful as a wave and engulfed an army."], "src": "The Moon" },
+        { "lines": ["I myself once walked there, in grass covered by dew", "Or besieged cities covered in ash and smoke"], "src": "Al-Halmandir" },
+        { "lines": ["I saw signs of bruises, giant cuts and striking rams against the oily black stones of the building."], "src": "The Moon" },
+        { "lines": ["the guards with its pointy spears and all-but-eye covering helmets ask each for the name of a God."], "src": "Of Irshan and Other Gods" }
+      ],
       "wardens": [
-        { "num": 5, "name": "The Vigil", "dreamPlace": "Sunset Ridge", "omen": "Watchfulness, tension before steel is drawn." },
-        { "num": 6, "name": "The Branded", "dreamPlace": "Scarred Coast", "omen": "Oath paid in flesh, indelible mark." },
-        { "num": 7, "name": "The Last Standing", "dreamPlace": "Irshan (Last Sea City)", "omen": "Defiance against ruin, lonely victory." },
-        { "num": 8, "name": "The Beast Hunter", "dreamPlace": "Mountains Beyond this World", "omen": "Stalking the unnatural, ruthless pursuit." },
-        { "num": 9, "name": "The Burnt", "dreamPlace": "Kharman-dath", "omen": "Total sacrifice, ash left after fire." }
+        { "num": 5, "name": "The Vigil", "story": "AAP · Stand and Watch", "dreamPlace": "The Azure Tower of the Rainbow Citadel", "omen": "Watchfulness, tension before steel is drawn." },
+        { "num": 6, "name": "The Branded", "story": "Lines of Scars", "dreamPlace": "", "omen": "Oath paid in flesh, indelible mark." },
+        { "num": 7, "name": "The Last Standing", "story": "CR · Few Remain", "dreamPlace": "Kharman-dath", "omen": "Defiance against ruin, lonely victory." },
+        { "num": 8, "name": "The Beast Hunter", "story": "Itrax Pawns", "dreamPlace": "The Rotten Depths", "omen": "Stalking the unnatural, ruthless pursuit." },
+        { "num": 9, "name": "The Burnt", "story": "AAP · Fire Across the Horizon", "dreamPlace": "Sar-Hanion", "omen": "Total sacrifice, ash left after fire." }
       ]
     },
     {
-      "id": "runsdar", "name": "Runsdar", "season": "Spring", "domain": "Fertility, Healing, Birth, Death",
-      "motto": "To cast a light unto the mist", "sigil": "Four-Leaf Clover",
-      "color": "#3E8A50", "bg": "#FAF9F0", "fg": "#1e3a24",
+      "id": "runsdar",
+      "name": "Runsdar",
+      "season": "Spring",
+      "domain": "Fertility, Healing, Birth, Death",
+      "motto": "To cast a light unto the mist",
+      "sigil": "Four-Leaf Clover",
+      "sigilKey": "seed",
+      "traits": "Fertility, fruits, sweetness, embrace, warmth, love, sacrifice, death, birth, ignorance, addiction, weakness, bleeding.",
+      "senses": "The smell of fresh skin and peaches, a dance by a fire.",
+      "color": "#3E8A50",
+      "light": "#2C7440",
+      "bg": "#FAF9F0",
+      "fg": "#1A4A28",
+      "isLightDeck": true,
+      "godStory": "The Long Dream",
+      "godDreamPlace": "The Ivory Coasts of Serenity",
+      "sunQuotes": [
+        { "lines": ["We wish for rest and the sweet smell of rains,", "The filled bellies, the plump babes and binding rings,"], "src": "Prayer to The Plough" },
+        { "lines": ["I had never felt springs warm as those", "Nor my skin tasted such a sweet, gentle breeze"], "src": "An Account of the Peaks" },
+        { "lines": ["The sun fell on my eyebrows, nose and lips, it caressed my trembling fingers, it warmed my coarse clothes."], "src": "Cold Ruins" },
+        { "lines": ["His voice was song, I realized, for the rhythm came from his words and no drum."], "src": "The Lands of Ondor" }
+      ],
+      "dreamQuotes": [
+        { "lines": ["I awoke in a still sea deep as my knees,", "Emerald waters flowing between my toes,"], "src": "An Account of the Peaks" },
+        { "lines": ["The young danced as the drink filled their veins with fire"], "src": "The Pillar of Begotten Times" },
+        { "lines": ["It seems all agree to shade in the same tones of merry, that dance and shine well under the sun."], "src": "Of Irshan and Other Gods" },
+        { "lines": ["warm waters filled with petals carried from far off banks."], "src": "The Pillar of Begotten Times" }
+      ],
       "wardens": [
-        { "num": 5, "name": "The Reborn", "dreamPlace": "Glowing Lakes", "omen": "Second chance, painful renewal." },
-        { "num": 6, "name": "The Sacrifice", "dreamPlace": "Hissan", "omen": "Giving blood or comfort so others live." },
-        { "num": 7, "name": "The Plough", "dreamPlace": "Mléd", "omen": "Honest toil, slow roots, costumbrismo." },
-        { "num": 8, "name": "The Dancer", "dreamPlace": "Silver Waves", "omen": "Brief joy, fleeting grace amid winter." },
-        { "num": 9, "name": "The Mourner", "dreamPlace": "Il-Sanna", "omen": "Grief honored, burial, release of The Basket." }
+        { "num": 5, "name": "The Reborn", "story": "CR · The Fall", "dreamPlace": "Malmontano", "omen": "Second chance, painful renewal." },
+        { "num": 6, "name": "The Sacrifice", "story": "A Man of Ondor", "dreamPlace": "Seana", "omen": "Giving blood or comfort so others live." },
+        { "num": 7, "name": "The Plough", "story": "AAP · Envy", "dreamPlace": "Basar", "omen": "Honest toil, slow roots, costumbrismo." },
+        { "num": 8, "name": "The Dancer", "story": "The Lands of Ondor", "dreamPlace": "The City of Hash", "omen": "Brief joy, fleeting grace amid winter." },
+        { "num": 9, "name": "The Mourner", "story": "CR · Tombs", "dreamPlace": "Yann", "omen": "Grief honored, burial, release of The Basket." }
       ]
     },
     {
-      "id": "drornrukja", "name": "Drornruk'ja", "season": "The Unnamed Night", "domain": "Tempest, Change, Shadow, What Lies Beneath",
-      "motto": "To preach of the unknown", "sigil": "Eye with Waning Moon",
-      "color": "#8A6CC8", "bg": "#1a1526", "fg": "#f0eafb",
+      "id": "drornrukja",
+      "name": "Drornruk'ja",
+      "season": "The Unnamed Night",
+      "domain": "Tempest, Change, Shadow, What Lies Beneath",
+      "motto": "To preach of the unknown",
+      "sigil": "Eye with Waning Moon",
+      "sigilKey": "stars",
+      "traits": "Night, change, the unknown, what lays below, shadows.",
+      "senses": "The smell of cold metal and closed interiors, the sight of a tempest coming.",
+      "color": "#8A6CC8",
+      "light": "#CDBAF2",
+      "bg": "#1C1626",
+      "fg": "#E8E0FA",
+      "isLightDeck": false,
+      "godStory": "The City of Twilight",
+      "godDreamPlace": "Kar-khas",
+      "sunQuotes": [
+        { "lines": ["Who is he that hides in darkness", "And wishes for nothing, but darkness"], "src": "Prayer to Drornruk’ja" },
+        { "lines": ["We have watched a thousand flames", "Gutter away in the dark night dome,"], "src": "Prayer to The Watcher of the Tide" },
+        { "lines": ["And three green eyes that didn’t blink."], "src": "Cold Ruins" },
+        { "lines": ["Pray that He never recalls", "Drowned friends and lost souls"], "src": "Prayer to Drornruk’ja" }
+      ],
+      "dreamQuotes": [
+        { "lines": ["Now, after many days, I realize there were no stars."], "src": "The Grey Island" },
+        { "lines": ["Where does the firmament end, Amestris! Tell me!"], "src": "The Viridian Dreamer" },
+        { "lines": ["the sleeping Leviathan that guarded the limits to the endless firmament"], "src": "Yawn" },
+        { "lines": ["Leave before this night! Leave before it takes you too!"], "src": "The Silver Waves" }
+      ],
       "wardens": [
-        { "num": 5, "name": "The First", "dreamPlace": "Rotten Depths", "omen": "The blind dance to the songs of flutes." },
-        { "num": 6, "name": "The Last", "dreamPlace": "Bethmoora", "omen": "Ending of an era, final silence." },
-        { "num": 7, "name": "The Watcher of the Tide", "dreamPlace": "Grey Island", "omen": "Patient rising dread, inevitability." },
-        { "num": 8, "name": "The Shadow", "dreamPlace": "Eldritch Coast", "omen": "Unseen follower, corruption at the heel." },
-        { "num": 9, "name": "The Dead", "dreamPlace": "Sar-Hanion", "omen": "Body of the Dead, Soul Slavers, unpaid debt." }
+        { "num": 5, "name": "The First", "story": "The Yellow Door", "dreamPlace": "The City of Ever Night", "phrase": "The blind dance to the songs of flutes", "omen": "The blind dance to the songs of flutes." },
+        { "num": 6, "name": "The Last", "story": "The End of Man", "dreamPlace": "Panthos", "omen": "Ending of an era, final silence." },
+        { "num": 7, "name": "The Watcher of the Tide", "story": "AAP · Remaining Flies", "dreamPlace": "The Seven Sea Cities", "omen": "Patient rising dread, inevitability." },
+        { "num": 8, "name": "The Shadow", "story": "CR · The Descend", "dreamPlace": "The Grey Island", "omen": "Unseen follower, corruption at the heel." },
+        { "num": 9, "name": "The Dead", "story": "The Act", "dreamPlace": "Dun-Samhaim", "omen": "Body of the Dead, Soul Slavers, unpaid debt." }
       ]
     }
   ],
   "relations": [
-    { "pair": ["rakmond", "itrax"], "meaning": "The perfect man — OR bitter clash between law and sword." },
-    { "pair": ["rakmond", "hakkak"], "meaning": "Peace, contemplation, long roads of study." },
-    { "pair": ["rakmond", "drornrukja"], "meaning": "Forbidden secrets, sealed archives broken open." },
-    { "pair": ["itrax", "runsdar"], "meaning": "The great couple — life defended, feasts after hardship." },
-    { "pair": ["itrax", "drornrukja"], "meaning": "Strife — light against dark, heresy hunted." },
-    { "pair": ["runsdar", "drornrukja"], "meaning": "Sickness, plague, unknown death in the mist." },
-    { "pair": ["hakkak", "drornrukja"], "meaning": "DOOM. Unavoidable catastrophe on the road." }
+    { "pair": ["rakmond", "itrax"], "tone": "tension", "meaning": "Either the upheaval of the perfect man (strength & valor of Itrax with knowledge & patience of Rakmond), OR the clash of two strong personalities." },
+    { "pair": ["rakmond", "runsdar"], "tone": "caution", "meaning": "Said to dislike each other in their own ways, but can collaborate if one does not trouble the other. If found nearby, a test may occur." },
+    { "pair": ["rakmond", "hakkak"], "tone": "harmony", "meaning": "Friends in contemplation. Peace, calmness, and inner discovery." },
+    { "pair": ["rakmond", "drornrukja"], "tone": "warn", "meaning": "Whispers of old secrets. Things better left unlearned." },
+    { "pair": ["itrax", "runsdar"], "tone": "harmony", "meaning": "A great couple. Connection to life, birth and death, lighting of fireplaces and great feasts." },
+    { "pair": ["itrax", "hakkak"], "tone": "caution", "meaning": "Peace if both manage to keep to themselves. Testing of patience, endurance, and openness." },
+    { "pair": ["itrax", "drornrukja"], "tone": "danger", "meaning": "Strife without success, the extinguishing of fire, the clash of light and darkness." },
+    { "pair": ["runsdar", "hakkak"], "tone": "caution", "meaning": "Admiration for the Gods' creations and mysteries; temporary, as both must depart ways before conflict." },
+    { "pair": ["runsdar", "drornrukja"], "tone": "danger", "meaning": "Sickness, passing unto an unknown death, things beyond sight are revealed." },
+    { "pair": ["hakkak", "drornrukja"], "tone": "doom", "meaning": "DOOM. Unavoidable catastrophe on the road." }
   ],
   "spreads": [
-    { "id": "circle5", "name": "Circle of Five (5 Cards)", "allowSuns": true, "positions": ["What Moves", "What Opposes", "What You Refuse to See", "The Price", "Unchanged Outcome"] },
-    { "id": "shield3", "name": "Shield Path (3 Cards)", "allowSuns": true, "positions": ["Past", "Present", "Future"] },
-    { "id": "twins4", "name": "The Twins (4 Cards — No Suns)", "allowSuns": false, "positions": ["Forced Role", "Desired Role", "Role to Fear", "The Watching God"] }
+    {
+      "id": "circle5",
+      "name": "The Circle of Five (5 Cards)",
+      "layout": "circle",
+      "allowSuns": true,
+      "desc": "Used before a major decision. Placed in a circle from right to left pointing to the center.",
+      "positions": ["1 · What moves you?", "2 · What opposes you?", "3 · What you refuse to see?", "4 · What will demand payment?", "5 · Outcome if nothing changes"]
+    },
+    {
+      "id": "shield3",
+      "name": "The Shield Path (3 Cards)",
+      "layout": "shield",
+      "allowSuns": true,
+      "desc": "Past, Present, and Future. May be expanded into multiples of 3 (6 or 9 cards) for deeper detail.",
+      "positions": ["Past", "Present", "Future"]
+    },
+    {
+      "id": "shield6",
+      "name": "The Shield Path — Deep (6 Cards)",
+      "layout": "shield",
+      "allowSuns": true,
+      "desc": "Two tiers of Past, Present, and Future (2 × 3 cards) for complex fates.",
+      "positions": ["Past · Root", "Present · Pivot", "Future · Horizon", "Past · Shadow", "Present · Trial", "Future · Aftermath"]
+    },
+    {
+      "id": "shield9",
+      "name": "The Shield Path — Grand (9 Cards)",
+      "layout": "shield",
+      "allowSuns": true,
+      "desc": "Three full triads of Past, Present, and Future (3 × 3 cards).",
+      "positions": ["Past I", "Present I", "Future I", "Past II", "Present II", "Future II", "Past III", "Present III", "Future III"]
+    },
+    {
+      "id": "twins4",
+      "name": "The Twins (4 Cards — T-Shape, No Suns)",
+      "layout": "twins",
+      "allowSuns": false,
+      "desc": "Roles in a group, house, or dynamic. Suns removed; laid in a T-shape pointing to the questioner.",
+      "positions": ["1 · Role you are forced to wear", "2 · Role you would like to wear", "3 · Role you should fear", "4 · The God that watches"]
+    }
   ]
 }

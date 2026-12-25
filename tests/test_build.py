@@ -55,7 +55,11 @@ def test_data_spine():
     decks = load("sacred_decks.json")
     assert len(decks["gods"]) == 5
     assert len(decks["editions"]) == 5
+    assert len(decks["relations"]) == 10
+    assert len(decks["spreads"]) == 5
     assert sum(len(g["wardens"]) + 5 for g in decks["gods"]) == 50, "Expected 50 sacred cards"
+    assert sum(len(g["sunQuotes"]) for g in decks["gods"]) == 20
+    assert sum(len(g["dreamQuotes"]) for g in decks["gods"]) == 20
 
     tongues = load("tongues_v08.json")
     assert len(tongues["cultures"]) == 6

@@ -2349,6 +2349,36 @@ tr.is-highlighted { background: rgba(200, 170, 110, 0.17) !important; outline: 1
   color: var(--cel-ink);
 }
 
+/* Folio IX (v0.23): Sacred Decks T-Shape & Shield Layouts */
+.sd-twins-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+.sd-twins-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 260px));
+  gap: 0.9rem;
+  justify-content: center;
+  width: 100%;
+}
+.sd-twins-stem {
+  width: min(260px, 100%);
+}
+.sd-shield-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.sd-selected {
+  box-shadow: 0 0 0 2px var(--gold-bright), 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+@media (max-width: 780px) {
+  .sd-twins-top, .sd-shield-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
 
 
 
