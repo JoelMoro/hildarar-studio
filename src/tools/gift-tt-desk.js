@@ -180,7 +180,7 @@ export function mountGiftTTDesk(root, host) {
 
     stage.innerHTML = `
       <div class="stack">
-        <div class="grid-2" style="align-items:start;">
+        <div class="grid-asym">
           <!-- LEFT COLUMN: RITUAL EQUATION SLATE -->
           <div class="card card-rakmond stack">
             <div class="card-header">
@@ -224,7 +224,10 @@ export function mountGiftTTDesk(root, host) {
               </label>
               <label class="field">Precision
                 <select id="g-prec">
-                  ${(giftData.precisionLadder || []).map((p) => `<option value="${p.mod}" ${state.precisionMod === p.mod ? 'selected' : ''}>${esc(p.label)} (${p.mod >= 0 ? '+' : ''}${p.mod})</option>`).join('')}
+                  ${(giftData.precisionLadder || []).map((p) => {
+                    const shortLbl = String(p.label || '').split('(')[0].trim();
+                    return `<option value="${p.mod}" title="${esc(p.label)}" ${state.precisionMod === p.mod ? 'selected' : ''}>${esc(shortLbl)} (${p.mod >= 0 ? '+' : ''}${p.mod})</option>`;
+                  }).join('')}
                 </select>
               </label>
             </div>

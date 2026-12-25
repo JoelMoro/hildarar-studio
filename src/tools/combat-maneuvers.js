@@ -289,7 +289,7 @@ export function mountCombatManeuvers(root, host) {
       ${state.rolledLoc ? `<div class="alert">${state.rolledLoc}</div>` : ''}
       ${state.critBanner ? `<div class="alert ${state.critBannerKind}">${state.critBanner}</div>` : ''}
 
-      <div class="grid-2">
+      <div class="grid-asym">
         <div class="card card-itrax stack">
           <div class="card-header">
             <h3>Wounding, DR &amp; Hit Location Resolver</h3>
@@ -305,10 +305,10 @@ export function mountCombatManeuvers(root, host) {
             </label>
           </div>
 
-          <div style="display:grid; grid-template-columns:162px minmax(0,1fr); gap:0.9rem; align-items:start;">
+          <div style="display:grid; grid-template-columns:162px minmax(0,1fr); gap:1.2rem; align-items:start;">
             ${renderHitFigure()}
-            <div class="stack" style="gap:0.6rem;">
-              <div class="grid-2" style="gap:0.5rem;">
+            <div class="stack" style="gap:0.75rem;">
+              <div class="grid-2" style="gap:0.85rem;">
                 <label class="field">Basic Dmg<input id="cm-dmg" type="number" min="0" value="${state.rawDmg}" style="width:100%;" /></label>
                 <label class="field">Armor DR<input id="cm-dr" type="number" min="0" value="${state.dr}" style="width:100%;" /></label>
               </div>
@@ -318,29 +318,32 @@ export function mountCombatManeuvers(root, host) {
               <label class="field">Hit Location
                 <select id="cm-loc">${c.hitLocations.map((l) => `<option value="${l.id}" ${state.locId === l.id ? 'selected' : ''}>${esc(l.name)} (${l.pen})</option>`).join('')}</select>
               </label>
-              <details class="codex-fold" ${state.flexible || Number(state.divisor) !== 1 ? 'open' : ''}>
-                <summary>Target &amp; Armor Modifiers <span class="badge">HP ${state.targetCurHp}/${state.targetHp} · ST ${state.targetSt} · Div (${state.divisor})</span></summary>
-                <div class="codex-fold-body stack" style="gap:0.5rem;">
-                  <div class="grid-2" style="gap:0.45rem;">
-                    <label class="field">Max HP<input id="cm-hp" type="number" min="1" value="${state.targetHp}" style="width:100%;" /></label>
-                    <label class="field">Current HP<input id="cm-curhp" type="number" value="${state.targetCurHp}" style="width:100%;" /></label>
-                    <label class="field">Target ST<input id="cm-st" type="number" min="1" value="${state.targetSt}" style="width:100%;" /></label>
-                    <label class="field">DR Divisor
-                      <select id="cm-div">
-                        ${[0.1, 0.2, 0.5, 1, 2, 3, 5, 10].map((d) => `<option value="${d}" ${Number(state.divisor) === d ? 'selected' : ''}>(${d})</option>`).join('')}
-                      </select>
-                    </label>
-                  </div>
-                  <div class="row" style="font-size:0.8rem; gap:0.85rem;">
-                    <label class="row" style="gap:0.35rem;"><input type="checkbox" id="cm-flex" ${state.flexible ? 'checked' : ''} /> Flexible (*) Blunt Trauma</label>
-                    <label class="row" style="gap:0.35rem;"><input type="checkbox" id="cm-male" ${state.targetMale ? 'checked' : ''} /> Male (Groin ×2 shock)</label>
-                  </div>
-                </div>
-              </details>
             </div>
           </div>
 
-          <div class="stat-grid">
+          <details class="codex-fold" ${Number(state.divisor) !== 1 ? 'open' : ''}>
+            <summary>Target &amp; Armor Modifiers <span class="badge">HP ${state.targetCurHp}/${state.targetHp} · ST ${state.targetSt} · Div (${state.divisor})</span></summary>
+            <div class="codex-fold-body stack" style="gap:0.65rem;">
+              <div class="grid-3" style="gap:0.75rem;">
+                <label class="field">Max HP<input id="cm-hp" type="number" min="1" value="${state.targetHp}" style="width:100%;" /></label>
+                <label class="field">Current HP<input id="cm-curhp" type="number" value="${state.targetCurHp}" style="width:100%;" /></label>
+                <label class="field">Target ST<input id="cm-st" type="number" min="1" value="${state.targetSt}" style="width:100%;" /></label>
+              </div>
+              <div class="row space-between" style="gap:0.85rem; flex-wrap:wrap;">
+                <label class="field" style="width:130px;">DR Divisor
+                  <select id="cm-div">
+                    ${[0.1, 0.2, 0.5, 1, 2, 3, 5, 10].map((d) => `<option value="${d}" ${Number(state.divisor) === d ? 'selected' : ''}>(${d})</option>`).join('')}
+                  </select>
+                </label>
+                <div class="row" style="font-size:0.82rem; gap:0.9rem;">
+                  <label class="row" style="gap:0.35rem;"><input type="checkbox" id="cm-flex" ${state.flexible ? 'checked' : ''} /> Flexible (*) Blunt Trauma</label>
+                  <label class="row" style="gap:0.35rem;"><input type="checkbox" id="cm-male" ${state.targetMale ? 'checked' : ''} /> Male (Groin ×2 shock)</label>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="stat-grid stat-grid-5">
             <div class="stat-box"><div class="lbl">Eff DR</div><div class="val">${w.effDr}</div></div>
             <div class="stat-box"><div class="lbl">Penetrating</div><div class="val">${w.pen}</div></div>
             <div class="stat-box"><div class="lbl">Wound Mult</div><div class="val">×${w.mult}</div></div>

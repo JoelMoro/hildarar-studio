@@ -65,12 +65,6 @@ export function mountSurvivorLedger(root, host) {
           <button class="tab ${subTab === 'deadfolk' ? 'active' : ''}" data-subtab="deadfolk">Dead Folk (${deadFolk.length})</button>
         </div>
 
-        ${subTab !== 'creator' ? `
-          <div class="dropzone" id="surv-dropzone">
-            <strong>Drop an Archive Sheet</strong> — drag any Hildarar <code>.xlsx</code> sheet (<code>PLANTILLA_V2</code> / Dec 2026 <code>PLANTILLA</code>) or <code>.hildarar.json</code> here; parsed 100% offline in your browser.
-          </div>
-        ` : ''}
-
         ${lastRollBanner && subTab === 'ledger' ? `<div class="alert ok">${lastRollBanner}</div>` : ''}
 
         ${subTab === 'creator'
@@ -143,25 +137,32 @@ export function mountSurvivorLedger(root, host) {
 
     return `
       <div class="grid-sidebar">
-        <div class="stack">
-          <div class="card card-hakkak stack">
-            <div class="card-header"><h3>Roster</h3><span class="badge">Local</span></div>
+        <div class="stack" style="gap:1.15rem;">
+          <div class="stack" style="gap:0.25rem;">
+            <div class="row space-between" style="padding-bottom:0.4rem; border-bottom:1px solid var(--brass-line);">
+              <span class="eyebrow">Roster</span>
+              <span class="badge">Local</span>
+            </div>
             ${survivors.map((s) => `
-              <div class="row space-between" style="padding:0.52rem 0.65rem; border:1px solid ${s.id === active.id ? 'var(--gold)' : 'var(--hairline)'}; background:${s.id === active.id ? 'rgba(184,145,82,0.12)' : 'rgba(12,10,8,0.45)'}; border-radius:1px; cursor:pointer;" data-select-surv="${s.id}">
+              <div class="roster-row ${s.id === active.id ? 'is-active' : ''}" data-select-surv="${s.id}">
                 <div>
-                  <strong style="color:${s.id === active.id ? 'var(--gold-bright)' : 'var(--text-bone)'};">${esc(s.identity.name)}</strong>
+                  <strong style="color:${s.id === active.id ? '#f5ead2' : '#d8d1c3'}; font-weight:500;">${esc(s.identity.name)}</strong>
                   <div class="muted" style="font-size:0.74rem;">${esc(s.identity.race)} · ${esc(s.identity.origin || 'The Road')}</div>
                 </div>
-                <span class="badge ${s.attributes.currentHP <= 0 ? 'danger' : ''}">${s.attributes.currentHP}/${s.attributes.HP} HP</span>
+                <span class="badge ${s.attributes.currentHP <= 0 ? 'danger' : ''}">${s.attributes.currentHP}/${s.attributes.HP}</span>
               </div>
             `).join('')}
           </div>
 
+          <div class="dropzone" id="surv-dropzone" title="Supports PLANTILLA_V2, Dec 2026 PLANTILLA .xlsx, and .hildarar.json">
+            Drop <code>.xlsx</code> or <code>.json</code> sheet
+          </div>
+
           ${recentRolls.length ? `
-            <div class="card stack" style="gap:0.45rem;">
+            <div class="stack" style="gap:0.45rem; padding-top:0.65rem; border-top:1px solid var(--brass-line-soft);">
               <div class="eyebrow">Recent Fate Rolls</div>
               ${recentRolls.map((r) => `
-                <div style="font-size:0.78rem; padding-bottom:0.35rem; border-bottom:1px solid var(--hairline);">
+                <div style="font-size:0.77rem; padding-bottom:0.4rem; border-bottom:1px solid var(--brass-line-soft);">
                   <div><strong>${esc(r.actor || r.label || 'Fate Roll')}</strong>${r.check ? ` · ${esc(r.check)}` : ''}</div>
                   <div class="mono muted">${r.total !== undefined ? `3d6 = <strong style="color:var(--text-bone);">${r.total}</strong> → ${esc(r.outcome || '')}` : esc(r.detail || r.outcome || '')}</div>
                 </div>
@@ -171,17 +172,17 @@ export function mountSurvivorLedger(root, host) {
         </div>
 
         <div class="stack">
-          <div class="card card-itrax stack">
+          <div class="card card-itrax stack" style="border-top:0 !important; padding-top:0.15rem !important;">
             <div class="card-header">
               <div>
-                <h2 style="margin:0;">${esc(active.identity.name)}</h2>
+                <h2 style="margin:0; font-size:2rem;">${esc(active.identity.name)}</h2>
                 <div class="muted">${esc(active.identity.race)} · Age ${esc(active.identity.age)} · ${esc(active.identity.origin || 'Unknown')} ${active.identity.warden ? `· Warden: ${esc(active.identity.warden)}` : ''}</div>
               </div>
-              <div class="row">
+              <div class="row" style="gap:0.4rem;">
                 <button class="sm primary" id="btn-export-json">Export .json</button>
-                <button class="sm" id="btn-export-md">Export .md</button>
-                <button class="sm danger" id="btn-toggle-fallen">Mark Fallen</button>
-                <button class="sm" id="btn-delete-surv">Delete</button>
+                <button class="sm link-action" id="btn-export-md">Export .md</button>
+                <button class="sm link-action danger" id="btn-toggle-fallen">Mark Fallen</button>
+                <button class="sm link-action" id="btn-delete-surv">Delete</button>
               </div>
             </div>
 
@@ -581,6 +582,10 @@ export function mountSurvivorLedger(root, host) {
     });
   }
 
+  const unsubRoll = typeof host.on === 'function'
+    ? host.on((evt) => { if (evt === 'roll:added' && subTab === 'ledger') render(); })
+    : () => {};
+
   render();
-  return () => {};
+  return () => { if (typeof unsubRoll === 'function') unsubRoll(); };
 }

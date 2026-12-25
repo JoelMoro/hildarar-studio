@@ -404,19 +404,60 @@ export function mountSacredDecks(root, host) {
         spreadMarkup = `<div class="sacred-spread-grid ${spread.layout === 'shield' ? 'sd-shield-grid' : ''}">${state.drawn.map((s) => renderCardPlate(s, true)).join('')}</div>`;
       }
     } else {
-      spreadMarkup = `<div class="inline-panel muted" style="text-align:center; padding:1.6rem;">Ask your question, choose a Deck Edition &amp; Spread, then press <strong>Shuffle &amp; Lay Fate</strong>.</div>`;
+      const cardCount = spread.positions?.length || 3;
+      const previewSvg = spread.layout === 'twins'
+        ? `<svg width="260" height="140" viewBox="0 0 260 140" fill="none" aria-hidden="true">
+            <rect x="66" y="8" width="48" height="68" rx="3" stroke="rgba(228,214,180,0.34)" stroke-dasharray="3 3"/>
+            <rect x="146" y="8" width="48" height="68" rx="3" stroke="rgba(228,214,180,0.34)" stroke-dasharray="3 3"/>
+            <rect x="106" y="48" width="48" height="68" rx="3" stroke="rgba(228,214,180,0.48)" stroke-dasharray="3 3"/>
+            <line x1="90" y1="76" x2="130" y2="82" stroke="rgba(228,214,180,0.2)"/>
+            <line x1="170" y1="76" x2="130" y2="82" stroke="rgba(228,214,180,0.2)"/>
+          </svg>`
+        : `<svg width="320" height="120" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+            <circle cx="160" cy="60" r="54" stroke="rgba(228,214,180,0.12)" stroke-dasharray="2 4"/>
+            ${Array.from({ length: Math.min(5, cardCount) }, (_, i) => {
+              const total = Math.min(5, cardCount);
+              const x = 160 + (i - (total - 1) / 2) * 58 - 22;
+              return `<rect x="${x}" y="26" width="44" height="68" rx="3" stroke="rgba(228,214,180,${i === Math.floor(total / 2) ? '0.48' : '0.28'})" stroke-dasharray="3 3"/>`;
+            }).join('')}
+          </svg>`;
+      spreadMarkup = `
+        <div class="sd-stage-empty">
+          ${previewSvg}
+          <div style="font-family:var(--font-heading); font-style:italic; font-size:1.18rem; color:#cbb994;">
+            ${esc(spread.name)} · ${esc(ed.name)}
+          </div>
+          <div class="muted" style="max-width:48ch;">Set your question above and press <strong>Shuffle &amp; Lay Fate</strong> to draw from the fifty plates of the Five Elder Gods.</div>
+        </div>
+      `;
     }
 
     return `
       <div class="stack">
-        <div class="card card-drorn stack">
-          <div class="grid-2" style="gap:0.7rem;">
+        <div class="card card-drorn stack" style="border-top:0 !important; padding-top:0.25rem !important;">
+          <div class="row space-between" style="gap:0.85rem; align-items:flex-end; flex-wrap:wrap;">
+            <div class="row" style="gap:1rem; flex:1; flex-wrap:wrap;">
+              <label class="field" style="min-width:190px;">Deck Edition
+                <select id="sd-edition">
+                  ${data.editions.map((e) => `<option value="${e.id}" ${e.id === state.editionId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
+                </select>
+              </label>
+              <label class="field" style="min-width:190px;">Spread Geometry
+                <select id="sd-spread">
+                  ${data.spreads.map((s) => `<option value="${s.id}" ${s.id === state.spreadId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+            <button class="primary" id="btn-draw-spread">Shuffle &amp; Lay Fate</button>
+          </div>
+
+          <div class="grid-asym" style="gap:1.2rem; align-items:end;">
             <label class="field">Question Asked of Fate
               <input id="sd-question" placeholder="e.g. Should we cross the Grey Marsh before the First?" value="${esc(state.question)}" />
             </label>
-            <div class="row" style="align-items:flex-end; gap:0.45rem;">
-              <label class="field" style="width:92px;">Fortune-Telling<input id="sd-ft" type="number" min="3" max="20" value="${state.ftSkill}" /></label>
-              <label class="field" style="width:92px;">Psychology (Aid)<input id="sd-psy" type="number" min="3" max="20" value="${state.psychSkill}" /></label>
+            <div class="row" style="align-items:flex-end; gap:0.75rem;">
+              <label class="field" style="width:96px;">Fortune-Tell<input id="sd-ft" type="number" min="3" max="20" value="${state.ftSkill}" /></label>
+              <label class="field" style="width:96px;">Psychology<input id="sd-psy" type="number" min="3" max="20" value="${state.psychSkill}" /></label>
               <button class="sm accent" id="btn-roll-ft">Roll Reading</button>
             </div>
           </div>
@@ -640,15 +681,7 @@ export function mountSacredDecks(root, host) {
             <div class="eyebrow">Folio IX · Fortune-Telling &amp; The Five Elder Gods (Oct 2026)</div>
             <h2>Sacred Decks &amp; Laying of Fate</h2>
           </div>
-          <div class="row">
-            <select id="sd-edition">
-              ${data.editions.map((e) => `<option value="${e.id}" ${e.id === state.editionId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
-            </select>
-            <select id="sd-spread">
-              ${data.spreads.map((s) => `<option value="${s.id}" ${s.id === state.spreadId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
-            </select>
-            <button class="primary" id="btn-draw-spread">Shuffle &amp; Lay Fate</button>
-          </div>
+          <span class="badge">${esc(ed.name)} · 50 Plates</span>
         </div>
 
         <div class="tabs">
