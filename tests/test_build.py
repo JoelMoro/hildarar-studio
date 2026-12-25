@@ -45,6 +45,12 @@ def test_data_spine():
     combat = load("combat_v1.json")
     assert len(combat["maneuvers"]) == 13
     assert len(combat["hitLocations"]) == 11
+    assert len(combat["damageTypes"]) == 11
+    assert len(combat["postures"]) == 6
+    assert len(combat["critHit"]) == 16
+    assert len(combat["critMiss"]) == 16
+    assert len(combat["poisons"]) == 4
+    assert len(combat["afflictions"]) == 8
 
     decks = load("sacred_decks.json")
     assert len(decks["gods"]) == 5

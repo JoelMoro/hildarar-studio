@@ -2,7 +2,7 @@
 
 > **Purpose:** Living checklist of canon ratifications, source verifications, creative decisions, and art/data assets that require **Joel & Pol's** input before we build **Wave 2** and **Wave 3** upgrades for each Folio.
 > **Rule:** Zero invention — every Studio update waits on this ledger wherever canon is silent, conflicting, or requires authorial approval.
-> **Last Updated:** `v0.21` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio ✦ (Cel de Hildarar)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**, **Folio VI (Naval Combat V2)**, **Folio VII (Armour, Bags & Mods)**.
+> **Last Updated:** `v0.22` (Pre-Release) — Audits completed: **Folio I (World & Dream Atlas)**, **Folio ✦ (Cel de Hildarar)**, **Folio II (Chronicle & Eras)**, **Folio III (Tongues & Name Forge)**, **Folio V (The Gift & TT Desk)**, **Folio VI (Naval Combat V2)**, **Folio VII (Armour, Bags & Mods)**, **Folio VIII (Combat & Wounds)**.
 
 ---
 
@@ -18,7 +18,7 @@
 | **Folio V** | The Gift & TT Desk | Audited | Shipped (`v0.17`) | 4 items |
 | **Folio VI** | Naval Combat V2 Table | Audited | Shipped (`v0.18`) | 3 items |
 | **Folio VII** | Armour, Bags & Mods | Audited | Shipped (`v0.19`) | 4 items |
-| **Folio VIII** | Combat & Wounds Desk | Pending audit | — | — |
+| **Folio VIII** | Combat & Wounds Desk | Audited | Shipped (`v0.22`) | 4 items |
 | **Folio IX** | Sacred Decks & Fate | Pending audit | — | — |
 
 ---
@@ -133,6 +133,18 @@
 
 ---
 
-## Folio VIII – Folio IX *(Upcoming Audits)*
+## Folio VIII — Combat & Wounds Desk
+
+*Wave 1 shipped in `v0.22` (fixed all 8 TRPG 1.0.0 discrepancies: all 11 damage types incl. `cor/fat/tox`, fractional DR divisors `0.5/0.2/0.1` with DR 0→1 rule, Face/Neck `cor ×1.5`, High-HP Shock & Groin `cr` ×2 Shock, physical-only Blunt Trauma + Corrosion DR burn + Knockback, Limb/Extremity crippling excess-injury cap + `≥1.5×HP` Severance + Eye `>1/10 HP` & `imp/pi` guard + L/R 3d6 hit-location roll, fixed Crit Hit #8 `(16−HT)` sec + complete Crit Miss 3–18 table + Crit Defense Fake-Out; plus interactive Active Defenses/Ranged/Slam/Breakage/Explosion calculators, Pol's full 13 Maneuvers/Step/Close Combat/Mounted reference, and local-first Combat Turn Tracker + Field Medicine/Poisons/Afflictions desk). The items below unlock **Wave 2** canon ratification.*
+
+### Wave 2 — Combat & Healing Canon Ratification
+- [ ] **[Pol] Reconcile `First Aid` Duration (`30 seconds` at `L9024` vs `10d seconds` in *Treating & Healing Wounds*):** Confirm which duration is canonical for stopping external bleeding in the field.
+- [ ] **[Pol + Joel] Unify Melee Height Difference Modifiers (`TRPG 1.0.0` flat `±3` at `L10638` vs `Naval V2 §7.2` graded `±1 / ±2 / ±3`):** Confirm whether land combat adopts the graded table from Naval V2 (currently toggleable in Folio VIII's Active Defenses calculator).
+- [ ] **[Pol] Confirm `Deceptive Attack` (`−2` attack → `−1` defense) Legality:** Confirm whether standard GURPS Deceptive Attack is allowed at Hildarar tables or if fighters rely strictly on *Feint* and *Rapid Strike* per `TRPG_1_0_0_light.md`.
+- [ ] **[Pol] Confirm Critical Tables Scope:** Confirm keeping strictly the two canonical tables (`Critical Hit` L10766 & `Critical Miss` L10790) or adding dedicated *Critical Head Blow* / *Unarmed Critical Miss* sub-tables in Wave 2.
+
+---
+
+## Folio IX *(Upcoming Final Audit)*
 
 - *(Sections will be appended automatically as each remaining Folio is audited.)*

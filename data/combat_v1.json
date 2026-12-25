@@ -1,44 +1,212 @@
 {
-  "version": "TRPG 1.0.0 (upgraded from WoS v0.7.3)",
+  "version": "TRPG 1.0.0 Complete Combat, Wounding & Trauma Spine (v0.22)",
   "maneuvers": [
-    { "name": "Do Nothing", "move": "None", "defense": "Any (-4 if stunned)", "category": "Passive", "effect": "Recover from stun at end of turn (HT physical / IQ mental)." },
-    { "name": "Move", "move": "Full", "defense": "Any", "category": "Movement", "effect": "Pure movement; +20% sprint bonus on 2nd+ straight turn." },
-    { "name": "Change Posture", "move": "None", "defense": "Any (posture mod)", "category": "Movement", "effect": "Switch between Standing, Kneeling, Sitting, Crawling, Prone, Face-up." },
-    { "name": "Aim", "move": "Step", "defense": "Any (spoils Aim!)", "category": "Ranged", "effect": "Ranged +Acc (+1 at 2s, +2 at 3s+; cap 2×Acc). Will check if injured." },
-    { "name": "Evaluate", "move": "Step", "defense": "Any (keeps bonus)", "category": "Melee", "effect": "Study melee target for +1/turn (max +3) to next Attack/Feint." },
-    { "name": "Attack", "move": "Step", "defense": "Any", "category": "Offense", "effect": "1 strike, or Rapid Strike (2 melee attacks at -6 each)." },
-    { "name": "Feint", "move": "Step", "defense": "Any", "category": "Melee", "effect": "Quick Contest Melee vs Melee/Unarmed/Cloak/Shield/DX → MoV penalizes foe's next defense." },
-    { "name": "All-Out Attack (AoA)", "move": "½ Move forward", "defense": "NONE!", "category": "Offense", "effect": "Melee: Determined (+4), Double (2 strikes), Feint+Attack, Strong (+2 or +1/die). Ranged: Determined (+1)." },
-    { "name": "Move & Attack", "move": "Full", "defense": "Dodge / Block only", "category": "Offense", "effect": "Melee at -4 (skill cap 9; Slam exempt). Ranged at worse of -2 or Bulk, no Aim." },
-    { "name": "All-Out Defense (AoD)", "move": "Step (½ Move w/ Dodge)", "defense": "Any + Bonus", "category": "Defense", "effect": "Increased (+2 to one active defense) OR Double (2nd different defense vs same attack)." },
-    { "name": "Concentrate", "move": "Step", "defense": "Any (Will-3 to keep)", "category": "Esoteric", "effect": "Mental, Sense, or The Gift workings. Defense/injury forces Will-3." },
-    { "name": "Ready", "move": "Step", "defense": "Any", "category": "Utility", "effect": "Draw weapon, reload crossbow, change grip (*), regain unready (‡), open door." },
-    { "name": "Wait", "move": "Triggered", "defense": "Any", "category": "Tactical", "effect": "Interrupt on declared trigger (Stop Thrust: +1 thr per 2 sd moved toward you; Opportunity Fire)." }
+    {
+      "name": "Do Nothing",
+      "subtitle": "default if surprised, stunned, or pre-turn",
+      "move": "None",
+      "defense": "Any (−4 if stunned)",
+      "category": "Passive",
+      "effect": "Forced if conscious but stunned or surprised. Each turn, attempt HT roll to recover from physical stun or IQ for mental stun. On success, recover at end of turn and act normally next turn."
+    },
+    {
+      "name": "Move",
+      "subtitle": "pure displacement",
+      "move": "Full Move (sd)",
+      "defense": "Any",
+      "category": "Movement",
+      "effect": "Move only; free actions allowed. Sprinting grants +20% bonus movement on 2nd and later consecutive turns of straight forward running. Also used to actively control a vehicle or mount."
+    },
+    {
+      "name": "Change Posture",
+      "subtitle": "standing / sitting / kneeling / crawling / prone / face-up",
+      "move": "None",
+      "defense": "Any (posture mod)",
+      "category": "Movement",
+      "effect": "Switch between any two postures. Cannot stand directly from lying (prone → kneeling/crawling/sitting first, then stand). Standing ↔ kneeling can replace the Step of any stepping maneuver. Crouching is a free action."
+    },
+    {
+      "name": "Aim",
+      "subtitle": "full-turn, ranged weapon only",
+      "move": "Step (none if braced 2H)",
+      "defense": "Any (spoils Aim!)",
+      "category": "Ranged",
+      "effect": "Specify weapon & visible target. Next Attack/AoA vs same target gains +Acc (+1 brace for crossbow). Holding longer: +1 at 2s, +2 at 3s+ (total sight/extra bonus capped at base Acc). Defending spoils Aim; if injured, Will roll or lose Aim."
+    },
+    {
+      "name": "Evaluate",
+      "subtitle": "melee equivalent of Aim",
+      "move": "Step",
+      "defense": "Any (keeps bonus)",
+      "category": "Melee",
+      "effect": "Pick one visible foe within reach or one Move & Attack away. Grants +1 to skill on next Attack, Feint, AoA, or Move & Attack vs that foe. Stacks up to +3 over consecutive turns; defending does not spoil it."
+    },
+    {
+      "name": "Attack",
+      "subtitle": "standard armed / unarmed strike",
+      "move": "Step (before or after)",
+      "defense": "Any",
+      "category": "Offense",
+      "effect": "1 strike within reach/Max range. Apply prior Evaluate/Aim bonuses and foe's Feint penalty. Rapid Strike: two melee attacks at −6 each with a ready weapon."
+    },
+    {
+      "name": "Feint",
+      "subtitle": "not an attack; weapon stays ready",
+      "move": "Step",
+      "defense": "Any (unbalanced parry wastes it)",
+      "category": "Melee",
+      "effect": "Quick Contest of Melee/Unarmed vs foe's Melee, Unarmed, Cloak, Shield, or DX. Margin of Victory penalizes foe's defense vs your next attack only (applies to both hits of AoA Double). Vanishes if you fail to attack next turn. Shield Feint requires having struck with the shield once first."
+    },
+    {
+      "name": "All-Out Attack (AoA)",
+      "subtitle": "commit fully; no defense",
+      "move": "½ Move forward only",
+      "defense": "NONE!",
+      "category": "Offense",
+      "effect": "No Dodge, Parry, or Block until next turn. Melee options: Determined (+4 to hit), Double (2 strikes vs same foe; off-hand −4), Feint + Attack (same turn), Strong (+2 dmg or +1/die ST thrust/swing). Ranged: Determined (+1 to hit)."
+    },
+    {
+      "name": "Move & Attack",
+      "subtitle": "charging strike",
+      "move": "Full Move (−2 vs falls/trips)",
+      "defense": "Dodge or Block only (no Parry/Retreat)",
+      "category": "Offense",
+      "effect": "Single poorly-aimed attack during/after move. Melee: −4 to hit, effective skill capped at 9 (Slams exempt). Ranged: worse of −2 or Bulk; prior Aim lost."
+    },
+    {
+      "name": "All-Out Defense (AoD)",
+      "subtitle": "when beset",
+      "move": "Step (½ Move w/ Increased Dodge)",
+      "defense": "Any + Bonus",
+      "category": "Defense",
+      "effect": "Increased Defense (+2 to one chosen defense: Dodge, Parry, or Block until next turn) OR Double Defense (if first defense fails vs an attack, attempt a second different defense; off-hand parry counts as different)."
+    },
+    {
+      "name": "Concentrate",
+      "subtitle": "full-turn mental / Gift task",
+      "move": "Step",
+      "defense": "Any (Will−3 to keep)",
+      "category": "Esoteric",
+      "effect": "For The Gift workings, Sense rolls, Leadership, Trap prep, IQ tasks. Multi-second tasks need consecutive Concentrates. If you defend, are knocked down, injured, or distracted: Will−3 roll or lose all progress."
+    },
+    {
+      "name": "Ready",
+      "subtitle": "prepare item or physical task",
+      "move": "Step",
+      "defense": "Any",
+      "category": "Utility",
+      "effect": "Draw, sheathe, reload, pick up item, regain control of unwieldy (‡) weapon, adjust reach of long weapon (*), open door, pick lock, dig, lift."
+    },
+    {
+      "name": "Wait",
+      "subtitle": "conditional interrupt action",
+      "move": "None until triggered",
+      "defense": "Any (defending bars AoA)",
+      "category": "Tactical",
+      "effect": "Declare trigger & reaction (Attack, Feint, AoA, or Ready). Stop Thrust: brace thrusting weapon vs foe moving 1+ sd toward you (+1 thr per 2 full sd moved; longer reach strikes first). Opportunity Fire: watch 1–11+ hexes (0 to −5 penalty)."
+    }
   ],
   "hitLocations": [
-    { "roll": "3–4", "id": "skull", "name": "Skull", "pen": -7, "extraDr": 2, "woundOverride": 4, "note": "+2 natural DR, ×4 wounding, Knockdown -10, miss-by-1 hits Torso." },
-    { "roll": "5", "id": "face", "name": "Face", "pen": -5, "extraDr": 0, "woundOverride": null, "note": "Knockdown -5, cor ×1.5, Major Wound blinds 1 eye." },
-    { "roll": "6–7, 13–14", "id": "legs", "name": "Legs", "pen": -2, "extraDr": 0, "woundOverride": "limb", "note": "pi/imp capped at ×1, Major Wound (>½ HP) cripples, excess lost." },
-    { "roll": "8, 12", "id": "arms", "name": "Arms", "pen": -2, "extraDr": 0, "woundOverride": "limb", "note": "-4 shield arm. pi/imp capped at ×1, Major Wound cripples, excess lost." },
-    { "roll": "9–10", "id": "torso", "name": "Torso", "pen": 0, "extraDr": 0, "woundOverride": null, "note": "Default target. Impaling Major Wound causes internal bleeding (-1 HP/min)." },
-    { "roll": "11", "id": "groin", "name": "Groin", "pen": -3, "extraDr": 0, "woundOverride": null, "note": "Double shock from crushing, Knockdown -5, miss-by-1 hits Torso." },
-    { "roll": "15", "id": "hand", "name": "Hand", "pen": -4, "extraDr": 0, "woundOverride": "extremity", "note": "-8 shield hand. Cripples at >1/3 HP, excess lost." },
-    { "roll": "16", "id": "foot", "name": "Foot", "pen": -4, "extraDr": 0, "woundOverride": "extremity", "note": "Cripples at >1/3 HP, excess lost." },
-    { "roll": "17–18", "id": "neck", "name": "Neck", "pen": -5, "extraDr": 0, "woundOverride": "neck", "note": "cr/cor ×1.5, cut ×2, miss-by-1 hits Torso." },
-    { "roll": "Called", "id": "vitals", "name": "Vitals", "pen": -3, "extraDr": 0, "woundOverride": "vitals", "note": "imp/pi ×3, Knockdown -5." },
-    { "roll": "Called", "id": "eye", "name": "Eye", "pen": -9, "extraDr": 0, "woundOverride": 4, "note": "imp/pi only, ×4 wounding, >1/10 HP blinds." }
+    { "roll": "3–4", "id": "skull", "name": "Skull", "pen": -7, "extraDr": 2, "woundOverride": 4, "knockdown": -10, "note": "+2 natural DR, ×4 wounding (except tox), Knockdown −10, miss-by-1 hits Torso." },
+    { "roll": "5", "id": "face", "name": "Face", "pen": -5, "extraDr": 0, "woundOverride": "face", "knockdown": -5, "note": "Knockdown −5, cor ×1.5, Major Wound blinds 1 eye. Random attacks from behind hit Skull." },
+    { "roll": "6–7, 13–14", "id": "legs", "name": "Legs (6–7 R · 13–14 L)", "pen": -2, "extraDr": 0, "woundOverride": "limb", "knockdown": 0, "note": "pi/imp capped at ×1. Major Wound (>½ HP) cripples (Move → 1); excess injury lost. ≥1.5×HP cut/imp/pi severs!" },
+    { "roll": "8, 12", "id": "arms", "name": "Arms (8 R · 12 L)", "pen": -2, "extraDr": 0, "woundOverride": "limb", "knockdown": 0, "note": "−4 shield arm. pi/imp capped at ×1. Major Wound (>½ HP) cripples; excess injury lost. ≥1.5×HP cut/imp/pi severs!" },
+    { "roll": "9–10", "id": "torso", "name": "Torso", "pen": 0, "extraDr": 0, "woundOverride": null, "knockdown": 0, "note": "Default target. Cutting Major Wound bleeds (−1 HP/min); Impaling Major Wound causes internal bleeding (−1 HP/min, needs Medicine/Surgery)." },
+    { "roll": "11", "id": "groin", "name": "Groin", "pen": -3, "extraDr": 0, "woundOverride": "groin", "knockdown": -5, "note": "Males suffer DOUBLE Shock from crushing (up to −8) and Knockdown −5. Miss-by-1 hits Torso." },
+    { "roll": "15", "id": "hand", "name": "Hand (1d: 1–3 L, 4–6 R)", "pen": -4, "extraDr": 0, "woundOverride": "extremity", "knockdown": 0, "note": "−8 shield hand. pi/imp capped at ×1. Cripples at >⅓ HP; excess injury lost. ≥1.5×HP cut/imp/pi severs!" },
+    { "roll": "16", "id": "foot", "name": "Foot (1d: 1–3 L, 4–6 R)", "pen": -4, "extraDr": 0, "woundOverride": "extremity", "knockdown": 0, "note": "pi/imp capped at ×1. Cripples at >⅓ HP (Move → 1); excess injury lost. ≥1.5×HP cut/imp/pi severs!" },
+    { "roll": "17–18", "id": "neck", "name": "Neck", "pen": -5, "extraDr": 0, "woundOverride": "neck", "knockdown": 0, "note": "cr/cor ×1.5, cut ×2, miss-by-1 hits Torso. ≥1.5×HP cut/imp/pi decapitates!" },
+    { "roll": "Called", "id": "vitals", "name": "Vitals", "pen": -3, "extraDr": 0, "woundOverride": "vitals", "knockdown": -5, "note": "imp/pi ×3, Knockdown −5, miss-by-1 hits Torso. Impaling Major Wound causes internal bleeding." },
+    { "roll": "Called", "id": "eye", "name": "Eye", "pen": -9, "extraDr": 0, "woundOverride": "eye", "knockdown": -10, "note": "imp/pi ONLY! No +2 skull DR, ×4 wounding, >1/10 HP blinds eye, Knockdown −10, miss-by-1 hits Torso." }
   ],
   "damageTypes": [
-    { "id": "pi-", "label": "Small Piercing (pi-)", "mult": 0.5 },
-    { "id": "cr", "label": "Crushing (cr)", "mult": 1.0 },
-    { "id": "pi", "label": "Piercing (pi)", "mult": 1.0 },
-    { "id": "burn", "label": "Burning (burn)", "mult": 1.0 },
-    { "id": "cut", "label": "Cutting (cut)", "mult": 1.5 },
-    { "id": "pi+", "label": "Large Piercing (pi+)", "mult": 1.5 },
-    { "id": "imp", "label": "Impaling (imp)", "mult": 2.0 },
-    { "id": "pi++", "label": "Huge Piercing (pi++)", "mult": 2.0 }
+    { "id": "pi-", "label": "Small Piercing (pi−)", "mult": 0.5, "physical": true },
+    { "id": "cr", "label": "Crushing (cr)", "mult": 1.0, "physical": true },
+    { "id": "pi", "label": "Piercing (pi)", "mult": 1.0, "physical": true },
+    { "id": "burn", "label": "Burning (burn)", "mult": 1.0, "physical": false },
+    { "id": "cor", "label": "Corrosion (cor — strips DR)", "mult": 1.0, "physical": false },
+    { "id": "fat", "label": "Fatigue (fat — FP, ignores loc)", "mult": 1.0, "physical": false },
+    { "id": "tox", "label": "Toxic (tox — poison/disease)", "mult": 1.0, "physical": false },
+    { "id": "cut", "label": "Cutting (cut)", "mult": 1.5, "physical": true },
+    { "id": "pi+", "label": "Large Piercing (pi+)", "mult": 1.5, "physical": true },
+    { "id": "imp", "label": "Impaling (imp)", "mult": 2.0, "physical": true },
+    { "id": "pi++", "label": "Huge Piercing (pi++)", "mult": 2.0, "physical": true }
   ],
   "speedRange": [
-    [2, 0], [3, -1], [5, -2], [7, -3], [10, -4], [15, -5], [20, -6], [30, -7], [50, -8], [70, -9], [100, -10], [150, -11], [200, -12], [300, -13], [500, -14]
+    [2, 0], [3, -1], [5, -2], [7, -3], [10, -4], [15, -5], [20, -6], [30, -7], [50, -8], [70, -9], [100, -10], [150, -11], [200, -12], [300, -13], [500, -14], [700, -15], [1000, -16]
+  ],
+  "postures": [
+    { "id": "standing", "name": "Standing", "atk": 0, "def": 0, "rangedTarget": 0, "move": "Normal", "retreat": true },
+    { "id": "crouching", "name": "Crouching (Free Action)", "atk": -2, "def": 0, "rangedTarget": -2, "move": "⅔ Move (no sprint)", "retreat": true },
+    { "id": "kneeling", "name": "Kneeling (Step ↔ Standing)", "atk": -2, "def": -2, "rangedTarget": -2, "move": "⅓ Move", "retreat": false },
+    { "id": "sitting", "name": "Sitting", "atk": -2, "def": -2, "rangedTarget": -2, "move": "None", "retreat": false },
+    { "id": "crawling", "name": "Crawling", "atk": -4, "def": -3, "rangedTarget": -4, "move": "⅓ Move", "retreat": true },
+    { "id": "prone", "name": "Lying Prone / Face-Up", "atk": -4, "def": -3, "rangedTarget": -4, "move": "1 sd/turn (roll)", "retreat": true }
+  ],
+  "opportunityFire": [
+    { "hexes": "1 hex", "pen": 0, "note": "May Aim & Wait (each second waited counts as Aim)." },
+    { "hexes": "2 hexes", "pen": -1, "note": "No Aim." },
+    { "hexes": "3–4 hexes / Single line", "pen": -2, "note": "Single line crossed also uses −2." },
+    { "hexes": "5–6 hexes", "pen": -3, "note": "No Aim." },
+    { "hexes": "7–10 hexes", "pen": -4, "note": "No Aim." },
+    { "hexes": "11+ hexes", "pen": -5, "note": "Target Discrimination adds extra −2 + Vision roll." }
+  ],
+  "demolition": [
+    { "material": "Wood (door / shack wall)", "dr": 5, "hp": 10 },
+    { "material": "Brick", "dr": 10, "hp": 20 },
+    { "material": "Stone", "dr": 15, "hp": 30 },
+    { "material": "Reinforced Granite", "dr": 20, "hp": 50 }
+  ],
+  "critHit": {
+    "3": "TRIPLE DAMAGE (×3) — Catastrophic blow!",
+    "4": "HALF DR (round down) — Applies AFTER any armor divisor!",
+    "5": "DOUBLE DAMAGE (×2) — Devastating wound!",
+    "6": "MAXIMUM NORMAL DAMAGE — Full dice value!",
+    "7": "FORCED MAJOR WOUND — If any damage penetrates DR, treat as Major Wound regardless of actual injury.",
+    "8": "DOUBLE SHOCK (−8 cap) + CRIPPLE — If penetrating, double shock; limb/extremity crippled for (16 − HT) seconds (min 2s) unless already permanently crippled.",
+    "9": "Normal damage only (still auto-hits, no active defense!).",
+    "10": "Normal damage only (still auto-hits, no active defense!).",
+    "11": "Normal damage only (still auto-hits, no active defense!).",
+    "12": "DROP HELD ITEM — Normal damage, and victim drops anything held regardless of whether damage penetrated DR!",
+    "13": "FORCED MAJOR WOUND — If any damage penetrates DR, treat as Major Wound regardless of actual injury.",
+    "14": "FORCED MAJOR WOUND — If any damage penetrates DR, treat as Major Wound regardless of actual injury.",
+    "15": "MAXIMUM NORMAL DAMAGE — Full dice value!",
+    "16": "DOUBLE DAMAGE (×2) — Devastating wound!",
+    "17": "HALF DR (round down) — Applies AFTER any armor divisor!",
+    "18": "TRIPLE DAMAGE (×3) — Catastrophic blow!"
+  },
+  "critMiss": {
+    "3": "WEAPON BREAKS — Useless! (Resistant: solid cr / fine / very fine / magic re-rolls: 2nd break = breaks, else drop.)",
+    "4": "WEAPON BREAKS — Useless! (Resistant: solid cr / fine / very fine / magic re-rolls: 2nd break = breaks, else drop.)",
+    "5": "HIT YOURSELF (FULL DMG) — Arm or leg (50/50). Imp/pi melee or any ranged: re-roll; 2nd hit-self applies, else use new roll.",
+    "6": "HIT YOURSELF (HALF DMG) — Arm or leg (50/50). Imp/pi melee or any ranged: re-roll as #5.",
+    "7": "LOSE BALANCE — Do Nothing until next turn; all Active Defenses at −2 until then.",
+    "8": "WEAPON TURNS IN HAND — Must take an extra Ready maneuver before using it again.",
+    "9": "DROP WEAPON — (If Cheap quality, weapon BREAKS instead as #3!)",
+    "10": "DROP WEAPON — (If Cheap quality, weapon BREAKS instead as #3!)",
+    "11": "DROP WEAPON — (If Cheap quality, weapon BREAKS instead as #3!)",
+    "12": "WEAPON TURNS IN HAND — Must take an extra Ready maneuver before using it again.",
+    "13": "LOSE BALANCE — Do Nothing until next turn; all Active Defenses at −2 until then.",
+    "14": "WEAPON FLIES 1d YARDS (swinging melee; 50% fwd / 50% back; anyone there DX or ½ dmg). Thrust / ranged / parry: drop as #9.",
+    "15": "STRAINED SHOULDER — Weapon arm crippled for 30 minutes (retain grip, cannot attack or defend with it).",
+    "16": "FALL DOWN (Prone) — If ranged attack, treat as #7 (Lose Balance, −2 defenses).",
+    "17": "WEAPON BREAKS — Same procedure as #3 (re-roll if resistant).",
+    "18": "WEAPON BREAKS — Same procedure as #3 (re-roll if resistant)."
+  },
+  "poisons": [
+    { "name": "Pale Dust", "tl": "TL1", "cost": "1 bp", "vector": "Digestive (1 hr)", "resist": "HT−2", "effect": "1d tox / hour × 8 hours." },
+    { "name": "Cobra Venom", "tl": "TL0", "cost": "10 bp", "vector": "Follow-up (1 min)", "resist": "HT−3", "effect": "2d tox / hour × 6 hours." },
+    { "name": "Nightblack Extract", "tl": "TL4", "cost": "2 bp", "vector": "Contact / Blood", "resist": "NO RESIST!", "effect": "4d tox immediate." },
+    { "name": "Smoke", "tl": "—", "cost": "—", "vector": "Respiratory (10s)", "resist": "HT", "effect": "Coughing (−3 DX, −1 IQ, no Stealth)." }
+  ],
+  "afflictions": [
+    { "tier": "Irritating", "name": "Coughing", "effect": "−3 DX, −1 IQ; cannot use Stealth." },
+    { "tier": "Irritating", "name": "Drowsy", "effect": "−2 DX, IQ, Self-Control; Will roll every 2 hrs or sleep." },
+    { "tier": "Irritating", "name": "Tipsy / Drunk", "effect": "Tipsy: −1 DX/IQ, −2 SC. Drunk: −2 DX/IQ, −4 SC." },
+    { "tier": "Irritating", "name": "Nauseated", "effect": "−2 all attributes/skills, −1 Active Defenses." },
+    { "tier": "Irritating", "name": "Pain (Mod / Sev / Terr)", "effect": "−2 / −4 / −6 to DX, IQ, skills, self-control (High Pain Threshold halves)." },
+    { "tier": "Incapacitating", "name": "Agony / Retching / Seizure", "effect": "Stunned (−4 Def, Do Nothing). Agony −1 FP/min; Retching −5 DX/IQ/Per, −1 FP; Seizure −1d FP." },
+    { "tier": "Incapacitating", "name": "Choking / Daze / Paralysis", "effect": "Stunned (−4 Def, Do Nothing). Choking triggers Suffocation (−1 FP/s, death 4 min)." },
+    { "tier": "Mortal", "name": "Coma / Heart Attack / Brain Hemorrhage", "effect": "Coma: HT/12h or die. Heart Attack: −1×FP, dies in HT/3 min without FA/Med−4. Brain Hemorrhage: unconscious 1d h → HT (−3 DX/IQ 1d d; fail by 5+ = death)." }
   ]
 }
