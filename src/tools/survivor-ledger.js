@@ -162,8 +162,8 @@ export function mountSurvivorLedger(root, host) {
               <div class="eyebrow">Recent Fate Rolls</div>
               ${recentRolls.map((r) => `
                 <div style="font-size:0.78rem; padding-bottom:0.35rem; border-bottom:1px solid var(--hairline);">
-                  <div><strong>${esc(r.actor)}</strong> · ${esc(r.check)}</div>
-                  <div class="mono muted">3d6 = <strong style="color:var(--text-bone);">${r.total}</strong> → ${esc(r.outcome)}</div>
+                  <div><strong>${esc(r.actor || r.label || 'Fate Roll')}</strong>${r.check ? ` · ${esc(r.check)}` : ''}</div>
+                  <div class="mono muted">${r.total !== undefined ? `3d6 = <strong style="color:var(--text-bone);">${r.total}</strong> → ${esc(r.outcome || '')}` : esc(r.detail || r.outcome || '')}</div>
                 </div>
               `).join('')}
             </div>

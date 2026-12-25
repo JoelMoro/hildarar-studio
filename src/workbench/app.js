@@ -4,7 +4,7 @@ import { createHildararHost } from '../ui/host.js?v=0.25';
 import { initCommandPalette } from '../ui/command-palette.js?v=0.25';
 import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.25';
 import { mountStudioHome } from '../tools/studio-home.js?v=0.25';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.25';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.25.1';
 import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.25';
 import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.25';
 import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.25';
@@ -298,7 +298,14 @@ async function boot() {
     if (out) {
       out.innerHTML = `[${r.dice.join('+')}] = <strong>${r.total}</strong> vs ${tgt} → <strong style="color:${ev.success ? '#8ad3a2' : '#f09585'};">${ev.label}</strong>`;
     }
-    host.pushRollLog({ label: `Quick 3d6 (${tgt})`, detail: `[${r.total}] ${ev.label}` });
+    host.pushRollLog({
+      actor: 'Quick 3d6',
+      check: `Target ${tgt}`,
+      total: r.total,
+      outcome: ev.label,
+      label: `Quick 3d6 (${tgt})`,
+      detail: `[${r.total}] ${ev.label}`,
+    });
     renderQuickLog();
   });
   host.on((evt) => {

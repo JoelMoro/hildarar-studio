@@ -2739,18 +2739,18 @@ details.codex-fold > .codex-fold-body {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.46;
+  opacity: 0.58;
   transition: transform 0.3s ease, opacity 0.2s ease;
 }
 .home-tile-bg-grad {
   background: radial-gradient(circle at 80% 20%, rgba(200, 170, 110, 0.18) 0%, transparent 65%);
   opacity: 1;
 }
-.home-tile:hover .home-tile-bg { transform: scale(1.04); opacity: 0.58; }
+.home-tile:hover .home-tile-bg { transform: scale(1.04); opacity: 0.72; }
 .home-tile-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(13, 21, 32, 0.28) 0%, rgba(13, 21, 32, 0.92) 78%);
+  background: linear-gradient(180deg, rgba(13, 21, 32, 0.14) 0%, rgba(13, 21, 32, 0.88) 80%);
 }
 .home-tile-body {
   position: relative;
