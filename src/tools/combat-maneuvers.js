@@ -1,7 +1,7 @@
 // Folio VIII (v0.22): Combat Maneuvers, Wounding & DR Desk, Active Defenses, Tactical Calculators & Trauma Tracker
 // 100% aligned with Hildarar TRPG 1.0.0 (L9950–10870, L15090–15663) & Pol's combat_maneuvers_reference.html
 
-import { roll3d6, rollDice } from '../core/dice.js';
+import { roll3d6, rollDie } from '../core/dice.js';
 
 const TRACKER_KEY = 'hildarar_combat_tracker_v1';
 
@@ -835,11 +835,11 @@ export function mountCombatManeuvers(root, host) {
       else if (r.total === 11) { locId = 'groin'; sideLabel = 'GROIN'; }
       else if (r.total === 15) {
         locId = 'hand';
-        const d1 = rollDice(1, 6).total;
+        const d1 = rollDie(6);
         sideLabel = `${d1 <= 3 ? 'LEFT' : 'RIGHT'} HAND (1d=${d1})`;
       } else if (r.total === 16) {
         locId = 'foot';
-        const d1 = rollDice(1, 6).total;
+        const d1 = rollDie(6);
         sideLabel = `${d1 <= 3 ? 'LEFT' : 'RIGHT'} FOOT (1d=${d1})`;
       } else if (r.total >= 17) { locId = 'neck'; sideLabel = 'NECK'; }
       state.tab = 'wound';

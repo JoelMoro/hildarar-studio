@@ -169,7 +169,30 @@ def test_build_outputs():
     print("[PASS] Unified PWA and all 10 Standalone Single-File HTMLs built cleanly.")
 
 
+def test_esm_imports():
+    """Verify every named ES module import in src/**/*.js resolves to an actual export in the target file."""
+    import re
+    src_root = ROOT / "src"
+    imp_re = re.compile(r"import\s+\{([^}]+)\}\s+from\s+['\"]([^'\"]+)['\"]")
+    exp_re = re.compile(r"export\s+(?:async\s+)?(?:function|const|let|var|class)\s+([A-Za-z0-9_$]+)")
+    exports_cache = {}
+    for jf in src_root.rglob("*.js"):
+        txt = jf.read_text(encoding="utf-8")
+        exports_cache[jf.resolve()] = set(exp_re.findall(txt))
+    for jf in src_root.rglob("*.js"):
+        txt = jf.read_text(encoding="utf-8")
+        for m in imp_re.finditer(txt):
+            names = [n.strip().split(" as ")[0].strip() for n in m.group(1).split(",") if n.strip()]
+            rel_spec = m.group(2).split("?")[0]
+            target = (jf.parent / rel_spec).resolve()
+            assert target in exports_cache, f"Broken import path in {jf.name}: {rel_spec}"
+            for name in names:
+                assert name in exports_cache[target], f"Missing export '{name}' in {target.name} (imported by {jf.name})"
+    print("[PASS] All ES module named imports verified against exports across src/**/*.js.")
+
+
 if __name__ == "__main__":
     test_data_spine()
+    test_esm_imports()
     test_build_outputs()
     print("ALL HILDARAR STUDIO CHECKS PASSED!")
