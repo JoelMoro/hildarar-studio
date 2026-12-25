@@ -1,19 +1,19 @@
-// Hildarar Studio v0.31 (Pre-Release) — Smoked Vellum & Oxidized Bronze
+// Hildarar Studio v0.32 (Pre-Release) — Individual Folio Craft Harmonization
 
-import { createHildararHost } from '../ui/host.js?v=0.31';
-import { initCommandPalette } from '../ui/command-palette.js?v=0.31';
-import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.31';
-import { mountStudioHome } from '../tools/studio-home.js?v=0.31';
-import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.31';
-import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.31';
-import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.31';
-import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.31';
-import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.31';
-import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.31';
-import { mountNameForge } from '../tools/name-forge.js?v=0.31';
-import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.31';
-import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.31';
-import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.31';
+import { createHildararHost } from '../ui/host.js?v=0.32';
+import { initCommandPalette } from '../ui/command-palette.js?v=0.32';
+import { roll3d6, evaluate3d6 } from '../core/dice.js?v=0.32';
+import { mountStudioHome } from '../tools/studio-home.js?v=0.32';
+import { mountSurvivorLedger } from '../tools/survivor-ledger.js?v=0.32';
+import { mountGiftTTDesk } from '../tools/gift-tt-desk.js?v=0.32';
+import { mountNavalCombat } from '../tools/naval-combat-v2.js?v=0.32';
+import { mountEquipmentWorkshop } from '../tools/equipment-workshop.js?v=0.32';
+import { mountCombatManeuvers } from '../tools/combat-maneuvers.js?v=0.32';
+import { mountSacredDecks } from '../tools/sacred-decks.js?v=0.32';
+import { mountNameForge } from '../tools/name-forge.js?v=0.32';
+import { mountChronicleTimeline } from '../tools/chronicle-timeline.js?v=0.32';
+import { mountWorldAtlas } from '../tools/world-atlas.js?v=0.32';
+import { mountCelHildarar } from '../tools/cel-hildarar.js?v=0.32';
 
 async function loadJson(path) {
   const res = await fetch(path);
@@ -142,18 +142,17 @@ function renderOfflineDownloads(root, meta) {
         <span class="badge warn">${meta.releaseStage} · Zero Internet Needed</span>
       </div>
 
-      <div class="grid-3">
+      <p class="muted" style="margin:0 0 0.4rem;">Each edition bundles its data, scripts, and artwork into one self-contained HTML file that opens directly from any folder or Drive download.</p>
+
+      <div class="home-index-grid">
         ${STANDALONE_CARDS.map((c) => `
-          <div class="card card-hakkak stack" style="justify-content:space-between; gap:0.7rem;">
-            <div class="stack" style="gap:0.35rem;">
-              <div class="row space-between">
-                <span class="eyebrow">Folio ${c.roman}</span>
-                <span class="badge warn">${c.tag}</span>
-              </div>
-              <h3 style="margin:0;">${c.title}</h3>
-              <p class="muted" style="font-size:0.84rem; line-height:1.45; margin:0;">${c.desc}</p>
+          <div class="offline-row">
+            <span class="home-index-roman">${c.roman}</span>
+            <div>
+              <div class="home-index-title">${c.title}</div>
+              <div class="home-index-short">${c.desc}</div>
             </div>
-            <a class="btn primary" href="./standalone/${c.slug}.html" download="hildarar-${c.slug}.html">Download .html</a>
+            <a class="btn sm" href="./standalone/${c.slug}.html" download="hildarar-${c.slug}.html">Download ↓</a>
           </div>
         `).join('')}
       </div>
@@ -163,18 +162,18 @@ function renderOfflineDownloads(root, meta) {
 
 async function boot() {
   const [meta, shipsV2, giftRules, deadFolk, equipmentV1, combatV1, sacredDecks, tonguesV08, chronicleTimeline, atlasV1, creatorV1, celHildarar] = await Promise.all([
-    loadJson('./data/meta.json?v=0.31'),
-    loadJson('./data/ships_v2.json?v=0.31'),
-    loadJson('./data/gift_rules.json?v=0.31'),
-    loadJson('./data/dead_folk.json?v=0.31'),
-    loadJson('./data/equipment_v1.json?v=0.31'),
-    loadJson('./data/combat_v1.json?v=0.31'),
-    loadJson('./data/sacred_decks.json?v=0.31'),
-    loadJson('./data/tongues_v08.json?v=0.31'),
-    loadJson('./data/chronicle_timeline.json?v=0.31'),
-    loadJson('./data/atlas_v1.json?v=0.31'),
-    loadJson('./data/creator_v1.json?v=0.31'),
-    loadJson('./data/cel_hildarar.json?v=0.31'),
+    loadJson('./data/meta.json?v=0.32'),
+    loadJson('./data/ships_v2.json?v=0.32'),
+    loadJson('./data/gift_rules.json?v=0.32'),
+    loadJson('./data/dead_folk.json?v=0.32'),
+    loadJson('./data/equipment_v1.json?v=0.32'),
+    loadJson('./data/combat_v1.json?v=0.32'),
+    loadJson('./data/sacred_decks.json?v=0.32'),
+    loadJson('./data/tongues_v08.json?v=0.32'),
+    loadJson('./data/chronicle_timeline.json?v=0.32'),
+    loadJson('./data/atlas_v1.json?v=0.32'),
+    loadJson('./data/creator_v1.json?v=0.32'),
+    loadJson('./data/cel_hildarar.json?v=0.32'),
   ]);
 
   const verEl = document.getElementById('wb-version');

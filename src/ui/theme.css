@@ -4227,6 +4227,179 @@ button.danger:hover, .btn.danger:hover {
 input[type="checkbox"] { accent-color: #d9be8a; }
 input[type="range"] { accent-color: #d9be8a; }
 
+/* ==========================================================================
+   v0.32 — INDIVIDUAL TOOL HARMONIZATION (R1–R12 Polish Across All 10 Folios)
+   Purges legacy cold-navy card styles in Name Forge, Cel de Hildarar, Atlas,
+   Equipment Chips & Offline Book Index.
+   ========================================================================== */
+
+/* Folio III (Name Forge) — Open Hairline Evolution Rows (Zero Cold Navy Boxes) */
+.nf-result-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--brass-line) !important;
+  border-radius: 0 !important;
+  padding: 1.15rem 0 1.25rem !important;
+  box-shadow: none !important;
+  gap: 0.7rem;
+}
+.nf-chain-grid {
+  gap: 0;
+  border-top: 1px solid var(--brass-line-soft);
+  border-bottom: 1px solid var(--brass-line-soft);
+}
+.nf-stage-box {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--brass-line-soft);
+  border-radius: 0;
+  padding: 0.68rem 0.8rem;
+}
+.nf-stage-box:last-child { border-right: 0; }
+.nf-stage-box:hover {
+  background: rgba(217, 190, 138, 0.055);
+  transform: none;
+}
+.nf-stage-box.is-hero {
+  background: rgba(217, 190, 138, 0.075);
+  border-right: 1px solid rgba(217, 190, 138, 0.22);
+  box-shadow: inset 0 2px 0 #d9be8a;
+}
+.nf-stage-lbl {
+  font-family: var(--font-sans);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  color: #8a8275;
+}
+.nf-stage-name {
+  font-size: 1.26rem;
+  font-weight: 500;
+}
+.nf-stage-actions button.sm {
+  background: transparent;
+  border: 0;
+  color: #9e9688;
+  padding: 0 4px;
+}
+.nf-stage-actions button.sm:hover {
+  color: #d9be8a;
+  background: transparent;
+}
+.nf-detail-list {
+  background: rgba(255, 255, 255, 0.018);
+  border: 0;
+  border-left: 2px solid var(--brass-line);
+  border-radius: 0;
+  padding: 0.5rem 0.85rem;
+}
+.nf-root-pill {
+  background: transparent;
+  border: 0;
+  padding: 0.05rem 0.25rem 0.05rem 0;
+  color: #b5ad9e;
+  font-size: 0.82rem;
+}
+.nf-root-pill.is-canon {
+  background: transparent;
+  border: 0;
+  color: #e2d4b5;
+}
+.nf-tier-dot { color: #d9be8a; }
+
+/* Cel de Hildarar — Harmonize Right Observatory Drawer to Smoked Vellum */
+.cel-app {
+  --cel-panel: #151310;
+  --cel-line: rgba(217, 190, 138, 0.16);
+  --cel-ink: #e5ded0;
+  --cel-dim: #928a7d;
+  --cel-acc: #d9be8a;
+}
+.cel-side {
+  background: var(--cel-panel) !important;
+  border-left: 1px solid var(--cel-line) !important;
+}
+.cel-chip,
+.cel-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(217, 190, 138, 0.2);
+  border-radius: 999px;
+}
+.cel-chip:hover,
+.cel-btn:hover {
+  border-color: rgba(217, 190, 138, 0.48);
+  background: rgba(217, 190, 138, 0.09);
+}
+.cel-chip.on {
+  background: rgba(217, 190, 138, 0.16);
+  border-color: #d9be8a;
+  color: #f4e6c7;
+}
+.cel-clock-box,
+.cel-lore-card,
+.cel-sel,
+.cel-sea {
+  background: rgba(17, 16, 14, 0.65) !important;
+  border-color: rgba(217, 190, 138, 0.14) !important;
+}
+.cel-clock-grid { grid-template-columns: 1.55fr 1fr; }
+.cel-clock-grid select,
+.cel-mini-sel,
+.cel-search {
+  background: #1a1815 !important;
+  border: 1px solid rgba(217, 190, 138, 0.22) !important;
+  color: #ede6d6 !important;
+  border-radius: 4px;
+}
+.cel-mtag-lg {
+  background: rgba(217, 190, 138, 0.12);
+  border-color: rgba(217, 190, 138, 0.34);
+  color: #e4d2ad;
+}
+
+/* Folio I (World Atlas) — Purge Cold Navy Buttons, Flyouts & Plate Frames */
+.atlas-hud-group button.sm.primary {
+  background: #d9be8a !important;
+  color: #161411 !important;
+  border-color: #d9be8a !important;
+}
+.atlas-hud-group button.sm.accent {
+  background: rgba(196, 92, 75, 0.26) !important;
+  color: #f4ccc4 !important;
+  border-color: rgba(196, 92, 75, 0.55) !important;
+}
+.dossier-plate-card {
+  background: #181613 !important;
+  border-color: rgba(217, 190, 138, 0.22) !important;
+}
+.hl-flyout {
+  background: rgba(24, 22, 19, 0.96) !important;
+  border: 1px solid rgba(217, 190, 138, 0.36) !important;
+  color: #ede6d6 !important;
+}
+
+/* Folio VII (Equipment Storage Chips) — Warm Smoked Vellum */
+.eq-slot-chip {
+  background: #1b1815;
+  border-color: rgba(217, 190, 138, 0.38);
+  border-radius: 4px;
+}
+.eq-slot-chip.tag-attached { border-color: #6c96a4; }
+.eq-slot-chip.tag-hidden { border-color: #9a86b8; }
+
+/* Offline Editions Index Row Download Pill */
+.offline-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.05rem 0.25rem;
+  border-bottom: 1px solid var(--brass-line-soft);
+}
+.offline-row:hover {
+  background: rgba(217, 190, 138, 0.025);
+}
+
+
 
 
 

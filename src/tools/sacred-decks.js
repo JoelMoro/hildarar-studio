@@ -54,21 +54,21 @@ function godSigilSvg(godId, color, bgCutColor = '#141c28', size = 54) {
 function getGodTheme(godId, runsdarIvory = true) {
   if (godId === 'runsdar' && runsdarIvory) {
     return {
-      bg: 'radial-gradient(circle at 50% 28%, #FAF9F0 0%, #E8E7D8 100%)',
-      cut: '#FAF9F0',
-      border: '#3E8A50',
-      accent: '#1A4A28',
-      text: '#102B17',
-      muted: '#3B6347',
+      bg: 'radial-gradient(circle at 50% 28%, #e6decb 0%, #d4c7ac 100%)',
+      cut: '#e6decb',
+      border: '#5c8464',
+      accent: '#23452c',
+      text: '#1c2b1f',
+      muted: '#475c4b',
       isLight: true,
     };
   }
   const map = {
-    itrax: { bg: 'radial-gradient(circle at 50% 30%, #4a1e18 0%, #241213 100%)', cut: '#321614', border: '#C8442E', accent: '#F49E88', text: '#FDF3EF', muted: '#c79c92' },
-    rakmond: { bg: 'radial-gradient(circle at 50% 30%, #1d3c63 0%, #112036 100%)', cut: '#162c49', border: '#5E8EC8', accent: '#B4D0F2', text: '#EEF4FB', muted: '#95b2d4' },
-    runsdar: { bg: 'radial-gradient(circle at 50% 30%, #1c4430 0%, #11261d 100%)', cut: '#163325', border: '#4FA064', accent: '#A8DDB2', text: '#EFF9F1', muted: '#8ab797' },
-    hakkak: { bg: 'radial-gradient(circle at 50% 30%, #44311c 0%, #211912 100%)', cut: '#302315', border: '#B08458', accent: '#E6CAA6', text: '#F6E8D2', muted: '#b59d82' },
-    drornrukja: { bg: 'radial-gradient(circle at 50% 30%, #342354 0%, #181326 100%)', cut: '#241a3a', border: '#8A6CC8', accent: '#CDBAF2', text: '#F0EAFB', muted: '#a593c7' },
+    itrax: { bg: 'radial-gradient(circle at 50% 30%, #44211b 0%, #211312 100%)', cut: '#301815', border: '#c45c4b', accent: '#ebb0a3', text: '#f6ede8', muted: '#bfa097' },
+    rakmond: { bg: 'radial-gradient(circle at 50% 30%, #1d2932 0%, #13191f 100%)', cut: '#172129', border: '#6c96a4', accent: '#c0d7df', text: '#edf2f4', muted: '#97adb5' },
+    runsdar: { bg: 'radial-gradient(circle at 50% 30%, #1f3326 0%, #131d17 100%)', cut: '#18281e', border: '#6e9975', accent: '#b7d7bc', text: '#edf4ee', muted: '#90ad95' },
+    hakkak: { bg: 'radial-gradient(circle at 50% 30%, #3d2e1e 0%, #1e1812 100%)', cut: '#2c2217', border: '#c9ad79', accent: '#e7d3ad', text: '#f5ede0', muted: '#b3a086' },
+    drornrukja: { bg: 'radial-gradient(circle at 50% 30%, #2d233b 0%, #17131f 100%)', cut: '#221b2d', border: '#9a86b8', accent: '#d2c5e6', text: '#f0ecf7', muted: '#a89cb8' },
   };
   return map[godId] || map.hakkak;
 }

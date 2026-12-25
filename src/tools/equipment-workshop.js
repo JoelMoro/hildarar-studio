@@ -15,8 +15,8 @@ const TINY_EQ = { T: 1, S: 4, M: 16, L: 64, H: 256 };
 
 function drFill(dr) {
   if (dr >= 6) return '#d9be8a';
-  if (dr >= 4) return '#6c96a4';
-  if (dr >= 2) return '#8d734f';
+  if (dr >= 4) return '#b3905c';
+  if (dr >= 2) return '#846945';
   if (dr >= 1) return '#4b443b';
   return '#27231e';
 }
@@ -893,7 +893,7 @@ export function mountEquipmentWorkshop(root, host) {
       const wtStr = it.weightKg > 0 ? `${it.weightKg.toFixed(2)} kg` : 'neg.';
       return `
         <tr>
-          <td><button class="sm ${packed ? 'accent' : 'primary'}" data-pack-codex="${esc(it.name)}">${packed ? `+ (${packed.qty})` : '+ Pack'}</button></td>
+          <td><button class="sm ${packed ? 'accent' : 'link-action'}" data-pack-codex="${esc(it.name)}">${packed ? `+ (${packed.qty})` : '+ Pack'}</button></td>
           <td><strong>${esc(it.name)}</strong></td>
           <td><span class="badge">${esc(it.cat)}</span> <span class="muted" style="font-size:0.75rem;">${esc(it.sub)}</span></td>
           <td class="mono">TL${it.tl}</td>

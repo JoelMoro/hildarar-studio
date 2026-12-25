@@ -178,9 +178,9 @@ export function mountNameForge(root, host) {
                 <span class="eyebrow">${esc(res.tongueLabel)} · ${res.kind === 'place' ? 'Place' : 'Person'}</span>
                 ${res.gender ? `<span class="badge">${res.gender === 'f' ? 'Feminine Root' : 'Masculine Root'}</span>` : ''}
               </div>
-              <div class="row" style="gap:0.3rem;">
-                <button class="sm accent" data-save-res="${idx}">★ Save Mountain</button>
-                ${res.kind === 'person' ? `<button class="sm" data-send-surv="${idx}">→ Survivor</button>` : ''}
+              <div class="row" style="gap:0.45rem;">
+                <button class="sm link-action" data-save-res="${idx}">★ Save Mountain</button>
+                ${res.kind === 'person' ? `<button class="sm link-action" data-send-surv="${idx}">→ Survivor</button>` : ''}
               </div>
             </div>
 
@@ -211,10 +211,10 @@ export function mountNameForge(root, host) {
               <span class="eyebrow">${esc(res.tongueLabel)} · ${res.kind === 'place' ? 'Place' : 'Person'}</span>
               <h3 class="nf-primary-name" data-copy-res="${idx}" title="Click to copy">${esc(res.primary)}</h3>
             </div>
-            <div class="row" style="gap:0.3rem; flex-shrink:0;">
-              <button class="sm" data-copy-res="${idx}">Copy</button>
-              <button class="sm accent" data-save-res="${idx}">★ Save</button>
-              ${res.kind === 'person' ? `<button class="sm primary" data-send-surv="${idx}" title="Open in Folio IV Guided Creator">→ Survivor</button>` : ''}
+            <div class="row" style="gap:0.45rem; flex-shrink:0;">
+              <button class="sm link-action" data-copy-res="${idx}">Copy</button>
+              <button class="sm link-action" data-save-res="${idx}">★ Save</button>
+              ${res.kind === 'person' ? `<button class="sm" data-send-surv="${idx}" title="Open in Folio IV Guided Creator">→ Survivor</button>` : ''}
             </div>
           </div>
 

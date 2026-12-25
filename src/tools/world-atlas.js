@@ -1242,8 +1242,8 @@ export function mountWorldAtlas(root, host) {
       gazEl.innerHTML = filtered.map((p) => {
         const isSel = state.selectedType === 'place' && state.selectedId === p.id;
         return `
-          <div class="row space-between" style="padding:0.42rem 0.58rem; border:1px solid ${isSel ? 'var(--gold)' : 'var(--slate-border)'}; background:${isSel ? 'rgba(200,170,110,0.16)' : 'rgba(21,33,47,0.65)'}; border-radius:2px; cursor:pointer; font-size:0.84rem;" data-gaz-id="${p.id}">
-            <span><strong style="color:${isSel ? 'var(--gold-bright)' : 'var(--text-bone)'};">${esc(p.name)}</strong> <span class="muted" style="font-size:0.74rem;">${esc(p.region || p.zone)}</span></span>
+          <div class="roster-row ${isSel ? 'is-active' : ''}" style="font-size:0.84rem;" data-gaz-id="${p.id}">
+            <span><strong style="color:${isSel ? '#f4e6c7' : '#e6dfd0'}; font-weight:500;">${esc(p.name)}</strong> <span class="muted" style="font-size:0.74rem;">${esc(p.region || p.zone)}</span></span>
             <span class="badge">${esc(p.kind || 'Dream')}</span>
           </div>
         `;

@@ -223,7 +223,10 @@ export function mountCelHildarar(root, host) {
       <aside class="cel-side">
         <h2>Observador</h2>
         <div class="cel-row"><label>Latitud</label><input data-cel="lat" type="range" min="-60" max="70" step="1" value="45"><output data-cel="latO"></output></div>
-        <div class="cel-chips" data-cel="latPresets" title="Latituds de referència provisionals (◆ pendents de ratificació)"></div>
+        <select class="cel-mini-sel" data-cel="latPresetSel" style="width:100%; margin:4px 0 6px;" title="Latituds de referència provisionals (◆ pendents de ratificació)">
+          <option value="">— Latituds de referència ◆ —</option>
+          ${LAT_PRESETS.map((p) => `<option value="${p.lat}">${p.label} (${p.lat}° ◆)</option>`).join('')}
+        </select>
 
         <div class="cel-clock-box">
           <div class="cel-clock-head">
@@ -263,7 +266,10 @@ export function mountCelHildarar(root, host) {
         </div>
 
         <div data-cel="houseWrap" style="margin-top:8px;">
-          <div class="cel-chips" data-cel="houseChips"></div>
+          <select class="cel-mini-sel" data-cel="houseSel" style="width:100%;" aria-label="Filtrar per Casa / Déu">
+            <option value="all">Totes les Cases (25 constel·lacions)</option>
+            ${GODS.map((g) => `<option value="${g}">Casa de ${g}</option>`).join('')}
+          </select>
         </div>
 
         <p class="cel-muted" data-cel="earthNote" hidden>Cel de la Terra: 5.044 estrelles fins a magnitud 6, les 88 constel·lacions IAU (89 segments incl. Serpens Caput/Cauda) i la Via Làctia. Només es pot observar, no editar.</p>
@@ -1180,16 +1186,17 @@ export function mountCelHildarar(root, host) {
   bind('lst', 'lst', fmtHours);
   bind('fov', 'fov', (v) => `${v}°`);
 
-  // Latitude presets
-  const latWrap = $('latPresets');
-  latWrap.innerHTML = LAT_PRESETS.map((p) => `<button type="button" class="cel-chip" data-lat="${p.lat}">${p.label} ${p.lat}° ◆</button>`).join('');
-  latWrap.querySelectorAll('[data-lat]').forEach((b) => {
-    b.onclick = () => {
-      $('lat').value = b.dataset.lat;
+  // Latitude preset dropdown (replaces 5-button wall per R2)
+  const latSel = $('latPresetSel');
+  if (latSel) {
+    latSel.onchange = () => {
+      if (latSel.value === '') return;
+      $('lat').value = latSel.value;
       $('lat').oninput();
-      msg(`Latitud ajustada a ${b.textContent}.`);
+      const lbl = latSel.options[latSel.selectedIndex]?.textContent || `${latSel.value}°`;
+      msg(`Latitud ajustada a ${lbl}.`);
     };
-  });
+  }
 
   // 12-Month God-Season Sky Clock
   function applyMonthClock() {
@@ -1209,18 +1216,15 @@ export function mountCelHildarar(root, host) {
   $('monthSel').onchange = applyMonthClock;
   $('nightSel').onchange = applyMonthClock;
 
-  // House Isolation Chips
-  const houseWrap = $('houseChips');
-  houseWrap.innerHTML = `<button type="button" class="cel-chip on" data-house="all">Totes (25)</button>` +
-    GODS.map((g) => `<button type="button" class="cel-chip" data-house="${g}"><i class="cel-dot" style="background:${GODC[g][0]}"></i>${g}</button>`).join('');
-  houseWrap.querySelectorAll('[data-house]').forEach((b) => {
-    b.onclick = () => {
-      st.houseFilter = b.dataset.house;
-      houseWrap.querySelectorAll('[data-house]').forEach((x) => x.classList.toggle('on', x === b));
+  // House Isolation Dropdown (replaces 6-button wall per R2)
+  const houseSel = $('houseSel');
+  if (houseSel) {
+    houseSel.onchange = () => {
+      st.houseFilter = houseSel.value;
       buildList();
       draw();
     };
-  });
+  }
 
   ['tLines', 'tNames', 'tGrid', 'tBg', 'tAtm', 'tMerid'].forEach((i) => { $(i).onchange = draw; });
 

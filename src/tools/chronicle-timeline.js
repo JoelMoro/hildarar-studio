@@ -221,8 +221,7 @@ export function mountChronicleTimeline(root, host) {
           { y: 500, label: 'Pristine Empire' },
           { y: 2400, label: 'The Fall' },
           { y: 2950, label: 'Expansion' },
-          { y: 3320, label: 'Campaign Era' },
-          { y: 3468, label: 'Late Era' },
+          { y: 3320, label: 'Campaign & Late Era' },
         ];
 
     const ticks = [];
@@ -230,10 +229,10 @@ export function mountChronicleTimeline(root, host) {
     for (let y = firstTick; y <= maxYear; y += tickStep) ticks.push(y);
 
     const dotColor = (type) => {
-      if (type === 'Session') return '#4d8a5e';
-      if (type === 'Local') return '#4fd1e3';
-      if (type === 'Tale') return '#d8b473';
-      return '#5c89b5';
+      if (type === 'Session') return '#6e9975';
+      if (type === 'Local') return '#8fb4bf';
+      if (type === 'Tale') return '#d9be8a';
+      return '#6c96a4';
     };
 
     hostEl.innerHTML = `
@@ -506,21 +505,24 @@ export function mountChronicleTimeline(root, host) {
           </div>
 
           <!-- Era Quick-Jump & Legend Strip -->
-          <div class="row space-between" style="gap:0.5rem;">
-            <div class="row" style="gap:0.32rem;">
-              <span class="eyebrow" style="margin-right:0.2rem;">Jump:</span>
-              <button class="sm" data-jump-year="0">Dawn (0)</button>
-              <button class="sm" data-jump-year="2443">The Fall (2443)</button>
-              <button class="sm" data-jump-year="3000">Expansion (3000)</button>
-              <button class="sm accent" data-jump-year="3406">Campaign 3400s</button>
-              <button class="sm" data-jump-year="3468">Present (3468)</button>
-              <button class="sm" data-jump-year="3821">Eastern Wall (3821)</button>
+          <div class="row space-between" style="gap:0.65rem;">
+            <div class="row" style="gap:0.5rem;">
+              <span class="eyebrow">Jump to Era</span>
+              <select id="ct-jump-sel" aria-label="Jump to Era">
+                <option value="">— Select milestone —</option>
+                <option value="0">0 ATG · Dawn of the Gift</option>
+                <option value="2443">2443 ATG · The Fall</option>
+                <option value="3000">3000 ATG · Colonial Expansion</option>
+                <option value="3406">3406 ATG · Campaign 3400s</option>
+                <option value="3468">3468 ATG · Present Day</option>
+                <option value="3821">3821 ATG · Eastern Wall</option>
+              </select>
             </div>
-            <div class="row" style="gap:0.35rem;">
-              <span class="badge" style="border-color:#d8b473; color:#d8b473;">● Tale</span>
-              <span class="badge" style="border-color:#4d8a5e; color:#95d3a4;">● Session</span>
-              <span class="badge" style="border-color:#5c89b5; color:#9ec3e6;">● History</span>
-              ${state.localSessions.length ? `<span class="badge" style="border-color:#4fd1e3; color:#4fd1e3;">● Local (${state.localSessions.length})</span>` : ''}
+            <div class="row" style="gap:0.85rem;">
+              <span class="badge warn">Tale</span>
+              <span class="badge ok">Session</span>
+              <span class="badge" style="color:#8fb4bf;">● History</span>
+              ${state.localSessions.length ? `<span class="badge" style="color:#d9be8a;">● Local (${state.localSessions.length})</span>` : ''}
             </div>
           </div>
 
@@ -615,10 +617,9 @@ export function mountChronicleTimeline(root, host) {
       });
     });
 
-    stage.querySelectorAll('[data-jump-year]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        scrollRibbonToYear(Number(btn.dataset.jumpYear), true);
-      });
+    stage.querySelector('#ct-jump-sel')?.addEventListener('change', (e) => {
+      if (e.target.value === '') return;
+      scrollRibbonToYear(Number(e.target.value), true);
     });
 
     const onFilterChange = () => {

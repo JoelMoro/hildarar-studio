@@ -231,10 +231,10 @@ export function mountNavalCombat(root, host) {
           </div>
           <div class="row" style="gap:0.35rem;">
             <span class="badge warn">Round ${state.round}</span>
-            <button class="sm" id="btn-prev-round">− Round</button>
-            <button class="sm primary" id="btn-next-round">Next Round (+1)</button>
-            <button class="sm accent" id="btn-load-example" title="Load NAVAL_COMBAT_V2 Worked Example">Palus Example</button>
-            <button class="sm" id="btn-reset-naval">Reset Fleet</button>
+            <button class="sm link-action" id="btn-prev-round">− Round</button>
+            <button class="sm accent" id="btn-next-round">Next Round (+1)</button>
+            <button class="sm link-action" id="btn-load-example" title="Load NAVAL_COMBAT_V2 Worked Example">Palus Example</button>
+            <button class="sm link-action" id="btn-reset-naval">Reset</button>
           </div>
         </div>
 
@@ -318,43 +318,43 @@ export function mountNavalCombat(root, host) {
         const hm = haz ? HAZARD_META[haz] : null;
         const { x, y } = axialToPixel(q, r);
         const isSelHex = selected && selected.q === q && selected.r === r;
-        const fill = hm ? hm.fill : isSelHex ? '#244761' : '#183044';
-        const stroke = isSelHex ? '#e8d5a8' : hm ? hm.stroke : '#3b5d78';
-        hexSvg += `<polygon points="${hexPolygonPoints(x, y, HEX_SIZE - 1)}" fill="${fill}" stroke="${stroke}" stroke-width="${isSelHex ? 1.7 : 0.95}" data-hex-q="${q}" data-hex-r="${r}" style="cursor:pointer;" />`;
+        const fill = hm ? hm.fill : isSelHex ? '#2a2722' : '#181a1b';
+        const stroke = isSelHex ? '#d9be8a' : hm ? hm.stroke : 'rgba(217,190,138,0.22)';
+        hexSvg += `<polygon points="${hexPolygonPoints(x, y, HEX_SIZE - 1)}" fill="${fill}" stroke="${stroke}" stroke-width="${isSelHex ? 1.7 : 0.9}" data-hex-q="${q}" data-hex-r="${r}" style="cursor:pointer;" />`;
         if (hm) {
           hexSvg += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="13" fill="${hm.stroke}" opacity="0.72" pointer-events="none">${hm.sym}</text>`;
         }
-        hexSvg += `<text x="${x}" y="${y + HEX_SIZE - 8}" text-anchor="middle" font-size="7.5" fill="#82a5c0" pointer-events="none">${q},${r}</text>`;
+        hexSvg += `<text x="${x}" y="${y + HEX_SIZE - 8}" text-anchor="middle" font-size="7.5" fill="#827b6f" pointer-events="none">${q},${r}</text>`;
       }
     }
 
     // Wind Compass Rose
     hexSvg += `
       <g transform="translate(454, 40)">
-        <circle cx="0" cy="0" r="25" fill="#152434" fill-opacity="0.94" stroke="#c8aa6e" stroke-width="1.3" />
-        <circle cx="0" cy="0" r="21" fill="none" stroke="#c8aa6e" stroke-opacity="0.35" stroke-width="0.7" stroke-dasharray="2,2" />
-        <text x="0" y="-13" text-anchor="middle" font-size="6.5" font-weight="700" fill="#e8d5a8" letter-spacing="1">${state.deadCalm ? 'CALM' : 'WIND'}</text>
+        <circle cx="0" cy="0" r="25" fill="#161411" fill-opacity="0.94" stroke="#c9ad79" stroke-width="1.2" />
+        <circle cx="0" cy="0" r="21" fill="none" stroke="#c9ad79" stroke-opacity="0.32" stroke-width="0.7" stroke-dasharray="2,2" />
+        <text x="0" y="-13" text-anchor="middle" font-size="6.5" font-weight="700" fill="#d9be8a" letter-spacing="1">${state.deadCalm ? 'CALM' : 'WIND'}</text>
         <g transform="rotate(${wind.angleDeg})" opacity="${state.deadCalm ? '0.25' : '1'}">
-          <line x1="-11" y1="0" x2="10" y2="0" stroke="#4fd1e3" stroke-width="2.2" />
-          <polygon points="15,0 8,-4.5 8,4.5" fill="#4fd1e3" />
+          <line x1="-11" y1="0" x2="10" y2="0" stroke="#d9be8a" stroke-width="2" />
+          <polygon points="15,0 8,-4.5 8,4.5" fill="#d9be8a" />
         </g>
-        <text x="0" y="19" text-anchor="middle" font-size="7.5" font-weight="700" fill="#f0e6d2">${wind.label}</text>
+        <text x="0" y="19" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ede6d6">${wind.label}</text>
       </g>
     `;
 
     for (const sh of state.ships) {
       const { x, y } = axialToPixel(sh.q, sh.r);
       const dir = HEX_DIRS[sh.facing];
-      const color = sh.side === 'ally' ? '#4d9c62' : '#c94934';
+      const color = sh.side === 'ally' ? '#6e9975' : '#c45c4b';
       const isSel = selected && sh.id === selected.id;
       hexSvg += `
         <g transform="translate(${x},${y}) rotate(${dir.angleDeg})" data-ship-click="${sh.id}" style="cursor:pointer;">
-          <polygon points="18,0 -12,-10 -8,0 -12,10" fill="${color}" stroke="${isSel ? '#f0d28c' : '#e3d9c6'}" stroke-width="${isSel ? 2.4 : 1.1}" />
-          <circle cx="0" cy="0" r="2.6" fill="#0c0a08" />
+          <polygon points="18,0 -12,-10 -8,0 -12,10" fill="${color}" stroke="${isSel ? '#d9be8a' : '#e3d9c6'}" stroke-width="${isSel ? 2.4 : 1.1}" />
+          <circle cx="0" cy="0" r="2.6" fill="#11100e" />
         </g>
-        <text x="${x}" y="${y - 16}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#f0e6d2" stroke="#0c151d" stroke-width="2.8" paint-order="stroke" pointer-events="none">${esc(sh.name.replace(/\s*\([^)]*\)/, '').trim())}</text>
-        ${sh.fireStage > 0 ? `<circle cx="${x + 14}" cy="${y - 11}" r="4.5" fill="#e6671a" stroke="#fff3da" stroke-width="1" />` : ''}
-        ${sh.leaks > 0 ? `<circle cx="${x - 14}" cy="${y - 11}" r="4.5" fill="#4aa0e8" stroke="#fff3da" stroke-width="1" />` : ''}
+        <text x="${x}" y="${y - 16}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ede6d6" stroke="#11100e" stroke-width="2.8" paint-order="stroke" pointer-events="none">${esc(sh.name.replace(/\s*\([^)]*\)/, '').trim())}</text>
+        ${sh.fireStage > 0 ? `<circle cx="${x + 14}" cy="${y - 11}" r="4.5" fill="#d97867" stroke="#f5ead2" stroke-width="1" />` : ''}
+        ${sh.leaks > 0 ? `<circle cx="${x - 14}" cy="${y - 11}" r="4.5" fill="#6c96a4" stroke="#f5ead2" stroke-width="1" />` : ''}
       `;
     }
 
@@ -713,7 +713,7 @@ export function mountNavalCombat(root, host) {
             <div class="card card-rakmond stack">
               <h3>Oar-Raking Contest (§5.1 — Oared Ships)</h3>
               <div class="muted">Quick Contest <code>Seafarer + Handling</code> (+2 defender if Maneuver). Winner shatters 1 bank (−2 Speed &amp; Handling).</div>
-              <button class="primary sm" id="btn-resolve-rake">Roll Oar-Rake Quick Contest</button>
+              <button class="sm accent" id="btn-resolve-rake">Roll Oar-Rake Quick Contest</button>
               ${state.rakeResult ? `
                 <div class="alert ${state.rakeResult.outcome === 'shatter' ? 'warn' : state.rakeResult.outcome === 'collision' ? 'danger' : ''}">
                   <div>${state.rakeResult.html}</div>
@@ -732,7 +732,7 @@ export function mountNavalCombat(root, host) {
               </div>
               <div class="row space-between">
                 <label class="row" style="font-size:0.8rem;"><input type="checkbox" id="ng-atimp" /> Declare At the Impact (½ bonus)</label>
-                <button class="sm primary" id="btn-calc-ng">Roll Naval Gift</button>
+                <button class="sm accent" id="btn-calc-ng">Roll Naval Gift</button>
               </div>
               ${state.giftResult ? `
                 <div class="alert">
@@ -766,7 +766,7 @@ export function mountNavalCombat(root, host) {
               <div class="muted" style="font-size:0.76rem;">
                 Auto-applied: Sky ${state.skyRating} · ${att?.lashedLine ? 'Lashed Line (+1) · ' : ''}${att?.quicklimeRounds > 0 ? 'Shooter Quicklimed (−2) · ' : ''}Ready Bolts: ${att?.boltRounds ?? 4}
               </div>
-              <button class="primary" id="btn-resolve-volley">Roll 3d6 Volley</button>
+              <button class="accent" id="btn-resolve-volley">Roll 3d6 Volley</button>
               ${state.volleyResult ? `
                 <div class="alert">
                   <div>${state.volleyResult.html}</div>
